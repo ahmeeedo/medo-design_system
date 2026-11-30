@@ -322,9 +322,22 @@ function Swipeable({ actions, children }: { actions: { start?: SwipeAction; end?
 }
 
 /** Leading icon in a 40 px tile (settings rows). Decorative – the title carries the meaning. */
-export function ListRowIcon({ children }: { children: ReactNode }) {
+export interface ListRowIconProps {
+  /** The icon (decorative; the row's or the text's title names it). */
+  children: ReactNode;
+  /**
+   * In a ListRow the tile takes the row's leading size. Outside a list – a feature grid, an empty state – choose one:
+   * md 40 · lg 48 px.
+   */
+  size?: 'md' | 'lg';
+  /** neutral: surface/subtle with a secondary icon (settings rows) · brand: surface/brand-subtle with a brand icon (features). */
+  tone?: 'neutral' | 'brand';
+}
+
+/** The icon tile: in a ListRow as `leading`, or on its own next to a title (feature lists). */
+export function ListRowIcon({ children, size, tone = 'neutral' }: ListRowIconProps) {
   return (
-    <span className="medo-list-row__icon" aria-hidden="true">
+    <span className={cx('medo-list-row__icon', size && `medo-list-row__icon--${size}`, tone === 'brand' && 'medo-list-row__icon--brand')} aria-hidden="true">
       {children}
     </span>
   );

@@ -71,7 +71,7 @@ export type { DrawerProps } from './drawer/Drawer';
 export { List, ListItem, DescriptionList, DescriptionItem } from './list/List';
 export type { ListProps, ListItemProps, ListType, DescriptionListProps, DescriptionItemProps } from './list/List';
 export { ListView, ListRow, ListRowIcon, ListCard } from './list-view/ListView';
-export type { ListViewProps, ListRowProps, ListCardProps } from './list-view/ListView';
+export type { ListViewProps, ListRowProps, ListRowIconProps, ListCardProps } from './list-view/ListView';
 export { BulkActionBar } from './bulk-action-bar/BulkActionBar';
 export type { BulkActionBarProps, BulkAction } from './bulk-action-bar/BulkActionBar';
 export { EmptyState } from './empty-state/EmptyState';

@@ -89,6 +89,8 @@
   border-radius: var(--medo-radius-sm);
   font: var(--_label);
   color: var(--medo-color-text-secondary);
+  /* A tab with href renders a link; it looks like every other tab. */
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   outline: none;
