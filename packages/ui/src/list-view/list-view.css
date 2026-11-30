@@ -105,15 +105,30 @@
   max-block-size: var(--_lead);
 }
 
-/* Icon tile 40 (settings). */
+/* Icon tile 40 (settings). In a row it takes the row's leading size; on its own, md 40 or lg 48. */
 .medo-list-row__icon {
+  --_tile: var(--_lead, var(--medo-size-control-md));
   display: inline-grid;
+  flex: none;
   place-items: center;
-  inline-size: var(--_lead);
-  block-size: var(--_lead);
+  inline-size: var(--_tile);
+  block-size: var(--_tile);
   border-radius: var(--medo-radius-md);
   background-color: var(--medo-color-surface-subtle);
   color: var(--medo-color-text-secondary);
+}
+
+.medo-list-row__icon--md {
+  --_tile: var(--medo-size-control-md); /* 40 */
+}
+
+.medo-list-row__icon--lg {
+  --_tile: var(--medo-size-control-lg); /* 48 */
+}
+
+.medo-list-row__icon--brand {
+  background-color: var(--medo-color-surface-brand-subtle);
+  color: var(--medo-color-text-brand);
 }
 
 .medo-list-row__icon > svg {

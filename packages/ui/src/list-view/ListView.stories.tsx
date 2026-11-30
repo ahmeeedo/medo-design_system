@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Archive, Bell, CreditCard, Mail, Trash2 } from 'lucide-react';
+import { Archive, Bell, CreditCard, Eye, Globe, Mail, Trash2 } from 'lucide-react';
 import { ListCard, ListRow, ListRowIcon, ListView } from './ListView';
 import { Avatar } from '../avatar/Avatar';
 import { Badge } from '../badge/Badge';
@@ -84,6 +84,7 @@ const meta = {
           ['medo-list-row', 'One row; `--lines-{1|2|3}`, `--unread`.'],
           ['medo-list-row__leading, __content, __title, __description', 'Parts of a row.'],
           ['medo-list-row__meta, __trailing, __chevron', 'End of the row.'],
+          ['medo-list-row__icon, --md, --lg, --brand', 'The icon tile (ListRowIcon): in a row, or on its own with a size and tone.'],
           ['medo-list-card', 'A record as a card.'],
         ],
         states: ['data-hovered', 'data-pressed', 'data-selected', 'data-focus-visible', 'data-disabled'],
@@ -276,6 +277,37 @@ const invoices = [
   { id: 'INV-2026-0141', customer: 'Sam Kowalski', amount: '€860.50', date: 'Oct 11, 2026', status: 'Open', tone: 'info' as const },
   { id: 'INV-2026-0140', customer: 'Jonas Bauer', amount: '€2,315.00', date: 'Oct 9, 2026', status: 'Overdue', tone: 'danger' as const },
 ];
+
+export const IconTile: Story = {
+  name: 'Icon tile on its own',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'ListRowIcon outside a list, next to a title – a feature grid, an empty state: `size` md 40 or lg 48, `tone="brand"` for surface/brand-subtle with a brand icon. In a ListRow it takes the row\'s size and stays neutral.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--medo-layout-gap-group)', flexWrap: 'wrap' }}>
+      {[
+        { icon: <Eye />, title: 'Accessible by default', text: 'WCAG 2.2 AA in Light and Dark.' },
+        { icon: <Globe />, title: 'Open source', text: 'MIT licensed and documented.' },
+      ].map((item) => (
+        <div key={item.title} style={{ display: 'grid', gap: 'var(--medo-layout-gap-content)', justifyItems: 'start', maxInlineSize: 'var(--medo-size-width-xl)' }}>
+          <ListRowIcon size="lg" tone="brand">
+            {item.icon}
+          </ListRowIcon>
+          <h3 className="medo-text-heading-sm">{item.title}</h3>
+          <p className="medo-text-body-sm medo-text-secondary">{item.text}</p>
+        </div>
+      ))}
+      <ListRowIcon size="md">
+        <Mail />
+      </ListRowIcon>
+    </div>
+  ),
+};
 
 export const Cards: Story = {
   name: 'Cards',
