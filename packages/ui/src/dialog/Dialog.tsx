@@ -9,7 +9,7 @@ import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
-import { toast } from '../toast/Toast';
+import type { ToastOptions } from '../toast/Toast';
 import { Alert } from '../alert/Alert';
 import { FieldErrors, focusField } from '../form/Form';
 
@@ -101,6 +101,13 @@ interface BackgroundLabels {
   retry: string;
   reopen: string;
 }
+
+/**
+ * The toast queue, loaded with the first background result: most dialogs never report one, so a page with a dialog
+ * does not load the Toast module (and React Aria's toast state) until then. It is the same module the app's
+ * ToastRegion uses, so the toast lands in that region.
+ */
+const toast = (message: string, options?: ToastOptions) => void import('../toast/Toast').then((m) => m.toast(message, options));
 
 /**
  * Reports a result that arrives after the dialog was closed as a Toast. A failure offers Retry (runs `onAction`

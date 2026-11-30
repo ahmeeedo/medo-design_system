@@ -12,6 +12,286 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./layout": {
+      "@med-o/source": "./src/layout/Layout.tsx",
+      "types": "./dist/layout/Layout.d.ts",
+      "default": "./dist/layout/Layout.js"
+    },
+    "./button": {
+      "@med-o/source": "./src/button/Button.tsx",
+      "types": "./dist/button/Button.d.ts",
+      "default": "./dist/button/Button.js"
+    },
+    "./icon-button": {
+      "@med-o/source": "./src/icon-button/IconButton.tsx",
+      "types": "./dist/icon-button/IconButton.d.ts",
+      "default": "./dist/icon-button/IconButton.js"
+    },
+    "./text-field": {
+      "@med-o/source": "./src/text-field/TextField.tsx",
+      "types": "./dist/text-field/TextField.d.ts",
+      "default": "./dist/text-field/TextField.js"
+    },
+    "./checkbox": {
+      "@med-o/source": "./src/checkbox/Checkbox.tsx",
+      "types": "./dist/checkbox/Checkbox.d.ts",
+      "default": "./dist/checkbox/Checkbox.js"
+    },
+    "./radio": {
+      "@med-o/source": "./src/radio/Radio.tsx",
+      "types": "./dist/radio/Radio.d.ts",
+      "default": "./dist/radio/Radio.js"
+    },
+    "./switch": {
+      "@med-o/source": "./src/switch/Switch.tsx",
+      "types": "./dist/switch/Switch.d.ts",
+      "default": "./dist/switch/Switch.js"
+    },
+    "./field": {
+      "@med-o/source": "./src/field/Field.tsx",
+      "types": "./dist/field/Field.d.ts",
+      "default": "./dist/field/Field.js"
+    },
+    "./badge": {
+      "@med-o/source": "./src/badge/Badge.tsx",
+      "types": "./dist/badge/Badge.d.ts",
+      "default": "./dist/badge/Badge.js"
+    },
+    "./tag": {
+      "@med-o/source": "./src/tag/Tag.tsx",
+      "types": "./dist/tag/Tag.d.ts",
+      "default": "./dist/tag/Tag.js"
+    },
+    "./avatar": {
+      "@med-o/source": "./src/avatar/Avatar.tsx",
+      "types": "./dist/avatar/Avatar.d.ts",
+      "default": "./dist/avatar/Avatar.js"
+    },
+    "./tooltip": {
+      "@med-o/source": "./src/tooltip/Tooltip.tsx",
+      "types": "./dist/tooltip/Tooltip.d.ts",
+      "default": "./dist/tooltip/Tooltip.js"
+    },
+    "./progress": {
+      "@med-o/source": "./src/progress/Progress.tsx",
+      "types": "./dist/progress/Progress.d.ts",
+      "default": "./dist/progress/Progress.js"
+    },
+    "./toggle-button": {
+      "@med-o/source": "./src/toggle-button/ToggleButton.tsx",
+      "types": "./dist/toggle-button/ToggleButton.d.ts",
+      "default": "./dist/toggle-button/ToggleButton.js"
+    },
+    "./list-box": {
+      "@med-o/source": "./src/listbox/ListBox.tsx",
+      "types": "./dist/listbox/ListBox.d.ts",
+      "default": "./dist/listbox/ListBox.js"
+    },
+    "./select": {
+      "@med-o/source": "./src/select/Select.tsx",
+      "types": "./dist/select/Select.d.ts",
+      "default": "./dist/select/Select.js"
+    },
+    "./bottom-sheet": {
+      "@med-o/source": "./src/bottom-sheet/BottomSheet.tsx",
+      "types": "./dist/bottom-sheet/BottomSheet.d.ts",
+      "default": "./dist/bottom-sheet/BottomSheet.js"
+    },
+    "./menu": {
+      "@med-o/source": "./src/menu/Menu.tsx",
+      "types": "./dist/menu/Menu.d.ts",
+      "default": "./dist/menu/Menu.js"
+    },
+    "./dialog": {
+      "@med-o/source": "./src/dialog/Dialog.tsx",
+      "types": "./dist/dialog/Dialog.d.ts",
+      "default": "./dist/dialog/Dialog.js"
+    },
+    "./combobox": {
+      "@med-o/source": "./src/combobox/Combobox.tsx",
+      "types": "./dist/combobox/Combobox.d.ts",
+      "default": "./dist/combobox/Combobox.js"
+    },
+    "./toast": {
+      "@med-o/source": "./src/toast/Toast.tsx",
+      "types": "./dist/toast/Toast.d.ts",
+      "default": "./dist/toast/Toast.js"
+    },
+    "./tabs": {
+      "@med-o/source": "./src/tabs/Tabs.tsx",
+      "types": "./dist/tabs/Tabs.d.ts",
+      "default": "./dist/tabs/Tabs.js"
+    },
+    "./popover": {
+      "@med-o/source": "./src/popover/Popover.tsx",
+      "types": "./dist/popover/Popover.d.ts",
+      "default": "./dist/popover/Popover.js"
+    },
+    "./navigation": {
+      "@med-o/source": "./src/navigation/Navigation.tsx",
+      "types": "./dist/navigation/Navigation.d.ts",
+      "default": "./dist/navigation/Navigation.js"
+    },
+    "./carousel": {
+      "@med-o/source": "./src/carousel/Carousel.tsx",
+      "types": "./dist/carousel/Carousel.d.ts",
+      "default": "./dist/carousel/Carousel.js"
+    },
+    "./on-this-page": {
+      "@med-o/source": "./src/on-this-page/OnThisPage.tsx",
+      "types": "./dist/on-this-page/OnThisPage.d.ts",
+      "default": "./dist/on-this-page/OnThisPage.js"
+    },
+    "./drawer": {
+      "@med-o/source": "./src/drawer/Drawer.tsx",
+      "types": "./dist/drawer/Drawer.d.ts",
+      "default": "./dist/drawer/Drawer.js"
+    },
+    "./list": {
+      "@med-o/source": "./src/list/List.tsx",
+      "types": "./dist/list/List.d.ts",
+      "default": "./dist/list/List.js"
+    },
+    "./list-view": {
+      "@med-o/source": "./src/list-view/ListView.tsx",
+      "types": "./dist/list-view/ListView.d.ts",
+      "default": "./dist/list-view/ListView.js"
+    },
+    "./bulk-action-bar": {
+      "@med-o/source": "./src/bulk-action-bar/BulkActionBar.tsx",
+      "types": "./dist/bulk-action-bar/BulkActionBar.d.ts",
+      "default": "./dist/bulk-action-bar/BulkActionBar.js"
+    },
+    "./empty-state": {
+      "@med-o/source": "./src/empty-state/EmptyState.tsx",
+      "types": "./dist/empty-state/EmptyState.d.ts",
+      "default": "./dist/empty-state/EmptyState.js"
+    },
+    "./pagination": {
+      "@med-o/source": "./src/pagination/Pagination.tsx",
+      "types": "./dist/pagination/Pagination.d.ts",
+      "default": "./dist/pagination/Pagination.js"
+    },
+    "./search-field": {
+      "@med-o/source": "./src/search/SearchField.tsx",
+      "types": "./dist/search/SearchField.d.ts",
+      "default": "./dist/search/SearchField.js"
+    },
+    "./search-result": {
+      "@med-o/source": "./src/search/SearchResult.tsx",
+      "types": "./dist/search/SearchResult.d.ts",
+      "default": "./dist/search/SearchResult.js"
+    },
+    "./quick-search-trigger": {
+      "@med-o/source": "./src/search/QuickSearchTrigger.tsx",
+      "types": "./dist/search/QuickSearchTrigger.d.ts",
+      "default": "./dist/search/QuickSearchTrigger.js"
+    },
+    "./quick-search": {
+      "@med-o/source": "./src/search/QuickSearch.tsx",
+      "types": "./dist/search/QuickSearch.d.ts",
+      "default": "./dist/search/QuickSearch.js"
+    },
+    "./breadcrumbs": {
+      "@med-o/source": "./src/breadcrumbs/Breadcrumbs.tsx",
+      "types": "./dist/breadcrumbs/Breadcrumbs.d.ts",
+      "default": "./dist/breadcrumbs/Breadcrumbs.js"
+    },
+    "./stepper": {
+      "@med-o/source": "./src/stepper/Stepper.tsx",
+      "types": "./dist/stepper/Stepper.d.ts",
+      "default": "./dist/stepper/Stepper.js"
+    },
+    "./form": {
+      "@med-o/source": "./src/form/Form.tsx",
+      "types": "./dist/form/Form.d.ts",
+      "default": "./dist/form/Form.js"
+    },
+    "./accordion": {
+      "@med-o/source": "./src/accordion/Accordion.tsx",
+      "types": "./dist/accordion/Accordion.d.ts",
+      "default": "./dist/accordion/Accordion.js"
+    },
+    "./slider": {
+      "@med-o/source": "./src/slider/Slider.tsx",
+      "types": "./dist/slider/Slider.d.ts",
+      "default": "./dist/slider/Slider.js"
+    },
+    "./number-field": {
+      "@med-o/source": "./src/number-field/NumberField.tsx",
+      "types": "./dist/number-field/NumberField.d.ts",
+      "default": "./dist/number-field/NumberField.js"
+    },
+    "./link": {
+      "@med-o/source": "./src/link/Link.tsx",
+      "types": "./dist/link/Link.d.ts",
+      "default": "./dist/link/Link.js"
+    },
+    "./code-block": {
+      "@med-o/source": "./src/code-block/CodeBlock.tsx",
+      "types": "./dist/code-block/CodeBlock.d.ts",
+      "default": "./dist/code-block/CodeBlock.js"
+    },
+    "./code": {
+      "@med-o/source": "./src/code-block/Code.tsx",
+      "types": "./dist/code-block/Code.d.ts",
+      "default": "./dist/code-block/Code.js"
+    },
+    "./alert": {
+      "@med-o/source": "./src/alert/Alert.tsx",
+      "types": "./dist/alert/Alert.d.ts",
+      "default": "./dist/alert/Alert.js"
+    },
+    "./card": {
+      "@med-o/source": "./src/card/Card.tsx",
+      "types": "./dist/card/Card.d.ts",
+      "default": "./dist/card/Card.js"
+    },
+    "./table": {
+      "@med-o/source": "./src/table/Table.tsx",
+      "types": "./dist/table/Table.d.ts",
+      "default": "./dist/table/Table.js"
+    },
+    "./columns-menu": {
+      "@med-o/source": "./src/table/ColumnsMenu.tsx",
+      "types": "./dist/table/ColumnsMenu.d.ts",
+      "default": "./dist/table/ColumnsMenu.js"
+    },
+    "./upload": {
+      "@med-o/source": "./src/upload/Upload.tsx",
+      "types": "./dist/upload/Upload.d.ts",
+      "default": "./dist/upload/Upload.js"
+    },
+    "./calendar": {
+      "@med-o/source": "./src/date-time/Calendar.tsx",
+      "types": "./dist/date-time/Calendar.d.ts",
+      "default": "./dist/date-time/Calendar.js"
+    },
+    "./date-field": {
+      "@med-o/source": "./src/date-time/DateField.tsx",
+      "types": "./dist/date-time/DateField.d.ts",
+      "default": "./dist/date-time/DateField.js"
+    },
+    "./date-picker": {
+      "@med-o/source": "./src/date-time/DatePicker.tsx",
+      "types": "./dist/date-time/DatePicker.d.ts",
+      "default": "./dist/date-time/DatePicker.js"
+    },
+    "./image": {
+      "@med-o/source": "./src/media/Image.tsx",
+      "types": "./dist/media/Image.d.ts",
+      "default": "./dist/media/Image.js"
+    },
+    "./embed-consent": {
+      "@med-o/source": "./src/media/EmbedConsent.tsx",
+      "types": "./dist/media/EmbedConsent.d.ts",
+      "default": "./dist/media/EmbedConsent.js"
+    },
+    "./i18n": {
+      "@med-o/source": "./src/i18n/I18n.tsx",
+      "types": "./dist/i18n/I18n.d.ts",
+      "default": "./dist/i18n/I18n.js"
+    },
     "./highlight": {
       "@med-o/source": "./src/code-block/highlight.ts",
       "types": "./dist/highlight.d.ts",
@@ -57,7 +337,8 @@
     "vite": "^8.3.4"
   },
   "scripts": {
-    "build": "tsup && node build-css.mjs && node build-manifest.mjs",
+    "build": "tsup && node build-css.mjs && node build-exports.mjs && node build-manifest.mjs",
+    "exports": "node build-exports.mjs --write",
     "prepack": "npm run build",
     "size": "size-limit"
   },
@@ -92,6 +373,13 @@
     {
       "name": "Button",
       "path": "dist/index.js",
+      "import": "{ Button }",
+      "gzip": true,
+      "limit": "21 kB"
+    },
+    {
+      "name": "Button by its path (@med-o/ui/button)",
+      "path": "dist/button/Button.js",
       "import": "{ Button }",
       "gzip": true,
       "limit": "21 kB"
