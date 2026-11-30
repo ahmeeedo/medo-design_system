@@ -1,5 +1,19 @@
 # @med-o/ui
 
+## 0.23.0
+
+_Released 2026-11-30_
+
+### Minor Changes
+
+- f47c46f: New: `ListRowIcon` takes `size` (md 40 · lg 48) and `tone` (`neutral`, `brand`) and works outside a list – a feature grid, an empty state. In a ListRow it keeps the row's size; on its own it had no size before and shrank to the icon.
+
+  Fixed: a `Tab` with `href` is no longer underlined – it renders a link, which kept the browser's underline.
+
+### Patch Changes
+
+- @med-o/design-tokens@0.23.0
+
 ## 0.22.0
 
 _Released 2026-11-30_
