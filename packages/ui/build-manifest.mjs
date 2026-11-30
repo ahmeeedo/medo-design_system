@@ -3,6 +3,9 @@
  * file. Per component with a docs page: status, Storybook id, Figma link, the props as the Storybook Playground lists
  * them, the Playground controls, and the docs data of the story file (parameters.medo: usage, a11y, styling).
  *
+ * Import path: the subpath export of the module that exports meta.component (subpaths.mjs), so a site can load one
+ * component on demand; without meta.component (Toast) the subpath named like the page.
+ *
  * Sources – the same ones Storybook uses, so both show the same text:
  *   props        react-docgen on the component file (Storybook's docgen), then the argTypes and args of the story meta.
  *                Descriptions: argTypes > JSDoc > apps/storybook/.storybook/prop-docs.ts (props from React Aria).
@@ -15,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { builtinResolvers, parse } from 'react-docgen';
 import { sanitize } from 'storybook/internal/csf';
 import { createServer } from 'vite';
+import { exportedName, readSubpaths } from './subpaths.mjs';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
 const out = fileURLToPath(new URL('./dist/manifest.json', import.meta.url));
@@ -57,6 +61,7 @@ const server = await createServer({
 
 let components = [];
 const problems = [];
+const subpaths = readSubpaths();
 try {
   const { sharedPropDocs } = await server.ssrLoadModule(fileURLToPath(new URL('../../apps/storybook/.storybook/prop-docs.ts', import.meta.url)));
   for (const file of globSync('src/**/*.stories.tsx', { cwd: root }).sort()) {
@@ -71,7 +76,14 @@ try {
       problems.push(`${meta.title}: no docgen data for meta.component`);
       continue;
     }
-    components.push(describe(name, meta, module.Playground, doc, sharedPropDocs));
+    const entry = describe(name, meta, module.Playground, doc, sharedPropDocs);
+    const exportName = component?.displayName ?? component?.name;
+    const subpath =
+      subpaths.find((s) => exportName && s.values.map(exportedName).includes(exportName)) ??
+      subpaths.find((s) => s.subpath === name.split(' & ')[0].toLowerCase().replaceAll(' ', '-'));
+    if (!subpath) problems.push(`${meta.title}: no subpath export for ${exportName ?? name}`);
+    else entry.import = { path: `${pkg.name}/${subpath.subpath}`, ...(exportName ? { name: exportName } : {}) };
+    components.push(entry);
   }
 } finally {
   await server.close();

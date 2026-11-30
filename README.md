@@ -84,6 +84,7 @@ import { Button, TextField } from '@med-o/ui';
 
 - React Aria naming: `onPress` instead of `onClick`, `isDisabled` instead of `disabled`, `isInvalid`, `isRequired`, `isReadOnly`.
 - ESM only, one module per component, `"use client"` where a component needs the browser: works in Vite, Next.js (App Router) and other modern bundlers.
+- Each component module has its own import path (`@med-o/ui/button`, `@med-o/ui/date-picker`) for loading one component on demand; `import('@med-o/ui')` would load all of them.
 - Dates use [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/). Its helpers (`parseDate`, `today` …) are re-exported from `@med-o/ui`.
 
 #### Language

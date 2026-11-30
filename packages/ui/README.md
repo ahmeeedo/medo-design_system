@@ -34,6 +34,14 @@ React Aria naming: `onPress` instead of `onClick`, `isDisabled` instead of `disa
 
 The package is ESM only, one module per component. Modules that need the browser are marked `"use client"`; `Stack`, `Grid`, `Container`, `Badge` and `Code` render in React Server Components, so they add no JavaScript there.
 
+Every component module also has its own import path, named after it: `@med-o/ui/button`, `@med-o/ui/date-picker`, `@med-o/ui/quick-search`. A static import from `@med-o/ui` bundles the same, so use the paths where only one module may load – a component loaded on demand:
+
+```tsx
+const DatePicker = lazy(() => import('@med-o/ui/date-picker').then((m) => ({ default: m.DatePicker })));
+```
+
+`import('@med-o/ui')` would load every component. The utilities (`Highlight`, `useMediaQuery`) and the date helpers are on `@med-o/ui` only; the component manifest names each component's path (`import.path`).
+
 ## Layout
 
 `Container`, `Stack` and `Grid` apply the spacing rules of `@med-o/design-tokens` – no spacing value is chosen by hand:
@@ -58,7 +66,7 @@ import { Card, Container, Grid, Stack } from '@med-o/ui';
 
 ## Component manifest
 
-`@med-o/ui/manifest.json` describes every component with a docs page, for documentation sites and tools: status, Storybook id, Figma link, props with type, default and description, the Playground controls, and the usage, accessibility and styling notes.
+`@med-o/ui/manifest.json` describes every component with a docs page, for documentation sites and tools: status, Storybook id, Figma link, import path, props with type, default and description, the Playground controls, and the usage, accessibility and styling notes.
 
 ```ts
 import manifest from '@med-o/ui/manifest.json' with { type: 'json' };
