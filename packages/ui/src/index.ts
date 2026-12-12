@@ -87,7 +87,7 @@ export type { QuickSearchTriggerProps } from './search/QuickSearchTrigger';
 export { QuickSearch } from './search/QuickSearch';
 export type { QuickSearchProps } from './search/QuickSearch';
 export { Highlight } from './utils/highlight';
-// The breakpoint below which components switch to their phone behaviour (640 px) – for app layouts that switch with them.
+// The breakpoint below which components switch to their phone behavior (640 px) – for app layouts that switch with them.
 export { MOBILE_QUERY, useMediaQuery } from './utils/useMediaQuery';
 export { Breadcrumbs } from './breadcrumbs/Breadcrumbs';
 export { Stepper, Step } from './stepper/Stepper';
@@ -111,8 +111,10 @@ export { Alert } from './alert/Alert';
 export type { AlertProps, AlertTone } from './alert/Alert';
 export { Card } from './card/Card';
 export type { CardProps } from './card/Card';
-export { StaticTable, Table, TableHeader, Column, TableBody, Row, Cell } from './table/Table';
-export type { StaticTableProps, TableProps, ColumnProps, CellProps } from './table/Table';
+export { StaticTable } from './table/StaticTable';
+export type { StaticTableProps } from './table/StaticTable';
+export { Table, TableHeader, Column, TableBody, Row, Cell } from './table/Table';
+export type { TableProps, ColumnProps, CellProps } from './table/Table';
 export { ColumnsMenu } from './table/ColumnsMenu';
 export type { ColumnsMenuProps, ColumnOption } from './table/ColumnsMenu';
 export { UploadField, Dropzone, FileTrigger, FileItem, FileTile, formatBytes, defaultUploadTexts } from './upload/Upload';

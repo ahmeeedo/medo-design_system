@@ -10,7 +10,7 @@ import { useMessages } from '../i18n/I18n';
 export interface SpinnerProps {
   /** sm 16 · md 20 · lg 24 · xl 40 px. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
-  /** current = text colour of the parent (default, fits every button) · brand · neutral · on-brand. */
+  /** current = text color of the parent (default, fits every button) · brand · neutral · on-brand. */
   tone?: 'current' | 'brand' | 'neutral' | 'on-brand';
   /** Name for screen readers. */
   'aria-label'?: string;

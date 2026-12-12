@@ -1,7 +1,7 @@
 /**
  * Drawer – med.o Design System
  *
- * Modal panel from the side, full height. Same surface and behaviour as the Dialog.
+ * Modal panel from the side, full height. Same surface and behavior as the Dialog.
  *   <div class="medo-drawer-overlay medo-drawer-overlay--right">     scrim, overlay/scrim
  *     <div class="medo-drawer medo-drawer--right medo-drawer--sm">  surface/raised, elevation/4, border + radius/lg on the free side
  *       <section class="medo-drawer__dialog" role="dialog">

@@ -97,7 +97,7 @@
   display: inline-flex;
   flex: none;
   align-self: flex-start;
-  /* Centred on the title's first line. */
+  /* Centered on the title's first line. */
   margin-block-start: calc((1lh - var(--_icon)) / 2);
   color: var(--medo-color-text-secondary);
   font: var(--_title);

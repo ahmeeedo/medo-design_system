@@ -41,7 +41,7 @@ export interface TagGroupProps<T> extends Omit<AriaTagGroupProps, 'children' | '
 }
 
 /**
- * Tag group – a labelled list of tags. Built on React Aria TagGroup:
+ * Tag group – a labeled list of tags. Built on React Aria TagGroup:
  * arrow keys move between tags, Backspace/Delete removes, Space/Enter toggles a filter.
  *
  * Two roles, never mixed in one group:

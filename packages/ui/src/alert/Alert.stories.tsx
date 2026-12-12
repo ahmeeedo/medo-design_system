@@ -82,7 +82,7 @@ const meta = {
           ['Enter / Space', 'Runs the action or closes the alert.'],
         ],
         notes: [
-          'The tone is shown by colour, icon and title together.',
+          'The tone is shown by color, icon and title together.',
           'With `announce` the alert is read when it appears: danger and warning at once (`role="alert"`), info and success politely (`role="status"`).',
           'The icon is decorative and hidden from screen readers.',
         ],
@@ -100,7 +100,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Every alert has a title, an icon and a tone; colour is never the only signal. Short-lived feedback after an action is a Toast. ' +
+          'Every alert has a title, an icon and a tone; color is never the only signal. Short-lived feedback after an action is a Toast. ' +
           'Set `announce` when the alert appears after the page has loaded. Styles: `medo-alert medo-alert--info`, `medo-alert--banner`.',
       },
     },

@@ -8,7 +8,7 @@
  *     </ul>
  *   </nav>
  * Page items reuse the ghost button (state layers, inset focus ring): min width = height, padding space/2.
- * Current page: action/selected (-hover/-pressed), text/brand, label strong – calm, never the primary colour.
+ * Current page: action/selected (-hover/-pressed), text/brand, label strong – calm, never the primary color.
  */
 
 .medo-pagination {

@@ -93,7 +93,7 @@ export const Variants: Story = {
 export const OnIconButtons: Story = {
   name: 'On icon buttons',
   parameters: {
-    docs: { description: { story: 'Hover or tab through the toolbar: each Icon Button shows its label. Moving to a neighbour shows its tooltip at once.' } },
+    docs: { description: { story: 'Hover or tab through the toolbar: each Icon Button shows its label. Moving to a neighbor shows its tooltip at once.' } },
   },
   render: () => (
     <div role="toolbar" aria-label="Actions" style={row}>

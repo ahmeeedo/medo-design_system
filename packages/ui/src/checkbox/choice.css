@@ -62,7 +62,7 @@
 
 .medo-checkbox .medo-choice__control > svg {
   /* 2 px inset (md 16 → 12, lg 20 → 16). 75 % gave 15 px in lg:
-     odd size, half-pixel offset, so the mark looked off-centre. */
+     odd size, half-pixel offset, so the mark looked off-center. */
   inline-size: calc(var(--_box) - 2 * var(--medo-space-0-5));
   block-size: calc(var(--_box) - 2 * var(--medo-space-0-5));
   stroke-width: 3;
@@ -75,7 +75,7 @@
 .medo-radio .medo-choice__control::after {
   content: '';
   /* Half of the outer size (md 16 → 8, lg 20 → 10). A % of the inner box
-     gives odd sizes (7 px) and a half-pixel offset, so the dot looks off-centre. */
+     gives odd sizes (7 px) and a half-pixel offset, so the dot looks off-center. */
   inline-size: calc(var(--_box) / 2);
   block-size: calc(var(--_box) / 2);
   border-radius: var(--medo-radius-full);

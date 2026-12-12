@@ -178,7 +178,7 @@
 .medo-media-play > svg {
   inline-size: var(--medo-size-icon-md); /* 20 */
   block-size: var(--medo-size-icon-md);
-  margin-inline-start: var(--medo-space-0-5); /* optical centre of the triangle */
+  margin-inline-start: var(--medo-space-0-5); /* optical center of the triangle */
 }
 
 .medo-media-play--lg {

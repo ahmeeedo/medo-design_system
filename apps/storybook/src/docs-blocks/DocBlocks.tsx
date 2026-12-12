@@ -252,7 +252,7 @@ export function DocFooter({ children }: { children: ReactNode }) {
 /**
  * Usage guidance on neutral boxes; the icons carry the tone (feedback tokens, so Light and Dark keep the contrast):
  * green for “When to use” and “Do”, red for “When not to use” and “Don't”.
- * The heading and the icon carry the meaning too, never the colour alone (WCAG 1.4.1).
+ * The heading and the icon carry the meaning too, never the color alone (WCAG 1.4.1).
  */
 export function UsageGuide({ usage }: { usage: MedoUsage }) {
   const block = (title: string, items: string[] | undefined, tone: 'positive' | 'negative', icon: ReactNode, list: 'bullet' | 'check') =>
@@ -271,7 +271,7 @@ export function UsageGuide({ usage }: { usage: MedoUsage }) {
             ))}
           </List>
         ) : (
-          /* Rules: a check or a cross in the tone colour, full text colour. The heading (Do / Don't) names the
+          /* Rules: a check or a cross in the tone color, full text color. The heading (Do / Don't) names the
              list, so the items need no hidden prefix. role="list": screen readers keep the list without bullets. */
           <ul className="doc-rules medo-text-body-md" role="list">
             {items.map((item) => (

@@ -102,7 +102,7 @@ export function PropsTable({ of }: { of: ModuleExport }) {
       const key = a.table?.category ?? '';
       byCategory.set(key, [...(byCategory.get(key) ?? []), a]);
     }
-    // Uncategorised props first, then the categories in their order of appearance.
+    // Uncategorized props first, then the categories in their order of appearance.
     return [...byCategory].sort(([a], [b]) => (a === '' ? -1 : b === '' ? 1 : 0));
   }, [story.argTypes, include, exclude]);
 

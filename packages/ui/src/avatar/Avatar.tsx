@@ -49,7 +49,7 @@ export interface AvatarProps {
   size?: AvatarSize;
   /** circle = person · square = organization, team, workspace. */
   shape?: 'circle' | 'square';
-  /** Stable id (user id) for the initials colour, so it survives name changes. */
+  /** Stable id (user id) for the initials color, so it survives name changes. */
   colorKey?: string;
   /** Presence dot. Also added to the accessible name (“Lea M., online”). */
   status?: AvatarStatus;

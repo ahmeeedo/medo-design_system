@@ -56,7 +56,7 @@
   --_fg: var(--medo-color-feedback-info-text);
 }
 
-/* Leading dot (6 px) or icon (12 px) in the text colour – status not by colour alone. */
+/* Leading dot (6 px) or icon (12 px) in the text color – status not by color alone. */
 .medo-badge__dot {
   flex-shrink: 0;
   inline-size: var(--medo-space-1-5);

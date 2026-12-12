@@ -63,8 +63,8 @@ const build = (mode: Mode): ThemeVars => {
     fontCode: t('font/family/mono'),
 
     colorPrimary: t('action/primary'),
-    // Storybook's accent. Its own hover states are this colour as text on a 7–14 % tint of it, so Dark needs the light
-    // brand text colour (brand-bold would vanish on the dark bar). Sidebar, toolbar and menus get our states in manager.ts.
+    // Storybook's accent. Its own hover states are this color as text on a 7–14 % tint of it, so Dark needs the light
+    // brand text color (brand-bold would vanish on the dark bar). Sidebar, toolbar and menus get our states in manager.ts.
     colorSecondary: mode === 'dark' ? t('text/brand') : t('surface/brand-bold'),
 
     appBg: t('surface/canvas'),

@@ -92,7 +92,7 @@ const meta = {
         notes: [
           'A React Aria TagGroup; the group needs a label.',
           'Removals are announced.',
-          'Selected filters show a check, not colour alone.',
+          'Selected filters show a check, not color alone.',
           'A label over 200 px is cut; the whole label shows in a tooltip on hover and keyboard focus (a tap focuses the tag). Screen readers always get all of it.',
         ],
       },

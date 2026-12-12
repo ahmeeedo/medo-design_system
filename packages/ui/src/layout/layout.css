@@ -104,7 +104,7 @@
 
 /* ---------- Container ---------- */
 
-/* Centred content with the page margin of the layout mode. The width limit applies to the content, the margin
+/* Centered content with the page margin of the layout mode. The width limit applies to the content, the margin
    comes on top (content-box), so text lines keep their measure on every screen. */
 .medo-container {
   /* Full width up to the size plus the page margin – also as a grid or flex item, where auto margins alone would

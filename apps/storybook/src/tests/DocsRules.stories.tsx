@@ -68,7 +68,7 @@ export const Sections: Story = {
   },
 };
 
-/** Every breaking change in the CHANGELOGs is recognised – else “Before you update” and “Only breaking” miss it. */
+/** Every breaking change in the CHANGELOGs is recognized – else “Before you update” and “Only breaking” miss it. */
 export const BreakingChanges: Story = {
   name: 'Breaking changes in the changelog',
   render: () => <div />,

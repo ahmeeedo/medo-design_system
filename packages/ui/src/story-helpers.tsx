@@ -96,7 +96,7 @@ export function sampleScreenshot() {
 /* ---------- Interaction tests ---------- */
 
 /**
- * A story with a play function that checks the core behaviour. Runs in Vitest (npm test, CI) and shows its steps in
+ * A story with a play function that checks the core behavior. Runs in Vitest (npm test, CI) and shows its steps in
  * the Interactions panel; it is not part of the docs page.
  */
 export const interactionTest: { name: string; tags: string[] } = { name: 'Interaction test', tags: ['!autodocs'] };

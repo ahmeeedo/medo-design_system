@@ -247,6 +247,11 @@
       "types": "./dist/card/Card.d.ts",
       "default": "./dist/card/Card.js"
     },
+    "./static-table": {
+      "@med-o/source": "./src/table/StaticTable.tsx",
+      "types": "./dist/table/StaticTable.d.ts",
+      "default": "./dist/table/StaticTable.js"
+    },
     "./table": {
       "@med-o/source": "./src/table/Table.tsx",
       "types": "./dist/table/Table.d.ts",

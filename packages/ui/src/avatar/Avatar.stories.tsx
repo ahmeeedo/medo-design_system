@@ -22,7 +22,7 @@ const meta = {
     shape: { control: 'inline-radio', options: ['circle', 'square'] },
     status: { control: 'select', options: [undefined, 'online', 'away', 'busy', 'offline'] },
     src: { ...slot({ none: undefined, photo }), description: 'Image URL. Without it the initials (or an icon) show.' },
-    colorKey: { control: 'text', description: 'Stable id (e.g. user id) that picks the initials colour. Remove the photo to see it.' },
+    colorKey: { control: 'text', description: 'Stable id (e.g. user id) that picks the initials color. Remove the photo to see it.' },
     statusLabels: semantic,
     decorative: semantic,
     unknownLabel: semantic,
@@ -35,11 +35,11 @@ const meta = {
         when: ['Show who did something: comments, assignees, accounts.', 'Show an organization (square).'],
         whenNot: ['Decorative pictures: use an Image.', 'Status without a person: use a Badge.'],
         do: [
-          'Pass `colorKey` (the user id), so the colour stays the same.',
+          'Pass `colorKey` (the user id), so the color stays the same.',
           'Set `decorative` when the name is visible next to it.',
           'Use an `AvatarGroup` with max 4 and “+N”.',
         ],
-        dont: ['Rely on the colour to tell people apart.', 'Use the status dot alone without a text for important states.'],
+        dont: ['Rely on the color to tell people apart.', 'Use the status dot alone without a text for important states.'],
       },
       a11y: {
         notes: [
@@ -53,7 +53,7 @@ const meta = {
           ['medo-avatar', 'The avatar.'],
           ['medo-avatar--{size}', '`xs` to `2xl`.'],
           ['medo-avatar--square', 'Organization.'],
-          ['medo-avatar--{colour}', '`blue`, `violet`, `pink`, `amber`, `green`, `teal`.'],
+          ['medo-avatar--{color}', '`blue`, `violet`, `pink`, `amber`, `green`, `teal`.'],
           ['medo-avatar__image, __initials, __icon, __status', 'Parts.'],
           ['medo-avatar-group', 'Group with “+N”.'],
         ],
@@ -62,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Fallback: image → initials → icon. Circle = person, square = organization. The initials colour comes from ' +
+          'Fallback: image → initials → icon. Circle = person, square = organization. The initials color comes from ' +
           '`colorKey` (user id), so it stays the same. Next to a visible name set `decorative`. ' +
           'Styles: `medo-avatar medo-avatar--md medo-avatar--circle medo-avatar--teal`.',
       },

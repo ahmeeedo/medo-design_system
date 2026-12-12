@@ -59,7 +59,7 @@ const meta = {
           ['Enter / Space', 'Selects the option.'],
         ],
         notes: [
-          'Highlight and selection look different: grey highlight, check or checkbox for the selection.',
+          'Highlight and selection look different: gray highlight, check or checkbox for the selection.',
           'Group headers are read before their first option.',
           'Label and description are read together as the name (“Team, Everyone in the design team”), so the name holds all visible text (WCAG 2.5.3). Typeahead uses the label alone.',
           'Empty and loading messages are shown inside the list.',

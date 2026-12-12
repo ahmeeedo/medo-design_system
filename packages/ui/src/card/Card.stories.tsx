@@ -155,7 +155,7 @@ export const Interactive: Story = {
   parameters: { docs: { description: { story: 'The whole card opens the item. One link, one tab stop, read once by screen readers.' } } },
   render: () => (
     <Card href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
-      What changed in colours, spacing and typography.
+      What changed in colors, spacing and typography.
     </Card>
   ),
 };
@@ -165,7 +165,7 @@ export const Horizontal: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-items)' }}>
       <Card layout="horizontal" href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
-        What changed in colours, spacing and typography.
+        What changed in colors, spacing and typography.
       </Card>
       <Card
         layout="horizontal"
@@ -191,7 +191,7 @@ export const InteractionTest: Story = {
   render: () => (
     <div style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
       <Card href="#tokens" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
-        What changed in colours, spacing and typography.
+        What changed in colors, spacing and typography.
       </Card>
     </div>
   ),
