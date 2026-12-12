@@ -39,11 +39,13 @@ export const unparsedBreaking: string[] = [];
 function finish(entry: Entry) {
   const blocks = entry.body.join('\n').split(/\n\s*\n/);
   const rest: string[] = [];
-  for (const block of blocks) {
+  for (const raw of blocks) {
+    // Trimmed: an entry without a details paragraph starts its body with the blank line before “**Breaking:**”.
+    const block = raw.trim();
     const breaking = block.match(/^\*\*(?:Breaking|Behaviour change)(?: \(([^)]+)\))?:\*\*\s*([\s\S]*)/);
     if (!breaking) {
-      if (/^\*\*[^*]*\b(?:breaking|behaviou?r change)/i.test(block.trim())) unparsedBreaking.push(`${entry.id}: ${block.trim().split('\n')[0]}`);
-      if (block.trim()) rest.push(block.trim());
+      if (/^\*\*[^*]*\b(?:breaking|behaviou?r change)/i.test(block)) unparsedBreaking.push(`${entry.id}: ${block.split('\n')[0]}`);
+      if (block) rest.push(block);
       continue;
     }
     const [what, update] = breaking[2].split(/\n?Update:\s*/);
