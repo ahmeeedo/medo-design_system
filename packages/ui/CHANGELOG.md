@@ -1,5 +1,20 @@
 # @med-o/ui
 
+## 0.24.0
+
+_Released 2026-12-12_
+
+### Minor Changes
+
+- 324d305: Improved: `StaticTable` is its own module, `@med-o/ui/static-table`. A page that shows only a StaticTable no longer loads the React Aria table grid, even when another page of the app uses `Table` (measured on the docs site: 20 kB less JavaScript on every page with a table).
+
+  **Breaking:** `@med-o/ui/table` no longer exports `StaticTable` and `StaticTableProps`. Import them from `@med-o/ui/static-table` or from `@med-o/ui`.
+
+### Patch Changes
+
+- 324d305: Improved: the texts of the docs and the prop descriptions use US English spelling.
+- @med-o/design-tokens@0.24.0
+
 ## 0.23.0
 
 _Released 2026-11-30_
