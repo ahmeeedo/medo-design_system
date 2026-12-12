@@ -38,7 +38,7 @@ const meta = {
         whenNot: ['Something clickable: use a Button or a Tag.', 'A removable value or a filter: use a Tag.', 'A longer message: use an Alert.'],
         do: [
           'Use 1–2 words in sentence case.',
-          'Add a dot or an icon, so the status does not rely on colour alone.',
+          'Add a dot or an icon, so the status does not rely on color alone.',
           'Use neutral for everything without a meaning.',
         ],
         dont: ['Make a badge clickable.', 'Put several badges with the same tone side by side.'],
@@ -64,7 +64,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Status label, never clickable. Use a dot or icon so the status does not rely on colour alone. ' +
+          'Status label, never clickable. Use a dot or icon so the status does not rely on color alone. ' +
           'Styles: `medo-badge medo-badge--success medo-badge--md`, `medo-badge-count`, `medo-badge-dot`.',
       },
     },

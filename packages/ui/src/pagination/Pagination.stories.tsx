@@ -89,7 +89,7 @@ export const Truncation: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Up to 7 pages all show. Near the start or end five pages in a row, in the middle the current page with one neighbour – first and last always.',
+        story: 'Up to 7 pages all show. Near the start or end five pages in a row, in the middle the current page with one neighbor – first and last always.',
       },
     },
   },

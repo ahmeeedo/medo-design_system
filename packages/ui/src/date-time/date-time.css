@@ -59,7 +59,7 @@
   text-transform: uppercase;
 }
 
-/* Every editable segment is a 24 × 24 target (WCAG 2.5.8); the digits stay centred. */
+/* Every editable segment is a 24 × 24 target (WCAG 2.5.8); the digits stay centered. */
 .medo-date-segment:not([data-type='literal']) {
   display: inline-block;
   box-sizing: border-box;
@@ -272,7 +272,7 @@
   pointer-events: none;
 }
 
-/* Days of the other month never show today or a selection – the neighbouring grid does. */
+/* Days of the other month never show today or a selection – the neighboring grid does. */
 .medo-calendar .medo-calendar__cell[data-outside-month] .medo-calendar__day {
   background-color: transparent;
   box-shadow: none;
@@ -309,7 +309,7 @@
 
 .medo-calendar__day[data-week]::before {
   content: attr(data-week);
-  /* From the centred day circle to the 32 px column before the row. */
+  /* From the centered day circle to the 32 px column before the row. */
   inset-block: 0;
   inset-inline-start: calc(-1 * var(--medo-space-8) - (var(--_cell) - var(--_day)) / 2);
 }

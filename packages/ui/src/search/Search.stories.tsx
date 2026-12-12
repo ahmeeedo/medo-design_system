@@ -132,7 +132,7 @@ const meta = {
         when: ['Find content on a site or in an app.', 'A search page with results, filters and sort.', 'Quick search (Cmd / Ctrl + K) for pages and objects.'],
         whenNot: ['Filter a short visible list: use a Text Field or filters.', 'Pick a value from a long list: use a Combobox.'],
         do: ['Put the search area in a `<search>` element.', 'Show every match in bold and the number of results.', 'Keep query and filters in the URL.'],
-        dont: ['Show “No results” without a way forward.', 'Highlight matches by colour only.'],
+        dont: ['Show “No results” without a way forward.', 'Highlight matches by color only.'],
       },
       a11y: {
         screenReader: {

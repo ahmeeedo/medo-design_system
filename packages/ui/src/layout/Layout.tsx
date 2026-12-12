@@ -132,7 +132,7 @@ export interface ContainerProps extends LayoutProps {
   align?: 'center' | 'start';
 }
 
-/** Container – centres the content, limits its width and adds the page margin of the layout mode. */
+/** Container – centers the content, limits its width and adds the page margin of the layout mode. */
 export function Container({ as: Tag = 'div', size = 'xl', align = 'center', className, ...props }: ContainerProps) {
   const El = Tag as ElementType;
   return <El {...props} className={cx('medo-container', size !== 'xl' && `medo-container--${size}`, align === 'start' && 'medo-container--start', className)} />;

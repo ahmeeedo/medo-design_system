@@ -279,7 +279,7 @@ export const LabelStart: Story = {
     docs: {
       description: {
         story:
-          'For compact settings, such as a theme select at the bottom of a sidebar: `labelPosition="start"` puts the label in a 64 px column next to the field, centred on it. Helper and error text stay below the field. Use it in sizes sm and md; forms keep the label above.',
+          'For compact settings, such as a theme select at the bottom of a sidebar: `labelPosition="start"` puts the label in a 64 px column next to the field, centered on it. Helper and error text stay below the field. Use it in sizes sm and md; forms keep the label above.',
       },
     },
   },

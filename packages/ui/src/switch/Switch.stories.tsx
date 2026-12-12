@@ -47,7 +47,7 @@ const meta = {
         ],
         notes: [
           'Announced as a switch with its state (role switch).',
-          'The thumb shows a check or a cross, so the state never relies on colour.',
+          'The thumb shows a check or a cross, so the state never relies on color.',
           'While loading the switch is read-only and `aria-busy`.',
         ],
       },

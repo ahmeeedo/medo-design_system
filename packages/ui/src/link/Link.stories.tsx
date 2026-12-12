@@ -47,7 +47,7 @@ const meta = {
         ],
         notes: [
           'A real `<a href>`: opening in a new tab, copying and the context menu keep working.',
-          'Inline links are always underlined, so they never rely on colour (WCAG 1.4.1).',
+          'Inline links are always underlined, so they never rely on color (WCAG 1.4.1).',
           'With `target="_blank"` a hidden “(opens in a new tab)” is added.',
           'Works with any router through `RouterProvider`.',
         ],
@@ -65,7 +65,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A real `<a href>` on React Aria Link. **Inline** links sit in running text and are always underlined, so they do not rely on colour. ' +
+          'A real `<a href>` on React Aria Link. **Inline** links sit in running text and are always underlined, so they do not rely on color. ' +
           '**Standalone** links stand on their own line and show the underline on hover. ' +
           'Styles: `medo-link`, `medo-link--standalone medo-link--md`.',
       },
@@ -84,7 +84,7 @@ export const Inline: Story = {
     <p style={text}>
       By continuing you accept our <Link href="/terms">terms of use</Link> and the <Link href="/privacy">privacy policy</Link>. Questions? Read the{' '}
       <Link href="https://example.com" target="_blank" external>
-        help centre
+        help center
       </Link>
       .
     </p>

@@ -3,7 +3,7 @@
  *
  * A button that stays pressed. Builds on the Button classes (sizes, icon, focus, motion):
  *   <button class="medo-button medo-button--md medo-toggle" aria-pressed="true" data-selected>Bold</button>
- * Off looks like a ghost button (text/secondary). On: action/selected + text/brand – fill and colour together.
+ * Off looks like a ghost button (text/secondary). On: action/selected + text/brand – fill and color together.
  *
  * Groups:
  *   <div class="medo-toggle-group medo-toggle-group--segmented medo-toggle-group--md">…</div>  single select, container

@@ -36,7 +36,7 @@ addons.setConfig({
 /*
  * Sidebar and toolbar in our component styles, from the tokens (Light and Dark):
  * - Sidebar items look like NavItem (sidebar): 36 px, label/md, text/secondary; hover state/hover + text/primary;
- *   the current page action/selected + label/md-strong; one icon colour; focus ring inset.
+ *   the current page action/selected + label/md-strong; one icon color; focus ring inset.
  * - Group titles (Foundations, Guides …) open and close like a NavGroup: 36 px, label/md-strong, text/primary.
  * - The search field has the frame and focus of SearchField.
  * - Toolbar buttons behave like ToggleButton: hover state/hover + text/primary, on or open action/selected + text/brand.

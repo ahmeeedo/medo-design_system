@@ -49,7 +49,7 @@ export interface PaginationProps {
   className?: string;
 }
 
-/** Page numbers with ellipsis: max 7 items, first and last always, the current page with one neighbour each side. */
+/** Page numbers with ellipsis: max 7 items, first and last always, the current page with one neighbor each side. */
 export function getPageItems(page: number, totalPages: number): (number | 'ellipsis')[] {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
   // Near the start or the end five pages in a row, so an ellipsis never hides a single page.

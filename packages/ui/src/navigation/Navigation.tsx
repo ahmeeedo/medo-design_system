@@ -39,13 +39,13 @@ const SideNavContext = createContext<{ expand: (group?: string) => void; openGro
 /** An overlay that holds nav links (the fullscreen menu): closes when one of them is chosen, also with client-side routing. */
 const NavCloseContext = createContext<(() => void) | null>(null);
 
-/** The filter of a NavList or SideNav: the normalised term (empty: no filter); showAll inside a group or section whose own label matches. */
+/** The filter of a NavList or SideNav: the normalized term (empty: no filter); showAll inside a group or section whose own label matches. */
 const NavFilterContext = createContext<{ query: string; showAll: boolean }>({ query: '', showAll: false });
 
 /** Case and accents do not count: “Über” matches “uber”. */
 const normalise = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-/** True when an item, a group or a section in `children` – or its label – matches the normalised query. */
+/** True when an item, a group or a section in `children` – or its label – matches the normalized query. */
 function containsMatch(children: ReactNode, query: string): boolean {
   return Children.toArray(children).some((c) => {
     if (!isValidElement(c)) return false;

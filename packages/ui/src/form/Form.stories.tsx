@@ -124,7 +124,7 @@ export const InteractionTest: Story = {
   tags: ['!autodocs', '!locale-de'],
   parameters: {
     // React Aria announces the end of a pending state with a node that points to the button by aria-labelledby. The
-    // confirmation replaced the form meanwhile, so the node points nowhere for a few seconds – an artefact of the
+    // confirmation replaced the form meanwhile, so the node points nowhere for a few seconds – an artifact of the
     // announcer outside the component (as in the Dialog test).
     a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
   },

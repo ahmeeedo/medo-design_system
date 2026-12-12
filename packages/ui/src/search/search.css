@@ -6,7 +6,7 @@
  *   inside <ul class="medo-search-results" role="list"><li>…</li></ul>
  *   Base: padding 16 · gap 16 · title label/lg text/brand · divider · radius/sm
  *   Aesthetic: padding 20 · gap 20 · title heading/sm text/primary · no divider · radius/lg · 8 between hits
- *   Matches: <mark class="medo-search-result__match"> in bold – never colour alone.
+ *   Matches: <mark class="medo-search-result__match"> in bold – never color alone.
  * Quick search: Dialog shell (surface/raised, radius/lg, elevation/4), 640 wide, near the top · mobile full screen.
  */
 
@@ -147,7 +147,7 @@
   line-clamp: 2;
 }
 
-/* Matches: bold, never colour alone. */
+/* Matches: bold, never color alone. */
 .medo-search-result__match {
   background: none;
   color: inherit;

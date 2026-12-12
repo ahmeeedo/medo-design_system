@@ -8,7 +8,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   /** sm 20 px · md 24 px. */
   size?: 'sm' | 'md';
-  /** Leading dot in the text colour, so the status does not rely on colour alone. */
+  /** Leading dot in the text color, so the status does not rely on color alone. */
   dot?: boolean;
   /** Leading icon (12 px, decorative). Ignored when `dot` is set. */
   icon?: ReactNode;

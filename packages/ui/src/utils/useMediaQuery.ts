@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-/** Below breakpoint/sm (640 px): mobile behaviour for Select, Combobox and Bottom Sheet. */
+/** Below breakpoint/sm (640 px): mobile behavior for Select, Combobox and Bottom Sheet. */
 export const MOBILE_QUERY = '(max-width: 639.98px)';
 
 /** True while the media query matches. SSR-safe (false on the server). */

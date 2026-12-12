@@ -35,7 +35,7 @@ export interface DrawerProps extends DirtyGuardProps {
 }
 
 /**
- * Drawer – a modal panel that slides in from the side. Same building blocks and behaviour
+ * Drawer – a modal panel that slides in from the side. Same building blocks and behavior
  * as the Dialog (React Aria ModalOverlay + Modal + Dialog): scrim, focus trap, no page scroll, Esc and the close
  * button close it, focus returns to the trigger; `isDirty` asks “Discard changes?”. Below 640 px it keeps its side,
  * viewport − 56 px wide; a swipe towards the edge closes it. Use inside a DialogTrigger or with isOpen.

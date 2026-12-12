@@ -16,7 +16,7 @@
  *
  * Marker 24 (radius/full): complete action/primary + check text/on-action · current 2 px action/primary, number
  * text/brand · upcoming 1 px border/strong, number text/secondary. Label label/md (current label/md-strong), description
- * caption. Step: padding space/1, radius/sm, gap space/2. Connector 1 px, centred on the markers.
+ * caption. Step: padding space/1, radius/sm, gap space/2. Connector 1 px, centered on the markers.
  * State contract: [data-state] on the item · [data-hovered] [data-pressed] [data-focus-visible] on the link (React Aria).
  */
 
@@ -81,7 +81,7 @@
   stroke-width: 2.5;
 }
 
-/* 2 px down: the first line sits centred on the 24 px marker. */
+/* 2 px down: the first line sits centered on the 24 px marker. */
 .medo-stepper__text {
   display: grid;
   min-inline-size: 0;
@@ -97,7 +97,7 @@
   color: var(--medo-color-text-secondary);
 }
 
-/* The line meets the centre of the markers: step padding (4) + half the marker (12). */
+/* The line meets the center of the markers: step padding (4) + half the marker (12). */
 .medo-stepper__connector {
   flex: 1 1 var(--medo-space-6);
   min-inline-size: var(--medo-space-6);
@@ -106,7 +106,7 @@
   background: var(--medo-color-border-default);
 }
 
-/* Done: check on the brand colour, label is a link back. */
+/* Done: check on the brand color, label is a link back. */
 .medo-stepper__item[data-state='complete'] .medo-stepper__marker {
   border-color: transparent;
   background: var(--medo-color-action-primary);
@@ -143,7 +143,7 @@ a.medo-stepper__step[data-focus-visible] {
   box-shadow: 0 0 0 var(--medo-focus-ring-width) var(--medo-color-focus-ring);
 }
 
-/* Current: ring in the brand colour, strong label. */
+/* Current: ring in the brand color, strong label. */
 .medo-stepper__item[data-state='current'] .medo-stepper__marker {
   border: var(--medo-border-width-thick) solid var(--medo-color-action-primary);
   color: var(--medo-color-text-brand);

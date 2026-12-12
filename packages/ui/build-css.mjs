@@ -2,7 +2,7 @@
  * dist/styles.css: all component styles in one minified file (export "@med-o/ui/styles.min.css").
  * For pages without a bundler (CDN, plain HTML): one request instead of one per component.
  * With a bundler use "@med-o/ui/styles.css" – the bundler inlines and minifies it anyway.
- * Cascade layers stay as in src/styles.css; modern syntax is kept (no targets = no down-levelling).
+ * Cascade layers stay as in src/styles.css; modern syntax is kept (no targets = no down-leveling).
  */
 import { bundle } from 'lightningcss';
 import { mkdirSync, writeFileSync } from 'node:fs';

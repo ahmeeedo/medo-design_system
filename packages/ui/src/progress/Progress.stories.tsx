@@ -69,7 +69,7 @@ export const Playground: Story = {};
 
 export const Spinners: Story = {
   parameters: {
-    docs: { description: { story: 'Uses the text colour of its parent. In a button use `isPending`: the spinner replaces the icon, the label says what happens (“Saving…”).' } },
+    docs: { description: { story: 'Uses the text color of its parent. In a button use `isPending`: the spinner replaces the icon, the label says what happens (“Saving…”).' } },
   },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>

@@ -1,6 +1,6 @@
 # @med-o/ui
 
-Accessible React components of the med.o Design System. Behaviour comes from [React Aria Components](https://react-spectrum.adobe.com/react-aria/) (keyboard, focus, screen readers, touch), the look from plain CSS on top of [`@med-o/design-tokens`](https://www.npmjs.com/package/@med-o/design-tokens). Target: WCAG 2.2 AA, Light and Dark.
+Accessible React components of the med.o Design System. Behavior comes from [React Aria Components](https://react-spectrum.adobe.com/react-aria/) (keyboard, focus, screen readers, touch), the look from plain CSS on top of [`@med-o/design-tokens`](https://www.npmjs.com/package/@med-o/design-tokens). Target: WCAG 2.2 AA, Light and Dark.
 
 Documentation, playground and all components: **[design.med-o.de](https://design.med-o.de)**
 

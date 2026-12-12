@@ -368,7 +368,7 @@ const gradients = (theme) =>
     .join('\n');
 const darkBlock = `${read('dark')}\n${themed}\n${gradients('dark')}`;
 const lightBlock = `${read('light-colors')}\n${themed}\n${gradients('light')}`;
-// Higher contrast (prefers-contrast: more): steps of the same palette, no new colours.
+// Higher contrast (prefers-contrast: more): steps of the same palette, no new colors.
 // text/secondary and border/default get stronger on content surfaces; the contrast check below covers this mode too.
 const v = (name) => `var(--${PREFIX}-color-${name})`;
 const contrast = {

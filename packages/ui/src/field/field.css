@@ -18,7 +18,7 @@
 }
 
 /*
- * Label at the start: a 64 px column next to the control, centred on its first row; helper and error text below
+ * Label at the start: a 64 px column next to the control, centered on its first row; helper and error text below
  * the control. For compact settings (a theme select). Everything but the label sits in the second column.
  */
 .medo-field--label-start {

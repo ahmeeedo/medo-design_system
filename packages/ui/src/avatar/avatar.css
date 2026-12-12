@@ -8,7 +8,7 @@
  *   </span>
  *
  * Sizes xs 20 · sm 24 · md 32 · lg 40 · xl 56 · 2xl 80
- * Colours: blue · violet · pink · amber · green · teal (from the user id) · neutral (icon)
+ * Colors: blue · violet · pink · amber · green · teal (from the user id) · neutral (icon)
  */
 
 .medo-avatar {
@@ -74,7 +74,7 @@
   font: var(--medo-typography-avatar-2xl);
 }
 
-/* Tones: same person, same colour (picked from the id). */
+/* Tones: same person, same color (picked from the id). */
 .medo-avatar--blue {
   --_bg: var(--medo-color-avatar-blue-surface);
   --_fg: var(--medo-color-avatar-blue-text);
@@ -141,7 +141,7 @@
   pointer-events: none;
 }
 
-/* ---------- Status (bottom right, 2 px ring in the surface colour) ---------- */
+/* ---------- Status (bottom right, 2 px ring in the surface color) ---------- */
 
 .medo-avatar__status {
   position: absolute;

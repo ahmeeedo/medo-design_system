@@ -17,14 +17,14 @@ Every point must hold (Guides / Component status).
 - [ ] Component in the design library, built on the tokens – variants and states as in code
 - [ ] Only tokens: no hard-coded colors or sizes (`npm run lint`, also in CI)
 
-**Behaviour**
-- [ ] Behaviour and semantics from React Aria Components
+**Behavior**
+- [ ] Behavior and semantics from React Aria Components
 - [ ] A story for every state: default, hover, pressed, focus, disabled – invalid, read-only, pending, empty where they apply
 - [ ] Everything works with the keyboard; the keys are in the Accessibility section
 
 **Tests**
 - [ ] axe finds nothing in Light and Dark
-- [ ] Interaction test for every interactive behaviour; green in Chromium, WebKit and Firefox
+- [ ] Interaction test for every interactive behavior; green in Chromium, WebKit and Firefox
 - [ ] Screenshot references for every documented story, Light and Dark
 
 **Content**

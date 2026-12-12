@@ -162,7 +162,7 @@ export const Single: Story = {
 };
 
 export const Disabled: Story = {
-  parameters: { docs: { description: { story: 'A disabled section shows at 50 % and can’t be opened. Hover and pressed only colour the header.' } } },
+  parameters: { docs: { description: { story: 'A disabled section shows at 50 % and can’t be opened. Hover and pressed only color the header.' } } },
   render: () => (
     <div>
       <Accordion>

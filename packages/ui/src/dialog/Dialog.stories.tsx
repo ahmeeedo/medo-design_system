@@ -478,7 +478,7 @@ export const AsyncActionTest: Story = {
   render: () => <SavingDialog />,
   parameters: {
     // React Aria announces the end of a pending state with a node in its live region that points to the button by
-    // aria-labelledby. The dialog was closed meanwhile, so the node points nowhere for a few seconds – an artefact of
+    // aria-labelledby. The dialog was closed meanwhile, so the node points nowhere for a few seconds – an artifact of
     // the announcer outside the component, not of the dialog.
     a11y: {
       config: {

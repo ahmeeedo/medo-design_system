@@ -41,7 +41,7 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'children
 /**
  * Toggle Button – a button that stays pressed.
  * Built on React Aria ToggleButton: announced as pressed / not pressed (aria-pressed).
- * For an immediate, local effect (bold, mute, favourite). Saved settings use Switch, navigation uses Tabs.
+ * For an immediate, local effect (bold, mute, favorite). Saved settings use Switch, navigation uses Tabs.
  */
 export function ToggleButton({ children, icon, size, tooltip, shortcut, className, ...props }: ToggleButtonProps) {
   const m = useMessages();

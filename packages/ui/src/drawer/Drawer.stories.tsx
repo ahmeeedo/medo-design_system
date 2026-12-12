@@ -144,7 +144,7 @@ const meta = {
           ['Esc', 'Closes the drawer. With `isDirty` it asks first.'],
         ],
         notes: [
-          'Same behaviour as the Dialog: the title names it, the page behind is blocked.',
+          'Same behavior as the Dialog: the title names it, the page behind is blocked.',
           'Focus returns to the trigger when it closes.',
           'Below 640 px it is the viewport − 56 px wide; a swipe towards the edge closes it.',
           'Only the body scrolls; header and footer stay visible.',
@@ -164,7 +164,7 @@ const meta = {
     },
     docs: {
       description: {
-        component: 'Use a drawer for a panel that slides in from the side: account, filters, details or navigation. Same building blocks and behaviour as the Dialog.',
+        component: 'Use a drawer for a panel that slides in from the side: account, filters, details or navigation. Same building blocks and behavior as the Dialog.',
       },
     },
   },

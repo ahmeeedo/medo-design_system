@@ -228,7 +228,7 @@
   block-size: 100%;
 }
 
-/* Unread: strong title and excerpt, meta in brand (never colour alone – plus the dot and hidden text). */
+/* Unread: strong title and excerpt, meta in brand (never color alone – plus the dot and hidden text). */
 .medo-list-row--unread .medo-list-row__title {
   font: var(--medo-typography-label-md-strong);
 }
@@ -447,7 +447,7 @@
   color: var(--medo-color-text-on-action);
 }
 
-/* Icon and label centred in the 88 px at the edge. */
+/* Icon and label centered in the 88 px at the edge. */
 .medo-list-row__swipe-label {
   display: flex;
   flex: none;

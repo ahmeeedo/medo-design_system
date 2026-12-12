@@ -10,7 +10,7 @@ Light and Dark, responsive, WCAG 2.2 AA.
 | Package | Contents |
 | --- | --- |
 | [`@med-o/design-tokens`](packages/tokens) | CSS variables (`--medo-*`), text style classes, Tailwind v4 theme, JavaScript values. Works with any framework and plain HTML. |
-| [`@med-o/ui`](packages/ui) | React components. Behaviour from React Aria Components, look from plain CSS on top of the tokens, icons from Lucide. |
+| [`@med-o/ui`](packages/ui) | React components. Behavior from React Aria Components, look from plain CSS on top of the tokens, icons from Lucide. |
 
 ## Contents
 
@@ -220,7 +220,7 @@ Marketing components (carousel, video player, hero sections) are not part of the
 ## Accessibility
 
 - Target: WCAG 2.2 AA in Light and Dark. Which text goes on which background is fixed in `packages/tokens/contrast-pairs.json`; the token build fails when a pair drops below 4.5 : 1.
-- Behaviour, keyboard and screen reader support come from React Aria Components.
+- Behavior, keyboard and screen reader support come from React Aria Components.
 - Focus is always visible (`:focus-visible`), with a fallback for the high contrast mode of the operating system (`forced-colors`).
 - Motion uses interruptible spring transitions (`--medo-motion-spring-*`). With `prefers-reduced-motion` only cross-fades remain.
 - Every story is checked with axe (Chromium, Light and Dark), and every interactive component has an interaction test (keyboard, focus, pointer) that runs in Chromium, WebKit and Firefox. All run in CI.
@@ -287,11 +287,11 @@ apps/storybook      Documentation site: foundations, guides, patterns, Storybook
 Issues and pull requests are welcome. Please follow these rules:
 
 - **Reuse before you build.** Use the existing components and tokens. Add something new only when nothing fits, and explain why.
-- **Proven libraries for behaviour.** Interactive behaviour and accessibility come from React Aria Components, not from own implementations.
+- **Proven libraries for behavior.** Interactive behavior and accessibility come from React Aria Components, not from own implementations.
 - **Only tokens.** No hard-coded colors or sizes (px, rem) – in components, stories and docs pages. Components take the width of their container; only floating layers, text limits and app regions have a width, from `size/width/*`. `npm run lint` checks it (also in CI). An exception needs a reason in a comment: `stylelint-disable` in CSS, `lint-tokens-ignore:` in TSX and MDX.
 - **State contract.** CSS reads states only from data attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-invalid`, `data-disabled` …), so other frameworks can reuse it.
 - **Accessibility.** WCAG 2.2 AA, visible `:focus-visible`, `forced-colors` fallback, `prefers-reduced-motion`.
-- **Stories.** Every component has stories for its variants, sizes and states, Light and Dark, and an interaction test for interactive behaviour. The playground renders from its args, and every control must change what you see.
+- **Stories.** Every component has stories for its variants, sizes and states, Light and Dark, and an interaction test for interactive behavior. The playground renders from its args, and every control must change what you see.
 - **Docs.** Every component page has Usage, Playground, Accessibility and Styling; every prop has a description – JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the sections and interaction tests, `npm run check:docs` the descriptions.
 - **Tests pass.** Run `npm test` before you open a pull request. CI runs one job per question: `test` (token rules, then the same tests – red means a bug), `visual` (screenshots – red means the look changed), `webkit` and `firefox` (the other engines; one retry, flaky stories are listed in the summary) `build` (packages, size limits, a fresh Vite and Next.js app) and `docs` (the docs build; every prop described). `main` changes only through pull requests with all checks green.
 - **Visual check.** CI compares a screenshot of every documented story, Light and Dark, with its reference in `apps/storybook/__screenshots__/`. On a mismatch the workflow run has the actual and diff images as artifact `screenshot-diffs`. If the change is intended, run the workflow **Update screenshots** on your branch (Actions → Update screenshots → Run workflow); it commits the new references. References are made in CI only, because fonts render differently on every OS. Stories that cannot be stable (live timers) set `tags: ['!visual']`.

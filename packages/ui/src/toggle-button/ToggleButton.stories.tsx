@@ -36,7 +36,7 @@ function Formatting({ size = 'md' as 'md' | 'lg' }) {
       <ToolbarSeparator />
       <ToggleButtonGroup variant="toolbar" selectionMode="single" disallowEmptySelection aria-label="Alignment" size={size} defaultSelectedKeys={['left']}>
         <ToggleButton id="left" aria-label="Align left" icon={<AlignLeft />} />
-        <ToggleButton id="center" aria-label="Align centre" icon={<AlignCenter />} />
+        <ToggleButton id="center" aria-label="Align center" icon={<AlignCenter />} />
         <ToggleButton id="right" aria-label="Align right" icon={<AlignRight />} />
       </ToggleButtonGroup>
     </Toolbar>
@@ -47,7 +47,7 @@ const meta = {
   title: 'Components/Actions/Toggle Button',
   component: ToggleButton,
   tags: ['autodocs', 'status:beta'],
-  args: { children: 'Favourite', icon: 'heart', size: 'md', isSelected: false, isDisabled: false, onChange: fn() },
+  args: { children: 'Favorite', icon: 'heart', size: 'md', isSelected: false, isDisabled: false, onChange: fn() },
   argTypes: {
     children: { control: 'text', description: 'Visible label. Empty = icon only (then aria-label and tooltip).' },
     icon: slot({ none: undefined, heart: <Heart />, bold: <Bold /> }),
@@ -80,7 +80,7 @@ const meta = {
         ],
         notes: [
           'Announced as pressed or not pressed (`aria-pressed`).',
-          'On is shown by fill and text colour together, never by colour alone.',
+          'On is shown by fill and text color together, never by color alone.',
           'Icon-only toggle buttons need an `aria-label`.',
         ],
       },
@@ -114,7 +114,7 @@ export const Playground: Story = {
     return (
       <ToggleButton
         {...args}
-        aria-label={args.children ? undefined : 'Favourite'}
+        aria-label={args.children ? undefined : 'Favorite'}
         onChange={(isSelected) => {
           args.onChange?.(isSelected);
           updateArgs({ isSelected });
@@ -155,11 +155,11 @@ export const Sizes: Story = {
     <div style={row}>
       {(['sm', 'md', 'lg'] as const).map((s) => (
         <ToggleButton key={s} size={s} icon={<Heart />} defaultSelected>
-          Favourite
+          Favorite
         </ToggleButton>
       ))}
       {(['sm', 'md', 'lg'] as const).map((s) => (
-        <ToggleButton key={`i-${s}`} size={s} aria-label="Favourite" icon={<Heart />} />
+        <ToggleButton key={`i-${s}`} size={s} aria-label="Favorite" icon={<Heart />} />
       ))}
     </div>
   ),

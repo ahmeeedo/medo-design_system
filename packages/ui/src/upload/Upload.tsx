@@ -132,7 +132,7 @@ export const defaultUploadTexts: UploadTexts = en.upload;
 interface ItemActions {
   /** Called with the id when a file is removed. */
   onRemove: (id: string) => void;
-  /** Called with the id when an upload in progress is cancelled. */
+  /** Called with the id when an upload in progress is canceled. */
   onCancel?: (id: string) => void;
   /** Called with the id when a failed upload is tried again. */
   onRetry?: (id: string) => void;
