@@ -1,5 +1,11 @@
 # @med-o/design-tokens
 
+## 0.25.0
+
+_Released 2026-12-13_
+
+No changes in this release.
+
 ## 0.24.0
 
 _Released 2026-12-12_

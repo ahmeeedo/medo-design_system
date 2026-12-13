@@ -1,5 +1,54 @@
 # @med-o/ui
 
+## 0.25.0
+
+_Released 2026-12-13_
+
+### Minor Changes
+
+- f83b58f: Fixed: `Toast` sits at the bottom of the viewport again, and a fourth toast no longer throws.
+
+  - The region's distance to the bottom was invalid (`--medo-toast-offset: 0` without a unit), so it ended up at the end of the page.
+  - `--medo-toast-offset` is no longer declared on the region: set it on `:root` (or on `.medo-toast-region`) to the height of a bottom navigation.
+  - A toast is as wide as the longest message: from 400 px (`size-width-2xl`) up to 560 px (`size-width-4xl`), then it wraps. All visible toasts share that width.
+  - Closing the oldest toast and showing the new one run in one View Transition. Before, the second skipped the first, and newer browsers reported an uncaught `AbortError: Transition was skipped`. Closing a toast that is already gone does nothing.
+
+  Fixed: `Checkbox` and `Radio` keep their red border on hover while invalid.
+
+  Fixed: `TextField`, `Select` and `Combobox` keep the error border on hover, and a focused field shows the focus border on hover too. A focused read-only `TextField` shows the focus border.
+
+  Fixed: `Combobox` with `selectionMode="multiple"` looks like a single one when disabled, read-only or focused with the list closed.
+
+  Fixed: `Combobox` with `Option` and `ListBoxSection` elements as children works below 640 px. The Bottom Sheet threw “ListBoxItem cannot be rendered outside a collection”.
+
+  Fixed: `Select` and `Combobox` with several values: the name of the field holds what it shows, in its order – “Design, Code, 2 more: Research, Sales” (WCAG 2.5.3 Label in Name). The values behind “+N” follow it, so screen readers still hear every value. The first tag shrinks with an ellipsis when only one fits.
+
+  Fixed: `Switch` with `isLoading` is marked busy (`aria-busy`) for screen readers, and the pointer shows progress.
+
+  Fixed: `UploadField`, `FileTrigger` and `Dropzone` with `isRequired`: screen readers hear “required” with the button – before, only the hidden asterisk marked it. `Dropzone` takes `isRequired` too.
+
+  - `UploadField` with `layout="compact"` keeps its `aria-label`.
+  - With `maxFiles={1}` the message says “You can add up to 1 file.” (German “Höchstens 1 Datei.”).
+
+  **Breaking:** new built-in texts `common.moreValues` and `upload.required`.
+  Update: if you pass your own language to `MessagesProvider`, add them – TypeScript names the missing texts.
+
+- f83b58f: Improved: the app navigation and `AlertDialog` have their own modules, so a website shell loads less JavaScript: `@med-o/ui/app-header` (`AppHeader`), `@med-o/ui/side-nav` (`SideNav`), `@med-o/ui/bottom-tab-bar` (`BottomTabBar`, `TabBarItem`, `TabBarMore`) and `@med-o/ui/alert-dialog` (`AlertDialog`).
+
+  Bundlers drop unused exports per module across an app. While they shared a module, one `SideNav` or tab bar anywhere in an app put the Drawer and the Bottom Sheet into every page with a `SiteHeader` or a `NavList`, and one `Dialog` put itself into every page with a Popover or a Drawer.
+
+  - Fixed: the `Slider` thumb has the documented 44 × 44 px hit area. It was 40 × 40: the area counted from inside the thumb's border.
+  - Improved: the screen reader steps of Checkbox, Combobox, Date & Time, Dialog, Listbox, Radio, Search, Select, Slider, Switch, Tabs, Text Field, Toast and Upload lead through the Playground and its controls only, so the same steps work in Storybook and on the docs site.
+  - Fixed: notes, class lists and prop descriptions that did not match the code – the Drawer width (never wider than the viewport − 56 px, at every width), where the focus starts in a Dialog and a Popover shown as a Bottom Sheet, the Dialog description in the sheet, the Popover size `fit`, the button group of the Alert dialog, the states of the Text Field, `wrap` of Stack, `isLoading` of Combobox, `showTicks` of Slider and `overlay` of Dialog. The Search keyboard table names where each Enter applies.
+  - Improved: the texts of the docs write “for example” and “such as” instead of abbreviations, and name components as they are called (a List View, a Button group, a Skeleton as part of Progress, the Popover's `Toggletip`).
+
+  **Breaking:** `@med-o/ui/navigation` no longer exports `AppHeader`, `SideNav`, `BottomTabBar`, `TabBarItem`, `TabBarMore` and their types `AppHeaderProps`, `SideNavProps`, `SideNavUser`, `BottomTabBarProps`, `TabBarItemProps`, `TabBarMoreProps`; `@med-o/ui/dialog` no longer exports `AlertDialog`, `AlertDialogProps` and `AlertDialogTone`.
+  Update: import them from `@med-o/ui/app-header`, `@med-o/ui/side-nav`, `@med-o/ui/bottom-tab-bar` and `@med-o/ui/alert-dialog`, or from `@med-o/ui`.
+
+### Patch Changes
+
+- @med-o/design-tokens@0.25.0
+
 ## 0.24.0
 
 _Released 2026-12-12_
