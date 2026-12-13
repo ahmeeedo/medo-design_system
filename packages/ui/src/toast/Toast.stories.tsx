@@ -175,12 +175,15 @@ export const StackTest: Story = {
     const errors: unknown[] = [];
     const onRejection = (e: PromiseRejectionEvent) => errors.push(e.reason);
     window.addEventListener('unhandledrejection', onRejection);
-    const start = document.startViewTransition;
-    document.startViewTransition = function (this: Document, ...args: Parameters<Document['startViewTransition']>) {
-      const transition = start.apply(this, args);
-      transition.ready.catch((error: unknown) => errors.push(error));
-      return transition;
-    };
+    // Browsers without View Transitions (Firefox today) update the toasts directly; there is nothing to watch.
+    const start = 'startViewTransition' in document ? document.startViewTransition : undefined;
+    if (start) {
+      document.startViewTransition = function (this: Document, ...args: Parameters<Document['startViewTransition']>) {
+        const transition = start.apply(this, args);
+        transition.ready.catch((error: unknown) => errors.push(error));
+        return transition;
+      };
+    }
     const body = within(document.body);
     const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     try {
@@ -215,7 +218,7 @@ export const StackTest: Story = {
       await frames();
       await expect(errors).toEqual([]);
     } finally {
-      document.startViewTransition = start;
+      if (start) document.startViewTransition = start;
       document.documentElement.style.removeProperty('--medo-toast-offset');
       window.removeEventListener('unhandledrejection', onRejection);
       toast.clear();
