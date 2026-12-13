@@ -4,7 +4,7 @@ import { expect } from 'storybook/test';
 import { useState } from 'react';
 import { Eye, EyeOff, Mail, Search } from 'lucide-react';
 import { InputAction, TextField } from './TextField';
-import { interactionTest, slot, spokenPhrases, stack, StateGrid } from '../story-helpers';
+import { interactionTest, slot, spokenPhrases, stack, StateGrid, tokenColor, transitionsEnded } from '../story-helpers';
 
 /**
  * What a screen reader says for the fields in the screen reader test (Virtual Screen Reader). The password field has
@@ -80,13 +80,10 @@ const meta = {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Email, edit text” (or text field), then “We only use it for the login.”'],
             ['Type “anna@example.com”, then move to the previous and next element.', 'The typed text is read back; nothing is announced twice.'],
-            ['Go to the heading “States”, then to the field “Required”.', 'Its name and that it is required.'],
-            ['Next field: “Invalid”.', 'That it is invalid, then “Enter a valid email address, e.g. name@example.com.”'],
-            ['Next fields: “Read-only” and “Disabled”.', 'The value “anna@example.com”; read only for the first, dimmed or disabled for the second.'],
-            [
-              'Go to the heading “Icons and actions”, then to the password field and the button after it.',
-              '“Password, secure text field” (or password), then “Show password, button”. Activate it: the button is now “Hide password”.',
-            ],
+            ['Turn on Required (`isRequired`), then go back to the field.', '“Email” and that it is required.'],
+            ['Turn off Required and turn on Invalid (`isInvalid`). Go back to the field.', 'That it is invalid, then “Enter a valid email address.”'],
+            ['Turn off Invalid and turn on Disabled (`isDisabled`). Go back to the field with the next element (not Tab).', 'The field with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
+            ['Turn off Disabled and set Trailing to “show password” (`trailing`). Go to the field, then to the button after it.', 'The field, then “Show password, button”.'],
           ],
           // Checked on every change by the test ScreenReaderTest (Virtual Screen Reader).
           automated: TEXT_FIELD_PHRASES,
@@ -96,11 +93,11 @@ const meta = {
         classes: [
           ['medo-field', 'Wrapper with label, input and footer.'],
           ['medo-field__label, __footer, __description, __error', 'Label and helper texts.'],
-          ['medo-input medo-input--{size}', 'The input frame; `sm`, `md`, `lg`.'],
+          ['medo-input medo-input--{size}', 'The input frame; `sm`, `md`, `lg`. Hover and focus follow `:hover` and `:focus`, or `data-hovered` and `data-focused` on the frame.'],
           ['medo-input__control, __icon, __action', 'Input, leading icon, trailing action.'],
           ['medo-textarea', 'Multi-line field.'],
         ],
-        states: ['data-hovered', 'data-focus-visible', 'data-invalid', 'data-disabled'],
+        states: ['data-hovered', 'data-focused', 'data-invalid', 'data-disabled'],
       },
     },
     docs: {
@@ -233,6 +230,29 @@ export const InteractionTest: Story = {
   },
 };
 
+export const StatesTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: focus and hover over other states',
+  decorators: narrow,
+  render: () => (
+    <div style={stack}>
+      <TextField label="Customer number" defaultValue="K-1042" isReadOnly />
+      <TextField label="Postcode" defaultValue="1234" isInvalid errorMessage="Enter a postcode with 5 digits, e.g. 12345." />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const frame = (name: string) => canvas.getByRole('textbox', { name }).closest('.medo-input')!;
+    const border = async (el: Element) => (await transitionsEnded(el), getComputedStyle(el).borderColor);
+    // A focused read-only field shows the focus border, like any other focused field.
+    await userEvent.tab();
+    await expect(canvas.getByRole('textbox', { name: 'Customer number' })).toHaveFocus();
+    await expect(await border(frame('Customer number'))).toBe(tokenColor('--medo-color-focus-ring', canvasElement));
+    // Hover does not replace the error border.
+    await userEvent.hover(frame('Postcode'));
+    await expect(await border(frame('Postcode'))).toBe(tokenColor('--medo-color-border-danger', canvasElement));
+  },
+};
 
 export const ScreenReaderTest: Story = {
   ...interactionTest,

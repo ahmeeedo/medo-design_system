@@ -107,6 +107,11 @@
       "types": "./dist/dialog/Dialog.d.ts",
       "default": "./dist/dialog/Dialog.js"
     },
+    "./alert-dialog": {
+      "@med-o/source": "./src/dialog/AlertDialog.tsx",
+      "types": "./dist/dialog/AlertDialog.d.ts",
+      "default": "./dist/dialog/AlertDialog.js"
+    },
     "./combobox": {
       "@med-o/source": "./src/combobox/Combobox.tsx",
       "types": "./dist/combobox/Combobox.d.ts",
@@ -131,6 +136,21 @@
       "@med-o/source": "./src/navigation/Navigation.tsx",
       "types": "./dist/navigation/Navigation.d.ts",
       "default": "./dist/navigation/Navigation.js"
+    },
+    "./app-header": {
+      "@med-o/source": "./src/navigation/AppHeader.tsx",
+      "types": "./dist/navigation/AppHeader.d.ts",
+      "default": "./dist/navigation/AppHeader.js"
+    },
+    "./side-nav": {
+      "@med-o/source": "./src/navigation/SideNav.tsx",
+      "types": "./dist/navigation/SideNav.d.ts",
+      "default": "./dist/navigation/SideNav.js"
+    },
+    "./bottom-tab-bar": {
+      "@med-o/source": "./src/navigation/BottomTabBar.tsx",
+      "types": "./dist/navigation/BottomTabBar.d.ts",
+      "default": "./dist/navigation/BottomTabBar.js"
     },
     "./carousel": {
       "@med-o/source": "./src/carousel/Carousel.tsx",

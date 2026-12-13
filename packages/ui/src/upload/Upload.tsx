@@ -121,6 +121,8 @@ export interface UploadTexts {
   typeNotAllowed: (names: string, types: string) => string;
   tooLarge: (size: string, max: string) => string;
   tooMany: (max: number) => string;
+  /** Screen readers only, with the picker button of a required field. */
+  required: string;
   /** Polite announcements. */
   uploaded: (name: string) => string;
   failed: (name: string, error: string) => string;
@@ -300,6 +302,8 @@ interface PickerProps {
   hint?: ReactNode;
   /** Validation or required message. Never only by color. */
   errorMessage?: ReactNode;
+  /** Screen readers hear “required” with the button; a label gets an asterisk. Check “at least one file” on submit and pass `errorMessage`. */
+  isRequired?: boolean;
   onSelect: (files: File[]) => void;
   texts?: Partial<UploadTexts>;
   className?: string;
@@ -329,6 +333,7 @@ export function Dropzone({
   isDisabled,
   hint,
   errorMessage,
+  isRequired,
   onSelect,
   texts: own,
   className,
@@ -336,6 +341,7 @@ export function Dropzone({
 }: DropzoneProps) {
   const m = useMessages();
   const t = { ...m.upload, ...own };
+  const requiredId = useId();
   const hintId = useId();
   const errorId = useId();
   return (
@@ -364,11 +370,17 @@ export function Dropzone({
               size="sm"
               isDisabled={isDisabled}
               className="medo-dropzone__button medo-upload__choose"
-              aria-describedby={[hint && hintId, errorMessage && errorId].filter(Boolean).join(' ') || undefined}
+              aria-describedby={[isRequired && requiredId, hint && hintId, errorMessage && errorId].filter(Boolean).join(' ') || undefined}
             >
               {allowsMultiple ? t.chooseFiles : t.chooseFile}
             </Button>
           </AriaFileTrigger>
+          {/* hidden: read as the description of the button, not again on its own. */}
+          {isRequired && (
+            <span id={requiredId} hidden>
+              {t.required}
+            </span>
+          )}
           {hint && (
             <span id={hintId} className="medo-dropzone__hint" aria-disabled={isDisabled || undefined}>
               {hint}
@@ -390,8 +402,6 @@ export function Dropzone({
 
 export interface FileTriggerProps extends PickerProps {
   label?: ReactNode;
-  /** Visual marker; check “at least one file” on submit and pass `errorMessage`. */
-  isRequired?: boolean;
 }
 
 /**
@@ -415,6 +425,7 @@ export function FileTrigger({
   const t = { ...m.upload, ...own };
   const labelId = useId();
   const buttonId = useId();
+  const requiredId = useId();
   const hintId = useId();
   const errorId = useId();
   return (
@@ -443,11 +454,16 @@ export function FileTrigger({
             isDisabled={isDisabled}
             className="medo-upload__choose"
             aria-labelledby={label ? `${labelId} ${buttonId}` : undefined}
-            aria-describedby={[hint && hintId, errorMessage && errorId].filter(Boolean).join(' ') || undefined}
+            aria-describedby={[isRequired && requiredId, hint && hintId, errorMessage && errorId].filter(Boolean).join(' ') || undefined}
           >
             {allowsMultiple ? t.chooseFiles : t.chooseFile}
           </Button>
         </AriaFileTrigger>
+        {isRequired && (
+          <span id={requiredId} hidden>
+            {t.required}
+          </span>
+        )}
       </div>
       {(hint || errorMessage) && (
         <div className="medo-field__footer">
@@ -496,6 +512,7 @@ export interface UploadFieldProps extends ItemActions {
   hint?: ReactNode;
   /** Field error from the app (e.g. required on submit). Wins over the built-in validation message. */
   errorMessage?: ReactNode;
+  /** Asterisk after the label; screen readers hear “required” with the button. Check on submit and pass `errorMessage`. */
   isRequired?: boolean;
   isDisabled?: boolean;
   className?: string;
@@ -610,18 +627,29 @@ export function UploadField({
     },
   };
 
-  const picker = { acceptedFileTypes, allowsMultiple, defaultCamera, isDisabled, hint: shownHint, errorMessage: errorMessage ?? pickerError, onSelect: add, texts: own };
+  const picker = {
+    acceptedFileTypes,
+    allowsMultiple,
+    defaultCamera,
+    isDisabled,
+    hint: shownHint,
+    errorMessage: errorMessage ?? pickerError,
+    isRequired,
+    onSelect: add,
+    texts: own,
+  };
 
   return (
     <div
       ref={rootRef}
-      role={compact ? undefined : 'group'}
+      // Compact with a label: the label names the button. Otherwise the group carries the name (also aria-label).
+      role={compact && label ? undefined : 'group'}
       aria-labelledby={label && !compact ? labelId : undefined}
-      aria-label={label || compact ? undefined : ariaLabel}
+      aria-label={label ? undefined : ariaLabel}
       className={cx('medo-upload', grid && 'medo-upload--grid', compact && 'medo-upload--compact', className)}
     >
       {compact ? (
-        <FileTrigger {...picker} label={label} isRequired={isRequired} />
+        <FileTrigger {...picker} label={label} />
       ) : (
         <>
           {label && (

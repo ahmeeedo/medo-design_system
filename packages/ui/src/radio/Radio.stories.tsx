@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio, RadioGroup } from './Radio';
 import { expect, fn } from 'storybook/test';
-import { interactionTest } from '../story-helpers';
+import { interactionTest, tokenColor, transitionsEnded } from '../story-helpers';
 
 const meta = {
   title: 'Components/Forms/Radio',
@@ -48,8 +48,9 @@ const meta = {
           steps: [
             ['Go to the heading “Playground”, then to the radio group.', '“Delivery, radio group” and “Choose one option.”, then “Standard, radio button, checked, 1 of 3” with “3–5 working days”.'],
             ['Go to “Express” and activate it.', '“Express, radio button, checked” and “Next working day”. Standard is no longer checked.'],
-            ['Go to the heading “Horizontal”, then to the radio group.', 'The same group in one row – the order stays Standard, Express, Pick-up.'],
-            ['Go to the heading “Invalid”, then to the radio group.', '“Delivery”, “invalid” and “Choose a delivery option.” No option is checked.'],
+            ['Set Orientation to “horizontal” (`orientation`), then go back to the radio group.', 'The same group in one row – the order stays Standard, Express, Pick-up.'],
+            ['Set Orientation to “vertical” and turn on Invalid (`isInvalid`). Go back to the radio group.', '“Delivery”, “invalid” and “Choose a delivery option.”'],
+            ['Turn off Invalid and turn on Disabled (`isDisabled`). Go to the group with the next element (not Tab).', 'The options with “unavailable”, “dimmed” or “disabled”. Tab skips the group.'],
           ],
         },
         keyboard: [
@@ -115,5 +116,23 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{ArrowDown}');
     await expect(canvas.getByRole('radio', { name: /Express/ })).toBeChecked();
     await expect(args.onChange).toHaveBeenLastCalledWith('express');
+  },
+};
+
+export const InvalidHoverTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: invalid on hover',
+  args: { isInvalid: true, defaultValue: undefined },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    // An invalid, unselected option keeps its error border on hover.
+    const control = canvas.getByText('Express').closest('.medo-choice__button')!.querySelector('.medo-choice__control')!;
+    const danger = tokenColor('--medo-color-border-danger', canvasElement);
+    await transitionsEnded(control);
+    await expect(getComputedStyle(control).borderColor).toBe(danger);
+    await userEvent.hover(canvas.getByText('Express'));
+    await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    await transitionsEnded(control);
+    await expect(getComputedStyle(control).borderColor).toBe(danger);
   },
 };

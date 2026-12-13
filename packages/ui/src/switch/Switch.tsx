@@ -14,7 +14,7 @@ export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'classN
   size?: 'md' | 'lg';
   /** start: label first, switch at the end (settings lists). end: switch first (forms). */
   labelPosition?: 'start' | 'end';
-  /** While the change is being saved. The switch cannot be toggled meanwhile. */
+  /** While the change is being saved: the field is marked busy (`aria-busy`), the switch cannot be toggled meanwhile. */
   isLoading?: boolean;
   className?: string;
 }
@@ -27,6 +27,7 @@ export function Switch({
   labelPosition = 'end',
   isLoading,
   isReadOnly,
+  render,
   className,
   ...props
 }: SwitchProps) {
@@ -34,7 +35,10 @@ export function Switch({
     <SwitchField
       {...props}
       isReadOnly={isReadOnly || isLoading}
-      aria-busy={isLoading || undefined}
+      // React Aria drops aria-busy on the field, so it goes onto the element through the render function.
+      render={
+        isLoading ? (domProps, values) => (render ? render({ ...domProps, 'aria-busy': true }, values) : <div {...domProps} aria-busy="true" />) : render
+      }
       className={cx('medo-switch', `medo-switch--${size}`, `medo-switch--label-${labelPosition}`, className)}
     >
       <SwitchButton className="medo-switch__button">

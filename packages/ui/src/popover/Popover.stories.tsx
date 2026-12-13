@@ -85,7 +85,7 @@ const meta = {
         ],
         notes: [
           'The trigger is announced as expanded or collapsed.',
-          'Focus moves into the popover when it opens.',
+          'Focus moves into the popover when it opens: to the first field, else to the first button. Below 640 px, as a Bottom Sheet, it starts on the sheet itself.',
           'A click outside closes it; the page stays usable.',
           'Below 640 px it opens as a Bottom Sheet.',
         ],
@@ -93,7 +93,7 @@ const meta = {
       styling: {
         classes: [
           ['medo-popover', 'The panel.'],
-          ['medo-popover--{size}', '`sm` 240, `md` 320, `lg` 400, `auto`.'],
+          ['medo-popover--{size}', '`sm` 240, `md` 320, `lg` 400, `fit` (content width, up to 400), `auto` (hugs the content, no padding).'],
           ['medo-popover__header, __title', 'Header with close button.'],
           ['medo-popover__body', 'Content; scrolls if needed.'],
           ['medo-popover__footer', 'Confirm buttons.'],

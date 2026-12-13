@@ -11,15 +11,16 @@
  *       <button class="medo-toast__button medo-toast__close">×</button>
  *     </div>
  *   </div>
- * Max 3, newest closest to the edge. Region offset for a bottom navigation: --medo-toast-offset.
+ * Max 3, newest closest to the edge. The width follows the longest message, from 400 to 560.
+ * Region offset for a bottom navigation: set --medo-toast-offset (a length) on :root or on .medo-toast-region.
+ * It is not declared here, so a value on :root reaches the region; var() falls back to no offset.
  * State contract: [data-hovered] [data-pressed] [data-focus-visible] (React Aria).
  */
 
 .medo-toast-region {
-  --medo-toast-offset: 0;
-
   position: fixed;
-  inset-block-end: calc(var(--medo-space-6) + var(--medo-toast-offset));
+  /* lint-tokens-ignore: set by the app (bottom navigation); 0% because a plain 0 makes calc() invalid. */
+  inset-block-end: calc(var(--medo-space-6) + var(--medo-toast-offset, 0%));
   inset-inline-end: var(--medo-space-6);
   z-index: var(--medo-layer-toast);
   display: flex;
@@ -39,8 +40,8 @@
   display: flex;
   align-items: center;
   gap: var(--medo-space-2);
-  inline-size: var(--medo-size-width-2xl);
-  min-inline-size: var(--medo-size-width-lg);
+  /* No fixed width: the region is as wide as the longest message, within these bounds; all toasts stretch to it. */
+  min-inline-size: var(--medo-size-width-2xl);
   max-inline-size: min(var(--medo-size-width-4xl), 100vw - 2 * var(--medo-space-6));
   min-block-size: var(--medo-size-control-lg); /* 48 */
   padding: var(--medo-space-2);
@@ -119,7 +120,8 @@
 @media (max-width: 639.98px) {
   .medo-toast-region {
     inset-inline: var(--medo-space-4);
-    inset-block-end: calc(var(--medo-space-4) + var(--medo-toast-offset) + env(safe-area-inset-bottom));
+    /* lint-tokens-ignore: set by the app, see above. */
+    inset-block-end: calc(var(--medo-space-4) + var(--medo-toast-offset, 0%) + env(safe-area-inset-bottom));
   }
   .medo-toast {
     inline-size: 100%;

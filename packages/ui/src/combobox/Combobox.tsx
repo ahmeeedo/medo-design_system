@@ -27,6 +27,7 @@ import { Tag, TagGroup } from '../tag/Tag';
 import { InputAction, type InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
 import { useFitCount } from '../utils/useFitCount';
+import { ValueTags } from '../utils/ValueTags';
 import { useMessages } from '../i18n/I18n';
 
 type ComboMode = 'single' | 'multiple';
@@ -49,7 +50,7 @@ export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
   size?: InputSize;
   /** Decorative icon before the text, e.g. a search icon. */
   leadingIcon?: ReactNode;
-  /** Server search: shows a loading row (previous results stay) and marks the list busy. */
+  /** Server search: shows a loading row below the previous results (they stay), announced as a status. “No results” never shows while it loads. */
   isLoading?: boolean;
   /** Empty list text. Default: “No results for “…””. */
   noResultsMessage?: (inputValue: string) => ReactNode;
@@ -340,8 +341,8 @@ function SelectedTags({
       </TagGroup>
       {hidden > 0 && (
         <span className={cx('medo-tag', `medo-tag--${tagSize}`, 'medo-combobox__more')}>
-          +{hidden}
-          <span className="medo-visually-hidden"> more selected</span>
+          <span aria-hidden="true">+{hidden}</span>
+          <span className="medo-visually-hidden">{m.common.moreValues(items.slice(visible).map((item) => item.textValue))}</span>
         </span>
       )}
     </span>
@@ -532,7 +533,8 @@ function ComboboxSheet<T extends object>({
   }, []);
 
   const query = search.trim();
-  const content = typeof children === 'function' ? <Collection items={list}>{children}</Collection> : children;
+  // Static Option elements need the Collection too: only inside it does the builder below collect them.
+  const content = <Collection items={typeof children === 'function' ? list : undefined}>{children}</Collection>;
 
   const open = (next: boolean) => {
     if (next) {
@@ -721,7 +723,7 @@ function DisplayTags({ labels, size }: { labels: string[]; size: InputSize }) {
   const tagClass = cx('medo-tag', size === 'lg' ? 'medo-tag--md' : 'medo-tag--sm');
   return (
     <span className="medo-select__tags" ref={rowRef}>
-      <span className="medo-visually-hidden">{labels.join(', ')}</span>
+      <ValueTags labels={labels} visible={visible} tagClass={tagClass} />
       <span className="medo-select__measure" ref={measureRef} aria-hidden="true">
         {labels.map((l, i) => (
           <span key={i} className={tagClass}>
@@ -730,16 +732,6 @@ function DisplayTags({ labels, size }: { labels: string[]; size: InputSize }) {
         ))}
         <span className={tagClass}>+{labels.length}</span>
       </span>
-      {labels.slice(0, visible).map((l, i) => (
-        <span key={i} className={tagClass} aria-hidden="true">
-          <span className="medo-select__tag-label">{l}</span>
-        </span>
-      ))}
-      {labels.length > visible && (
-        <span className={tagClass} aria-hidden="true">
-          +{labels.length - visible}
-        </span>
-      )}
     </span>
   );
 }

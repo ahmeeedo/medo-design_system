@@ -33,6 +33,8 @@ export interface Messages {
     countSelected: (count: number) => string;
     /** Fallback name of chosen values without a text label. */
     selectedValues: string;
+    /** Screen readers only, after the visible “+2” of a tag row: “2 more: Code, Research”. */
+    moreValues: (labels: string[]) => string;
   };
   /** Key names in shortcuts (⌘, ⇧ and Alt are the same everywhere). */
   keys: { control: string };
@@ -170,6 +172,8 @@ export interface Messages {
     typeNotAllowed: (names: string, types: string) => string;
     tooLarge: (size: string, max: string) => string;
     tooMany: (max: number) => string;
+    /** Screen readers only, with the picker button of a required field. */
+    required: string;
     uploaded: (name: string) => string;
     failed: (name: string, error: string) => string;
   };

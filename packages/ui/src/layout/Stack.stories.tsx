@@ -46,7 +46,7 @@ const meta = {
           'Buttons, tags or filters next to each other (`direction="horizontal"`, rule `inline`).',
           'Form fields (`gap="fields"`) and page sections (`gap="section"`).',
         ],
-        whenNot: ['Cards and tiles in columns: use Grid.', 'Buttons that finish a task: use ButtonGroup – it orders and spaces them.'],
+        whenNot: ['Cards and tiles in columns: use Grid.', 'Buttons that finish a task: use a Button group (`ButtonGroup`) – it orders and spaces them.'],
         do: ['Pick the rule by meaning: how closely do the elements belong together?', 'Nest stacks: sections → groups → content.'],
         dont: ['Add margins to children to change the spacing.', 'Use `section` inside a card or `inline` between sections.'],
       },
@@ -60,7 +60,7 @@ const meta = {
         classes: [
           ['medo-stack', 'Vertical, rule `content`.'],
           ['medo-stack--horizontal', 'Horizontal, rule `inline`.'],
-          ['medo-stack--wrap', 'Wraps to the next line.'],
+          ['medo-stack--wrap', 'Wraps to the next line; vertical: to a new column, when the height is limited.'],
           ['medo-stack--align-{value}, --justify-{value}', 'Alignment.'],
           ['medo-gap-{rule}', 'Another rule – works on any flex or grid container.'],
         ],

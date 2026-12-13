@@ -4,8 +4,8 @@ import { useAsyncList, type Key } from 'react-aria-components';
 import { expect, fn, waitFor, within, type UserEventObject } from 'storybook/test';
 import { Search, User } from 'lucide-react';
 import { Combobox } from './Combobox';
-import { Option } from '../listbox/ListBox';
-import { interactionTest, slot, stack, overflowTagsA11y } from '../story-helpers';
+import { ListBoxSection, Option } from '../listbox/ListBox';
+import { interactionTest, slot, stack, tokenColor, transitionsEnded } from '../story-helpers';
 
 type Person = { id: string; name: string; role: string };
 
@@ -98,12 +98,13 @@ const meta = {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the field.', '“Assignee”, combo box (or edit text), then “Type a name, e.g. ‘mul’.”'],
-            ['Type “mul”. On the phone the field opens a sheet with its own search field – type there.', 'How many options are available, e.g. “2 options available”.'],
+            ['Go to the heading “Playground”, then to the field.', '“Assignee”, combo box (or edit text), the value “Anna Müller”, then the description “Type a name …”.'],
+            ['Delete the text, then type “mul”. On the phone the field opens a sheet with its own search field – type there.', 'How many options are available, for example “2 options available”.'],
             ['Move down to the first option (arrow key; on the phone swipe right into the list).', 'The person’s name – the bold match is not read separately.'],
             ['Activate it.', 'The list closes; the field has the name as its value.'],
-            ['Delete the text, type “xyz”.', '“No results for ‘xyz’” or that no options are available.'],
+            ['Delete the text, type “xyz”.', '“No results for “xyz”” or that no options are available.'],
             ['Leave the field.', 'The last chosen name is back in the field.'],
+            ['Turn on Invalid (`isInvalid`), then go back to the field.', 'That it is invalid, then “Choose a person.”'],
           ],
         },
       },
@@ -310,7 +311,6 @@ export const Server: Story = {
 export const Mobile: Story = {
   name: 'On mobile',
   parameters: {
-    a11y: overflowTagsA11y,
     docs: {
       description: {
         story:
@@ -441,3 +441,61 @@ const contract = (overlay: 'popover' | 'sheet'): Story => ({
 
 export const ContractPopover = contract('popover');
 export const ContractSheet = contract('sheet');
+
+export const StaticSheetTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: static options in the sheet',
+  // Option and ListBoxSection elements instead of items + render function, in the Bottom Sheet.
+  render: () => (
+    <Combobox label="Department" overlay="sheet" defaultValue="design">
+      <ListBoxSection title="Product">
+        <Option id="design">Design</Option>
+        <Option id="engineering">Engineering</Option>
+      </ListBoxSection>
+      <ListBoxSection title="Business">
+        <Option id="sales">Sales</Option>
+      </ListBoxSection>
+    </Combobox>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: /Department/ });
+    await expect(trigger).toHaveAccessibleName(/Design/);
+    await userEvent.click(trigger);
+    const sheet = await within(document.body).findByRole('dialog');
+    await userEvent.type(sheet.querySelector('input')!, 'sal');
+    await waitFor(() => expect(within(sheet).getAllByRole('option')).toHaveLength(1));
+    await userEvent.click(within(sheet).getByRole('option', { name: 'Sales' }));
+    await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull());
+    await expect(trigger).toHaveAccessibleName(/Sales/);
+  },
+};
+
+export const MultipleStatesTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: multiple, focus and disabled',
+  // In multi mode the input sits next to the tags, one level deeper than in single mode.
+  render: () => (
+    <div style={stack}>
+      <Combobox label="Reviewers" selectionMode="multiple" defaultValue={['mueller', 'lorenz']} defaultItems={people}>
+        {(item) => <Option id={item.id}>{item.name}</Option>}
+      </Combobox>
+      <Combobox label="Approvers" selectionMode="multiple" isDisabled defaultValue={['cetin']} defaultItems={people}>
+        {(item) => <Option id={item.id}>{item.name}</Option>}
+      </Combobox>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const [reviewers, approvers] = [...canvasElement.querySelectorAll('.medo-combobox__field')];
+    // Disabled: the disabled background, like a single field.
+    await transitionsEnded(approvers);
+    await expect(getComputedStyle(approvers).backgroundColor).toBe(tokenColor('--medo-color-action-disabled', canvasElement));
+    // Focused with the list closed: focus border and ring.
+    canvas.getByRole('combobox', { name: /Reviewers/ }).focus();
+    await expect(within(document.body).queryByRole('listbox')).toBeNull();
+    await transitionsEnded(reviewers);
+    await expect(getComputedStyle(reviewers).borderColor).toBe(tokenColor('--medo-color-focus-ring', canvasElement));
+    await expect(getComputedStyle(reviewers).boxShadow).not.toBe('none');
+  },
+};

@@ -5,7 +5,7 @@ import { expect, fn, waitFor, within } from 'storybook/test';
 import { ArrowUpDown, Globe, MapPin, Moon, Sun, SunMoon } from 'lucide-react';
 import { Select } from './Select';
 import { ListBoxSection, Option } from '../listbox/ListBox';
-import { interactionTest, slot, stack, overflowTagsA11y } from '../story-helpers';
+import { interactionTest, slot, stack } from '../story-helpers';
 
 const countries = [
   { id: 'de', name: 'Germany' },
@@ -99,12 +99,13 @@ const meta = {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the field.', '“Country”, that it is a pop-up button or combo box, its value “Select…” and “Used for shipping and taxes.”'],
-            ['Activate it.', 'That a list opened, and the first option. On the phone the system picker opens – then pick “Austria” there and skip to the last but one step.'],
-            ['Move down through the options (arrow keys; on the phone swipe right).', 'Each country, and its position (e.g. “2 of 8”) where the screen reader says it.'],
+            ['Go to the heading “Playground”, then to the field.', '“Country”, that it is a pop-up button or combo box, its value (“Germany”, or “Select…” while empty) and “Used for shipping and taxes.”'],
+            ['Activate it.', 'That a list opened, and the selected or the first option. On the phone the system picker opens – then pick “Austria” there and go on with the step “Set Selection mode”.'],
+            ['Move down through the options (arrow keys; on the phone swipe right).', 'Each country, and its position (for example “2 of 8”) where the screen reader says it.'],
             ['Activate “Austria”.', 'The list closes; the focus is back on the field with the value “Austria”.'],
-            ['Go to the heading “Multiple”, open the field and activate two options.', 'Each option as selected or checked; the list stays open.'],
-            ['Close the list (Esc; on the phone: Done).', 'The field with both values.'],
+            ['Set Selection mode to “multiple” (`selectionMode`). Open the field and activate two options that are not selected yet.', 'Each option as selected or checked; the list stays open.'],
+            ['Close the list (Esc; on the phone: Done).', 'The field with all its values.'],
+            ['Set Selection mode to “single” and turn on Invalid (`isInvalid`). Go back to the field.', 'That it is invalid, then “Choose a country.”'],
           ],
         },
       },
@@ -185,7 +186,6 @@ export const Sizes: Story = {
 
 export const Multiple: Story = {
   parameters: {
-    a11y: overflowTagsA11y,
     docs: {
       description: {
         story: 'Tags in one line, overflow as “+N”; the field height stays the same. The list stays open, checkboxes on the left. Clear-all is always there.',
@@ -250,7 +250,6 @@ function TeamFilter() {
 export const Mobile: Story = {
   name: 'On mobile',
   parameters: {
-    a11y: overflowTagsA11y,
     docs: {
       description: {
         story:
@@ -353,5 +352,33 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(body.queryByRole('listbox')).toBeNull());
     await expect(trigger).toHaveTextContent('France');
     await expect(args.onChange).toHaveBeenLastCalledWith('fr');
+  },
+};
+
+export const TagNamesTest: Story = {
+  ...interactionTest,
+  // Checks the English text word for word.
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: names of the tags',
+  render: () => (
+    <div style={{ maxInlineSize: 'var(--medo-size-width-sm)' }}>
+      <Select label="Topics" selectionMode="multiple" defaultValue={['design', 'code', 'research', 'marketing']} items={topics}>
+        {(item) => <Option id={item.id}>{item.name}</Option>}
+      </Select>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // The name holds the visible tags and “+N” in their order, then what “+N” stands for (WCAG 2.5.3).
+    const trigger = canvas.getByRole('button', { name: /Topics/ });
+    const more = await waitFor(() => {
+      const el = [...canvasElement.querySelectorAll('.medo-select__tags > .medo-tag')].at(-1)!;
+      expect(el.textContent).toMatch(/^\+\d/);
+      return el;
+    });
+    const shown = [...canvasElement.querySelectorAll('.medo-select__tags > .medo-tag .medo-select__tag-label')].map((el) => el.textContent);
+    const rest = ['Design', 'Code', 'Research', 'Marketing'].slice(shown.length);
+    await expect(more.querySelector('[aria-hidden]')).toHaveTextContent(`+${rest.length}`);
+    // The browser puts a space before each hidden comma (“Design , 3 more”); screen readers do not read it.
+    await expect(trigger).toHaveAccessibleName(new RegExp([...shown, `${rest.length} more: ${rest[0]}`, ...rest.slice(1)].join('\\s*,\\s*')));
   },
 };

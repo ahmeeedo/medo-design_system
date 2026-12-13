@@ -5,22 +5,17 @@ import {
   Button as AriaButton,
   Dialog as AriaDialog,
   DialogTrigger,
-  Heading,
   Link as AriaLink,
   Modal,
   ModalOverlay,
   type LinkProps as AriaLinkProps,
   type PressEvent,
 } from 'react-aria-components';
-import { ChevronDown, Ellipsis, Funnel, Menu as MenuIcon, PanelLeft, X } from 'lucide-react';
-import { Avatar } from '../avatar/Avatar';
+import { ChevronDown, Funnel, Menu as MenuIcon, X } from 'lucide-react';
 import { BadgeCount, BadgeDot } from '../badge/Badge';
-import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { IconButton } from '../icon-button/IconButton';
 import { Tooltip, TooltipLink, TooltipTrigger } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
-import { useMediaQuery } from '../utils/useMediaQuery';
-import { Drawer } from '../drawer/Drawer';
 import { SearchField } from '../search/SearchField';
 import { useMessages } from '../i18n/I18n';
 
@@ -28,19 +23,23 @@ import { useMessages } from '../i18n/I18n';
  * Navigation – med.o Design System
  * Navigation is always made of links in a named <nav> region; the current page has aria-current="page".
  * One NavItem renders in four forms, chosen by the container: header · sidebar · rail · sheet.
+ * This module holds what a website shell needs (NavItem, NavGroup, NavList, NavSection, SkipLink, SiteHeader); the app
+ * navigation lives in AppHeader.tsx, SideNav.tsx and BottomTabBar.tsx. Bundlers drop unused exports per module, so
+ * while all lived here, one SideNav anywhere in an app put the Drawer and the Bottom Sheet into every page with a
+ * SiteHeader. The contexts below are exported for those modules only, not from the package.
  */
 
 export type NavVariant = 'header' | 'sidebar' | 'rail' | 'sheet';
-const NavVariantContext = createContext<NavVariant>('sidebar');
+export const NavVariantContext = createContext<NavVariant>('sidebar');
 
 /** Side navigation: groups in the rail expand it (with the group open); links in the tablet drawer close it. */
-const SideNavContext = createContext<{ expand: (group?: string) => void; openGroup?: string; onNavigate?: () => void } | null>(null);
+export const SideNavContext = createContext<{ expand: (group?: string) => void; openGroup?: string; onNavigate?: () => void } | null>(null);
 
 /** An overlay that holds nav links (the fullscreen menu): closes when one of them is chosen, also with client-side routing. */
 const NavCloseContext = createContext<(() => void) | null>(null);
 
 /** The filter of a NavList or SideNav: the normalized term (empty: no filter); showAll inside a group or section whose own label matches. */
-const NavFilterContext = createContext<{ query: string; showAll: boolean }>({ query: '', showAll: false });
+export const NavFilterContext = createContext<{ query: string; showAll: boolean }>({ query: '', showAll: false });
 
 /** Case and accents do not count: “Über” matches “uber”. */
 const normalise = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -69,7 +68,7 @@ export interface NavFilterOptions {
  * Filter field and state for a navigation tree. Returns the field, the term for NavFilterContext and whether
  * anything matches; the caller places the field above its list and the status below it.
  */
-function useNavFilter(filter: boolean | NavFilterOptions | undefined, children: ReactNode) {
+export function useNavFilter(filter: boolean | NavFilterOptions | undefined, children: ReactNode) {
   const m = useMessages();
   const [term, setTerm] = useState('');
   const query = filter ? normalise(term.trim()) : '';
@@ -95,8 +94,6 @@ const NavGroupDepthContext = createContext<{ depth: number; inHeader: boolean }>
 
 // Bundlers replace process.env.NODE_ENV at build time; without one, process may not exist.
 declare const process: { env: { NODE_ENV?: string } } | undefined;
-
-const TABLET_QUERY = '(min-width: 640px) and (max-width: 1023.98px)';
 
 /* ---------- Nav item ---------- */
 
@@ -203,7 +200,7 @@ export interface NavGroupProps {
 }
 
 /** True when a NavItem child – or a NavItem in a nested NavGroup – is the current page. */
-function containsCurrent(children: ReactNode): boolean {
+export function containsCurrent(children: ReactNode): boolean {
   return Children.toArray(children).some((c) => {
     if (!isValidElement(c)) return false;
     const props = (c as ReactElement<NavItemProps & NavGroupProps>).props;
@@ -581,269 +578,8 @@ function NavFullscreen({
   );
 }
 
-/* ---------- App header ---------- */
-
-export interface AppHeaderProps {
-  /** Page title – the same name as the current nav item. */
-  title: ReactNode;
-  /** Heading level of the title (default 1: the page title). */
-  headingLevel?: 1 | 2 | 3;
-  /** Mobile only: logo mark before the title (the side navigation is hidden there). */
-  logo?: ReactNode;
-  /** Search field (desktop). */
-  search?: ReactNode;
-  /** Notifications, account … */
-  actions?: ReactNode;
-}
-
-/** App header: page title, search and actions. Navigation lives in the side navigation. */
-export function AppHeader({ title, headingLevel = 1, logo, search, actions }: AppHeaderProps) {
-  const scrolled = useScrolled();
-  return (
-    <header className="medo-app-header" data-scrolled={scrolled || undefined}>
-      {logo && <div className="medo-app-header__logo">{logo}</div>}
-      <Heading level={headingLevel} className="medo-app-header__title">
-        {title}
-      </Heading>
-      {search && <div className="medo-app-header__search">{search}</div>}
-      {actions && <div className="medo-app-header__actions">{actions}</div>}
-    </header>
-  );
-}
-
-/* ---------- Side navigation ---------- */
-
-export interface SideNavUser {
-  name: string;
-  email?: string;
-  src?: string;
-}
-
-export interface SideNavProps {
-  /** Full logo (expanded). */
-  logo: ReactNode;
-  /** Logo mark (collapsed, 32 px). */
-  logoMark: ReactNode;
-  /** NavItems, NavSections and NavGroups. Most used first. */
-  children: ReactNode;
-  /** Signed-in user at the bottom. */
-  user?: SideNavUser;
-  /** Collapsed to the 64 px rail (controlled). Remember it per user via onCollapsedChange. */
-  isCollapsed?: boolean;
-  defaultCollapsed?: boolean;
-  onCollapsedChange?: (collapsed: boolean) => void;
-  /** Name of the navigation region. */
-  'aria-label'?: string;
-  collapseLabel?: string;
-  expandLabel?: string;
-  /** Close button of the tablet drawer. */
-  closeLabel?: string;
-  /** A filter field above the tree when expanded and in the tablet drawer (see NavList). */
-  filter?: boolean | NavFilterOptions;
-}
-
-/**
- * Side navigation for apps: 280 px with icons, counts, sections and groups;
- * collapses to a 64 px rail with tooltips. 640–1023 px: always a rail; expanding opens the full navigation
- * as a Drawer on the left. Below 640 px it is hidden – use the BottomTabBar there.
- */
-export function SideNav({
-  logo,
-  logoMark,
-  children,
-  user,
-  isCollapsed,
-  defaultCollapsed = false,
-  onCollapsedChange,
-  'aria-label': labelProp,
-  collapseLabel: collapseLabelProp,
-  expandLabel: expandLabelProp,
-  closeLabel: closeLabelProp,
-  filter,
-}: SideNavProps) {
-  const m = useMessages();
-  const label = labelProp ?? m.navigation.app;
-  const collapseLabel = collapseLabelProp ?? m.navigation.collapse;
-  const expandLabel = expandLabelProp ?? m.navigation.expand;
-  const closeLabel = closeLabelProp ?? m.common.close;
-  const [ownCollapsed, setOwnCollapsed] = useState(defaultCollapsed);
-  const tablet = useMediaQuery(TABLET_QUERY);
-  const [drawer, setDrawer] = useState(false);
-  const [openGroup, setOpenGroup] = useState<string>();
-  const collapsed = tablet || (isCollapsed ?? ownCollapsed);
-  // The rail has no room for a filter; the tablet drawer shows it.
-  const filtered = useNavFilter(filter, children);
-
-  const expand = (group?: string) => {
-    setOpenGroup(group);
-    if (tablet) return setDrawer(true);
-    if (isCollapsed === undefined) setOwnCollapsed(false);
-    onCollapsedChange?.(false);
-  };
-  const collapse = () => {
-    if (isCollapsed === undefined) setOwnCollapsed(true);
-    onCollapsedChange?.(true);
-  };
-  useEffect(() => {
-    if (!tablet) setDrawer(false);
-  }, [tablet]);
-
-  const toggle = (
-    <IconButton
-      variant="ghost"
-      size="sm"
-      icon={<PanelLeft />}
-      aria-label={collapsed ? expandLabel : collapseLabel}
-      aria-expanded={tablet ? drawer : !collapsed}
-      onPress={() => (collapsed ? expand() : collapse())}
-    />
-  );
-
-  return (
-    <aside className={cx('medo-sidenav', collapsed && 'medo-sidenav--collapsed')}>
-      <div className="medo-sidenav__panel">
-        <div className="medo-sidenav__top">
-          <div className="medo-sidenav__logo">{collapsed ? logoMark : logo}</div>
-          {!collapsed && toggle}
-        </div>
-        <nav aria-label={label} className="medo-sidenav__nav">
-          {!collapsed && filtered.field}
-          <SideNavContext.Provider value={{ expand, openGroup }}>
-            <NavVariantContext.Provider value={collapsed ? 'rail' : 'sidebar'}>
-              <NavFilterContext.Provider value={collapsed ? { query: '', showAll: false } : filtered.context}>
-                <ul className="medo-nav__list">{children}</ul>
-              </NavFilterContext.Provider>
-            </NavVariantContext.Provider>
-          </SideNavContext.Provider>
-          {!collapsed && filtered.status}
-        </nav>
-        <div className="medo-sidenav__bottom">
-          {collapsed && toggle}
-          {user && (
-            <div className="medo-sidenav__user">
-              <Avatar name={user.name} src={user.src} size="md" decorative={!collapsed} />
-              {!collapsed && (
-                <span className="medo-sidenav__user-text">
-                  <span className="medo-sidenav__user-name">{user.name}</span>
-                  {user.email && <span className="medo-sidenav__user-email">{user.email}</span>}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-      {tablet && (
-        // Tablet: the full navigation as a Drawer on the left. Choosing a page closes it.
-        <Drawer side="left" size="sm" title={logo} aria-label={label} closeLabel={closeLabel} isOpen={drawer} onOpenChange={setDrawer}>
-          <nav aria-label={label}>
-            {filtered.field}
-            <SideNavContext.Provider value={{ expand, openGroup, onNavigate: () => setDrawer(false) }}>
-              <NavVariantContext.Provider value="sidebar">
-                <NavFilterContext.Provider value={filtered.context}>
-                  <ul className="medo-nav__list">{children}</ul>
-                </NavFilterContext.Provider>
-              </NavVariantContext.Provider>
-            </SideNavContext.Provider>
-            {filtered.status}
-          </nav>
-        </Drawer>
-      )}
-    </aside>
-  );
-}
-
-/* ---------- Bottom tab bar (apps, mobile) ---------- */
-
-export interface BottomTabBarProps {
-  /** 3–5 TabBarItems; the last can be TabBarMore. */
-  children: ReactNode;
-  'aria-label'?: string;
-  /** mobile: only below 640 px (default) · always (e.g. in a native-like web app). */
-  display?: 'mobile' | 'always';
-}
-
-/**
- * Bottom tab bar: the main destinations of an app on phones, in thumb reach.
- * Max 4 destinations + “More”. Fixed to the bottom with the safe area; set `--medo-toast-offset` so toasts stay above it.
- */
-export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mobile' }: BottomTabBarProps) {
-  const m = useMessages();
-  const label = labelProp ?? m.navigation.app;
-  return (
-    <nav aria-label={label} className={cx('medo-tab-bar', display === 'always' && 'medo-tab-bar--always')}>
-      <ul className="medo-tab-bar__list">{children}</ul>
-    </nav>
-  );
-}
-
-export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
-  /** Always visible – icons alone are ambiguous. */
-  children: string;
-  icon: ReactNode;
-  isCurrent?: boolean;
-  /** Something new (dot). Name it for screen readers with dotLabel. */
-  dot?: boolean;
-  dotLabel?: string;
-}
-
-/** One destination of the bottom tab bar: icon in a pill indicator, label below. */
-export function TabBarItem({ children, icon, isCurrent, dot, dotLabel = 'new', ...props }: TabBarItemProps) {
-  return (
-    <li className="medo-tab-bar__entry">
-      <AriaLink {...props} aria-current={isCurrent ? 'page' : undefined} className="medo-tab-bar-item">
-        <TabBarIcon icon={icon} dot={dot} dotLabel={dotLabel} />
-        <span className="medo-tab-bar-item__label">{children}</span>
-      </AriaLink>
-    </li>
-  );
-}
-
-function TabBarIcon({ icon, dot, dotLabel }: { icon: ReactNode; dot?: boolean; dotLabel?: string }) {
-  return (
-    <span className="medo-tab-bar-item__indicator">
-      <span className="medo-tab-bar-item__icon" aria-hidden="true">
-        {icon}
-      </span>
-      {dot && <BadgeDot tone="danger" label={dotLabel} className="medo-tab-bar-item__dot" />}
-    </span>
-  );
-}
-
-export interface TabBarMoreProps {
-  /** Label of the button and title of the sheet. */
-  label?: string;
-  /** NavItems for the remaining destinations (rendered large in the Nav sheet). */
-  children: ReactNode;
-  closeLabel?: string;
-}
-
-/** “More”: opens the remaining destinations in the Nav sheet (Bottom Sheet). Shows “current” when one of them is. */
-export function TabBarMore({ label: labelProp, children, closeLabel }: TabBarMoreProps) {
-  const m = useMessages();
-  const label = labelProp ?? m.common.more;
-  const hasCurrent = containsCurrent(children);
-  return (
-    <li className="medo-tab-bar__entry">
-      <DialogTrigger>
-        <AriaButton className="medo-tab-bar-item" aria-haspopup="dialog" data-current={hasCurrent || undefined}>
-          <TabBarIcon icon={<Ellipsis />} />
-          <span className="medo-tab-bar-item__label">{label}</span>
-        </AriaButton>
-        <BottomSheet title={label} closeLabel={closeLabel}>
-          <nav aria-label={label} className="medo-nav-sheet">
-            <NavVariantContext.Provider value="sheet">
-              <ul className="medo-nav__list">{children}</ul>
-            </NavVariantContext.Provider>
-          </nav>
-        </BottomSheet>
-      </DialogTrigger>
-    </li>
-  );
-}
-
 /* ---------- Helpers ---------- */
 
-/** True once the page is scrolled: headers show their divider. */
 /** True once the page has scrolled – for a divider under a sticky header (SiteHeader and AppHeader use it). */
 export function useScrolled() {
   const [scrolled, setScrolled] = useState(false);

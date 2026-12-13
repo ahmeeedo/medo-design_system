@@ -80,13 +80,12 @@ const meta = {
       a11y: {
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the date field.', '“Appointment date” and “12 October 2026”, then “day, 12” – day, month and year are separate fields.'],
-            ['Next element, twice.', '“month, 10 – October”, then “year, 2026”.'],
+            ['Go to the heading “Playground”, then to the date field.', '“Appointment date”, then the first part of the date: “day, 12” or “month, 10 – October”, depending on the language. Day, month and year are separate fields.'],
+            ['Next element, twice.', 'The other two parts of the date, the last one “year, 2026”.'],
             ['Next element, then activate “Open calendar”.', 'A dialog “Appointment date” with the heading “October 2026”; the focus is on Monday 12 October.'],
             ['Close / Esc.', 'The focus is back on “Open calendar”.'],
-            ['Go to the heading “Fields”, then through the first field.', 'The same field in German: “Tag”, “Monat”, “Jahr” and “Kalender öffnen”, read with a German voice.'],
-            ['Go to the heading “Validation”, then to the field.', '“Delivery date”, “invalid” and “Choose a date from 12/10/2026 on.”'],
-            ['Go to the heading “Locales”.', 'The same fields in German, British and American English, each read in its own language.'],
+            ['Turn on Required (`isRequired`), then go back to the date field.', '“Appointment date” with “required”.'],
+            ['Turn off Required and turn on Disabled (`isDisabled`). Go to the date field with the next element (not Tab).', 'The field and “Open calendar” with “unavailable”, “dimmed” or “disabled”. Tab skips them.'],
           ],
         },
         keyboard: [

@@ -22,7 +22,7 @@ const meta = {
     shape: { control: 'inline-radio', options: ['circle', 'square'] },
     status: { control: 'select', options: [undefined, 'online', 'away', 'busy', 'offline'] },
     src: { ...slot({ none: undefined, photo }), description: 'Image URL. Without it the initials (or an icon) show.' },
-    colorKey: { control: 'text', description: 'Stable id (e.g. user id) that picks the initials color. Remove the photo to see it.' },
+    colorKey: { control: 'text', description: 'Stable id (such as the user id) that picks the initials color. Remove the photo to see it.' },
     statusLabels: semantic,
     decorative: semantic,
     unknownLabel: semantic,
@@ -45,7 +45,7 @@ const meta = {
         notes: [
           'The avatar is an image named by the person (`role="img"`); `decorative` hides it.',
           'Fallback: image → initials → icon; a broken image never shows.',
-          'The status is part of the name, e.g. “Lea M., online”.',
+          'The status is part of the name, for example “Lea M., online”.',
         ],
       },
       styling: {

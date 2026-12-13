@@ -2,7 +2,7 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, CheckboxGroup } from './Checkbox';
 import { expect, fn } from 'storybook/test';
-import { interactionTest, spokenPhrases, stack, StateGrid, STATE_ATTRIBUTES } from '../story-helpers';
+import { interactionTest, spokenPhrases, stack, StateGrid, STATE_ATTRIBUTES, tokenColor, transitionsEnded } from '../story-helpers';
 import { Check, Minus } from 'lucide-react';
 
 /** What a screen reader says for the checkboxes in the screen reader test (Virtual Screen Reader). */
@@ -28,7 +28,7 @@ const meta = {
       figma: '101:26',
       subtitle: 'Select one or several independent options.',
       usage: {
-        when: ['Agree to something, e.g. terms.', 'Pick several independent options from a short list (`CheckboxGroup`).'],
+        when: ['Agree to something, such as the terms.', 'Pick several independent options from a short list (`CheckboxGroup`).'],
         whenNot: [
           'Exactly one of several options: use Radio.',
           'A setting with immediate effect: use a Switch.',
@@ -47,19 +47,18 @@ const meta = {
           ['Space', 'Checks or unchecks it.'],
         ],
         notes: [
-          'The whole row incl. label is clickable.',
+          'The whole row, label included, is clickable.',
           'A real checkbox input: forms and validation keep working.',
           'Description and error texts are linked to the checkbox.',
         ],
         // Steps for the manual test; simple components are also tested automatically (Guides / Screen reader testing).
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the checkbox.', '“Accept the terms, checkbox, not checked”.'],
+            ['Go to the heading “Playground”, then to the checkbox.', 'Its label, “checkbox”, “not checked”, then its description where it has one.'],
             ['Activate it.', '“Checked”.'],
-            ['Go to the heading “States” and through the checkboxes.', 'Not checked, checked, and the third one as mixed or partly checked.'],
-            ['Go to the heading “Group”, then to the first checkbox.', 'The group “Notifications”, then “Email, checkbox, checked”.'],
-            ['Next checkbox: “SMS”.', '“SMS, checkbox, not checked”, then “Costs may apply.”'],
-            ['Go to the heading “Group invalid”, then to the first checkbox.', 'The group “Topics” and “Select at least one topic.”'],
+            ['Turn on Indeterminate (`isIndeterminate`), then go back to the checkbox.', 'The checkbox as “mixed” or “partly checked”.'],
+            ['Turn off Indeterminate and turn on Invalid (`isInvalid`). Go back to the checkbox.', 'That it is invalid, and the error text where one is shown below it.'],
+            ['Turn off Invalid and turn on Disabled (`isDisabled`). Go back to the checkbox with the next element (not Tab).', 'Its label with “unavailable”, “dimmed” or “disabled”. Tab skips it – that is right.'],
           ],
           // Checked on every change by the test ScreenReaderTest (Virtual Screen Reader).
           automated: CHECKBOX_PHRASES,
@@ -79,7 +78,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Select one or more options. The whole row incl. label is clickable. ' +
+          'Select one or more options. The whole row, label included, is clickable. ' +
           'Use a CheckboxGroup for several options with one label. Built on React Aria `CheckboxField`.',
       },
     },
@@ -196,6 +195,23 @@ export const InteractionTest: Story = {
   },
 };
 
+export const InvalidHoverTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: invalid on hover',
+  args: { isInvalid: true, errorMessage: 'Accept the terms to continue.' },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    // Hover darkens the border of a valid box; an invalid one keeps its error border.
+    const control = canvasElement.querySelector('.medo-choice__control')!;
+    const danger = tokenColor('--medo-color-border-danger', canvasElement);
+    await transitionsEnded(control);
+    await expect(getComputedStyle(control).borderColor).toBe(danger);
+    await userEvent.hover(canvas.getByText('Accept the terms'));
+    await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    await transitionsEnded(control);
+    await expect(getComputedStyle(control).borderColor).toBe(danger);
+  },
+};
 
 export const ScreenReaderTest: Story = {
   ...interactionTest,

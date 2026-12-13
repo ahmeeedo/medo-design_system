@@ -5,7 +5,7 @@ import { expect, fn, waitFor, within } from 'storybook/test';
 import { Archive, Copy, Download, FileText, Folder, FolderInput, Link2, Pencil, Share2, Trash2 } from 'lucide-react';
 import { Menu, MenuButton, MenuItem, MenuSection, MenuTrigger, Submenu } from './Menu';
 import { Button } from '../button/Button';
-import { AlertDialog } from '../dialog/Dialog';
+import { AlertDialog } from '../dialog/AlertDialog';
 import { interactionTest } from '../story-helpers';
 
 const file: React.CSSProperties = {

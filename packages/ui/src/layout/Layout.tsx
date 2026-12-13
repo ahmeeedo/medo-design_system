@@ -44,7 +44,7 @@ export interface StackProps extends LayoutProps {
   align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';
   /** Main axis: start · center · end · between. */
   justify?: 'start' | 'center' | 'end' | 'between';
-  /** Horizontal only: wrap to the next line when space runs out. */
+  /** Wrap to the next line when space runs out – for horizontal stacks. A vertical stack wraps into a new column, and only when its height is limited. */
   wrap?: boolean;
 }
 

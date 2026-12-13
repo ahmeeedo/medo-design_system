@@ -103,11 +103,11 @@
     right var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
 }
 
-/* 44 px hit area around the 20 px thumb. */
+/* 44 px hit area around the 20 px thumb. The inset counts from inside the border: 16 + 2 × (12 + 2). */
 .medo-slider__thumb::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--medo-space-3));
+  inset: calc(-1 * (var(--medo-space-3) + var(--medo-border-width-thick)));
   border-radius: var(--medo-radius-full);
 }
 

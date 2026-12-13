@@ -34,8 +34,10 @@ export { BottomSheet } from './bottom-sheet/BottomSheet';
 export { Menu, MenuButton, MenuItem, MenuSection, MenuTrigger, Submenu } from './menu/Menu';
 export type { MenuProps, MenuItemProps, MenuSectionProps, MenuTriggerProps, SubmenuProps } from './menu/Menu';
 export type { BottomSheetProps } from './bottom-sheet/BottomSheet';
-export { Dialog, DialogTrigger, AlertDialog } from './dialog/Dialog';
-export type { DialogProps, DialogAction, DialogDiscardText, AlertDialogProps, AlertDialogTone } from './dialog/Dialog';
+export { Dialog, DialogTrigger } from './dialog/Dialog';
+export type { DialogProps, DialogAction, DialogDiscardText } from './dialog/Dialog';
+export { AlertDialog } from './dialog/AlertDialog';
+export type { AlertDialogProps, AlertDialogTone } from './dialog/AlertDialog';
 export { Combobox } from './combobox/Combobox';
 export type { ComboboxProps } from './combobox/Combobox';
 export { ToastRegion, toast } from './toast/Toast';
@@ -44,7 +46,7 @@ export { Tabs, TabList, Tab, TabPanel } from './tabs/Tabs';
 export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs/Tabs';
 export { Popover, PopoverTrigger, Toggletip } from './popover/Popover';
 export type { PopoverProps, ToggletipProps } from './popover/Popover';
-export { NavItem, NavGroup, NavSection, NavList, SkipLink, SiteHeader, AppHeader, SideNav, BottomTabBar, TabBarItem, TabBarMore, useScrolled } from './navigation/Navigation';
+export { NavItem, NavGroup, NavSection, NavList, SkipLink, SiteHeader, useScrolled } from './navigation/Navigation';
 export type {
   NavItemProps,
   NavGroupProps,
@@ -55,13 +57,13 @@ export type {
   NavAction,
   SkipLinkProps,
   SiteHeaderProps,
-  AppHeaderProps,
-  SideNavProps,
-  SideNavUser,
-  BottomTabBarProps,
-  TabBarItemProps,
-  TabBarMoreProps,
 } from './navigation/Navigation';
+export { AppHeader } from './navigation/AppHeader';
+export type { AppHeaderProps } from './navigation/AppHeader';
+export { SideNav } from './navigation/SideNav';
+export type { SideNavProps, SideNavUser } from './navigation/SideNav';
+export { BottomTabBar, TabBarItem, TabBarMore } from './navigation/BottomTabBar';
+export type { BottomTabBarProps, TabBarItemProps, TabBarMoreProps } from './navigation/BottomTabBar';
 export { Carousel } from './carousel/Carousel';
 export type { CarouselProps } from './carousel/Carousel';
 export { OnThisPage } from './on-this-page/OnThisPage';

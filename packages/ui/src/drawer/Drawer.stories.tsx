@@ -146,7 +146,7 @@ const meta = {
         notes: [
           'Same behavior as the Dialog: the title names it, the page behind is blocked.',
           'Focus returns to the trigger when it closes.',
-          'Below 640 px it is the viewport − 56 px wide; a swipe towards the edge closes it.',
+          'It is never wider than the viewport − 56 px, so a strip of the scrim stays visible – on a phone that is its width. A swipe towards the edge closes it (touch and pen).',
           'Only the body scrolls; header and footer stay visible.',
           'Without a visible header (`hideHeader`) the title stays the name of the dialog; there is no close button, so Esc, a tap on the scrim and a swipe close it. Keep the header when the drawer holds a form.',
         ],

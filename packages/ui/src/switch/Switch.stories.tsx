@@ -34,11 +34,10 @@ const meta = {
       a11y: {
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the switch.', '“Email notifications, switch, off” (or “not checked”).'],
-            ['Activate it.', '“On” (or “checked”).'],
-            ['Go to the heading “States” and through the switches.', 'Off, on, “With description” with “Weekly summary every Monday.”, two disabled ones with “unavailable” or “dimmed”, “Saving …” as read only, and “Large (mobile)”.'],
-            ['Go to the heading “Settings list”, then to the first switch.', '“Email, switch, on” and “Get an email for new comments.”, then “Push notifications, off”.'],
-            ['Go to the heading “While saving”, then activate “Auto-save”.', 'For about a second nothing changes – it cannot be switched while it saves. Then “on”.'],
+            ['Go to the heading “Playground”, then to the switch.', '“Email notifications, switch”, and “on” or “off” (or “checked” or “not checked”).'],
+            ['Activate it.', 'The other state: “on” or “off”.'],
+            ['Turn on Loading (`isLoading`), then go back to the switch and activate it.', 'The switch as read only; its state does not change while it saves.'],
+            ['Turn off Loading and turn on Disabled (`isDisabled`). Go back to the switch with the next element (not Tab).', '“Email notifications, switch” with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
           ],
         },
         keyboard: [
@@ -48,7 +47,7 @@ const meta = {
         notes: [
           'Announced as a switch with its state (role switch).',
           'The thumb shows a check or a cross, so the state never relies on color.',
-          'While loading the switch is read-only and `aria-busy`.',
+          'While loading (`isLoading`) the switch is read-only, and the field around it is `aria-busy`.',
         ],
       },
       styling: {
@@ -164,5 +163,22 @@ export const InteractionTest: Story = {
     await userEvent.keyboard(' ');
     await expect(sw).not.toBeChecked();
     await expect(args.onChange).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LoadingTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: while saving',
+  decorators: narrow,
+  args: { isLoading: true },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    // The field is marked busy, and it cannot be toggled meanwhile.
+    const field = canvasElement.querySelector('.medo-switch')!;
+    await expect(field).toHaveAttribute('aria-busy', 'true');
+    await expect(getComputedStyle(field.querySelector('.medo-switch__button')!).cursor).toBe('progress');
+    await userEvent.click(canvas.getByText('Email notifications'));
+    await expect(canvas.getByRole('switch', { name: 'Email notifications' })).not.toBeChecked();
+    await expect(args.onChange).not.toHaveBeenCalled();
   },
 };

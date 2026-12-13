@@ -59,7 +59,7 @@ const meta = {
           ['Enter', 'Goes back to that step.'],
         ],
         notes: [
-          'A navigation region (name it after the task, e.g. “Checkout”) with an ordered list – screen readers say “list, 4 items”.',
+          'A navigation region (name it after the task, such as “Checkout”) with an ordered list – screen readers say “list, 4 items”.',
           'The current step has `aria-current="step"`; done steps say “completed”.',
           'Below 640 px one sentence is read: “Step 2 of 4: Address”. The bar segments are hidden from screen readers.',
           'Move the focus to the heading of the new step after Next or Back, so screen readers start there.',

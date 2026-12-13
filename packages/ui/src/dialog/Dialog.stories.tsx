@@ -65,11 +65,7 @@ const meta = {
     title: { control: 'text' },
     description: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    overlay: {
-      control: 'inline-radio',
-      options: ['auto', 'dialog', 'fullscreen', 'sheet'],
-      description: 'auto: dialog on desktop, `mobile` below 640 px. Here forced to show each pattern.',
-    },
+    overlay: { control: 'inline-radio', options: ['auto', 'dialog', 'fullscreen', 'sheet'] },
     showClose: { control: 'boolean' },
     isDirty: { control: 'boolean', description: 'Unsaved input: X, Esc and Cancel ask “Discard changes?”, the scrim no longer closes.' },
     primaryAction: slot({
@@ -121,8 +117,8 @@ const meta = {
           ['Enter', 'In a field: submits the form.'],
         ],
         notes: [
-          'The title names the dialog; the description is linked to it.',
-          'Focus starts in the first field, else on the first button, and returns to the trigger when the dialog closes.',
+          'The title names the dialog. As a dialog or fullscreen the description is linked to it (`aria-describedby`); as a Bottom Sheet it is the first text of the content, read when you move on.',
+          'As a dialog or fullscreen, focus starts in the first field, else on the first button; as a Bottom Sheet it starts on the sheet itself. It returns to the trigger when the dialog closes.',
           'The page behind does not scroll and is hidden from screen readers.',
           'Only the body scrolls; header and footer stay visible.',
           'Below 640 px forms open fullscreen, short content as a Bottom Sheet (`mobile="sheet"`).',
@@ -135,6 +131,7 @@ const meta = {
             ['Move to the previous and next element until you leave the dialog.', 'You never leave it: only the title, the fields, Send invite, Cancel and Close. The page behind is not read.'],
             ['Activate “Send invite” with the email empty.', 'That the email is required or invalid; the focus is on the field.'],
             ['Close the dialog (Cancel, or Esc / scrub / Back).', 'The focus is back on “Invite member, button”.'],
+            ['Set Overlay to “sheet” (`overlay`) and open the dialog again.', '“Invite member, dialog”; the focus is on the sheet. Move on: the description, then the fields.'],
           ],
         },
       },

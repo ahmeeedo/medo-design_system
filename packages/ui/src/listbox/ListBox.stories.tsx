@@ -30,7 +30,7 @@ const meta = {
       figma: '113:426',
       subtitle: 'The list behind Select, Combobox and the Bottom Sheet. Option is one row, Listbox the container.',
       usage: {
-        when: ['A list of options inside Select, Combobox or a Bottom Sheet.', 'A visible list to pick from, e.g. in a side panel.'],
+        when: ['A list of options inside Select, Combobox or a Bottom Sheet.', 'A visible list to pick from, for example in a side panel.'],
         whenNot: ['Actions: use a Menu.', 'Objects with controls in each row: use a List view.'],
         do: [
           'Use groups with a header for more than about 8 options.',
@@ -47,9 +47,8 @@ const meta = {
             ['Arrow down to “Design team”.', '“Ben Lorenz”, then “Design team” with “Everyone in the design team”.'],
             ['Activate it.', '“Design team, selected”. Anna Weber is no longer selected – one choice only.'],
             ['Arrow down once more.', '“External agency” is skipped or read as “unavailable” – it cannot be selected.'],
-            ['Go to the heading “Single and multi”, then to the second list.', '“Topics, multiple” with “multi-select” (or “multiselectable”), “Design, selected” and “Code, selected”.'],
-            ['Go to the heading “Content”, then through the list.', 'The groups “Europe” and “Other”; “Austria” with “Prices incl. 20 % VAT”.'],
-            ['Go to the heading “Empty”, then to the list.', '“Results, list” and “No results”.'],
+            ['Set Selection mode to “multiple” (`selectionMode`), then go back to the list.', '“Assignee, list” with “multi-select” (or “multiselectable”); the selected option as “selected”.'],
+            ['Arrow to an option that is not selected and activate it.', 'It is “selected” too – the other one stays selected.'],
           ],
         },
         keyboard: [

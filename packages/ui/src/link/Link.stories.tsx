@@ -32,7 +32,7 @@ const meta = {
         do: [
           'Name the target: “View all projects”, not “Click here”.',
           'Use `external` for other sites; the icon and the hidden text say that it opens a new tab.',
-          'Use standalone links on their own line, e.g. below a list.',
+          'Use standalone links on their own line, for example below a list.',
         ],
         dont: [
           'Remove the underline from inline links.',

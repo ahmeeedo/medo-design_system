@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import { X } from 'lucide-react';
-import { useDirtyGuard, type DirtyGuardProps } from '../dialog/Dialog';
+import { useDirtyGuard, type DirtyGuardProps } from '../dialog/AlertDialog';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
@@ -37,8 +37,8 @@ export interface DrawerProps extends DirtyGuardProps {
 /**
  * Drawer – a modal panel that slides in from the side. Same building blocks and behavior
  * as the Dialog (React Aria ModalOverlay + Modal + Dialog): scrim, focus trap, no page scroll, Esc and the close
- * button close it, focus returns to the trigger; `isDirty` asks “Discard changes?”. Below 640 px it keeps its side,
- * viewport − 56 px wide; a swipe towards the edge closes it. Use inside a DialogTrigger or with isOpen.
+ * button close it, focus returns to the trigger; `isDirty` asks “Discard changes?”. It keeps its side and
+ * is never wider than the viewport − 56 px; a swipe towards the edge closes it. Use inside a DialogTrigger or with isOpen.
  */
 export function Drawer({
   title,

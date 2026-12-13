@@ -167,7 +167,7 @@ export const Playground: Story = {
   argTypes: {
     density: { control: 'inline-radio', options: ['standard', 'compact'] },
     striped: { control: 'boolean' },
-    plain: { control: 'boolean', description: 'Without border and radius, e.g. inside a card.' },
+    plain: { control: 'boolean', description: 'Without border and radius, for example inside a card.' },
     toolbar: { control: false, description: 'Bar above the header – see “Toolbar, columns, bulk actions, pagination”.' },
     footer: { control: false, description: 'Bar below the rows, usually Pagination.' },
     className: { control: false },

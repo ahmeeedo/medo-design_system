@@ -107,7 +107,7 @@ const meta = {
     maxSize: { control: false },
     acceptedFileTypes: { control: false },
     typesLabel: { control: 'text' },
-    errorMessage: { control: 'text', description: 'Field error from the app, e.g. “Add at least one file.” on submit.' },
+    errorMessage: { control: 'text', description: 'Field error from the app, for example “Add at least one file.” on submit.' },
     isRequired: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
     hint: { control: 'text', description: 'Default: types and max size.' },
@@ -140,10 +140,10 @@ const meta = {
             ['Go to the heading “Playground”, then to the drop area.', '“DropZone, Drag and drop files here, Documents and photos, button”.'],
             ['Next element.', '“Choose files, button” and “PDF, JPG or PNG · max. 10 MB each”.'],
             ['Go on to the list.', '“Uploaded files, list, 4 items”; each file with its name and size, then “Remove …, button”.'],
-            ['In the list, go to the third file.', '“Offer_Campus-Docs_v3.pdf”, “2 of 2.4 MB · 83 %”, “Uploading Offer_Campus-Docs_v3.pdf, progress bar, 83 %” and “Cancel upload of Offer_Campus-Docs_v3.pdf, button”.'],
-            ['Go to the heading “File states”, then through the files.', 'Uploading with its progress, done with “Remove”, and errors with the reason, e.g. “File is 14 MB – max. 10 MB allowed”. A file that can be tried again has “Retry …, button”.'],
-            ['Go to the heading “File trigger”, then to the button.', '“Attachments, Choose file, button” and “PDF or JPG · max. 10 MB”.'],
-            ['Go to the heading “Validation”, then choose a file that is too large or not a PDF.', 'At once, without moving: “… is not allowed. Use PDF.” or “File is … – max. 1 MB allowed”.'],
+            ['In the list, go to the file that is uploading.', 'Its name, its progress (“… of … MB · … %”), “Uploading …, progress bar” with the percentage and “Cancel upload of …, button”.'],
+            ['Go to the last file.', 'Its name, why it failed and “Retry …, button”.'],
+            ['Set Layout to “compact” (`layout`), then go to the field.', '“Documents and photos, Choose files, button” and the hint – there is no drop area.'],
+            ['Set Layout to “auto” and turn on Disabled (`isDisabled`). Go to the drop area with the next element (not Tab).', 'The drop area and “Choose files” with “unavailable”, “dimmed” or “disabled”. Tab skips them.'],
           ],
         },
         keyboard: [
@@ -424,5 +424,29 @@ export const RetryTest: Story = {
     await userEvent.click(canvas.getByRole('button', { name: /^Remove / }));
     await waitFor(() => expect(canvas.queryByRole('button', { name: /^Remove / })).toBeNull());
     await waitFor(() => expect(canvasElement.contains(document.activeElement)).toBe(true));
+  },
+};
+
+export const RequiredTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: required, name and one file',
+  tags: ['!autodocs', '!locale-de'],
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-fields)' }}>
+      <Demo label="Contracts" layout="list" isRequired />
+      <Demo label="Proof of insurance" layout="compact" isRequired maxFiles={1} />
+      <Demo aria-label="Receipts" layout="compact" />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // Required reaches screen readers in both layouts, not only as the hidden asterisk.
+    await expect(canvas.getAllByRole('button', { name: 'Choose files' })[0]).toHaveAccessibleDescription(/^required/);
+    await expect(canvas.getByRole('button', { name: /Proof of insurance/ })).toHaveAccessibleDescription(/^required/);
+    // Compact without a visible label keeps its aria-label.
+    await expect(canvas.getByRole('group', { name: 'Receipts' })).toBeInTheDocument();
+    // One file at most: the message uses the singular.
+    const single = canvasElement.querySelectorAll<HTMLElement>('.medo-upload')[1];
+    pick(single, [new File(['a'], 'A.pdf', { type: pdf }), new File(['b'], 'B.pdf', { type: pdf })]);
+    await expect((await canvas.findAllByText('You can add up to 1 file. Remove one to add another.')).some((el) => el.checkVisibility())).toBe(true);
   },
 };

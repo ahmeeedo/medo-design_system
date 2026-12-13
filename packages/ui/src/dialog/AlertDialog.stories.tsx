@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import { AlertDialog, DialogTrigger, type AlertDialogTone } from './Dialog';
+import { AlertDialog, type AlertDialogTone } from './AlertDialog';
+import { DialogTrigger } from './Dialog';
 import { Button } from '../button/Button';
 import { interactionTest, row, semantic } from '../story-helpers';
 
@@ -91,7 +92,7 @@ const meta = {
           ['medo-alert-dialog--{tone}', '`danger`, `warning` or `info`.'],
           ['medo-alert-dialog__icon', 'Tone icon.'],
           ['medo-alert-dialog__title, __description', 'Question and consequence.'],
-          ['medo-dialog__footer', 'Cancel and action.'],
+          ['medo-button-group', 'Cancel and action; stacked below 640 px.'],
         ],
         states: ['data-entering', 'data-exiting'],
       },

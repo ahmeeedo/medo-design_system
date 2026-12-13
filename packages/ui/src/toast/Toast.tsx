@@ -45,17 +45,38 @@ const TIMEOUT = 5000;
 const TIMEOUT_ACTION = 8000;
 const MAX_VISIBLE = 3;
 
-/** The app-wide queue: max 3 visible, newest first. Changes run in a View Transition where supported. */
-const queue = new ToastQueue<ToastContent>({
-  maxVisibleToasts: MAX_VISIBLE,
-  wrapUpdate(fn) {
-    if (typeof document !== 'undefined' && 'startViewTransition' in document) {
-      document.startViewTransition(() => flushSync(fn));
-    } else {
-      fn();
-    }
-  },
-});
+/** Updates waiting for the View Transition that has started but not yet changed the DOM. */
+let pendingUpdates: (() => void)[] | null = null;
+
+/**
+ * Changes run in a View Transition where supported. Changes in the same task (close the oldest, add the new one)
+ * share one transition: a second one would skip the first, and its rejected `ready` would escape as an AbortError.
+ */
+function wrapUpdate(fn: () => void) {
+  if (typeof document === 'undefined' || !('startViewTransition' in document)) return fn();
+  if (pendingUpdates) {
+    pendingUpdates.push(fn);
+    return;
+  }
+  const updates = [fn];
+  pendingUpdates = updates;
+  const transition = document.startViewTransition(() => {
+    pendingUpdates = null;
+    flushSync(() => updates.forEach((update) => update()));
+  });
+  // Skipped by another transition (a dialog, the page): the DOM still updates, only the animation is lost.
+  transition.ready.catch(() => {});
+}
+
+/** Closing a key that is already gone (timer after Esc, a second press) changes nothing and starts no transition. */
+class MedoToastQueue extends ToastQueue<ToastContent> {
+  close(key: string) {
+    if (this.visibleToasts.some((t) => t.key === key)) super.close(key);
+  }
+}
+
+/** The app-wide queue: max 3 visible, newest first. */
+const queue = new MedoToastQueue({ maxVisibleToasts: MAX_VISIBLE, wrapUpdate });
 
 /**
  * Shows a toast: short, temporary feedback after an action.
@@ -100,7 +121,7 @@ export interface ToastRegionProps {
 /**
  * The place where toasts appear – render it once at the root of the app.
  * A landmark: F6 moves focus into it, new toasts are announced. Desktop bottom right,
- * mobile full width (set `--medo-toast-offset` to the height of a bottom navigation).
+ * mobile full width. Above a bottom navigation: set `--medo-toast-offset` to its height, on `:root` or on `.medo-toast-region`.
  * Hover, focus and a hidden window pause the timers (WCAG 2.2.1).
  */
 export function ToastRegion({ closeLabel, ...props }: ToastRegionProps) {

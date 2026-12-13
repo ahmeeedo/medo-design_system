@@ -12,7 +12,7 @@ import {
 import { Info, X } from 'lucide-react';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button, ButtonGroup } from '../button/Button';
-import { ActionButton, useInitialFocus, type DialogAction } from '../dialog/Dialog';
+import { ActionButton, useInitialFocus, type DialogAction } from '../dialog/shared';
 import { IconButton } from '../icon-button/IconButton';
 import { Link } from '../link/Link';
 import { cx } from '../utils/cx';

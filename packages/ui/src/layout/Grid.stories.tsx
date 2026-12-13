@@ -47,8 +47,8 @@ const meta = {
       figma: '169:40',
       subtitle: 'Cards, tiles and page areas in columns – with the spacing rule items between them.',
       usage: {
-        when: ['Cards or tiles of equal weight (the default: as many columns as fit).', 'Page areas on the layout grid, e.g. content and sidebar (`columns="layout"`).'],
-        whenNot: ['A list where order and scanning matter more than overview: use List view.', 'Elements of one block: use Stack.'],
+        when: ['Cards or tiles of equal weight (the default: as many columns as fit).', 'Page areas on the layout grid, such as content and sidebar (`columns="layout"`).'],
+        whenNot: ['A list where order and scanning matter more than overview: use a List View.', 'Elements of one block: use Stack.'],
         do: [
           'Keep the default gap: cards are always `items` (16 px on phones, 24 px from tablet) apart.',
           'Let columns come from `minItemSize` – the grid adapts without breakpoints.',

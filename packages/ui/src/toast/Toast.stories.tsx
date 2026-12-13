@@ -62,10 +62,10 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to “Show toast” and activate it.', '“Q3-Report.pdf deleted” – without moving the focus. The focus stays on the button.'],
-            ['Activate it again within 8 seconds, then press F6 (NVDA) or move to the next element until you reach the toast (VoiceOver, TalkBack).', 'The notifications region, then the message, then “Undo, button”.'],
+            ['Within 8 seconds (activate the button again if the toast is gone), press F6 (NVDA) or move to the next element until you reach the toast (VoiceOver, TalkBack).', 'The notifications region, then the message, then “Undo, button”.'],
             ['Activate “Undo”.', 'The toast closes; the focus goes back to the button.'],
-            ['Go to the heading “Errors”, then to “Save (fails)” and activate it.', '“Could not save changes” – read without moving the focus.'],
-            ['Wait 10 seconds, then move to the toast.', 'It is still there (errors stay until closed), with “Retry” and a close button.'],
+            ['Set Action to “Retry” and turn on Persistent (`persistent`). Activate “Show toast”.', 'The message – read without moving the focus.'],
+            ['Wait 10 seconds, then move to the toast.', 'It is still there (a persistent toast stays until closed), with “Retry” and a close button.'],
           ],
         },
       },
@@ -162,5 +162,63 @@ export const InteractionTest: Story = {
     await userEvent.click(body.getByRole('button', { name: 'Undo' }));
     await waitFor(() => expect(body.queryByText('Q3-Report.pdf deleted')).toBeNull());
     await expect(args.onClose).toHaveBeenCalled();
+  },
+};
+
+export const StackTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: stack and position',
+  play: async () => {
+    toast.clear();
+    // A transition skipped by the next one rejects its `ready` – an uncaught AbortError in newer browsers.
+    const errors: unknown[] = [];
+    const onRejection = (e: PromiseRejectionEvent) => errors.push(e.reason);
+    window.addEventListener('unhandledrejection', onRejection);
+    const start = document.startViewTransition;
+    document.startViewTransition = function (this: Document, ...args: Parameters<Document['startViewTransition']>) {
+      const transition = start.apply(this, args);
+      transition.ready.catch((error: unknown) => errors.push(error));
+      return transition;
+    };
+    const body = within(document.body);
+    const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    try {
+      const long = 'Invoice 2026-114 for the practice of Dr. Weber sent to the billing office';
+      const first = toast('Changes saved');
+      for (const message of ['Link copied', long]) {
+        toast(message);
+        await body.findByText(message);
+      }
+      // A fourth toast closes the oldest in the same task: one transition, no AbortError.
+      toast('3 members invited');
+      await body.findByText('3 members invited');
+      await waitFor(() => expect(body.queryByText('Changes saved')).toBeNull());
+      // Closing a key that is already gone changes nothing.
+      toast.close(first);
+      await frames();
+      await expect(document.querySelectorAll('.medo-toast')).toHaveLength(3);
+
+      // The region sits at the bottom of the viewport, not at the end of the document.
+      const region = document.querySelector<HTMLElement>('.medo-toast-region')!;
+      const bottom = region.getBoundingClientRect().bottom;
+      await expect(bottom).toBeLessThan(window.innerHeight);
+      await expect(bottom).toBeGreaterThan(window.innerHeight / 2);
+      // All toasts share the width of the longest message, wider than the minimum.
+      const widths = [...document.querySelectorAll('.medo-toast')].map((el) => el.getBoundingClientRect().width);
+      await expect(new Set(widths).size).toBe(1);
+      await expect(widths[0]).toBeGreaterThan(parseFloat(getComputedStyle(document.querySelector('.medo-toast')!).minInlineSize));
+      // --medo-toast-offset on :root lifts the region (an app with a bottom navigation).
+      document.documentElement.style.setProperty('--medo-toast-offset', 'var(--medo-space-16)');
+      await frames();
+      await expect(region.getBoundingClientRect().bottom).toBeLessThan(bottom);
+      await frames();
+      await expect(errors).toEqual([]);
+    } finally {
+      document.startViewTransition = start;
+      document.documentElement.style.removeProperty('--medo-toast-offset');
+      window.removeEventListener('unhandledrejection', onRejection);
+      toast.clear();
+    }
   },
 };

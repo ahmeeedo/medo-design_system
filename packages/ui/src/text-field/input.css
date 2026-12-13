@@ -88,31 +88,35 @@
 
 /* ---------- States ---------- */
 
+/* The control is a child of the field or of one wrapper (multi Combobox: tags and input in .medo-combobox__entry).
+ * Hover has the lowest weight (:where), so invalid, focus and the states of Select and Combobox win over it.
+ * Read-only comes before focus: a focused read-only field shows the focus border. */
+
 @media (hover: hover) {
-  .medo-input:is(:hover, [data-hovered]):not(:has(> .medo-input__control:is(:disabled, [readonly]))),
-  .medo-textarea:is(:hover, [data-hovered]):not(:disabled, [readonly]) {
+  .medo-input:where(:hover, [data-hovered]):not(:has(> .medo-input__control:is(:disabled, [readonly]), > * > .medo-input__control:is(:disabled, [readonly]))),
+  .medo-textarea:where(:hover, [data-hovered]):not(:disabled, [readonly]) {
     --_border: var(--medo-color-border-strong-hover);
   }
 }
 
-.medo-input:has(> .medo-input__control:is([data-invalid], [aria-invalid='true'])),
+.medo-input:has(> .medo-input__control:is([data-invalid], [aria-invalid='true']), > * > .medo-input__control:is([data-invalid], [aria-invalid='true'])),
 .medo-textarea:is([data-invalid], [aria-invalid='true']) {
   --_border: var(--medo-color-border-danger);
 }
 
-.medo-input:is(:has(> .medo-input__control:focus), [data-focused]),
-.medo-textarea:is(:focus, [data-focused]) {
-  --_border: var(--medo-color-focus-ring);
-  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-focus-ring);
-}
-
-.medo-input:has(> .medo-input__control[readonly]),
+.medo-input:has(> .medo-input__control[readonly], > * > .medo-input__control[readonly]),
 .medo-textarea[readonly] {
   --_border: var(--medo-color-border-default);
   background-color: var(--medo-color-surface-subtle);
 }
 
-.medo-input:has(> .medo-input__control:disabled),
+.medo-input:is(:has(> .medo-input__control:focus, > * > .medo-input__control:focus), [data-focused]),
+.medo-textarea:is(:focus, [data-focused]) {
+  --_border: var(--medo-color-focus-ring);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-focus-ring);
+}
+
+.medo-input:has(> .medo-input__control:disabled, > * > .medo-input__control:disabled),
 .medo-textarea:disabled {
   --_border: var(--medo-color-border-default);
   background-color: var(--medo-color-action-disabled);
@@ -120,12 +124,12 @@
   cursor: not-allowed;
 }
 
-.medo-input:has(> .medo-input__control:disabled) .medo-input__icon {
+.medo-input:has(> .medo-input__control:disabled, > * > .medo-input__control:disabled) .medo-input__icon {
   color: var(--medo-color-text-disabled);
 }
 
 @media (forced-colors: active) {
-  .medo-input:is(:has(> .medo-input__control:focus), [data-focused]),
+  .medo-input:is(:has(> .medo-input__control:focus, > * > .medo-input__control:focus), [data-focused]),
   .medo-textarea:is(:focus, [data-focused]) {
     outline: var(--medo-focus-ring-width) solid Highlight;
   }

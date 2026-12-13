@@ -18,6 +18,7 @@ import { ListBox } from '../listbox/ListBox';
 import { InputAction, type InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
 import { useFitCount } from '../utils/useFitCount';
+import { ValueTags } from '../utils/ValueTags';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
@@ -213,11 +214,9 @@ function SelectedTags({ size }: { size: InputSize }) {
   const measureRef = useRef<HTMLSpanElement>(null);
   const visible = useFitCount(rowRef, measureRef, key, labels.length);
   const tagClass = cx('medo-tag', size === 'lg' ? 'medo-tag--md' : 'medo-tag--sm');
-
-  const hidden = labels.length - visible;
   return (
     <span className="medo-select__tags" ref={rowRef}>
-      <span className="medo-visually-hidden">{labels.join(', ')}</span>
+      <ValueTags labels={labels} visible={visible} tagClass={tagClass} />
       <span className="medo-select__measure" ref={measureRef} aria-hidden="true">
         {labels.map((label, i) => (
           <span key={i} className={tagClass}>
@@ -226,16 +225,6 @@ function SelectedTags({ size }: { size: InputSize }) {
         ))}
         <span className={tagClass}>+{labels.length}</span>
       </span>
-      {labels.slice(0, visible).map((label, i) => (
-        <span key={i} className={tagClass} aria-hidden="true">
-          <span className="medo-select__tag-label">{label}</span>
-        </span>
-      ))}
-      {hidden > 0 && (
-        <span className={tagClass} aria-hidden="true">
-          +{hidden}
-        </span>
-      )}
     </span>
   );
 }

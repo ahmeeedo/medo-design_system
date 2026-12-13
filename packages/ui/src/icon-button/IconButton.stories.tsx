@@ -14,7 +14,7 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     icon: slot({ plus: <Plus />, edit: <Pencil />, delete: <Trash2 />, close: <X /> }),
     'aria-label': { control: 'text', description: 'Accessible name. Also shown as the tooltip (hover or focus).' },
-    shortcut: { control: 'text', description: 'Shown in the tooltip (hover or focus), e.g. “Control+C”.' },
+    shortcut: { control: 'text', description: 'Shown in the tooltip (hover or focus), for example “Control+C”.' },
     tooltip: { control: 'text', description: 'Own tooltip text instead of the label. false hides it.' },
     shortcutLabel: semantic,
     href: { control: false },

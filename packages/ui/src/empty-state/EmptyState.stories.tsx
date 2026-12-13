@@ -95,7 +95,7 @@ const meta = {
       subtitle: 'What users see when there is nothing to show – and what they can do next.',
       usage: {
         when: ['A list, table or view without content: first use, no results, error, no access, all done.'],
-        whenNot: ['While content loads: use a Skeleton.', 'An error of a single field: use the field’s error text.'],
+        whenNot: ['While content loads: use a Skeleton (part of Progress).', 'An error of a single field: use the field’s error text.'],
         do: ['Say what is missing and what users can do next.', 'Use the primary action only for first use.', 'Match the size to the place: page, section or inline.'],
         dont: ['Write “No data”.', 'Show an empty state while content is still loading.', 'Offer more than one primary action.'],
       },

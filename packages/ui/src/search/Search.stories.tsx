@@ -137,22 +137,18 @@ const meta = {
       a11y: {
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the field.', '“Search, search field” (or “edit”) and “Search invoices”.'],
-            ['Type “abc”, then Close / Esc.', 'The text is cleared; the field is empty again.'],
-            ['Go to the heading “Search result”, then through the first result.', 'A list “Results”; “Help center › Billing”, the heading and link “Download an invoice”, the text, “Page” and “Updated 3 days ago”.'],
-            ['Go to the heading “Search page”, then past the search field.', '“Clear search, button”, then the tabs “Result types”: “All 7, tab, selected, 1 of 4”.'],
-            ['Go on to the results.', 'The heading “7 results for “invoice”” and the results as a list.'],
-            ['Go to the heading “Search page with filters”, then to the filters.', 'The region “Filters”; “Type, button, expanded”, the group “Type” and “PDF (1), checkbox, checked” and the others; then “Date” with its radio group.'],
-            ['Go to the heading “Quick search”, then activate “Search”.', 'A dialog “Search”; the focus is in the search field.'],
-            ['Type “inv”, then arrow down.', 'The hits, grouped by type; the focus stays in the field. Close / Esc closes the dialog and the focus is back on “Search”.'],
+            ['Go to the heading “Playground”, then to the search field.', 'Its label, “search field” (or “edit”), then its placeholder.'],
+            ['Type “abc”, then move to the next element.', '“Clear search, button”.'],
+            ['Go back to the field, then Close / Esc.', 'The text is cleared; the field is empty again.'],
+            ['Turn on Disabled (`isDisabled`), then go to the field with the next element (not Tab).', 'The field with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
           ],
         },
         keyboard: [
-          ['Enter', 'Submits the search.'],
+          ['Enter, in the search field', 'Submits the search.'],
           ['Esc', 'Search field: clears it. Quick search: closes it, also with text in the field.'],
           ['Cmd / Ctrl + K', 'Opens the quick search.'],
           ['↑ / ↓', 'Quick search: moves through the hits while the focus stays in the field.'],
-          ['Enter', 'Quick search: opens the highlighted hit.'],
+          ['Enter, in Quick search', 'Opens the highlighted hit.'],
         ],
         notes: [
           'The result count is announced politely.',

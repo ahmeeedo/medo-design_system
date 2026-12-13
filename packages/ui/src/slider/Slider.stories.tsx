@@ -29,7 +29,8 @@ const meta = {
   },
   argTypes: {
     label: { control: 'text' },
-    showTicks: { control: 'boolean', description: 'Only for ≤ 10 steps – here with step 0.2.' },
+    // The Playground switches to step 0.2 with ticks (render below), as the docs site does: ticks need ≤ 10 steps.
+    showTicks: { control: 'boolean' },
     showMinMax: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
     showValue: { control: 'boolean' },
@@ -58,11 +59,9 @@ const meta = {
           steps: [
             ['Go to the heading “Playground”, then to the slider.', '“Volume, slider, 40 %”.'],
             ['Increase it (NVDA: arrow right · VoiceOver: swipe up · TalkBack: volume up).', '“41 %” – one step per press.'],
-            ['Go to the heading “Single and range”, then to the price slider.', 'The group “Price”, then “Minimum price, slider, €120” and “Maximum price, slider, €480”.'],
-            ['Go to the heading “Ticks and limits”.', '“Rating, 2”, the price range and “Radius, 40 km” – the unit is read with the value.'],
-            ['Go to the heading “Slider field”, then past the first slider.', 'After “Volume, slider, 40” a number field “Volume, 40” to type the exact value.'],
-            ['Go to the heading “Number field”, then to the first field.', '“Quantity, spin button, 2” and “1 to 99”, then “Budget, €2,400” and “Discount, 15 %”.'],
-            ['Increase “Quantity” (NVDA: arrow up · VoiceOver and TalkBack: swipe up).', '“3”.'],
+            ['Turn on Show ticks (`showTicks`), then go back to the slider and increase it.', '“60 %” – with ticks the slider moves in steps of 20 %.'],
+            ['Turn off Show value (`showValue`), then go back to the slider.', 'Still “Volume, slider” with its value – it is read even when it is not shown.'],
+            ['Turn on Show value and Disabled (`isDisabled`). Go to the slider with the next element (not Tab).', '“Volume, slider” with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
           ],
         },
         keyboard: [
@@ -190,6 +189,9 @@ export const InteractionTest: Story = {
   play: async ({ canvas, userEvent, args }) => {
     const thumb = canvas.getByRole('slider', { name: 'Volume' });
     await expect(thumb).toHaveAttribute('aria-valuetext', '40%');
+    // The hit area around the 20 px thumb is 44 × 44 px.
+    const area = getComputedStyle(thumb.closest('.medo-slider__thumb')!, '::before');
+    await expect([parseFloat(area.width), parseFloat(area.height)]).toEqual([44, 44]);
     thumb.focus();
     // Arrow keys move one step, Page Up 10 %, End to the maximum.
     await userEvent.keyboard('{ArrowRight}');

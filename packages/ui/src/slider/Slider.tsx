@@ -13,7 +13,7 @@ export interface SliderProps<T extends Value = number> extends Omit<AriaSliderPr
   label?: ReactNode;
   /** Range: a name per thumb (“Minimum price”, “Maximum price”). Default: “Minimum” / “Maximum” + label. */
   thumbLabels?: [string, string];
-  /** Tick marks for few fixed steps (≤ 10) – the thumb snaps to them. */
+  /** A tick mark at each step, for few fixed steps: shown with 10 steps or fewer, not with more. The thumb snaps to the steps. */
   showTicks?: boolean;
   /** Min and max below the track, when the range is not obvious from the label. */
   showMinMax?: boolean;
