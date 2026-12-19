@@ -82,9 +82,22 @@
   box-shadow: var(--medo-shadow-focus-ring-inset);
 }
 
+/* Disabled: the disabled colors, not opacity – opacity blends with the surface and lowers contrast unpredictably. The
+   selection checkbox is disabled with the row; media in the leading slot (avatar, image) keeps its look. */
 .medo-list-row[data-disabled] {
-  opacity: 0.5;
   cursor: not-allowed;
+}
+
+.medo-list-row[data-disabled] :is(.medo-list-row__title, .medo-list-row__description, .medo-list-row__meta-text, .medo-list-row__chevron, .medo-list-row__icon) {
+  color: var(--medo-color-text-disabled);
+}
+
+.medo-list-row[data-disabled] .medo-list-row__icon {
+  background-color: var(--medo-color-action-disabled);
+}
+
+.medo-list-row[data-disabled] .medo-list-row__dot {
+  background-color: var(--medo-color-text-disabled);
 }
 
 /* 3 lines: leading and trailing top aligned. */
@@ -300,9 +313,14 @@
   box-shadow: var(--medo-shadow-focus-ring);
 }
 
+/* Disabled: as the row – disabled colors, no opacity. */
 .medo-list-card[data-disabled] {
-  opacity: 0.5;
+  color: var(--medo-color-text-disabled);
   cursor: not-allowed;
+}
+
+.medo-list-card[data-disabled] :is(.medo-list-card__description, .medo-list-card__meta) {
+  color: var(--medo-color-text-disabled);
 }
 
 .medo-list-card__check {

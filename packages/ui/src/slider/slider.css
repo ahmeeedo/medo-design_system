@@ -9,7 +9,8 @@
  *     </div>
  *     <div class="medo-slider__limits">0 · 100</div>
  *   </div>
- * Halo: hover 36 state/hover · pressed 40 state/pressed. Focus: 2 px focus/ring, 28 ring. Disabled 50 %.
+ * Halo: hover 36 state/hover · pressed 40 state/pressed. Focus: 2 px focus/ring, 28 ring.
+ * Disabled: text/disabled for texts, fill and thumb ring, action/disabled inside the thumb – colors, not opacity.
  */
 
 .medo-slider {
@@ -17,10 +18,6 @@
   gap: var(--medo-space-2);
   inline-size: 100%;
   min-inline-size: 0;
-}
-
-.medo-slider[data-disabled] {
-  opacity: 0.5;
 }
 
 .medo-slider__header {
@@ -132,6 +129,26 @@
   cursor: not-allowed;
 }
 
+/* ---------- Disabled ---------- */
+
+.medo-slider[data-disabled] :is(.medo-slider__label, .medo-slider__value, .medo-slider__limits) {
+  color: var(--medo-color-text-disabled);
+}
+
+.medo-slider[data-disabled] .medo-slider__fill {
+  background-color: var(--medo-color-text-disabled);
+}
+
+.medo-slider[data-disabled] .medo-slider__tick {
+  background-color: var(--medo-color-border-default);
+}
+
+.medo-slider[data-disabled] .medo-slider__thumb {
+  border-color: var(--medo-color-text-disabled);
+  background-color: var(--medo-color-action-disabled);
+  box-shadow: none;
+}
+
 /* Value bubble while dragging – the Tooltip look, above the thumb. */
 .medo-slider__bubble {
   position: absolute;
@@ -208,5 +225,9 @@
   }
   .medo-slider__rail {
     background-color: GrayText;
+  }
+  .medo-slider[data-disabled] :is(.medo-slider__fill, .medo-slider__thumb) {
+    background-color: GrayText;
+    border-color: GrayText;
   }
 }

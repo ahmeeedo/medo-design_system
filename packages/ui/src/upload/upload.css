@@ -7,7 +7,7 @@
  *
  * Dropzone   padding space/8 · gap space/3 · radius/lg · 1 px dashed border/strong · Icon tile md
  *            [data-drop-target] 2 px solid action/primary on surface/brand-subtle · [data-focus-visible] 2 px focus/ring
- *            --invalid dashed border/danger + message · [data-disabled] 50 %
+ *            --invalid dashed border/danger + message · [data-disabled] dashed border/default, text/disabled
  * File item  padding space/3 · gap space/3 · radius/md · border/default (error: border/danger) · leading 40 radius/sm
  * File tile  136 · radius/md · overlay/media while uploading or on error · Media icon button 28 (hit 44)
  * Lists      gap space/2
@@ -101,8 +101,18 @@
   border-color: var(--medo-color-border-danger);
 }
 
+/* The surface stays, so the disabled button keeps its fill visible on it. */
 .medo-dropzone[data-disabled] {
-  opacity: 0.5;
+  border-color: var(--medo-color-border-default);
+}
+
+.medo-dropzone[data-disabled] :is(.medo-dropzone__title, .medo-dropzone__hint) {
+  color: var(--medo-color-text-disabled);
+}
+
+.medo-dropzone[data-disabled] .medo-icon-tile {
+  background-color: var(--medo-color-action-disabled);
+  color: var(--medo-color-text-disabled);
 }
 
 /* ---------- File trigger ---------- */

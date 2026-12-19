@@ -15,7 +15,9 @@ const raw = JSON.parse(readFileSync(join(root, 'figma/variables.json'), 'utf8'))
 const outDir = join(root, 'packages/tokens/src');
 
 const C = raw.collections;
+/** Descriptions by Figma name; text and effect styles under their token path (typography/…, shadow/…, blur/…). */
 const desc = raw.descriptions ?? {};
+const described = (key) => (desc[key] ? { $description: desc[key] } : {});
 
 /* ---------- helpers ---------- */
 const dim = (value, unit = 'px') => ({ value, unit });
@@ -36,7 +38,7 @@ const colorRef = (v) => {
 /* ---------- colors ---------- */
 const primitive = {};
 for (const [name, hex] of Object.entries(C['Foundation Colors'].vars)) {
-  set(primitive, `color.${figmaPath(name)}`, { $type: 'color', $value: hex });
+  set(primitive, `color.${figmaPath(name)}`, { $type: 'color', $value: hex, ...described(name) });
 }
 
 const alias = {};
@@ -48,10 +50,10 @@ for (const [name, value] of Object.entries(C['Alias Colors'].vars)) {
     // wildcard: "primary/*": "brand" → primary/50 … primary/950
     const group = name.slice(0, -2);
     for (const step of scale) {
-      set(alias, `color.${group}.${step}`, { $type: 'color', $value: `{color.${value}.${step}}` });
+      set(alias, `color.${group}.${step}`, { $type: 'color', $value: `{color.${value}.${step}}`, ...described(name) });
     }
   } else {
-    set(alias, `color.${figmaPath(name)}`, { $type: 'color', $value: colorRef(value) });
+    set(alias, `color.${figmaPath(name)}`, { $type: 'color', $value: colorRef(value), ...described(name) });
   }
 }
 
@@ -88,18 +90,18 @@ for (const [name, value] of Object.entries(T)) {
   const [, kind, key] = name.split('/');
   if (kind === 'family') {
     const fallback = key === 'mono' ? ['ui-monospace', 'monospace'] : ['system-ui', 'sans-serif'];
-    set(typography, `font.family.${key}`, { $type: 'fontFamily', $value: [value, ...fallback] });
+    set(typography, `font.family.${key}`, { $type: 'fontFamily', $value: [value, ...fallback], ...described(name) });
   } else if (kind === 'size') {
-    set(typography, `font.size.${key}`, { $type: 'dimension', $value: dim(value) });
+    set(typography, `font.size.${key}`, { $type: 'dimension', $value: dim(value), ...described(name) });
     fontTokens.size[value] = `{font.size.${key}}`;
   } else if (kind === 'line-height') {
-    set(typography, `font.line-height.${key}`, { $type: 'dimension', $value: dim(value) });
+    set(typography, `font.line-height.${key}`, { $type: 'dimension', $value: dim(value), ...described(name) });
   } else if (kind === 'weight') {
-    set(typography, `font.weight.${key}`, { $type: 'fontWeight', $value: value });
+    set(typography, `font.weight.${key}`, { $type: 'fontWeight', $value: value, ...described(name) });
     fontTokens.weight[value] = `{font.weight.${key}}`;
   } else if (kind === 'tracking') {
     // Figma stores letter spacing in percent of the font size → em
-    set(typography, `font.tracking.${key}`, { $type: 'dimension', $value: dim(value / 100, 'em') });
+    set(typography, `font.tracking.${key}`, { $type: 'dimension', $value: dim(value / 100, 'em'), ...described(name) });
     fontTokens.tracking[value] = `{font.tracking.${key}}`;
   }
 }
@@ -115,6 +117,7 @@ for (const [name, family, weight, size, lineHeight, tracking, transform] of raw.
       lineHeight: lh,
       letterSpacing: fontTokens.tracking[tracking] ?? dim(tracking / 100, 'em'),
     },
+    ...described(`typography/${name}`),
   };
   if (transform && transform !== 'none') token.$extensions = { 'com.medo': { textTransform: transform } };
   set(typography, `typography.${figmaPath(name)}`, token);
@@ -159,19 +162,20 @@ for (const [name, value] of Object.entries(motionVars)) {
   } else set(motion, path, { $type: 'duration', $value: { value: Math.round(value * 1000), unit: 'ms' }, ...description });
 }
 const layer = {};
-for (const [name, value] of Object.entries(C['Foundation Layer'].vars)) set(layer, figmaPath(name), { $type: 'number', $value: value, $description: 'z-index' });
+for (const [name, value] of Object.entries(C['Foundation Layer'].vars)) set(layer, figmaPath(name), { $type: 'number', $value: value, $description: desc[name] ?? 'z-index' });
 const opacity = {};
-for (const [name, value] of Object.entries(C['Foundation Opacity'].vars)) set(opacity, figmaPath(name), { $type: 'number', $value: value / 100 });
+for (const [name, value] of Object.entries(C['Foundation Opacity'].vars)) set(opacity, figmaPath(name), { $type: 'number', $value: value / 100, ...described(name) });
 
 /* ---------- effects ---------- */
 const effects = {};
 for (const [name, list] of Object.entries(raw.effectStyles)) {
   const path = figmaPath(name);
   if (list[0].type === 'background-blur' || list[0].type === 'layer-blur') {
-    set(effects, `blur.${path.split('.').at(-1)}`, {
+    const key = path.split('.').at(-1);
+    set(effects, `blur.${key}`, {
       $type: 'dimension',
       $value: dim(list[0].radius),
-      $description: list[0].type === 'background-blur' ? 'backdrop-filter: blur()' : 'filter: blur()',
+      $description: desc[`blur/${key}`] ?? (list[0].type === 'background-blur' ? 'backdrop-filter: blur()' : 'filter: blur()'),
     });
     continue;
   }
@@ -187,6 +191,7 @@ for (const [name, list] of Object.entries(raw.effectStyles)) {
       spread: dim(e.spread),
       ...(e.type === 'inner' ? { inset: true } : {}),
     })),
+    ...described(`shadow/${name}`),
   });
 }
 
@@ -206,7 +211,10 @@ L.modes.forEach((mode, i) => {
 });
 
 /* ---------- write ---------- */
-rmSync(outDir, { recursive: true, force: true });
+// Only the generated files: src/css holds hand-written stylesheets (base.css) that ship with the package.
+for (const generated of ['color', 'layout', 'dimension.json', 'typography.json', 'motion.json', 'layer.json', 'opacity.json', 'effect.json']) {
+  rmSync(join(outDir, generated), { recursive: true, force: true });
+}
 const write = (file, data) => {
   const p = join(outDir, file);
   mkdirSync(dirname(p), { recursive: true });

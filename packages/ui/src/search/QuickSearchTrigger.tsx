@@ -10,7 +10,7 @@ import { useKeyShortcuts } from '../utils/useKeyShortcuts';
 import { useMessages } from '../i18n/I18n';
 
 export interface QuickSearchTriggerProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
-  /** The placeholder text, which is also the button's name. Default: built-in text (“Search …”). */
+  /** The placeholder text, which is also the button's name. Default: built-in text (“Search…”). */
   children?: string;
   /**
    * The shortcut that opens Quick search, in aria-keyshortcuts syntax. “Mod” = ⌘ on Apple, Ctrl elsewhere.

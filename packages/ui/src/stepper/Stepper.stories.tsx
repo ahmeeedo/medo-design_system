@@ -21,11 +21,12 @@ const meta = {
   component: Stepper as unknown as React.ComponentType<Args>,
   subcomponents: { Step: Step as React.ComponentType<unknown> },
   tags: ['autodocs', 'status:experimental'],
-  args: { current: 1, layout: 'horizontal', descriptions: false, onStepPress: fn() },
+  args: { current: 1, layout: 'auto', descriptions: false, onStepPress: fn() },
   argTypes: {
     current: { control: { type: 'range', min: 0, max: 3, step: 1 }, description: 'Index of the current step, from 0. Steps before it are done.' },
     layout: { control: 'inline-radio', options: ['auto', 'horizontal', 'compact'], description: 'auto: compact below 640 px.' },
-    descriptions: { control: 'boolean', description: 'Example only: a second line under each step (`description` on Step).' },
+    // A Playground helper, not a prop: the manifest lists it as a control only.
+    descriptions: { control: 'boolean', description: 'A second line under each step (`description` on Step).', table: { category: 'Playground' } },
     onStepPress: { table: { disable: true } },
     'aria-label': semantic,
   },

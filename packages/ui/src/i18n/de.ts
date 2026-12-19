@@ -3,6 +3,7 @@ import type { EmbedMessages, Messages } from './messages';
 /*
  * Deutsch. Buttons im Infinitiv („Schließen“), Meldungen ohne Anrede („Bitte ein Datum … wählen“).
  * „Ihre“ nur, wo es nicht anders geht (IP-Adresse). Deutsche Anführungszeichen „…“.
+ * Auslassungspunkte mit Leerzeichen davor („Suchen …“), weil sie für ausgelassene Wörter stehen (Duden); Englisch ohne.
  */
 
 const embed = (title: string, subject: { nominative: string; dativeArticle: string }, load: string, remember: (p: string | undefined) => string): EmbedMessages => ({
@@ -45,6 +46,7 @@ export const de: Messages = {
   keys: { control: 'Strg' },
   accordion: { expandAll: 'Alle aufklappen', collapseAll: 'Alle zuklappen' },
   alert: { dismiss: 'Ausblenden' },
+  alertDialog: { actionFailed: 'Die Aktion konnte nicht ausgeführt werden. Bitte erneut versuchen.' },
   avatar: {
     status: { online: 'online', away: 'abwesend', busy: 'beschäftigt', offline: 'offline' },
     unknownPerson: 'Unbekannte Person',
@@ -152,8 +154,8 @@ export const de: Messages = {
     open: 'Öffnen',
   },
   searchField: { clear: 'Suche löschen' },
-  select: { placeholder: 'Auswählen…', clearSelection: 'Auswahl entfernen' },
-  combobox: { placeholder: 'Suchen…' },
+  select: { placeholder: 'Auswählen …', clearSelection: 'Auswahl entfernen' },
+  combobox: { placeholder: 'Suchen …', loading: 'Wird geladen …' },
   slider: { minimum: (label) => (label ? `${label}, Minimum` : 'Minimum'), maximum: (label) => (label ? `${label}, Maximum` : 'Maximum') },
   table: { columns: 'Spalten', showColumns: 'Spalten anzeigen', scrollRegion: 'Tabelle' },
   textField: {
@@ -174,7 +176,7 @@ export const de: Messages = {
     retry: (name) => `Hochladen von ${name} wiederholen`,
     retryShort: 'Wiederholen',
     uploading: (name) => `${name} wird hochgeladen`,
-    progress: (loaded, total, percent) => `${loaded} von ${total} · ${percent} %`,
+    progress: (loaded, total, percent) => `${loaded} von ${total} · ${percent}`,
     typeNotAllowed: (names, types) => `${names} ${names.includes(',') ? 'sind' : 'ist'} nicht erlaubt.${types ? ` Erlaubt: ${types}.` : ''}`,
     tooLarge: (size, max) => `Datei ist ${size} groß – max. ${max} erlaubt`,
     tooMany: (max) => `Höchstens ${max === 1 ? '1 Datei' : `${max} Dateien`}. Zum Hinzufügen bitte erst eine entfernen.`,

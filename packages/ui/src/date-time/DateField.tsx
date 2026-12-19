@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import {
   DateField as AriaDateField,
   DateInput,
@@ -23,13 +23,29 @@ import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
 
 /**
+ * U+202F (narrow no-break space, before AM/PM in en-US) becomes a plain space. ICU versions differ here – Node and
+ * some browsers write U+202F, others a space –, so a field rendered on the server would not hydrate. Literals are
+ * hidden from screen readers (React Aria), so they hear the same.
+ */
+const literalText = (text: string) => text.replace(/\u202f/g, ' ');
+
+/** One segment: a spinbutton, or a literal (separator) in the same character on server and browser. */
+export function Segment({ segment }: { segment: ComponentProps<typeof DateSegment>['segment'] }) {
+  return (
+    <DateSegment segment={segment} className="medo-date-segment">
+      {segment.type === 'literal' ? literalText(segment.text) : undefined}
+    </DateSegment>
+  );
+}
+
+/**
  * The segments inside the Input look. Digits only; a complete segment jumps to the next one. Separators come
  * from the locale (de: TT.MM.JJJJ, 24 h) and are never typed. Styles: `medo-date-box`, `medo-date-segment`.
  */
 export function DateSegments({ size = 'md', children }: { size?: 'md' | 'lg'; children?: ReactNode }) {
   return (
     <div className={cx('medo-input', `medo-input--${size}`, 'medo-date-box')}>
-      <DateInput className="medo-date-input">{(segment) => <DateSegment segment={segment} className="medo-date-segment" />}</DateInput>
+      <DateInput className="medo-date-input">{(segment) => <Segment segment={segment} />}</DateInput>
       {children}
     </div>
   );

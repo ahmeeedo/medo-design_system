@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import { AlertDialog, type AlertDialogTone } from './AlertDialog';
@@ -50,6 +51,7 @@ const meta = {
     actionLabel: { control: 'text' },
     cancelLabel: { control: 'text' },
     onAction: { control: false },
+    errorMessage: { control: false },
     isOpen: { control: false },
     onOpenChange: { control: false },
     className: semantic,
@@ -84,6 +86,7 @@ const meta = {
           'Focus starts on Cancel, so an accidental Enter never deletes, and returns to the trigger.',
           'A click on the scrim never closes it.',
           'The icon shows the tone and is hidden from screen readers.',
+          'When the action fails, the dialog stays open and the error is announced at once (`role="alert"`). The focus stays on the action, so Enter tries again.',
         ],
       },
       styling: {
@@ -92,6 +95,7 @@ const meta = {
           ['medo-alert-dialog--{tone}', '`danger`, `warning` or `info`.'],
           ['medo-alert-dialog__icon', 'Tone icon.'],
           ['medo-alert-dialog__title, __description', 'Question and consequence.'],
+          ['medo-alert-dialog__error', 'What failed, when the promise of `onAction` rejects.'],
           ['medo-button-group', 'Cancel and action; stacked below 640 px.'],
         ],
         states: ['data-entering', 'data-exiting'],
@@ -151,6 +155,30 @@ export const Pending: Story = {
   ),
 };
 
+export const Failed: Story = {
+  name: 'Action failed',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the promise of `onAction` rejects, the dialog stays open and says what failed: the message of the Error, `errorMessage`, or a built-in text. Here the deletion always fails.',
+      },
+    },
+  },
+  render: () => (
+    <DialogTrigger>
+      <Button variant="danger">Delete file</Button>
+      <AlertDialog
+        title={examples.danger.title}
+        actionLabel="Delete"
+        onAction={() => new Promise((_, reject) => setTimeout(() => reject(new Error('Anna Weber is editing the file. Try again later.')), 1000))}
+      >
+        {examples.danger.text}
+      </AlertDialog>
+    </DialogTrigger>
+  ),
+};
+
 export const InteractionTest: Story = {
   ...interactionTest,
   // Literal, so the story index (and the tag filters of the test projects) see it too.
@@ -172,5 +200,60 @@ export const InteractionTest: Story = {
     await userEvent.click(await within(document.body).findByRole('button', { name: 'Delete' }));
     await expect(args.onAction).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(within(document.body).queryByRole('alertdialog')).toBeNull());
+  },
+};
+
+/** Fails twice (an Error with a message, then without one), then succeeds. */
+function FailingDelete() {
+  const tries = useRef(0);
+  const onAction = () =>
+    new Promise((resolve, reject) => {
+      const n = ++tries.current;
+      setTimeout(() => (n === 1 ? reject(new Error('Anna Weber is editing the file.')) : n === 2 ? reject('offline') : resolve(undefined)), 50);
+    });
+  return (
+    <DialogTrigger>
+      <Button variant="danger">Delete file</Button>
+      <AlertDialog title={examples.danger.title} actionLabel="Delete" onAction={onAction}>
+        {examples.danger.text}
+      </AlertDialog>
+    </DialogTrigger>
+  );
+}
+
+export const FailedTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: action failed',
+  parameters: {
+    // React Aria announces the end of a pending state with a node in its live region that points to the button by
+    // aria-labelledby. The dialog was closed meanwhile, so the node points nowhere for a few seconds – an artifact of
+    // the announcer outside the component, not of the dialog (as in the Dialog test).
+    a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
+  },
+  render: () => <FailingDelete />,
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    const trigger = canvas.getByRole('button', { name: 'Delete file' });
+    await userEvent.click(trigger);
+    const dialog = await body.findByRole('alertdialog');
+    const action = within(dialog).getByRole('button', { name: 'Delete' });
+    // 1. Rejected with an Error: its message is announced, the dialog stays open, the focus stays on the action.
+    await userEvent.click(action);
+    await expect(await within(dialog).findByRole('alert')).toHaveTextContent('Anna Weber is editing the file.');
+    await expect(action).toHaveFocus();
+    // 2. Rejected without a message: the built-in text. Enter tries again.
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(within(dialog).getByRole('alert')).toHaveTextContent('Could not complete the action. Try again.'));
+    // Closed and opened again: no old error.
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('alertdialog')).toBeNull());
+    await userEvent.click(trigger);
+    const again = await body.findByRole('alertdialog');
+    await expect(within(again).queryByRole('alert')).toBeNull();
+    // 3. Resolved: it closes.
+    await userEvent.click(within(again).getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(body.queryByRole('alertdialog')).toBeNull());
   },
 };

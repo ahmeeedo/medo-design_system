@@ -42,8 +42,8 @@ export interface CarouselProps {
   bleed?: boolean;
   /**
    * Moves on by itself – only for marketing heroes, never for content to read or act on. true: every 6 s; a number:
-   * the interval in ms (at least 5000). Shows a Pause button, pauses on hover and focus, stops on the last slide and
-   * stays off with reduced motion.
+   * the interval in ms (at least 5000). Shows a Pause button, pauses on hover and focus and stops on the last slide.
+   * With reduced motion it does not start by itself: Play starts it, and the slides change without animation.
    */
   autoplay?: boolean | number;
   className?: string;
@@ -104,11 +104,13 @@ export function Carousel({
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState<boolean[]>(() => items.map((_, i) => i === 0));
   const [edges, setEdges] = useState({ start: true, end: true });
-  const [keyboardScroll, setKeyboardScroll] = useState(false);
+  // Unknown until measured: the server HTML treats the row as a scroll area without focusable content.
+  const [keyboardScroll, setKeyboardScroll] = useState<boolean>();
   const [announce, setAnnounce] = useState('');
   const [paused, setPaused] = useState(false);
   const [suspended, setSuspended] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [requested, setRequested] = useState(false);
   const Heading = `h${headingLevel}` as const;
   const single = layout === 'single';
   const size = itemSize ?? (variant === 'aesthetic' ? 'lg' : 'md');
@@ -195,22 +197,26 @@ export function Carousel({
     [total, m, animateTo],
   );
 
-  // Autoplay: off with reduced motion, paused by the user, suspended on hover, focus and a hidden tab.
+  // Autoplay: paused by the user, suspended on hover, focus and a hidden tab. With reduced motion it waits for Play:
+  // pressing it is an explicit request that overrides the preference (WCAG 2.2.2 asks for a way to stop motion, not
+  // to forbid it), and the moves still jump instead of animating.
   useEffect(() => {
-    setPlaying(Boolean(autoplay) && !paused && !reducedMotion());
-  }, [autoplay, paused]);
+    setPlaying(Boolean(autoplay) && !paused && (requested || !reducedMotion()));
+  }, [autoplay, paused, requested]);
   useEffect(() => {
     const onVisibility = () => setSuspended(document.hidden);
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
+  const rewinding = useRef(false);
   useEffect(() => {
     if (!playing || suspended) return;
     if (edges.end) {
-      // No loop: autoplay stops on the last slide.
-      setPaused(true);
+      // No loop: autoplay stops on the last slide – unless Play just sent the row back to the first one.
+      if (!rewinding.current) setPaused(true);
       return;
     }
+    rewinding.current = false;
     const timer = window.setTimeout(() => goTo(index + 1, false), interval);
     return () => window.clearTimeout(timer);
   }, [playing, suspended, index, edges.end, interval, goTo]);
@@ -321,7 +327,16 @@ export function Carousel({
       icon={playing ? <Pause /> : <Play />}
       aria-label={playing ? m.carousel.pause : m.carousel.play}
       tooltip={false}
-      onPress={() => setPaused(playing)}
+      onPress={() => {
+        if (playing) return setPaused(true);
+        setRequested(true);
+        setPaused(false);
+        // Play on the last slide starts again from the first.
+        if (edges.end) {
+          rewinding.current = true;
+          goTo(0);
+        }
+      }}
     />
   ) : null;
   const indicator =
@@ -400,7 +415,9 @@ export function Carousel({
         onWheelCapture={stopAnimation}
         onDragStartCapture={onDragStartCapture}
         onClickCapture={onClickCapture}
-        {...(keyboardScroll && scrolls ? { tabIndex: 0, role: 'group', 'aria-label': m.carousel.slides } : {})}
+        // Reachable by keyboard when it scrolls and nothing inside takes the focus (WCAG 2.1.1). Already in the server
+        // HTML, before anything is measured: a scroll area without a tab stop fails until scripts run.
+        {...(keyboardScroll === undefined || (keyboardScroll && scrolls) ? { tabIndex: 0, role: 'group', 'aria-label': m.carousel.slides } : {})}
       >
         {items.map((item, i) => (
           <div

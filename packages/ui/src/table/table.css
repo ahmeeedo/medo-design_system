@@ -12,6 +12,8 @@
  * Density: standard (rows 48, header 40) · compact (rows 40, header 36).
  * Content (StaticTable variant="content", class medo-table--content): a table in documentation – no frame, no header
  * fill, rows as high as their content.
+ * Stacked (StaticTable stack, default for content, class medo-table--stack): narrower than 640 px – the container, so a
+ * table in a narrow column stacks too – each row is one block, each cell shows its column header above its value.
  *
  * State contract (interactive rows): [data-hovered] [data-pressed] [data-selected] [data-focus-visible] [data-disabled]
  * Sortable header: [data-allows-sorting] [data-sort-direction] (aria-sort is set too).
@@ -283,6 +285,101 @@
 
 .medo-table--content tbody th {
   font-weight: inherit;
+}
+
+/* ---------- Stacked: one block per row below 640 px of the container (StaticTable stack) ---------- */
+/*
+ * The elements stay table, rows and cells – only their display changes, which current browsers (Safari from 17) read
+ * as a table still: a cell is announced with its column header, as in the grid. The header row is hidden visually
+ * only, so that association stays. The labels on screen are generated content from --_label-n (set by StaticTable
+ * from the header row) with an empty alternative text (content: … / ""), so screen readers do not read the header a
+ * second time; browsers without that syntax show the label without it.
+ */
+
+.medo-table-container--stack {
+  container: medo-table / inline-size;
+}
+
+@supports (content: '' / '') {
+  .medo-table--stack {
+    --_label-alt: / '';
+  }
+}
+
+/* Breakpoint mobile (< 640 px), as in the media queries of the other components; queries cannot read tokens. */
+@container medo-table (max-width: 639.98px) {
+  .medo-table.medo-table--stack,
+  .medo-table--stack tbody,
+  .medo-table--stack tbody tr {
+    display: block;
+  }
+
+  /* Hidden on screen, still read (the 1 px box of medo-visually-hidden); the container is positioned and clips it. */
+  /* stylelint-disable unit-disallowed-list */
+  .medo-table--stack thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* stylelint-enable unit-disallowed-list */
+
+  .medo-table--stack tbody tr {
+    padding: var(--medo-space-3) var(--_pad);
+    border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  }
+
+  .medo-table--stack:not(.medo-table--content) tbody tr:last-child {
+    border-block-end: 0;
+  }
+
+  .medo-table.medo-table--stack tbody :is(td, th) {
+    display: block;
+    block-size: auto;
+    padding: 0;
+    border: 0;
+    text-align: start;
+  }
+
+  .medo-table.medo-table--stack tbody :is(td, th) + :is(td, th) {
+    margin-block-start: var(--medo-space-2);
+  }
+
+  /* Numbers and codes under their label: start aligned; a value longer than the row wraps instead of scrolling. */
+  .medo-table.medo-table--stack tbody :is(td, th):is(.medo-table__cell--number, [data-align='end'], .medo-table__cell--code, .medo-table__cell--nowrap, [data-nowrap]) {
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .medo-table--striped.medo-table--stack tbody tr:nth-child(even) {
+    background-color: var(--medo-color-surface-subtle);
+  }
+
+  .medo-table--stack tbody :is(td, th)::before {
+    display: block;
+    margin-block-end: var(--medo-space-0-5);
+    font: var(--medo-typography-label-sm);
+    color: var(--medo-color-text-secondary);
+    text-align: start;
+    white-space: normal;
+  }
+
+  /* One rule per column, as many as LABELED_COLUMNS in StaticTable. Without a label the declaration is invalid: no box. */
+  .medo-table--stack tbody tr > :nth-child(1)::before { content: var(--_label-1) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(2)::before { content: var(--_label-2) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(3)::before { content: var(--_label-3) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(4)::before { content: var(--_label-4) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(5)::before { content: var(--_label-5) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(6)::before { content: var(--_label-6) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(7)::before { content: var(--_label-7) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(8)::before { content: var(--_label-8) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(9)::before { content: var(--_label-9) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(10)::before { content: var(--_label-10) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(11)::before { content: var(--_label-11) var(--_label-alt,); }
+  .medo-table--stack tbody tr > :nth-child(12)::before { content: var(--_label-12) var(--_label-alt,); }
 }
 
 @media (forced-colors: active) {

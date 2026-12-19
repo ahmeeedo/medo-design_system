@@ -3,435 +3,537 @@
     "slate": {
       "50": {
         "$type": "color",
-        "$value": "#f8fafc"
+        "$value": "#f8fafc",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#f1f5f9"
+        "$value": "#f1f5f9",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#e2e8f0"
+        "$value": "#e2e8f0",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#cad5e2"
+        "$value": "#cad5e2",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#90a1b9"
+        "$value": "#90a1b9",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#62748e"
+        "$value": "#62748e",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#45556c"
+        "$value": "#45556c",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#314158"
+        "$value": "#314158",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#1d293d"
+        "$value": "#1d293d",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#0f172b"
+        "$value": "#0f172b",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#020618"
+        "$value": "#020618",
+        "$description": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens."
       }
     },
     "red": {
       "50": {
         "$type": "color",
-        "$value": "#fef2f2"
+        "$value": "#fef2f2",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#ffe2e2"
+        "$value": "#ffe2e2",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#ffc9c9"
+        "$value": "#ffc9c9",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#ffa2a2"
+        "$value": "#ffa2a2",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#ff6467"
+        "$value": "#ff6467",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#fb2c36"
+        "$value": "#fb2c36",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#e7000b"
+        "$value": "#e7000b",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#c10007"
+        "$value": "#c10007",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#9f0712"
+        "$value": "#9f0712",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#82181a"
+        "$value": "#82181a",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#460809"
+        "$value": "#460809",
+        "$description": "Red palette step behind the danger tokens; in UI use those semantic tokens."
       }
     },
     "amber": {
       "50": {
         "$type": "color",
-        "$value": "#fffbeb"
+        "$value": "#fffbeb",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#fef3c6"
+        "$value": "#fef3c6",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#fee685"
+        "$value": "#fee685",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#ffd230"
+        "$value": "#ffd230",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#ffb900"
+        "$value": "#ffb900",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#fe9a00"
+        "$value": "#fe9a00",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#e17100"
+        "$value": "#e17100",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#bb4d00"
+        "$value": "#bb4d00",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#973c00"
+        "$value": "#973c00",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#7b3306"
+        "$value": "#7b3306",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#461901"
+        "$value": "#461901",
+        "$description": "Amber palette step behind the warning tokens and the amber avatar; in UI use those semantic tokens."
       }
     },
     "green": {
       "50": {
         "$type": "color",
-        "$value": "#f0fdf4"
+        "$value": "#f0fdf4",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#dcfce7"
+        "$value": "#dcfce7",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#b9f8cf"
+        "$value": "#b9f8cf",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#7bf1a8"
+        "$value": "#7bf1a8",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#05df72"
+        "$value": "#05df72",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#00c950"
+        "$value": "#00c950",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#00a63e"
+        "$value": "#00a63e",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#008236"
+        "$value": "#008236",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#016630"
+        "$value": "#016630",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#0d542b"
+        "$value": "#0d542b",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#032e15"
+        "$value": "#032e15",
+        "$description": "Green palette step behind the success tokens and the green avatar; in UI use those semantic tokens."
       }
     },
     "brand": {
       "50": {
         "$type": "color",
-        "$value": "#f1f6f5"
+        "$value": "#f1f6f5",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#e1ecea"
+        "$value": "#e1ecea",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#c0d6d1"
+        "$value": "#c0d6d1",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#96bbb3"
+        "$value": "#96bbb3",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#5d988d"
+        "$value": "#5d988d",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#007265"
+        "$value": "#007265",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#005f54"
+        "$value": "#005f54",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#004d44"
+        "$value": "#004d44",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#003b34"
+        "$value": "#003b34",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#002b25"
+        "$value": "#002b25",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#001612"
+        "$value": "#001612",
+        "$description": "Brand palette step (teal) behind primary actions, brand text and brand surfaces; in UI use those semantic tokens."
       }
     },
     "sky": {
       "50": {
         "$type": "color",
-        "$value": "#f0f9ff"
+        "$value": "#f0f9ff",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#dff2fe"
+        "$value": "#dff2fe",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#b8e6fe"
+        "$value": "#b8e6fe",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#74d4ff"
+        "$value": "#74d4ff",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#00bcff"
+        "$value": "#00bcff",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#00a6f4"
+        "$value": "#00a6f4",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#0084d1"
+        "$value": "#0084d1",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#0069a8"
+        "$value": "#0069a8",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#00598a"
+        "$value": "#00598a",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#024a70"
+        "$value": "#024a70",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#052f4a"
+        "$value": "#052f4a",
+        "$description": "Sky palette step behind the info tokens, the focus ring and the blue avatar; in UI use those semantic tokens."
       }
     },
     "violet": {
       "50": {
         "$type": "color",
-        "$value": "#f5f3ff"
+        "$value": "#f5f3ff",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#ede9fe"
+        "$value": "#ede9fe",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#ddd6ff"
+        "$value": "#ddd6ff",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#c4b4ff"
+        "$value": "#c4b4ff",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#a684ff"
+        "$value": "#a684ff",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#8e51ff"
+        "$value": "#8e51ff",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#7f22fe"
+        "$value": "#7f22fe",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#7008e7"
+        "$value": "#7008e7",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#5d0ec0"
+        "$value": "#5d0ec0",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#4d179a"
+        "$value": "#4d179a",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#2f0d68"
+        "$value": "#2f0d68",
+        "$description": "Violet palette step behind the violet avatar; in UI use the semantic tokens."
       }
     },
     "pink": {
       "50": {
         "$type": "color",
-        "$value": "#fdf2f8"
+        "$value": "#fdf2f8",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "#fce7f3"
+        "$value": "#fce7f3",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "#fccee8"
+        "$value": "#fccee8",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "#fda5d5"
+        "$value": "#fda5d5",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "#fb64b6"
+        "$value": "#fb64b6",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "#f6339a"
+        "$value": "#f6339a",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "#e60076"
+        "$value": "#e60076",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "#c6005c"
+        "$value": "#c6005c",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "#a3004c"
+        "$value": "#a3004c",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "#861043"
+        "$value": "#861043",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "#510424"
+        "$value": "#510424",
+        "$description": "Pink palette step behind the pink avatar; in UI use the semantic tokens."
       }
     },
     "black": {
       "1000": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "#000000",
+        "$description": "Pure black, the base of the black-alpha steps; in UI use the semantic tokens."
       }
     },
     "white": {
       "0": {
         "$type": "color",
-        "$value": "#ffffff"
+        "$value": "#ffffff",
+        "$description": "Pure white behind white text and Light surfaces; in UI use the semantic tokens."
       }
     },
     "slate-alpha": {
       "6": {
         "$type": "color",
-        "$value": "#0f172b0f"
+        "$value": "#0f172b0f",
+        "$description": "Slate at 6 %: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
       },
       "8": {
         "$type": "color",
-        "$value": "#0f172b14"
+        "$value": "#0f172b14",
+        "$description": "Slate at 8 %: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
       },
       "10": {
         "$type": "color",
-        "$value": "#0f172b1a"
+        "$value": "#0f172b1a",
+        "$description": "Slate at 10 %: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
       },
       "12": {
         "$type": "color",
-        "$value": "#0f172b1f"
+        "$value": "#0f172b1f",
+        "$description": "Slate at 12 %: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
       },
       "16": {
         "$type": "color",
-        "$value": "#0f172b29"
+        "$value": "#0f172b29",
+        "$description": "Slate at 16 %: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
       }
     },
     "black-alpha": {
       "40": {
         "$type": "color",
-        "$value": "#00000066"
+        "$value": "#00000066",
+        "$description": "Black at 40 %: shadows in Dark and scrims; in UI use shadow/* and overlay/* tokens."
       },
       "50": {
         "$type": "color",
-        "$value": "#00000080"
+        "$value": "#00000080",
+        "$description": "Black at 50 %: shadows in Dark and scrims; in UI use shadow/* and overlay/* tokens."
       },
       "60": {
         "$type": "color",
-        "$value": "#00000099"
+        "$value": "#00000099",
+        "$description": "Black at 60 %: shadows in Dark and scrims; in UI use shadow/* and overlay/* tokens."
       }
     },
     "white-alpha": {
       "6": {
         "$type": "color",
-        "$value": "#ffffff0f"
+        "$value": "#ffffff0f",
+        "$description": "White at 6 %: state layers in Dark and on media; in UI use state/* tokens."
       },
       "8": {
         "$type": "color",
-        "$value": "#ffffff14"
+        "$value": "#ffffff14",
+        "$description": "White at 8 %: state layers in Dark and on media; in UI use state/* tokens."
       },
       "12": {
         "$type": "color",
-        "$value": "#ffffff1f"
+        "$value": "#ffffff1f",
+        "$description": "White at 12 %: state layers in Dark and on media; in UI use state/* tokens."
       },
       "16": {
         "$type": "color",
-        "$value": "#ffffff29"
+        "$value": "#ffffff29",
+        "$description": "White at 16 %: state layers in Dark and on media; in UI use state/* tokens."
       }
     }
   }

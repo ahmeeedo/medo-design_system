@@ -219,9 +219,12 @@ function splitLines(code: string) {
   return code.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
 }
 
-/** True while the code is wider than its block. */
+/**
+ * True while the code is wider than its block. Starts true, so the server HTML already has the tab stop and the name:
+ * a scroll area out of reach of the keyboard until scripts run is worse than a tab stop that goes away once measured.
+ */
 function useScrolls(ref: React.RefObject<HTMLPreElement | null>) {
-  const [scrolls, setScrolls] = useState(false);
+  const [scrolls, setScrolls] = useState(true);
   useLayoutEffect(() => {
     const pre = ref.current;
     if (!pre) return;

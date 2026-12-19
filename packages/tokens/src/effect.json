@@ -42,7 +42,8 @@
               "unit": "px"
             }
           }
-        ]
+        ],
+        "$description": "Slightly raised elements on the page – elevated cards, the slider thumb, the selected tab thumb."
       },
       "2": {
         "$type": "shadow",
@@ -85,7 +86,8 @@
               "unit": "px"
             }
           }
-        ]
+        ],
+        "$description": "Dropdowns – menus, popovers, listboxes, tooltips."
       },
       "3": {
         "$type": "shadow",
@@ -128,7 +130,8 @@
               "unit": "px"
             }
           }
-        ]
+        ],
+        "$description": "Floating bars above the page – toasts and the Bulk action bar."
       },
       "4": {
         "$type": "shadow",
@@ -171,7 +174,8 @@
               "unit": "px"
             }
           }
-        ]
+        ],
+        "$description": "Modal layers – dialogs, drawers and bottom sheets."
       }
     },
     "focus": {
@@ -216,7 +220,8 @@
               "unit": "px"
             }
           }
-        ]
+        ],
+        "$description": "Focus ring outside a control: focus/halo, then focus/ring."
       },
       "ring-inset": {
         "$type": "shadow",
@@ -261,7 +266,8 @@
             },
             "inset": true
           }
-        ]
+        ],
+        "$description": "Focus ring inside an element that cannot show a ring outside – rows, cells, headers in clipped containers."
       }
     }
   },
@@ -272,7 +278,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "backdrop-filter: blur()"
+      "$description": "Backdrop blur of translucent bars over content, such as the scrolled site header (backdrop-filter: blur())."
     },
     "image": {
       "$type": "dimension",
@@ -280,7 +286,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "filter: blur()"
+      "$description": "Blur of the tiny blur-up preview while an image loads (filter: blur())."
     }
   }
 }

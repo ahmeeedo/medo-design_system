@@ -7,7 +7,6 @@ import {
   DatePickerStateContext,
   DateRangePicker as AriaDateRangePicker,
   DateRangePickerStateContext,
-  DateSegment,
   Dialog as AriaDialog,
   Group,
   Popover as AriaPopover,
@@ -28,7 +27,7 @@ import { cx } from '../utils/cx';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { Calendar, RangeCalendar, type CalendarTexts } from './Calendar';
 import { en, useMessages, type Messages } from '../i18n/I18n';
-import { TimeField } from './DateField';
+import { Segment, TimeField } from './DateField';
 
 export interface DatePickerTexts extends CalendarTexts {
   openCalendar: string;
@@ -166,7 +165,7 @@ export function DatePicker<T extends DateValue>({
     >
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={cx('medo-input', `medo-input--${size}`, 'medo-date-box')}>
-        <DateInput className="medo-date-input">{(segment) => <DateSegment segment={segment} className="medo-date-segment" />}</DateInput>
+        <DateInput className="medo-date-input">{(segment) => <Segment segment={segment} />}</DateInput>
         <InputAction icon={<CalendarIcon />} aria-label={t.openCalendar} />
       </Group>
       <FieldFooter description={description} errorMessage={errorMessage ?? messages} />
@@ -268,13 +267,13 @@ export function DateRangePicker<T extends DateValue>({
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={cx('medo-input', `medo-input--${size}`, 'medo-date-box')}>
         <DateInput slot="start" className="medo-date-input">
-          {(segment) => <DateSegment segment={segment} className="medo-date-segment" />}
+          {(segment) => <Segment segment={segment} />}
         </DateInput>
         <span className="medo-date-box__dash" aria-hidden="true">
           –
         </span>
         <DateInput slot="end" className="medo-date-input">
-          {(segment) => <DateSegment segment={segment} className="medo-date-segment" />}
+          {(segment) => <Segment segment={segment} />}
         </DateInput>
         <InputAction icon={<CalendarIcon />} aria-label={t.openCalendar} />
       </Group>

@@ -50,7 +50,7 @@ export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
   size?: InputSize;
   /** Decorative icon before the text, e.g. a search icon. */
   leadingIcon?: ReactNode;
-  /** Server search: shows a loading row below the previous results (they stay), announced as a status. “No results” never shows while it loads. */
+  /** Server search: shows a loading row below the previous results (they stay), announced as a status; the list is marked busy (`aria-busy`). “No results” never shows while it loads. */
   isLoading?: boolean;
   /** Empty list text. Default: “No results for “…””. */
   noResultsMessage?: (inputValue: string) => ReactNode;
@@ -410,7 +410,8 @@ function ComboList<T extends object>({
     <>
       <ListBox<T>
         size={size === 'lg' ? 'lg' : 'md'}
-        renderEmptyState={() => <ListBoxMessage loading={isLoading}>{isLoading ? `${m.common.loading}…` : noResultsMessage(text)}</ListBoxMessage>}
+        isLoading={isLoading}
+        renderEmptyState={() => <ListBoxMessage loading={isLoading}>{isLoading ? m.combobox.loading : noResultsMessage(text)}</ListBoxMessage>}
       >
         {typeof children === 'function' ? <Collection items={items}>{children}</Collection> : children}
         {creatable && text && !exact && (
@@ -424,7 +425,7 @@ function ComboList<T extends object>({
       {/* Server search: previous results stay, the loading row sits below them. */}
       {isLoading && hasItems && (
         <ListBoxMessage loading size={size === 'lg' ? 'lg' : 'md'}>
-          {m.common.loading}…
+          {m.combobox.loading}
         </ListBoxMessage>
       )}
     </>
@@ -693,7 +694,8 @@ function ComboboxSheet<T extends object>({
                     selectionMode={multiple ? 'multiple' : 'single'}
                           selectedKeys={keys}
                     onSelectionChange={onSelectionChange}
-                    renderEmptyState={() => <ListBoxMessage>{isLoading ? `${m.common.loading}…` : noResultsMessage(query)}</ListBoxMessage>}
+                    isLoading={isLoading}
+                    renderEmptyState={() => <ListBoxMessage>{isLoading ? m.combobox.loading : noResultsMessage(query)}</ListBoxMessage>}
                   >
                     {content}
                     {multiple && onCreate && query && !exact && (
@@ -705,7 +707,7 @@ function ComboboxSheet<T extends object>({
                     )}
                   </ListBox>
                 </OptionHighlightContext.Provider>
-                {isLoading && list && [...list].length > 0 && <ListBoxMessage>{m.common.loading}…</ListBoxMessage>}
+                {isLoading && list && [...list].length > 0 && <ListBoxMessage>{m.combobox.loading}</ListBoxMessage>}
               </Autocomplete>
             </BottomSheet>
           </div>

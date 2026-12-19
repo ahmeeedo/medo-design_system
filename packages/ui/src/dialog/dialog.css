@@ -12,7 +12,7 @@
  *   </div>
  * Sizes: sm 400 · md 560 · lg 720 · Alert dialog 400. Max height: viewport − 2 × 32.
  * Fullscreen (mobile forms): .medo-dialog--fullscreen with .medo-dialog__bar (Cancel · title · action).
- * Alert dialog: .medo-alert-dialog--{danger|warning|info} with .medo-alert-dialog__icon / __text.
+ * Alert dialog: .medo-alert-dialog--{danger|warning|info} with .medo-alert-dialog__icon / __text; __error when the action failed.
  * State contract: [data-entering] [data-exiting] on overlay and dialog (React Aria), [data-scrolled] on the section.
  */
 
@@ -290,6 +290,23 @@
 .medo-alert-dialog__description {
   font: var(--medo-typography-body-sm);
   color: var(--medo-color-text-secondary);
+}
+
+/* The action failed: like the error message of a field. */
+.medo-alert-dialog__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--medo-space-1);
+  margin: 0;
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-danger);
+  overflow-wrap: anywhere;
+}
+.medo-alert-dialog__error > svg {
+  flex-shrink: 0;
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+  margin-block-start: var(--medo-space-0-5);
 }
 
 /* ---------- Mobile < 640 px (breakpoint/sm) ---------- */

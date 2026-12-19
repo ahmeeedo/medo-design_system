@@ -140,7 +140,7 @@ const meta = {
             ['Go to the heading “Playground”, then to the drop area.', '“DropZone, Drag and drop files here, Documents and photos, button”.'],
             ['Next element.', '“Choose files, button” and “PDF, JPG or PNG · max. 10 MB each”.'],
             ['Go on to the list.', '“Uploaded files, list, 4 items”; each file with its name and size, then “Remove …, button”.'],
-            ['In the list, go to the file that is uploading.', 'Its name, its progress (“… of … MB · … %”), “Uploading …, progress bar” with the percentage and “Cancel upload of …, button”.'],
+            ['In the list, go to the file that is uploading.', 'Its name, its progress (“… of … MB · …%”), “Uploading …, progress bar” with the percentage and “Cancel upload of …, button”.'],
             ['Go to the last file.', 'Its name, why it failed and “Retry …, button”.'],
             ['Set Layout to “compact” (`layout`), then go to the field.', '“Documents and photos, Choose files, button” and the hint – there is no drop area.'],
             ['Set Layout to “auto” and turn on Disabled (`isDisabled`). Go to the drop area with the next element (not Tab).', 'The drop area and “Choose files” with “unavailable”, “dimmed” or “disabled”. Tab skips them.'],
@@ -247,7 +247,7 @@ export const DropzoneStates: Story = {
     docs: {
       description: {
         story:
-          'Dashed border = “drop here”. Dragging files over it turns the border solid action/primary on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring – paste works then. Error: dashed border/danger + message. Disabled 50 %.',
+          'Dashed border = “drop here”. Dragging files over it turns the border solid action/primary on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring – paste works then. Error: dashed border/danger + message. Disabled: dashed border/default, texts in text/disabled.',
       },
     },
   },
@@ -448,5 +448,25 @@ export const RequiredTest: Story = {
     const single = canvasElement.querySelectorAll<HTMLElement>('.medo-upload')[1];
     pick(single, [new File(['a'], 'A.pdf', { type: pdf }), new File(['b'], 'B.pdf', { type: pdf })]);
     await expect((await canvas.findAllByText('You can add up to 1 file. Remove one to add another.')).some((el) => el.checkVisibility())).toBe(true);
+  },
+};
+
+export const ProgressTextTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: progress in the format of the locale',
+  // Literal, so the story index (and the tag filters of the test projects) see it too. Runs in German as well.
+  tags: ['!autodocs'],
+  render: () => (
+    <div style={stack}>
+      <FileItem {...actions} file={{ id: '1', name: 'Offer.pdf', size: 2.5 * MB, type: pdf, status: 'uploading', loaded: 1.6 * MB }} />
+      <FileTile {...actions} file={{ id: 'a', name: 'Team-offsite.jpg', size: 2.5 * MB, status: 'uploading', loaded: 1.6 * MB, previewUrl: photo }} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    // The percent format of the locale: “64%” in English, “64 %” (no-break space) in German – never a space added by hand.
+    const percent = document.documentElement.lang === 'de' ? '64\u00a0%' : '64%';
+    const row = canvasElement.querySelector('.medo-file-item__meta')!.textContent;
+    await expect(row).toBe(document.documentElement.lang === 'de' ? `1,6 von 2,5 MB · ${percent}` : `1.6 of 2.5 MB · ${percent}`);
+    await expect(canvasElement.querySelector('.medo-file-tile__percent')!.textContent).toBe(percent);
   },
 };

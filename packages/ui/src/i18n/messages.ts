@@ -40,6 +40,8 @@ export interface Messages {
   keys: { control: string };
   accordion: { expandAll: string; collapseAll: string };
   alert: { dismiss: string };
+  /** Shown in an Alert dialog when its action fails and the error has no message of its own. */
+  alertDialog: { actionFailed: string };
   avatar: {
     status: Record<'online' | 'away' | 'busy' | 'offline', string>;
     unknownPerson: string;
@@ -146,7 +148,8 @@ export interface Messages {
   };
   searchField: { clear: string };
   select: { placeholder: string; clearSelection: string };
-  combobox: { placeholder: string };
+  /** loading: the row in the list while results load, with the ellipsis of the language (“Loading…”). */
+  combobox: { placeholder: string; loading: string };
   slider: { minimum: (label: string) => string; maximum: (label: string) => string };
   /** scrollRegion: name of a table that scrolls sideways and has no caption. */
   table: { columns: string; showColumns: string; scrollRegion: string };
@@ -168,7 +171,8 @@ export interface Messages {
     retry: (name: string) => string;
     retryShort: string;
     uploading: (name: string) => string;
-    progress: (loaded: string, total: string, percent: number) => string;
+    /** All three values come formatted for the locale: “1.6”, “2.4 MB”, “64%”. */
+    progress: (loaded: string, total: string, percent: string) => string;
     typeNotAllowed: (names: string, types: string) => string;
     tooLarge: (size: string, max: string) => string;
     tooMany: (max: number) => string;

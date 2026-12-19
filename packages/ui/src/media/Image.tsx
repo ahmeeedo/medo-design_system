@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type ReactNode } from 'react';
 import { ImageOff, Play } from 'lucide-react';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
@@ -60,6 +60,8 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
  * Image – an image with reserved space and calm loading states. Loading: blur-up preview or
  * Skeleton; the image fades in (250 ms; 100 ms with reduced motion). Error keeps the space and shows image-off;
  * the alt text stays available. Overlays (text, badge, play) only on the loaded image.
+ * Server HTML: the image is visible, above its preview, so a file that arrives before hydration paints at once (no
+ * late LCP); only an image the client finds still loading is hidden until it fades in.
  */
 export function Image({
   src,
@@ -80,15 +82,16 @@ export function Image({
   ...props
 }: ImageProps) {
   const ref = useRef<HTMLImageElement>(null);
-  const [state, setState] = useState<'loading' | 'loaded' | 'error'>('loading');
+  // pending: not known yet (server HTML, first render) – the image shows as far as it has arrived.
+  const [state, setState] = useState<'pending' | 'loading' | 'loaded' | 'error'>('pending');
 
-  // A new source starts loading again.
-  useLayoutEffect(() => setState('loading'), [src]);
-
-  // Cached images can finish before React attaches onLoad.
-  useEffect(() => {
+  // Before the first paint, and again for a new source: an image that finished before hydration (or from the cache,
+  // before React attached onLoad) shows at once; one still on its way hides and fades in on load.
+  useLayoutEffect(() => {
     const img = ref.current;
-    if (img?.complete && src) setState(img.naturalWidth > 0 ? 'loaded' : 'error');
+    if (!src || !img) setState('loading');
+    else if (img.complete) setState(img.naturalWidth > 0 ? 'loaded' : 'error');
+    else setState('loading');
   }, [src]);
 
   const original = ratio === 'original';
@@ -101,7 +104,7 @@ export function Image({
       data-state={state}
       style={{ aspectRatio: aspect, ...style }}
     >
-      {state === 'loading' &&
+      {(state === 'pending' || state === 'loading') &&
         (placeholder ? <img className="medo-image__preview" src={placeholder} alt="" aria-hidden="true" /> : <Skeleton shape="rect" className="medo-image__skeleton" />)}
       {state === 'error' && (
         <span className="medo-image__error" role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>

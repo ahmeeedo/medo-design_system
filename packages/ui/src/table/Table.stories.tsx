@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection, SortDescriptor } from 'react-aria-components';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import { Archive, Download, Funnel, Mail, Plus, Trash2 } from 'lucide-react';
 import { Cell, Column, Row, Table, TableBody, TableHeader } from './Table';
 import { StaticTable } from './StaticTable';
@@ -17,7 +17,7 @@ import { Avatar } from '../avatar/Avatar';
 import { Menu, MenuButton, MenuItem, MenuTrigger } from '../menu/Menu';
 import { ListCard, ListView } from '../list-view/ListView';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
-import { interactionTest } from '../story-helpers';
+import { Example, Examples, interactionTest } from '../story-helpers';
 
 /** Stories only: a transformed box is the containing block for the fixed bulk bar, so it stays inside the preview. */
 const stage: React.CSSProperties = { transform: 'translateZ(0)', paddingBlockEnd: 'var(--medo-space-20)' };
@@ -222,6 +222,37 @@ export const Static: Story = {
   render: () => <PlansTable />,
 };
 
+function ButtonColorsTable({ stack }: { stack?: boolean }) {
+  return (
+    <StaticTable variant="content" caption="Button colors" captionHidden stack={stack}>
+      <thead>
+        <tr>
+          <th scope="col">Element</th>
+          <th scope="col">Property</th>
+          <th scope="col">Token</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Container</td>
+          <td className="medo-text-secondary">Background</td>
+          <td className="medo-table__cell--code">action-primary</td>
+        </tr>
+        <tr>
+          <td>Container: hover</td>
+          <td className="medo-text-secondary">Background</td>
+          <td className="medo-table__cell--code">action-primary-hover</td>
+        </tr>
+        <tr>
+          <td>Label, icon</td>
+          <td className="medo-text-secondary">Text color</td>
+          <td className="medo-table__cell--code">text-on-action</td>
+        </tr>
+      </tbody>
+    </StaticTable>
+  );
+}
+
 export const Content: Story = {
   name: 'Content table',
   parameters: {
@@ -235,32 +266,7 @@ export const Content: Story = {
   },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
-      <StaticTable variant="content" caption="Button colors" captionHidden>
-        <thead>
-          <tr>
-            <th scope="col">Element</th>
-            <th scope="col">Property</th>
-            <th scope="col">Token</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Container</td>
-            <td className="medo-text-secondary">Background</td>
-            <td className="medo-table__cell--code">action-primary</td>
-          </tr>
-          <tr>
-            <td>Container: hover</td>
-            <td className="medo-text-secondary">Background</td>
-            <td className="medo-table__cell--code">action-primary-hover</td>
-          </tr>
-          <tr>
-            <td>Label, icon</td>
-            <td className="medo-text-secondary">Text color</td>
-            <td className="medo-table__cell--code">text-on-action</td>
-          </tr>
-        </tbody>
-      </StaticTable>
+      <ButtonColorsTable />
       <StaticTable variant="content" caption="Package facts" captionHidden>
         <tbody>
           <tr>
@@ -279,6 +285,85 @@ export const Content: Story = {
       </StaticTable>
     </div>
   ),
+};
+
+/** Phone width in the docs page too: the table stacks by the width of its container, not of the window. */
+const phone: React.CSSProperties = { maxInlineSize: 'var(--medo-size-width-xl)' };
+
+export const ContentOnPhone: Story = {
+  name: 'Content table on mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' },
+    docs: {
+      description: {
+        story:
+          'Narrower than 640 px – its container, so a table in a narrow column stacks too – a content table shows one block per row, each value under its column header. ' +
+          'Screen readers still get a table and hear each header once. A comparison table that must stay a grid sets `stack={false}` and scrolls sideways. ' +
+          'Data tables do not stack unless `stack` is set; on phones show records as List view cards.',
+      },
+    },
+  },
+  render: () => (
+    <Examples>
+      <Example label="Stacked (default for content)" style={phone}>
+        <ButtonColorsTable />
+      </Example>
+      <Example label="stack={false}: stays a grid" style={phone}>
+        <ButtonColorsTable stack={false} />
+      </Example>
+    </Examples>
+  ),
+};
+
+export const StackTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: content table stacks',
+  render: () => (
+    <Examples>
+      <div style={phone} data-testid="narrow">
+        <ButtonColorsTable />
+      </div>
+      <div style={phone} data-testid="grid">
+        <ButtonColorsTable stack={false} />
+      </div>
+      <div data-testid="wide">
+        <ButtonColorsTable />
+      </div>
+      <div style={phone} data-testid="headless">
+        <StaticTable variant="content" caption="Package facts" captionHidden>
+          <tbody>
+            <tr>
+              <th scope="row">Package</th>
+              <td className="medo-table__cell--code">@med-o/ui</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+    </Examples>
+  ),
+  play: async ({ canvas }) => {
+    const [narrow, grid, wide, headless] = ['narrow', 'grid', 'wide', 'headless'].map((id) => canvas.getByTestId(id));
+    const cell = (box: HTMLElement) => box.querySelector('tbody td') as HTMLElement;
+    // The labels come from the header row while rendering (server HTML included), not from an effect.
+    await expect(narrow.querySelector('table')?.getAttribute('style')).toContain('--_label-3: "Token"');
+    // Narrow container: one block per row, each cell with its column header above it.
+    await expect(getComputedStyle(cell(narrow).parentElement!).display).toBe('block');
+    await expect(getComputedStyle(cell(narrow), '::before').content).toMatch(/^"Element"/);
+    // The header row is hidden on screen only: the cells keep their column headers for screen readers.
+    const head = narrow.querySelector('thead')!;
+    await expect(head.getBoundingClientRect().height).toBeLessThanOrEqual(1);
+    await expect(within(narrow).getAllByRole('columnheader')).toHaveLength(3);
+    // stack={false} and a wide container: a grid, without labels.
+    for (const box of [grid, wide]) {
+      await expect(getComputedStyle(cell(box).parentElement!).display).toBe('table-row');
+      await expect(getComputedStyle(cell(box), '::before').content).toBe('none');
+    }
+    // Without a header row: stacked rows, no labels.
+    await expect(getComputedStyle(cell(headless).parentElement!).display).toBe('block');
+    await expect(getComputedStyle(cell(headless), '::before').content).toBe('none');
+  },
 };
 
 export const Sortable: Story = {

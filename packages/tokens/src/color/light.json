@@ -452,61 +452,73 @@
       "blue": {
         "surface": {
           "$type": "color",
-          "$value": "{color.sky.100}"
+          "$value": "{color.sky.100}",
+          "$description": "Avatar initials, blue: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.sky.700}"
+          "$value": "{color.sky.700}",
+          "$description": "Avatar initials, blue: the letters on avatar/blue/surface."
         }
       },
       "violet": {
         "surface": {
           "$type": "color",
-          "$value": "{color.violet.100}"
+          "$value": "{color.violet.100}",
+          "$description": "Avatar initials, violet: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.violet.700}"
+          "$value": "{color.violet.700}",
+          "$description": "Avatar initials, violet: the letters on avatar/violet/surface."
         }
       },
       "pink": {
         "surface": {
           "$type": "color",
-          "$value": "{color.pink.100}"
+          "$value": "{color.pink.100}",
+          "$description": "Avatar initials, pink: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.pink.700}"
+          "$value": "{color.pink.700}",
+          "$description": "Avatar initials, pink: the letters on avatar/pink/surface."
         }
       },
       "amber": {
         "surface": {
           "$type": "color",
-          "$value": "{color.amber.100}"
+          "$value": "{color.amber.100}",
+          "$description": "Avatar initials, amber: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.amber.700}"
+          "$value": "{color.amber.700}",
+          "$description": "Avatar initials, amber: the letters on avatar/amber/surface."
         }
       },
       "green": {
         "surface": {
           "$type": "color",
-          "$value": "{color.green.100}"
+          "$value": "{color.green.100}",
+          "$description": "Avatar initials, green: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.green.800}"
+          "$value": "{color.green.800}",
+          "$description": "Avatar initials, green: the letters on avatar/green/surface."
         }
       },
       "teal": {
         "surface": {
           "$type": "color",
-          "$value": "{color.brand.100}"
+          "$value": "{color.brand.100}",
+          "$description": "Avatar initials, teal: the background, one of six colors picked from the name."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.brand.700}"
+          "$value": "{color.brand.700}",
+          "$description": "Avatar initials, teal: the letters on avatar/teal/surface."
         }
       },
       "image-border": {

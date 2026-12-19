@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor, within } from 'storybook/test';
+import { renderToString } from 'react-dom/server';
+import { expect, spyOn, waitFor, within } from 'storybook/test';
 import { Carousel } from './Carousel';
 import { Card } from '../card/Card';
 import { Container } from '../layout/Layout';
@@ -79,8 +80,8 @@ const meta = {
           'A region announced as “carousel” with its title; each item as “slide, 3 of 5”.',
           'Previous and Next are buttons, disabled at the ends – there is no loop.',
           'A change by Previous, Next or a dot is announced; slides that move on by themselves are not.',
-          'Autoplay pauses on hover, on focus and in a hidden tab, stops on the last slide and is off with reduced motion.',
-          'Touch screens get no arrows: swipe; dots stay with a 24 px hit area. A mouse drags and throws the row; a drag does not open the card under it.',
+          'Autoplay pauses on hover, on focus and in a hidden tab and stops on the last slide. With reduced motion it waits for Play, and the slides then change without animation.',
+          'Touch screens get no arrows: swipe; dots stay, with a hit area of 24 × 24 px (the current dot 32 × 24). A mouse drags and throws the row; a drag does not open the card under it.',
           'Arrows, dots and a thrown row move with an ease-out of 300 to 600 ms; with reduced motion they jump.',
         ],
       },
@@ -108,7 +109,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+// itemSize: the default of the base variant, so the control starts on what the carousel shows.
+export const Playground: Story = { args: { itemSize: 'md' } };
 
 export const Media: Story = {
   parameters: {
@@ -212,7 +214,7 @@ export const Autoplay: Story = {
     docs: {
       description: {
         story:
-          'Only for marketing heroes: `autoplay` (6 s, or a number of ms ≥ 5000) adds Pause. It pauses on hover and focus, stops on the last slide and stays off with reduced motion.',
+          'Only for marketing heroes: `autoplay` (6 s, or a number of ms ≥ 5000) adds Pause. It pauses on hover and focus and stops on the last slide; Play there starts again from the first. With reduced motion it starts only when Play is pressed.',
       },
     },
   },
@@ -252,5 +254,65 @@ export const InteractionTest: Story = {
     viewport.dispatchEvent(new PointerEvent('pointerup', at(100 + box.width * 0.6)));
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 3 of 4' })).toHaveAttribute('aria-current', 'true'));
     await expect(viewport).not.toHaveAttribute('data-dragging');
+  },
+};
+
+export const ServerTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: keyboard reach before hydration',
+  tags: ['!autodocs'],
+  args: { title: undefined, 'aria-label': 'Landscapes', layout: 'single', children: slides(3) },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
+      <div data-testid="server" />
+      <Carousel {...args} />
+      <Carousel title="Explore features">{featureCards()}</Carousel>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // The server HTML alone, before scripts run: the row is a named group with a tab stop, so it can be scrolled.
+    const server = canvas.getByTestId('server');
+    server.innerHTML = renderToString(<Carousel aria-label="Server carousel">{slides(3)}</Carousel>);
+    await expect(server.querySelector('.medo-carousel__viewport')).toHaveAttribute('tabindex', '0');
+    await expect(within(server).getByRole('group', { name: 'Slides' })).toHaveClass('medo-carousel__viewport');
+    // Measured in the browser: images only keep the tab stop, a row of card links gives it up (the links are reachable).
+    const [images, cards] = Array.from(canvasElement.querySelectorAll<HTMLElement>('.medo-carousel:not([aria-label="Server carousel"]) .medo-carousel__viewport'));
+    await expect(images).toHaveAttribute('tabindex', '0');
+    await waitFor(() => expect(cards).not.toHaveAttribute('tabindex'));
+    await expect(cards).not.toHaveAttribute('role');
+  },
+};
+
+export const ReducedMotionTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: autoplay with reduced motion',
+  tags: ['!autodocs'],
+  args: { title: undefined, 'aria-label': 'Highlights', layout: 'single', autoplay: 5000, children: slides(3) },
+  // “Reduce motion” in the system settings, before the carousel mounts.
+  beforeEach: () => {
+    const original = window.matchMedia.bind(window);
+    const reduce = { matches: true, media: '(prefers-reduced-motion: reduce)', onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false };
+    const spy = spyOn(window, 'matchMedia').mockImplementation((query) => (query === reduce.media ? (reduce as MediaQueryList) : original(query)));
+    return () => spy.mockRestore();
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const live = canvasElement.querySelector('.medo-carousel > [aria-live]') as HTMLElement;
+    // It does not start by itself …
+    const play = await canvas.findByRole('button', { name: 'Play the slides' });
+    await expect(live).toHaveAttribute('aria-live', 'polite');
+    // … but Play starts it: the button turns into Pause, and once focus leaves the carousel the slides move on.
+    play.focus();
+    await userEvent.keyboard('{Enter}');
+    const pause = await canvas.findByRole('button', { name: 'Pause the slides' });
+    pause.blur();
+    await waitFor(() => expect(live).toHaveAttribute('aria-live', 'off'));
+    // Pause, go to the last slide: Play there starts again from the first.
+    pause.focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(canvas.getByRole('button', { name: 'Slide 3 of 3' }));
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 3 of 3' })).toHaveAttribute('aria-current', 'true'));
+    await userEvent.click(canvas.getByRole('button', { name: 'Play the slides' }));
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 1 of 3' })).toHaveAttribute('aria-current', 'true'));
+    await expect(canvas.getByRole('button', { name: 'Pause the slides' })).toBeInTheDocument();
   },
 };
