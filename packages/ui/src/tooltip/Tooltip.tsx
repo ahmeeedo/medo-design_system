@@ -24,7 +24,7 @@ export function TooltipTrigger({ delay = 500, closeDelay = 100, ...props }: Tool
 export interface TooltipProps extends Omit<AriaTooltipProps, 'children' | 'className'> {
   /** A few words, at most one sentence. No links or buttons. */
   children: ReactNode;
-  /** Keyboard shortcut, shown dimmed after the text (e.g. “⌘C”). */
+  /** Keyboard shortcut as people see it, shown dimmed after the text: “⌘ C”, “Ctrl C”. `formatShortcut('Mod+C')` writes it. */
   shortcut?: string;
   className?: string;
 }
@@ -39,7 +39,7 @@ export const resolveShortcut = (keys: string) => keys.replace(/\bMod\b/g, isAppl
 
 /**
  * Visible form of an aria-keyshortcuts value: “Control+C” → “Ctrl C”, “Meta+C” → “⌘ C”, “Mod+C” → per platform.
- * `control`: the name of the Control key in the current language (“Strg” in German).
+ * `control`: the name of the Control key in the current language (“Strg” in German: `useMessages().keys.control`).
  */
 export const formatShortcut = (keys: string, control = 'Ctrl') =>
   resolveShortcut(keys)

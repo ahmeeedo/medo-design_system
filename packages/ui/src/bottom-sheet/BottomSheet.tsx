@@ -22,6 +22,10 @@ export interface BottomSheetProps extends Omit<ModalOverlayProps, 'children' | '
   onBack?: () => void;
   /** Accessible name of the back button. */
   backLabel?: string;
+  /** Id of the element that names the sheet. Default: the title. */
+  'aria-labelledby'?: string;
+  /** Id of the text that describes the sheet, read after its name when it opens (for example a Dialog description). */
+  'aria-describedby'?: string;
   className?: string;
 }
 
@@ -44,6 +48,8 @@ export function BottomSheet({
   onBack,
   backLabel,
   isDismissable = true,
+  'aria-labelledby': labelledBy,
+  'aria-describedby': describedBy,
   className,
   ...props
 }: BottomSheetProps) {
@@ -51,7 +57,7 @@ export function BottomSheet({
   return (
     <ModalOverlay {...props} isDismissable={isDismissable} className="medo-sheet-overlay">
       <Modal className={cx('medo-sheet', height === 'full' && 'medo-sheet--full', className)}>
-        <Dialog className="medo-sheet__dialog">
+        <Dialog className="medo-sheet__dialog" aria-labelledby={labelledBy} aria-describedby={describedBy}>
           {({ close }) => (
             <>
               <SwipeArea onClose={close}>

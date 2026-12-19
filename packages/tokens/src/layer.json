@@ -3,47 +3,47 @@
     "base": {
       "$type": "number",
       "$value": 0,
-      "$description": "z-index"
+      "$description": "Default stacking of page content (z-index)."
     },
     "raised": {
       "$type": "number",
       "$value": 10,
-      "$description": "z-index"
+      "$description": "Elements lifted above their neighbors within the page (z-index)."
     },
     "dropdown": {
       "$type": "number",
       "$value": 100,
-      "$description": "z-index"
+      "$description": "Dropdowns attached to a control (z-index)."
     },
     "sticky": {
       "$type": "number",
       "$value": 200,
-      "$description": "z-index"
+      "$description": "Sticky headers and bars (z-index)."
     },
     "overlay": {
       "$type": "number",
       "$value": 300,
-      "$description": "z-index"
+      "$description": "Scrims and overlays above sticky bars (z-index)."
     },
     "modal": {
       "$type": "number",
       "$value": 400,
-      "$description": "z-index"
+      "$description": "Dialogs, drawers and bottom sheets (z-index)."
     },
     "popover": {
       "$type": "number",
       "$value": 500,
-      "$description": "z-index"
+      "$description": "Popovers and menus, also inside modals (z-index)."
     },
     "toast": {
       "$type": "number",
       "$value": 600,
-      "$description": "z-index"
+      "$description": "Toasts, above modals (z-index)."
     },
     "tooltip": {
       "$type": "number",
       "$value": 700,
-      "$description": "z-index"
+      "$description": "Tooltips, above everything (z-index)."
     }
   }
 }

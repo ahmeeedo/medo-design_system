@@ -24,6 +24,8 @@ const ListBoxSizeContext = createContext<ListBoxSize>('md');
 export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' | 'style'> {
   /** md on desktop · lg on mobile and in the Bottom Sheet. */
   size?: ListBoxSize;
+  /** While options load (server search): the list is marked busy (`aria-busy`). Show the loading row with `ListBoxMessage`. */
+  isLoading?: boolean;
   /** Options and sections – or a function that renders one item of `items`. */
   children?: AriaListBoxProps<T>['children'];
   className?: string;
@@ -33,10 +35,17 @@ export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' |
  * Listbox – the list behind Select, Combobox and Bottom Sheet.
  * Built on React Aria ListBox: arrow keys, type-ahead, Home/End; sections and separators.
  */
-export function ListBox<T extends object>({ size = 'md', className, ...props }: ListBoxProps<T>) {
+export function ListBox<T extends object>({ size = 'md', isLoading, render, className, ...props }: ListBoxProps<T>) {
   return (
     <ListBoxSizeContext.Provider value={size}>
-      <AriaListBox {...props} className={cx('medo-listbox', `medo-listbox--${size}`, className)} />
+      <AriaListBox
+        {...props}
+        // React Aria drops aria-busy on the list, so it goes onto the element through the render function.
+        render={
+          isLoading ? (domProps, values) => (render ? render({ ...domProps, 'aria-busy': true }, values) : <div {...domProps} aria-busy="true" />) : render
+        }
+        className={cx('medo-listbox', `medo-listbox--${size}`, className)}
+      />
     </ListBoxSizeContext.Provider>
   );
 }

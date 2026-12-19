@@ -5,105 +5,120 @@
       "$value": {
         "value": 0,
         "unit": "px"
-      }
+      },
+      "$description": "No space – resets a padding or gap."
     },
     "1": {
       "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
-      }
+      },
+      "$description": "4 px: the base step – the gap between a field label and its control."
     },
     "2": {
       "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
-      }
+      },
+      "$description": "8 px: gap inside controls and between close items – icon and label, chips in a row."
     },
     "3": {
       "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
-      }
+      },
+      "$description": "12 px: padding of compact containers – list rows, compact table cells, toolbars."
     },
     "4": {
       "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
-      }
+      },
+      "$description": "16 px: default padding inside components – table cells, compact cards, panels."
     },
     "5": {
       "$type": "dimension",
       "$value": {
         "value": 20,
         "unit": "px"
-      }
+      },
+      "$description": "20 px: padding of larger controls and headers, such as the lg Accordion header."
     },
     "6": {
       "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
-      }
+      },
+      "$description": "24 px: generous padding inside large components, such as the lg Accordion."
     },
     "8": {
       "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
-      }
+      },
+      "$description": "32 px: padding of large surfaces – drop zones, empty states, hero blocks."
     },
     "10": {
       "$type": "dimension",
       "$value": {
         "value": 40,
         "unit": "px"
-      }
+      },
+      "$description": "40 px: the header height of data tables."
     },
     "12": {
       "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
-      }
+      },
+      "$description": "48 px: the row height of data tables and the padding of large empty states."
     },
     "16": {
       "$type": "dimension",
       "$value": {
         "value": 64,
         "unit": "px"
-      }
+      },
+      "$description": "64 px: large fixed sizes, such as the min height of lg Accordion headers."
     },
     "20": {
       "$type": "dimension",
       "$value": {
         "value": 80,
         "unit": "px"
-      }
+      },
+      "$description": "80 px: large fixed sizes, such as the largest Avatar."
     },
     "24": {
       "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
-      }
+      },
+      "$description": "96 px: the largest step, such as the min height of the text overlay on images."
     },
     "0-5": {
       "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
-      }
+      },
+      "$description": "2 px: hairline offsets – focus ring offset, a nudge inside small controls."
     },
     "1-5": {
       "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
-      }
+      },
+      "$description": "6 px: small gaps inside compact controls, such as the unread dot under a timestamp."
     }
   },
   "radius": {
@@ -112,42 +127,48 @@
       "$value": {
         "value": 0,
         "unit": "px"
-      }
+      },
+      "$description": "No rounding – edge-to-edge media and full-bleed surfaces."
     },
     "sm": {
       "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
-      }
+      },
+      "$description": "4 px: small elements – checkboxes, tooltips, inline code, small buttons."
     },
     "md": {
       "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
-      }
+      },
+      "$description": "8 px: controls – buttons, inputs, menus, list items, images."
     },
     "lg": {
       "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
-      }
+      },
+      "$description": "12 px: containers – cards, tables, dialogs, accordions, code blocks."
     },
     "xl": {
       "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
-      }
+      },
+      "$description": "16 px: large surfaces – bottom sheets and carousels."
     },
     "full": {
       "$type": "dimension",
       "$value": {
         "value": 9999,
         "unit": "px"
-      }
+      },
+      "$description": "Pills and circles – avatars, switches, tags, slider thumbs."
     }
   },
   "size": {
@@ -157,21 +178,24 @@
         "$value": {
           "value": 32,
           "unit": "px"
-        }
+        },
+        "$description": "Height of small controls (32 px): buttons and inputs in toolbars and dense layouts."
       },
       "md": {
         "$type": "dimension",
         "$value": {
           "value": 40,
           "unit": "px"
-        }
+        },
+        "$description": "Height of default controls (40 px): buttons, inputs, selects."
       },
       "lg": {
         "$type": "dimension",
         "$value": {
           "value": 48,
           "unit": "px"
-        }
+        },
+        "$description": "Height of large controls (48 px): touch-first forms and controls on phones."
       }
     },
     "icon": {
@@ -180,21 +204,24 @@
         "$value": {
           "value": 16,
           "unit": "px"
-        }
+        },
+        "$description": "Icon in small controls and inline with 12–14 px text (16 px)."
       },
       "md": {
         "$type": "dimension",
         "$value": {
           "value": 20,
           "unit": "px"
-        }
+        },
+        "$description": "Default icon (20 px): buttons, inputs, list rows, menus."
       },
       "lg": {
         "$type": "dimension",
         "$value": {
           "value": 24,
           "unit": "px"
-        }
+        },
+        "$description": "Large icon (24 px): large controls, headers, empty states and tiles."
       }
     },
     "width": {
@@ -302,14 +329,16 @@
       "$value": {
         "value": 1,
         "unit": "px"
-      }
+      },
+      "$description": "Default border (1 px): fields, cards, dividers, tables."
     },
     "thick": {
       "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
-      }
+      },
+      "$description": "Emphasized border (2 px), such as the ring of the slider thumb."
     }
   },
   "focus-ring": {
@@ -318,14 +347,16 @@
       "$value": {
         "value": 2,
         "unit": "px"
-      }
+      },
+      "$description": "Width of the focus ring (2 px) around every focused control."
     },
     "halo": {
       "$type": "dimension",
       "$value": {
         "value": 1,
         "unit": "px"
-      }
+      },
+      "$description": "Width of the halo (1 px) between the control and its focus ring, so the ring shows on any surface."
     }
   },
   "breakpoint": {
@@ -334,35 +365,40 @@
       "$value": {
         "value": 640,
         "unit": "px"
-      }
+      },
+      "$description": "Tablet layout from 640 px; below it is the mobile layout."
     },
     "md": {
       "$type": "dimension",
       "$value": {
         "value": 768,
         "unit": "px"
-      }
+      },
+      "$description": "Large tablets from 768 px."
     },
     "lg": {
       "$type": "dimension",
       "$value": {
         "value": 1024,
         "unit": "px"
-      }
+      },
+      "$description": "Desktop layout from 1024 px."
     },
     "xl": {
       "$type": "dimension",
       "$value": {
         "value": 1280,
         "unit": "px"
-      }
+      },
+      "$description": "Wide desktop from 1280 px."
     },
     "2xl": {
       "$type": "dimension",
       "$value": {
         "value": 1536,
         "unit": "px"
-      }
+      },
+      "$description": "Very wide screens from 1536 px."
     }
   },
   "container": {
@@ -371,28 +407,32 @@
       "$value": {
         "value": 680,
         "unit": "px"
-      }
+      },
+      "$description": "Max width of running text (680 px), for a readable line length."
     },
     "md": {
       "$type": "dimension",
       "$value": {
         "value": 768,
         "unit": "px"
-      }
+      },
+      "$description": "Max width of a narrow content column (768 px)."
     },
     "lg": {
       "$type": "dimension",
       "$value": {
         "value": 1024,
         "unit": "px"
-      }
+      },
+      "$description": "Max width of the main content column (1024 px)."
     },
     "xl": {
       "$type": "dimension",
       "$value": {
         "value": 1280,
         "unit": "px"
-      }
+      },
+      "$description": "Max width of wide content (1280 px), such as full-width tables."
     }
   }
 }

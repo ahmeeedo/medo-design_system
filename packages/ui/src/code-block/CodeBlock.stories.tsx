@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, spyOn, waitFor } from 'storybook/test';
+import { renderToString } from 'react-dom/server';
+import { expect, spyOn, waitFor, within } from 'storybook/test';
 import { CodeBlock, CodeBlockTabs, type CodeBlockProps, type CodeBlockTabsProps, type CodeTokens } from './CodeBlock';
 import { highlight } from './highlight';
 import { interactionTest, semantic } from '../story-helpers';
@@ -210,5 +211,30 @@ export const InteractionTest: Story = {
     const region = await canvas.findByRole('region', { name: 'long.ts' });
     await expect(region).toHaveAttribute('tabindex', '0');
     write.mockRestore();
+  },
+};
+
+export const ServerTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: keyboard reach before hydration',
+  tags: ['!autodocs'],
+  render: () => (
+    <div style={column}>
+      <div data-testid="server" />
+      <CodeBlock code="npm install @med-o/ui" language="bash" title="Install" />
+      <CodeBlockTabs aria-label="Package manager" items={install} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // The server HTML alone, before scripts run: the code area is a named region with a tab stop, in case it scrolls.
+    const server = canvas.getByTestId('server');
+    server.innerHTML = renderToString(<CodeBlock code="npm install @med-o/ui" language="bash" title="Server code" />);
+    const region = within(server).getByRole('region', { name: 'Server code' });
+    await expect(region).toHaveAttribute('tabindex', '0');
+    // Measured in the browser: short code gives the tab stop up; in tabs the panel takes it back (React Aria).
+    await waitFor(() => expect(canvas.queryByRole('region', { name: 'Install' })).toBeNull());
+    const panel = canvas.getByRole('tabpanel');
+    await expect(panel.querySelector('pre')).not.toHaveAttribute('tabindex');
+    await waitFor(() => expect(panel).toHaveAttribute('tabindex', '0'));
   },
 };

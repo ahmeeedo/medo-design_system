@@ -5,7 +5,7 @@
  * Drawer or an Alert dialog does not load Dialog – bundlers drop unused exports per module, so while both lived in
  * one file, one Dialog anywhere in an app put it into every page that used the other.
  */
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import { CircleAlert, Info, TriangleAlert } from 'lucide-react';
 import { Button, ButtonGroup, type ButtonSize } from '../button/Button';
@@ -32,8 +32,13 @@ export interface AlertDialogProps extends OpenProps {
   children?: ReactNode;
   /** Verb of the action (“Delete”). Danger tone: danger button, else primary. */
   actionLabel: string;
-  /** Runs, then the dialog closes. A promise shows the pending state until it resolves. */
+  /**
+   * Runs, then the dialog closes. A promise shows the pending state until it resolves. When it rejects, the dialog
+   * stays open and shows `errorMessage` under the text (announced); the focus stays on the action, to try again.
+   */
   onAction?: () => void | Promise<unknown>;
+  /** Shown when the promise of `onAction` rejects. A function gets the rejection. Default: the message of the Error, else a built-in text. */
+  errorMessage?: ReactNode | ((error: unknown) => ReactNode);
   /** Text of the Cancel button. Default: built-in text. */
   cancelLabel?: string;
   className?: string;
@@ -44,10 +49,46 @@ export interface AlertDialogProps extends OpenProps {
  * role alertdialog, no X, a click on the scrim never closes, Esc = Cancel. Focus starts on Cancel,
  * so an accidental Enter never deletes. Below 640 px: icon on top, buttons stacked (lg).
  */
-export function AlertDialog({ tone = 'danger', title, children, actionLabel, onAction, cancelLabel: cancelLabelProp, className, ...openProps }: AlertDialogProps) {
+export function AlertDialog({
+  tone = 'danger',
+  title,
+  children,
+  actionLabel,
+  onAction,
+  errorMessage,
+  cancelLabel: cancelLabelProp,
+  className,
+  ...openProps
+}: AlertDialogProps) {
   const m = useMessages();
   const cancelLabel = cancelLabelProp ?? m.common.cancel;
   const [open, setOpen] = useOpenState(openProps);
+  // The rejection of the last try; gone when the action runs again or the dialog closes. A rejection that arrives
+  // after the dialog was closed (or closed and opened again) is not shown.
+  const [failure, setFailure] = useState<{ error: unknown } | null>(null);
+  const opening = useRef(0);
+  useEffect(() => {
+    opening.current++;
+    if (!open) setFailure(null);
+  }, [open]);
+  const run =
+    onAction &&
+    (() => {
+      setFailure(null);
+      const result = onAction();
+      if (!(result instanceof Promise)) return result;
+      const current = opening.current;
+      // Rethrown, so the action button keeps the dialog open.
+      return result.catch((error: unknown) => {
+        if (opening.current === current) setFailure({ error });
+        throw error;
+      });
+    });
+  const failureText =
+    failure &&
+    (typeof errorMessage === 'function'
+      ? errorMessage(failure.error)
+      : (errorMessage ?? (failure.error instanceof Error && failure.error.message ? failure.error.message : m.alertDialog.actionFailed)));
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const descriptionId = useId();
   const Icon = TONE_ICONS[tone];
@@ -71,13 +112,19 @@ export function AlertDialog({ tone = 'danger', title, children, actionLabel, onA
                       {children}
                     </div>
                   )}
+                  {failureText && (
+                    <p role="alert" className="medo-alert-dialog__error">
+                      <CircleAlert aria-hidden="true" />
+                      <span>{failureText}</span>
+                    </p>
+                  )}
                 </div>
               </div>
               <ButtonGroup>
                 <Button variant="secondary" size={size} autoFocus onPress={close}>
                   {cancelLabel}
                 </Button>
-                <ActionButton action={{ label: actionLabel, onAction }} close={close} size={size} variant={tone === 'danger' ? 'danger' : 'primary'} />
+                <ActionButton action={{ label: actionLabel, onAction: run }} close={close} size={size} variant={tone === 'danger' ? 'danger' : 'primary'} />
               </ButtonGroup>
             </>
           )}

@@ -338,3 +338,33 @@ export const InteractionTest: Story = {
     await expect(args.onChange).toHaveBeenCalled();
   },
 };
+
+export const LiteralsTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: 12-hour times render the same on server and browser',
+  render: () => (
+    <I18nProvider locale="en-US">
+      <div style={stack} lang="en">
+        <DateField label="Date field" granularity="minute" defaultValue={parseDateTime('2026-10-12T15:30')} />
+        <TimeField label="Time field" defaultValue={new Time(15, 30)} />
+        <DatePicker label="Date picker" granularity="minute" defaultValue={parseDateTime('2026-10-12T15:30')} />
+      </div>
+    </I18nProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    // ICU writes U+202F before “PM” in some engines and a space in others: the literal is always a plain space, so
+    // React hydrates a field rendered on the server.
+    const fields = canvasElement.querySelectorAll('.medo-date-input');
+    await expect(fields).toHaveLength(3);
+    for (const field of fields) {
+      const literals = [...field.querySelectorAll('[data-type="literal"]')].map((el) => el.textContent);
+      await expect(literals.at(-1)).toBe(' ');
+      await expect(literals.join('')).not.toMatch(/\u202f/);
+      // The literals stay hidden from screen readers; the time period is a spinbutton of its own.
+      for (const el of field.querySelectorAll('[data-type="literal"]')) await expect(el).toHaveAttribute('aria-hidden', 'true');
+      await expect(field.querySelector('[data-type="dayPeriod"]')).toHaveTextContent('PM');
+    }
+  },
+};

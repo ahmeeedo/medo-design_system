@@ -46,6 +46,11 @@ function formatLoaded(loaded: number, total: number, locale: string) {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: a.digits }).format(a.value);
 }
 
+/** “64%”, German “64 %” – the percent format of the locale. */
+function formatPercent(percent: number, locale: string) {
+  return new Intl.NumberFormat(locale, { style: 'percent' }).format(percent / 100);
+}
+
 /** Accept list as for <input accept>: “.pdf”, “image/*”, “application/pdf”. */
 function isAccepted(file: File, accepted?: string[]) {
   if (!accepted?.length) return true;
@@ -115,8 +120,8 @@ export interface UploadTexts {
   retryShort: string;
   /** Name of the progress bar. */
   uploading: (name: string) => string;
-  /** “1.6 of 2.4 MB · 64 %” */
-  progress: (loaded: string, total: string, percent: number) => string;
+  /** “1.6 of 2.4 MB · 64%”. All three values come formatted for the locale. */
+  progress: (loaded: string, total: string, percent: string) => string;
   /** Validation. */
   typeNotAllowed: (names: string, types: string) => string;
   tooLarge: (size: string, max: string) => string;
@@ -167,7 +172,7 @@ export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, classN
   if (file.status === 'uploading') {
     meta = (
       <>
-        <span className="medo-file-item__meta">{percent != null ? t.progress(formatLoaded(file.loaded ?? 0, file.size, locale), size, percent) : size}</span>
+        <span className="medo-file-item__meta">{percent != null ? t.progress(formatLoaded(file.loaded ?? 0, file.size, locale), size, formatPercent(percent, locale)) : size}</span>
         <ProgressBar
           size="sm"
           showValue={false}
@@ -228,6 +233,7 @@ export interface FileTileProps extends ItemActions {
 export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, className }: FileTileProps) {
   const m = useMessages();
   const t = { ...m.upload, ...own };
+  const { locale } = useLocale();
   const percent = percentOf(file);
   const retry = file.status === 'error' && onRetry && file.canRetry !== false;
 
@@ -244,7 +250,7 @@ export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, classN
         {file.status === 'uploading' && (
           <div className="medo-file-tile__overlay">
             <span className="medo-file-tile__percent" aria-hidden="true">
-              {percent != null ? `${percent} %` : ''}
+              {percent != null ? formatPercent(percent, locale) : ''}
             </span>
             <ProgressBar
               size="sm"

@@ -60,10 +60,13 @@ for (const s of await figma.getLocalTextStylesAsync()) {
   const ls = s.letterSpacing.unit === 'PERCENT' ? s.letterSpacing.value : (s.letterSpacing.value / s.fontSize) * 100;
   const transform = s.textCase === 'UPPER' ? 'uppercase' : s.textCase === 'LOWER' ? 'lowercase' : 'none';
   out.textStyles.push([s.name, s.fontName.family, weight[s.fontName.style] ?? 400, s.fontSize, lh, +ls.toFixed(2), transform]);
+  // Style descriptions under their token path, next to the variable descriptions (Usage in the token docs).
+  if (s.description) out.descriptions[`typography/${s.name}`] = s.description;
 }
 
 const kind = { DROP_SHADOW: 'drop', INNER_SHADOW: 'inner', BACKGROUND_BLUR: 'background-blur', LAYER_BLUR: 'layer-blur' };
 for (const s of await figma.getLocalEffectStylesAsync()) {
+  if (s.description) out.descriptions[s.effects[0]?.type.endsWith('BLUR') ? `blur/${s.name.split('/').pop()}` : `shadow/${s.name}`] = s.description;
   out.effectStyles[s.name] = s.effects.map((e) =>
     e.type.endsWith('BLUR')
       ? { type: kind[e.type], radius: e.radius }

@@ -2,28 +2,32 @@
   "layout": {
     "columns": {
       "$type": "number",
-      "$value": 8
+      "$value": 8,
+      "$description": "Columns of the layout grid: 4 · 8 · 12 (mobile · tablet · desktop)."
     },
     "gutter": {
       "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
-      }
+      },
+      "$description": "Space between the columns of the layout grid: 16 · 24 · 24 px."
     },
     "margin": {
       "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
-      }
+      },
+      "$description": "Page margin left and right of the content: 16 · 24 · 32 px."
     },
     "section": {
       "$type": "dimension",
       "$value": {
         "value": 64,
         "unit": "px"
-      }
+      },
+      "$description": "Space between page sections: 48 · 64 · 96 px; layout/gap/section uses it."
     },
     "gap": {
       "inline": {

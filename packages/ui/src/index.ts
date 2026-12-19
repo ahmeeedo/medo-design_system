@@ -20,7 +20,7 @@ export { Tag, TagGroup } from './tag/Tag';
 export type { TagProps, TagGroupProps } from './tag/Tag';
 export { Avatar, AvatarGroup, initialsOf } from './avatar/Avatar';
 export type { AvatarProps, AvatarGroupProps, AvatarSize, AvatarStatus } from './avatar/Avatar';
-export { Tooltip, TooltipTrigger } from './tooltip/Tooltip';
+export { Tooltip, TooltipTrigger, formatShortcut } from './tooltip/Tooltip';
 export type { TooltipProps } from './tooltip/Tooltip';
 export { Spinner, ProgressBar, Skeleton } from './progress/Progress';
 export type { SpinnerProps, ProgressBarProps, SkeletonProps } from './progress/Progress';

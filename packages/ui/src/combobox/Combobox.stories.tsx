@@ -93,6 +93,7 @@ const meta = {
           'Screen readers hear how many options are available while typing.',
           'Leaving without a selection restores the last valid value.',
           'Matches are bold for sighted users only; the option name is read as usual.',
+          'While `isLoading`, the list is marked busy (`aria-busy`) and the loading row is announced as a status.',
           'Below 640 px the list opens in a Bottom Sheet with its own search field.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -351,6 +352,41 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{ArrowDown}{Enter}');
     await expect(input).toHaveValue('Fiona Fischer');
     await expect(args.onChange).toHaveBeenLastCalledWith('fischer');
+  },
+};
+
+export const LoadingTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: loading',
+  // Server search while the next results load: the earlier results stay, the list is busy, a status row says so.
+  render: () => (
+    <div style={stack}>
+      {(['popover', 'sheet'] as const).map((overlay) => (
+        <Combobox key={overlay} label={overlay === 'popover' ? 'Assignee' : 'Reviewer'} overlay={overlay} items={people.slice(0, 2)} isLoading>
+          {(item) => <Option id={item.id}>{item.name}</Option>}
+        </Combobox>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    // The ellipsis of the language: none before it in English, a space in German.
+    const loading = document.documentElement.lang === 'de' ? 'Wird geladen …' : 'Loading…';
+    await userEvent.click(canvas.getByRole('combobox', { name: /Assignee/ }));
+    await userEvent.keyboard('{ArrowDown}');
+    let list = await body.findByRole('listbox');
+    await expect(list).toHaveAttribute('aria-busy', 'true');
+    await expect(within(list).getAllByRole('option')).toHaveLength(2);
+    await expect(within(list.closest<HTMLElement>('.medo-listbox-popover')!).getByRole('status')).toHaveTextContent(loading);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('listbox')).toBeNull());
+    // The Bottom Sheet: the same.
+    await userEvent.click(canvas.getByRole('button', { name: /Reviewer/ }));
+    const sheet = await body.findByRole('dialog');
+    list = within(sheet).getByRole('listbox');
+    await expect(list).toHaveAttribute('aria-busy', 'true');
+    await expect(within(sheet).getByRole('status')).toHaveTextContent(loading);
   },
 };
 

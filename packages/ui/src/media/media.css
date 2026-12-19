@@ -1,7 +1,7 @@
 /**
  * Image & Media – med.o Design System
  *
- *   <div class="medo-image medo-image--cover medo-image--radius-md" data-state="loading|loaded|error" style="aspect-ratio">
+ *   <div class="medo-image medo-image--cover medo-image--radius-md" data-state="pending|loading|loaded|error" style="aspect-ratio">
  *     preview (blur-up) | Skeleton · <img class="medo-image__img"> · error (image-off) · overlay · badge · play
  *   </div>
  * Surface surface/subtle · radius/md · optional 1 px border/media inside · fade-in 250 ms (100 ms with reduced motion)
@@ -36,21 +36,29 @@
 }
 
 .medo-image__img {
+  position: relative; /* above the preview or Skeleton: the file covers them as it arrives */
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  opacity: 1;
-  transition: opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
 }
 
 .medo-image--contain .medo-image__img {
   object-fit: contain;
 }
 
-/* Hidden while loading, fades in once loaded. */
-.medo-image[data-state='loading'] .medo-image__img {
+/*
+ * Hidden only once the client knows the file is still on its way (data-state="loading"), then it fades in. The server
+ * HTML (data-state="pending") shows it, so an image that loads before hydration paints without waiting for scripts.
+ * Without src there is nothing to show but the alt text.
+ */
+.medo-image[data-state='loading'] .medo-image__img,
+.medo-image__img:not([src]) {
   opacity: 0;
+}
+
+.medo-image[data-state='loaded'] .medo-image__img {
+  transition: opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
 }
 
 .medo-image__skeleton,
@@ -66,14 +74,14 @@
   border-radius: 0;
 }
 
-/* Blur-up: the tiny preview, larger than the frame so the soft blur edge is cut off. */
+/* Blur-up: the tiny preview, larger than the frame (twice the blur on each side) so the soft blur edge is cut off. */
 .medo-image__preview {
-  inset: calc(-2 * var(--medo-space-6));
-  inline-size: calc(100% + 4 * var(--medo-space-6));
-  block-size: calc(100% + 4 * var(--medo-space-6));
+  inset: calc(-2 * var(--medo-blur-image));
+  inline-size: calc(100% + 4 * var(--medo-blur-image));
+  block-size: calc(100% + 4 * var(--medo-blur-image));
   max-inline-size: none; /* global img resets cap it at 100 % */
   object-fit: cover;
-  filter: blur(var(--medo-space-6));
+  filter: blur(var(--medo-blur-image));
 }
 
 .medo-image__error {
@@ -156,7 +164,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .medo-image__img {
+  .medo-image[data-state='loaded'] .medo-image__img {
     transition-duration: var(--medo-motion-duration-fast);
   }
 }

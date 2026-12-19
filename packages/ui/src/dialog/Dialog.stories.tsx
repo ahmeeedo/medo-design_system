@@ -117,7 +117,7 @@ const meta = {
           ['Enter', 'In a field: submits the form.'],
         ],
         notes: [
-          'The title names the dialog. As a dialog or fullscreen the description is linked to it (`aria-describedby`); as a Bottom Sheet it is the first text of the content, read when you move on.',
+          'The title names the dialog, and the description is linked to it (`aria-describedby`) – as a dialog, fullscreen and as a Bottom Sheet.',
           'As a dialog or fullscreen, focus starts in the first field, else on the first button; as a Bottom Sheet it starts on the sheet itself. It returns to the trigger when the dialog closes.',
           'The page behind does not scroll and is hidden from screen readers.',
           'Only the body scrolls; header and footer stay visible.',
@@ -131,7 +131,7 @@ const meta = {
             ['Move to the previous and next element until you leave the dialog.', 'You never leave it: only the title, the fields, Send invite, Cancel and Close. The page behind is not read.'],
             ['Activate “Send invite” with the email empty.', 'That the email is required or invalid; the focus is on the field.'],
             ['Close the dialog (Cancel, or Esc / scrub / Back).', 'The focus is back on “Invite member, button”.'],
-            ['Set Overlay to “sheet” (`overlay`) and open the dialog again.', '“Invite member, dialog”; the focus is on the sheet. Move on: the description, then the fields.'],
+            ['Set Overlay to “sheet” (`overlay`) and open the dialog again.', '“Invite member, dialog”, then the description; the focus is on the sheet. Move on: the description, then the fields.'],
           ],
         },
       },
@@ -641,5 +641,38 @@ export const BlockingTest: Story = {
     // Done: it closes.
     checks.calls[0].resolve();
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+  },
+};
+
+export const DescriptionTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: description in every layout',
+  // The live region may still hold the pending announcements of the tests before (see “saving in the background”).
+  parameters: AsyncActionTest.parameters,
+  render: () => (
+    <div style={row}>
+      {(['dialog', 'fullscreen', 'sheet'] as const).map((overlay) => (
+        <DialogTrigger key={overlay}>
+          <Button variant="secondary">{overlay}</Button>
+          <Dialog overlay={overlay} title="Share project" description="Everyone with the link can view the project." />
+        </DialogTrigger>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    for (const overlay of ['dialog', 'fullscreen', 'sheet']) {
+      const trigger = canvas.getByRole('button', { name: overlay });
+      await userEvent.click(trigger);
+      // The title names it and the description describes it, in each layout.
+      const dialog = await body.findByRole('dialog', { name: 'Share project' });
+      await expect(dialog).toHaveAccessibleDescription('Everyone with the link can view the project.');
+      await overlaysSettled();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+      await waitFor(() => expect(trigger).toHaveFocus());
+    }
   },
 };

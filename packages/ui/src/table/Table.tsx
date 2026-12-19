@@ -43,6 +43,8 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> 
  * Table – interactive data table. Built on React Aria Table:
  * arrow keys move between cells, Space selects, Enter opens, sortable headers announce the order.
  * Data logic (sorting, filtering, paging) stays in your code or a headless table library.
+ * It does not stack on narrow screens (a grid keeps its rows and columns for the arrow keys): below 640 px show the
+ * records as List view cards instead.
  */
 export function Table({ density = 'standard', striped, plain, toolbar, footer, className, style, ...props }: TableProps) {
   const table = <AriaTable {...props} className={cx('medo-table', density === 'compact' && 'medo-table--compact', striped && 'medo-table--striped')} />;

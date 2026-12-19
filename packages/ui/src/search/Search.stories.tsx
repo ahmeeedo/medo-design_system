@@ -154,7 +154,7 @@ const meta = {
           'The result count is announced politely.',
           'One link per result: the title covers the whole hit.',
           'The quick search is a modal; Esc closes it and the focus returns.',
-          'Quick search trigger: a button named by its text (“Search …”), with the shortcut as `aria-keyshortcuts`.',
+          'Quick search trigger: a button named by its text (“Search…”), with the shortcut as `aria-keyshortcuts`.',
           'While results load, a status row says so and the result region is `aria-busy`.',
           'Mobile: filters open in a Bottom Sheet.',
         ],
@@ -385,7 +385,7 @@ function SearchPage() {
           <div style={{ inlineSize: '100%' }}>
             <SearchField
               aria-label="Search"
-              placeholder="Search pages, files, people …"
+              placeholder="Search pages, files, people…"
               size="lg"
               value={query}
               onChange={setQuery}
@@ -803,11 +803,13 @@ export const QuickSearchTriggerTest: Story = {
   render: () => <QuickSearchExample trigger="field" loading />,
   play: async ({ canvas, userEvent }) => {
     // The trigger is a button named by its text, with the shortcut for screen readers.
-    const trigger = canvas.getByRole('button', { name: 'Search …' });
+    const trigger = canvas.getByRole('button', { name: 'Search…' });
     await expect(trigger).toHaveAttribute('aria-keyshortcuts', expect.stringMatching(/^(Meta|Control)\+K$/));
     await userEvent.click(trigger);
     const dialog = await within(document.body).findByRole('dialog');
     await overlaysSettled();
+    // Built-in texts: the ellipsis follows the word without a space, as in “Loading results…”.
+    await expect(within(dialog).getByRole('searchbox')).toHaveAttribute('placeholder', 'Search pages, files, people…');
     await userEvent.type(within(dialog).getByRole('searchbox'), 'zzz');
     // Loading: a status row, the region is busy, and no “No results”.
     await waitFor(() => expect(within(dialog).getByRole('status')).toHaveTextContent('Loading results…'));

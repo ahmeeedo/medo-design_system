@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import { Bell, Copy, Download, Link2, Settings } from 'lucide-react';
-import { Tooltip, TooltipTrigger } from './Tooltip';
+import { Tooltip, TooltipTrigger, formatShortcut } from './Tooltip';
 import { IconButton } from '../icon-button/IconButton';
 import { Button } from '../button/Button';
 import { interactionTest, row } from '../story-helpers';
@@ -23,7 +23,11 @@ const meta = {
       usage: {
         when: ['Name an icon-only button (automatic for Icon Buttons).', 'Show a keyboard shortcut.', 'Show the full text of a truncated label.'],
         whenNot: ['Information users need: put it on the page.', 'Interactive content: use a Popover – for a short explanation behind an info button, its `Toggletip`.', 'On touch devices: there is no hover.'],
-        do: ['Keep it to a few words.', 'Use it on focusable elements only.'],
+        do: [
+          'Keep it to a few words.',
+          'Use it on focusable elements only.',
+          "Write a shortcut with `formatShortcut('Mod+C')`: “⌘ C” on Apple devices, “Ctrl C” elsewhere. Icon Buttons do it themselves.",
+        ],
         dont: ['Put links or buttons inside.', 'Repeat the visible label in a tooltip.'],
       },
       a11y: {
@@ -78,7 +82,7 @@ export const Variants: Story = {
       </TooltipTrigger>
       <TooltipTrigger defaultOpen>
         <IconButton aria-label="Copy link" tooltip={false} shortcut="Control+L" icon={<Link2 />} variant="secondary" />
-        <Tooltip shortcut="Ctrl L">Copy link</Tooltip>
+        <Tooltip shortcut={formatShortcut('Control+L')}>Copy link</Tooltip>
       </TooltipTrigger>
       <TooltipTrigger defaultOpen>
         <Button variant="secondary" startIcon={<Download />}>

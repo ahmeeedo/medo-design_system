@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { renderToString } from 'react-dom/server';
 import { expect, fn, waitFor } from 'storybook/test';
 import { Image, Figure, MediaPlayButton, type ImageRatio } from './Image';
 import { EmbedConsent } from './EmbedConsent';
@@ -274,5 +275,33 @@ export const InteractionTest: Story = {
     // The iframe replaces the placeholder in place and takes the focus.
     const frame = await canvas.findByTitle('Video: Product tour');
     await waitFor(() => expect(frame).toHaveFocus());
+  },
+};
+
+export const ServerHtmlTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: image shows before hydration',
+  render: () => (
+    <div style={{ ...grid, gridTemplateColumns: 'repeat(2, 1fr)' }}>
+      <div data-testid="server" />
+      <Image alt="Evening light over the foothills" ratio="4:3" placeholder={preview} />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // The server HTML alone, without React in the browser: the image is visible as soon as the file is there.
+    const server = canvas.getByTestId('server');
+    server.innerHTML = renderToString(<Image src={photo} alt="Server image" ratio="4:3" placeholder={preview} />);
+    const img = server.querySelector('img.medo-image__img') as HTMLImageElement;
+    await expect(server.querySelector('.medo-image')).toHaveAttribute('data-state', 'pending');
+    await waitFor(() => expect(img.complete && img.naturalWidth > 0).toBe(true));
+    await expect(getComputedStyle(img).opacity).toBe('1');
+    // The blur-up preview lies under the image (the image comes later and is positioned), never over it.
+    await expect(getComputedStyle(img).position).toBe('relative');
+    // On the client, an image without a file yet stays hidden behind its preview.
+    const loading = canvasElement.querySelector('.medo-image:not([data-state="pending"]) img.medo-image__img:not([aria-hidden])') as HTMLImageElement;
+    await expect(loading.closest('.medo-image')).toHaveAttribute('data-state', 'loading');
+    await expect(getComputedStyle(loading).opacity).toBe('0');
   },
 };

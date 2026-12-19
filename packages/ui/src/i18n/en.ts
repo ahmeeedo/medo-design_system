@@ -42,6 +42,7 @@ export const en: Messages = {
   keys: { control: 'Ctrl' },
   accordion: { expandAll: 'Expand all', collapseAll: 'Collapse all' },
   alert: { dismiss: 'Dismiss' },
+  alertDialog: { actionFailed: 'Could not complete the action. Try again.' },
   avatar: {
     status: { online: 'online', away: 'away', busy: 'busy', offline: 'offline' },
     unknownPerson: 'Unknown person',
@@ -132,9 +133,9 @@ export const en: Messages = {
     pageOf: (p, total) => `Page ${p} of ${total}`,
   },
   quickSearch: {
-    trigger: 'Search …',
+    trigger: 'Search…',
     loading: 'Loading results…',
-    placeholder: 'Search pages, files, people …',
+    placeholder: 'Search pages, files, people…',
     suggestions: 'Suggestions',
     allResults: (q) => `All results for “${q}”`,
     noResults: (q) => `No results for “${q}”. Check the spelling or try other words.`,
@@ -144,7 +145,7 @@ export const en: Messages = {
   },
   searchField: { clear: 'Clear search' },
   select: { placeholder: 'Select…', clearSelection: 'Clear selection' },
-  combobox: { placeholder: 'Search…' },
+  combobox: { placeholder: 'Search…', loading: 'Loading…' },
   slider: { minimum: (label) => `Minimum ${label}`.trim(), maximum: (label) => `Maximum ${label}`.trim() },
   table: { columns: 'Columns', showColumns: 'Show columns', scrollRegion: 'Table' },
   textField: {
@@ -164,7 +165,7 @@ export const en: Messages = {
     retry: (name) => `Retry ${name}`,
     retryShort: 'Retry',
     uploading: (name) => `Uploading ${name}`,
-    progress: (loaded, total, percent) => `${loaded} of ${total} · ${percent} %`,
+    progress: (loaded, total, percent) => `${loaded} of ${total} · ${percent}`,
     typeNotAllowed: (names, types) => `${names} ${names.includes(',') ? 'are' : 'is'} not allowed.${types ? ` Use ${types}.` : ''}`,
     tooLarge: (size, max) => `File is ${size} – max. ${max} allowed`,
     tooMany: (max) => `You can add up to ${max} ${s(max, 'file', 'files')}. Remove one to add another.`,

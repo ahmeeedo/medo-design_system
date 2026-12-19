@@ -3,277 +3,343 @@
     "primary": {
       "50": {
         "$type": "color",
-        "$value": "{color.brand.50}"
+        "$value": "{color.brand.50}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.brand.100}"
+        "$value": "{color.brand.100}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.brand.200}"
+        "$value": "{color.brand.200}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.brand.300}"
+        "$value": "{color.brand.300}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.brand.400}"
+        "$value": "{color.brand.400}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.brand.500}"
+        "$value": "{color.brand.500}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.brand.600}"
+        "$value": "{color.brand.600}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.brand.700}"
+        "$value": "{color.brand.700}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.brand.800}"
+        "$value": "{color.brand.800}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.brand.900}"
+        "$value": "{color.brand.900}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.brand.950}"
+        "$value": "{color.brand.950}",
+        "$description": "Primary ramp, the brand palette under a role name, behind the tokens for primary actions, brand text and surfaces; in UI use those semantic tokens."
       }
     },
     "success": {
       "50": {
         "$type": "color",
-        "$value": "{color.green.50}"
+        "$value": "{color.green.50}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.green.100}"
+        "$value": "{color.green.100}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.green.200}"
+        "$value": "{color.green.200}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.green.300}"
+        "$value": "{color.green.300}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.green.400}"
+        "$value": "{color.green.400}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.green.500}"
+        "$value": "{color.green.500}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.green.600}"
+        "$value": "{color.green.600}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.green.700}"
+        "$value": "{color.green.700}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.green.800}"
+        "$value": "{color.green.800}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.green.900}"
+        "$value": "{color.green.900}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.green.950}"
+        "$value": "{color.green.950}",
+        "$description": "Success ramp, the green palette under a role name, behind the tokens for success feedback; in UI use those semantic tokens."
       }
     },
     "warning": {
       "50": {
         "$type": "color",
-        "$value": "{color.amber.50}"
+        "$value": "{color.amber.50}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.amber.100}"
+        "$value": "{color.amber.100}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.amber.200}"
+        "$value": "{color.amber.200}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.amber.300}"
+        "$value": "{color.amber.300}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.amber.400}"
+        "$value": "{color.amber.400}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.amber.500}"
+        "$value": "{color.amber.500}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.amber.600}"
+        "$value": "{color.amber.600}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.amber.700}"
+        "$value": "{color.amber.700}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.amber.800}"
+        "$value": "{color.amber.800}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.amber.900}"
+        "$value": "{color.amber.900}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.amber.950}"
+        "$value": "{color.amber.950}",
+        "$description": "Warning ramp, the amber palette under a role name, behind the tokens for warning feedback; in UI use those semantic tokens."
       }
     },
     "danger": {
       "50": {
         "$type": "color",
-        "$value": "{color.red.50}"
+        "$value": "{color.red.50}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.red.100}"
+        "$value": "{color.red.100}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.red.200}"
+        "$value": "{color.red.200}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.red.300}"
+        "$value": "{color.red.300}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.red.400}"
+        "$value": "{color.red.400}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.red.500}"
+        "$value": "{color.red.500}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.red.600}"
+        "$value": "{color.red.600}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.red.700}"
+        "$value": "{color.red.700}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.red.800}"
+        "$value": "{color.red.800}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.red.900}"
+        "$value": "{color.red.900}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.red.950}"
+        "$value": "{color.red.950}",
+        "$description": "Danger ramp, the red palette under a role name, behind the tokens for danger actions and error feedback; in UI use those semantic tokens."
       }
     },
     "info": {
       "50": {
         "$type": "color",
-        "$value": "{color.sky.50}"
+        "$value": "{color.sky.50}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.sky.100}"
+        "$value": "{color.sky.100}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.sky.200}"
+        "$value": "{color.sky.200}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.sky.300}"
+        "$value": "{color.sky.300}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.sky.400}"
+        "$value": "{color.sky.400}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.sky.500}"
+        "$value": "{color.sky.500}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.sky.600}"
+        "$value": "{color.sky.600}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.sky.700}"
+        "$value": "{color.sky.700}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.sky.800}"
+        "$value": "{color.sky.800}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.sky.900}"
+        "$value": "{color.sky.900}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.sky.950}"
+        "$value": "{color.sky.950}",
+        "$description": "Info ramp, the sky palette under a role name, behind the tokens for info feedback and the focus ring; in UI use those semantic tokens."
       }
     },
     "neutral": {
       "50": {
         "$type": "color",
-        "$value": "{color.slate.50}"
+        "$value": "{color.slate.50}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "100": {
         "$type": "color",
-        "$value": "{color.slate.100}"
+        "$value": "{color.slate.100}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "200": {
         "$type": "color",
-        "$value": "{color.slate.200}"
+        "$value": "{color.slate.200}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "300": {
         "$type": "color",
-        "$value": "{color.slate.300}"
+        "$value": "{color.slate.300}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "400": {
         "$type": "color",
-        "$value": "{color.slate.400}"
+        "$value": "{color.slate.400}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "500": {
         "$type": "color",
-        "$value": "{color.slate.500}"
+        "$value": "{color.slate.500}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "600": {
         "$type": "color",
-        "$value": "{color.slate.600}"
+        "$value": "{color.slate.600}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "700": {
         "$type": "color",
-        "$value": "{color.slate.700}"
+        "$value": "{color.slate.700}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "800": {
         "$type": "color",
-        "$value": "{color.slate.800}"
+        "$value": "{color.slate.800}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "900": {
         "$type": "color",
-        "$value": "{color.slate.900}"
+        "$value": "{color.slate.900}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       },
       "950": {
         "$type": "color",
-        "$value": "{color.slate.950}"
+        "$value": "{color.slate.950}",
+        "$description": "Neutral ramp, the slate palette under a role name, behind the tokens for text, surfaces and borders; in UI use those semantic tokens."
       }
     }
   }

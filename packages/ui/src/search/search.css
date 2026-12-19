@@ -311,7 +311,7 @@
 /*
  * Quick search trigger: the Input look (medo-input medo-input--md) on a button.
  *   <button class="medo-input medo-input--md medo-quick-search-trigger" aria-keyshortcuts="Meta+K">
- *     <span class="medo-input__icon">…</span> <span class="medo-quick-search-trigger__label">Search …</span>
+ *     <span class="medo-input__icon">…</span> <span class="medo-quick-search-trigger__label">Search…</span>
  *     <span class="medo-quick-search-trigger__shortcut"><span class="medo-badge">⌘ K</span></span>
  *   </button>
  * Hover and focus come from the Input states ([data-hovered], [data-focused]).

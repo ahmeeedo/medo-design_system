@@ -2,35 +2,43 @@
   "opacity": {
     "0": {
       "$type": "number",
-      "$value": 0
+      "$value": 0,
+      "$description": "Fully transparent – the start or end of a fade."
     },
     "10": {
       "$type": "number",
-      "$value": 0.1
+      "$value": 0.1,
+      "$description": "10 %: faint tints."
     },
     "20": {
       "$type": "number",
-      "$value": 0.2
+      "$value": 0.2,
+      "$description": "20 %: light tints."
     },
     "40": {
       "$type": "number",
-      "$value": 0.4
+      "$value": 0.4,
+      "$description": "40 %: parts that recede on purpose, such as the Bulk action bar divider."
     },
     "50": {
       "$type": "number",
-      "$value": 0.5
+      "$value": 0.5,
+      "$description": "50 %: half-transparent tints – not for disabled, which has its own colors."
     },
     "60": {
       "$type": "number",
-      "$value": 0.6
+      "$value": 0.6,
+      "$description": "60 %: strong tints."
     },
     "80": {
       "$type": "number",
-      "$value": 0.8
+      "$value": 0.8,
+      "$description": "80 %: nearly opaque layers."
     },
     "100": {
       "$type": "number",
-      "$value": 1
+      "$value": 1,
+      "$description": "Fully opaque – the end or start of a fade."
     }
   }
 }

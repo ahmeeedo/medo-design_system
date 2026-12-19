@@ -27,7 +27,7 @@ export type { DialogAction, DialogDiscardText };
 export interface DialogProps extends OpenProps {
   /** Required. Names the task (“Invite member”). Screen readers announce it when the dialog opens. */
   title: ReactNode;
-  /** One or two sentences under the title. */
+  /** One or two sentences under the title. Screen readers read it after the title when the dialog opens (`aria-describedby`). */
   description?: ReactNode;
   /** Content or form. A function gets `close`: closes without asking – call it after saving (X, Cancel and Esc still ask when isDirty). */
   children?: ReactNode | ((close: () => void) => ReactNode);
@@ -57,9 +57,9 @@ export interface DialogProps extends OpenProps {
 
 /**
  * Dialog – a modal window for a focused task. Built on React Aria ModalOverlay,
- * Modal and Dialog: role dialog with aria-modal, the title names it, focus starts in the first field (as a Bottom
- * Sheet: on the sheet), stays inside and returns to the trigger; the page behind does not scroll. Use inside a
- * DialogTrigger or with isOpen.
+ * Modal and Dialog: role dialog with aria-modal, the title names it and the description describes it (in every
+ * layout), focus starts in the first field (as a Bottom Sheet: on the sheet), stays inside and returns to the trigger;
+ * the page behind does not scroll. Use inside a DialogTrigger or with isOpen.
  */
 export function Dialog({
   title,
@@ -100,12 +100,14 @@ export function Dialog({
   const content = (close: () => void) => <ServerErrorsScope errors={serverErrors}>{typeof children === 'function' ? children(close) : children}</ServerErrorsScope>;
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const layout = overlay === 'auto' ? (isMobile ? mobile : 'dialog') : overlay;
+  const sheetDescriptionId = useId();
 
   if (layout === 'sheet') {
     return (
       <ActionRunContext.Provider value={run}>
         <BottomSheet
           title={title}
+          aria-describedby={description ? sheetDescriptionId : undefined}
           closeLabel={closeLabel}
           isOpen={open}
           onOpenChange={onOpenChange}
@@ -124,7 +126,9 @@ export function Dialog({
             ))
           }
         >
-          <SheetContent description={description}>{content(forceClose)}</SheetContent>
+          <SheetContent description={description} descriptionId={sheetDescriptionId}>
+            {content(forceClose)}
+          </SheetContent>
           {confirmDiscard}
         </BottomSheet>
       </ActionRunContext.Provider>
@@ -294,10 +298,14 @@ function ServerErrorsScope({ errors, children }: { errors: FieldErrors | null; c
 }
 
 /** Bottom Sheet content: description and the dialog content with the sheet's padding. */
-function SheetContent({ description, children }: { description: ReactNode; children: ReactNode }) {
+function SheetContent({ description, descriptionId, children }: { description: ReactNode; descriptionId: string; children: ReactNode }) {
   return (
     <div className="medo-dialog__sheet-body">
-      {description && <p className="medo-dialog__description">{description}</p>}
+      {description && (
+        <p id={descriptionId} className="medo-dialog__description">
+          {description}
+        </p>
+      )}
       {children}
     </div>
   );

@@ -26,6 +26,8 @@ const meta = {
     onOpenChange: { control: false },
     isDismissable: { control: 'boolean', description: 'A tap on the scrim closes the sheet (default true).' },
     closeLabel: semantic,
+    'aria-labelledby': semantic,
+    'aria-describedby': semantic,
     isOpen: { control: false },
     defaultOpen: { control: false },
     isKeyboardDismissDisabled: { control: false },
@@ -51,6 +53,7 @@ const meta = {
         ],
         notes: [
           'A modal dialog: the title names it, the page behind does not scroll and is hidden from screen readers.',
+          'A text that describes the sheet is read after its name when you pass its id as `aria-describedby`.',
           'Closes by swiping down, a tap on the scrim, Esc or the close button (WCAG 2.5.7).',
           'Focus returns to the trigger when it closes.',
           'The footer respects the safe area of the device.',

@@ -227,7 +227,7 @@ export const Selection: Story = {
     docs: {
       description: {
         story:
-          'In selection mode every row shows a checkbox before the leading element; a click toggles it. Selected rows use action/selected; disabled rows are at 50 %.',
+          'In selection mode every row shows a checkbox before the leading element; a click toggles it. Selected rows use action/selected; disabled rows use the disabled colors (text/disabled, a disabled checkbox).',
       },
     },
   },
