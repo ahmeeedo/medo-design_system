@@ -1,5 +1,65 @@
 # @med-o/ui
 
+## 0.26.0
+
+_Released 2026-12-19_
+
+### Minor Changes
+
+- 2b6ea23: New: `AlertDialog` shows what failed when the promise of `onAction` rejects.
+
+  - The dialog stays open and shows the message under the text, announced at once (`role="alert"`). The focus stays on the action, so Enter tries again. The message goes away when the action runs again or the dialog closes.
+  - The text is the message of the Error, else a built-in text (“Could not complete the action. Try again.”). `errorMessage` replaces it – a text, or a function that gets the rejection.
+
+  New: `@med-o/ui/tooltip` exports `formatShortcut`, which writes a shortcut the way people see it (`Mod+C` → “⌘ C” on Apple devices, “Ctrl C” elsewhere) for the `shortcut` of a Tooltip.
+
+  Fixed: `Combobox` with `isLoading` marks its list busy (`aria-busy`), in the popover and in the Bottom Sheet. `ListBox` takes `isLoading` for the same.
+
+  Fixed: `Dialog` as a Bottom Sheet (`mobile="sheet"`, `overlay="sheet"`) links its description (`aria-describedby`), as the centered and the fullscreen dialog do: screen readers read it after the title. `BottomSheet` takes `aria-describedby` and `aria-labelledby`.
+
+  Fixed: `DateField`, `TimeField`, `DatePicker` and `DateRangePicker` with 12-hour times (en-US) hydrate after server rendering. Node writes a narrow no-break space before “AM”/“PM” and some browsers a plain space; the field now always renders a plain space. Screen readers hear the same.
+
+  Fixed: `UploadField`, `FileItem` and `FileTile` write the percentage in the format of the language: “64%” in English, “64 %” in German.
+
+  Fixed: `QuickSearch` and `QuickSearchTrigger` write their English texts without a space before the ellipsis (“Search…”, “Search pages, files, people…”), like the other texts. German keeps the space and now uses it in the placeholders of `Select` and `Combobox` too (“Auswählen …”, “Suchen …”).
+
+  Fixed: the docs of `Stepper` no longer list a prop `descriptions`: it is a control of the Playground only.
+
+  **Breaking:** new built-in text `alertDialog.actionFailed`; `upload.progress` gets the percentage as formatted text (“64%”) instead of a number.
+  Update: if you pass your own language to `MessagesProvider`, add `alertDialog.actionFailed` – TypeScript names it – and write `${percent}` in `upload.progress` without a “%” after it. The same applies to `texts.progress` of the upload components.
+
+- 2b6ea23: Fixed: `CodeBlock` and `Carousel` can be reached with the keyboard before scripts run. The server HTML already gives the code area and the row of slides a tab stop and their name (a region “app/layout.tsx”, a group “Slides”); once measured in the browser, the tab stop goes away where nothing scrolls or the items hold links and buttons. Before, a long code block or a row of images failed the axe rule `scrollable-region-focusable` until hydration.
+
+  Fixed: `Carousel` with `autoplay` and “Reduce motion” in the system settings: Play starts the slides instead of doing nothing. They still do not start by themselves and change without animation. Play on the last slide starts again from the first, with or without reduced motion.
+
+  Fixed: `Combobox` writes its loading row with the ellipsis of the language: “Loading…” in English, “Wird geladen …” in German.
+
+  Fixed: the Playground of `Carousel` starts with item size md and the one of `Stepper` with `layout="auto"` – the defaults of the components. The accessibility notes of `Carousel` give the hit area of the dots as it is: 24 × 24 px, the current dot 32 × 24.
+
+  **Breaking:** new built-in text `combobox.loading`.
+  Update: if you pass your own language to `MessagesProvider`, add `combobox.loading` with its ellipsis (“Loading…”) – TypeScript names it.
+
+- 2b6ea23: New: `StaticTable` stacks below 640 px: one block per row, each value under its column header. It goes by the width of the table's container, so a table in a narrow column stacks too. On by default for `variant="content"`; `stack={false}` keeps a comparison table as a grid that scrolls sideways, and `stack` turns it on for `variant="data"`.
+
+  - The labels come from the header row while rendering, so the server HTML has them and nothing shifts after hydration. A table without a header row stacks without labels.
+  - It stays a table for screen readers: each cell is announced with its column header once, as in the grid.
+  - The interactive `Table` does not stack; show records as List view cards on phones.
+
+  Fixed: disabled `ListView` rows and cards, `Slider`, `Dropzone` and `Accordion` sections use the disabled colors (`text-disabled`, `action-disabled`, `border-default`) instead of 50 % opacity, so their contrast no longer depends on the background.
+
+  Fixed: `Image` is visible in the server HTML. An image that loaded before hydration showed only once scripts ran, which delayed the Largest Contentful Paint. Only an image the browser is still loading fades in; the blur-up preview and the Skeleton stay for it. The state attribute has a new first value, `data-state="pending"`, until the client knows the state.
+
+  - The blur-up preview uses `blur/image` instead of `space/6` (both 24 px).
+
+  Fixed: the focus ring of an `Accordion` header uses `shadow/focus/ring-inset` – with the halo, like other inset rings.
+
+  Improved: every token has a description – font, text styles, space, radius, sizes, borders, breakpoints, containers, layout, shadows, layers, opacity, palette and avatar colors. The token tables in the documentation show it as Usage.
+
+### Patch Changes
+
+- Updated dependencies [2b6ea23]
+  - @med-o/design-tokens@0.26.0
+
 ## 0.25.0
 
 _Released 2026-12-13_
