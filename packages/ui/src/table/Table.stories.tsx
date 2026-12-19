@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
+import { renderToString } from 'react-dom/server';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection, SortDescriptor } from 'react-aria-components';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Archive, Download, Funnel, Mail, Plus, Trash2 } from 'lucide-react';
 import { Cell, Column, Row, Table, TableBody, TableHeader } from './Table';
 import { StaticTable } from './StaticTable';
@@ -363,6 +364,63 @@ export const StackTest: Story = {
     // Without a header row: stacked rows, no labels.
     await expect(getComputedStyle(cell(headless).parentElement!).display).toBe('block');
     await expect(getComputedStyle(cell(headless), '::before').content).toBe('none');
+  },
+};
+
+/** A data table in a narrow frame: wider than the frame, so it scrolls sideways. */
+const WideTable = ({ caption }: { caption: string }) => (
+  <StaticTable caption={caption}>
+    <thead>
+      <tr>
+        {['Invoice', 'Customer', 'Issued', 'Due', 'Status', 'Amount'].map((name) => (
+          <th key={name} scope="col" className="medo-table__cell--nowrap">
+            {name}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        {['INV-2026-0980', 'Praxis Dr. Weber', 'Dec 1, 2026', 'Dec 15, 2026', 'Open', '€1,234.50'].map((value) => (
+          <td key={value} className="medo-table__cell--nowrap">
+            {value}
+          </td>
+        ))}
+      </tr>
+    </tbody>
+  </StaticTable>
+);
+
+export const ServerFocusTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: keyboard reach before hydration',
+  render: () => (
+    <Examples>
+      <div data-testid="server" style={phone} />
+      <div style={phone}>
+        <WideTable caption="Invoices" />
+      </div>
+      <div>
+        <StaticTable caption="Totals">
+          <tbody>
+            <tr>
+              <th scope="row">Open</th>
+              <td>€1,234.50</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+    </Examples>
+  ),
+  play: async ({ canvas }) => {
+    // The server HTML alone, before scripts run: the frame is a named region with a tab stop, in case it scrolls.
+    const server = canvas.getByTestId('server');
+    server.innerHTML = renderToString(<WideTable caption="Server invoices" />);
+    await expect(within(server).getByRole('region', { name: 'Server invoices' })).toHaveAttribute('tabindex', '0');
+    // Measured in the browser: the wide table keeps its tab stop, the short one gives it up.
+    await expect(canvas.getByRole('region', { name: 'Invoices' })).toHaveAttribute('tabindex', '0');
+    await waitFor(() => expect(canvas.queryByRole('region', { name: 'Totals' })).toBeNull());
   },
 };
 

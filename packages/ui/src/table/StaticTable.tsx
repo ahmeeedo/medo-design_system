@@ -42,10 +42,13 @@ export interface StaticTableProps {
 /**
  * True while the element is wider inside than outside, i.e. it scrolls sideways.
  * Scrolling content must be reachable by keyboard (WCAG 2.1.1), so the container then becomes a focusable region.
+ * Starts as true: the server cannot measure, so its HTML gives the region a tab stop in case it scrolls, and the
+ * browser removes it once it measures that nothing scrolls. A tab stop that goes away is less harmful than a scroll
+ * area that cannot be reached before hydration (axe `scrollable-region-focusable`), as in CodeBlock.
  */
 function useScrollsSideways<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const [scrolls, setScrolls] = useState(false);
+  const [scrolls, setScrolls] = useState(true);
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
