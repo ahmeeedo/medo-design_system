@@ -12,8 +12,9 @@
  * Density: standard (rows 48, header 40) · compact (rows 40, header 36).
  * Content (StaticTable variant="content", class medo-table--content): a table in documentation – no frame, no header
  * fill, rows as high as their content.
- * Stacked (StaticTable stack, default for content, class medo-table--stack): narrower than 640 px – the container, so a
- * table in a narrow column stacks too – each row is one block, each cell shows its column header above its value.
+ * Stacked (StaticTable stack, default for content with three or more columns, class medo-table--stack): narrower than
+ * 640 px – the container, so a table in a narrow column stacks too – each row is one block, each cell shows its column
+ * header beside its value.
  *
  * State contract (interactive rows): [data-hovered] [data-pressed] [data-selected] [data-focus-visible] [data-disabled]
  * Sortable header: [data-allows-sorting] [data-sort-direction] (aria-sort is set too).
@@ -182,7 +183,7 @@
 
 /* Token names, IDs, keys: code type, one line. */
 .medo-table :is(td, th, .medo-table__cell).medo-table__cell--code {
-  font: var(--medo-typography-code-sm);
+  font: var(--medo-typography-code-md);
   white-space: nowrap;
 }
 
@@ -347,7 +348,7 @@
     margin-block-start: var(--medo-space-2);
   }
 
-  /* Numbers and codes under their label: start aligned; a value longer than the row wraps instead of scrolling. */
+  /* Numbers and codes beside their label: start aligned; a value longer than the row wraps instead of scrolling. */
   .medo-table.medo-table--stack tbody :is(td, th):is(.medo-table__cell--number, [data-align='end'], .medo-table__cell--code, .medo-table__cell--nowrap, [data-nowrap]) {
     text-align: start;
     white-space: normal;
@@ -358,28 +359,48 @@
     background-color: var(--medo-color-surface-subtle);
   }
 
-  .medo-table--stack tbody :is(td, th)::before {
-    display: block;
-    margin-block-end: var(--medo-space-0-5);
-    font: var(--medo-typography-label-sm);
-    color: var(--medo-color-text-secondary);
-    text-align: start;
-    white-space: normal;
+  /*
+   * Label and value side by side: a labeled cell starts a third into the row and its label floats into that third.
+   * So a long value wraps under itself, a label of several lines makes the cell higher instead of tearing the value
+   * apart, and a block in the cell (a paragraph, a list) starts beside the label. Only a table with a header row has
+   * labels (data-labeled). A column with an empty header has no label and no inset: its value takes the full width.
+   */
+  .medo-table--stack[data-labeled] tbody :is(td, th) {
+    display: flow-root;
+    padding-inline-start: var(--_inset, calc(100% / 3));
+    overflow-wrap: break-word;
   }
 
-  /* One rule per column, as many as LABELED_COLUMNS in StaticTable. Without a label the declaration is invalid: no box. */
-  .medo-table--stack tbody tr > :nth-child(1)::before { content: var(--_label-1) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(2)::before { content: var(--_label-2) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(3)::before { content: var(--_label-3) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(4)::before { content: var(--_label-4) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(5)::before { content: var(--_label-5) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(6)::before { content: var(--_label-6) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(7)::before { content: var(--_label-7) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(8)::before { content: var(--_label-8) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(9)::before { content: var(--_label-9) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(10)::before { content: var(--_label-10) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(11)::before { content: var(--_label-11) var(--_label-alt,); }
-  .medo-table--stack tbody tr > :nth-child(12)::before { content: var(--_label-12) var(--_label-alt,); }
+  /* The padding counts against the row, the label against the cell's content box: half of that box is the third. */
+  .medo-table--stack tbody :is(td, th)::before {
+    content: var(--_label) var(--_label-alt,);
+    float: inline-start;
+    box-sizing: border-box;
+    inline-size: 50%;
+    margin-inline-start: -50%;
+    padding-inline-end: var(--medo-space-3);
+    font: var(--medo-typography-label-md);
+    color: var(--medo-color-text-secondary);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  /*
+   * One rule per column, as many as LABELED_COLUMNS in StaticTable, which sets --_label-n (the header) or, for an
+   * empty header, --_inset-n. Without a label the content declaration is invalid: no box.
+   */
+  .medo-table--stack tbody tr > :nth-child(1) { --_label: var(--_label-1); --_inset: var(--_inset-1); }
+  .medo-table--stack tbody tr > :nth-child(2) { --_label: var(--_label-2); --_inset: var(--_inset-2); }
+  .medo-table--stack tbody tr > :nth-child(3) { --_label: var(--_label-3); --_inset: var(--_inset-3); }
+  .medo-table--stack tbody tr > :nth-child(4) { --_label: var(--_label-4); --_inset: var(--_inset-4); }
+  .medo-table--stack tbody tr > :nth-child(5) { --_label: var(--_label-5); --_inset: var(--_inset-5); }
+  .medo-table--stack tbody tr > :nth-child(6) { --_label: var(--_label-6); --_inset: var(--_inset-6); }
+  .medo-table--stack tbody tr > :nth-child(7) { --_label: var(--_label-7); --_inset: var(--_inset-7); }
+  .medo-table--stack tbody tr > :nth-child(8) { --_label: var(--_label-8); --_inset: var(--_inset-8); }
+  .medo-table--stack tbody tr > :nth-child(9) { --_label: var(--_label-9); --_inset: var(--_inset-9); }
+  .medo-table--stack tbody tr > :nth-child(10) { --_label: var(--_label-10); --_inset: var(--_inset-10); }
+  .medo-table--stack tbody tr > :nth-child(11) { --_label: var(--_label-11); --_inset: var(--_inset-11); }
+  .medo-table--stack tbody tr > :nth-child(12) { --_label: var(--_label-12); --_inset: var(--_inset-12); }
 }
 
 @media (forced-colors: active) {

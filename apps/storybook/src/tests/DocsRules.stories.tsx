@@ -31,7 +31,6 @@ const noInteraction: Record<string, string> = {
   'Components/Feedback/Empty State': 'Static content; its actions are Buttons with their own tests.',
   'Components/Feedback/Progress': 'Shows a value; nothing to operate.',
   'Components/Data display/Avatar': 'Static image or initials.',
-  'Components/Data display/List': 'Static list; links in it are Links with their own tests.',
 };
 
 type StoryModule = Record<string, unknown> & {

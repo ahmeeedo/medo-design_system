@@ -193,18 +193,21 @@ export interface NavGroupProps {
   label: string;
   /** Sidebar, rail and sheet: icon before the label. */
   icon?: ReactNode;
-  /** NavItems. In the sidebar and the sheet also NavGroups, for a second level (Components › Actions › Button) – never deeper. */
+  /**
+   * NavItems. In the sidebar and the sheet also NavGroups, for a second level (Components › Actions › Button) – never
+   * deeper – or NavSections, which title the parts of a long group without a level of their own.
+   */
   children: ReactNode;
   /** Open at start. Default: open when it contains the current page (sidebar, sheet). */
   defaultOpen?: boolean;
 }
 
-/** True when a NavItem child – or a NavItem in a nested NavGroup – is the current page. */
+/** True when a NavItem child – or a NavItem in a nested NavGroup or NavSection – is the current page. */
 export function containsCurrent(children: ReactNode): boolean {
   return Children.toArray(children).some((c) => {
     if (!isValidElement(c)) return false;
     const props = (c as ReactElement<NavItemProps & NavGroupProps>).props;
-    return c.type === NavGroup ? containsCurrent(props.children) : Boolean(props.isCurrent);
+    return c.type === NavGroup || c.type === NavSection ? containsCurrent(props.children) : Boolean(props.isCurrent);
   });
 }
 

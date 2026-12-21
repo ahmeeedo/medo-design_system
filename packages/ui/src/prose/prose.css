@@ -3,10 +3,15 @@
  *
  * Long text from plain HTML or MDX: docs pages, legal texts, help articles.
  *   <div class="medo-prose">  h2 · h3 · h4 · p · ul / ol · a · code · pre and components  </div>
- * Text styles: h2 heading/lg, h3 heading/sm, h4 label/lg-strong, text and lists body/md, all text/primary.
- * Spacing: the rule content between elements; a new section (h2) starts one group further down.
+ * Text styles: h2 heading/xl, h3 heading/md (below 640 px: heading/lg and heading/sm), h4 label/lg-strong, text and
+ * lists body/md, all text/primary.
+ * Spacing: the rule content between elements. A section (h2) starts space/16 further down (below 640 px space/12).
+ * A subsection heading belongs to the text below it: h3 space/8 above and space/2 below, h4 space/6 above and space/2
+ * below; a heading right after a heading keeps the rule content.
+ * Table cells keep words whole: a narrow column gets as wide as its longest word.
  * Plain lists, links and inline code (without a class) look like List, Link and Code – their rules name
- * .medo-prose next to their own class. Elements with a class (components) keep their look.
+ * .medo-prose next to their own class. Elements with a class (components, a heading with a text style) keep their
+ * look.
  */
 
 .medo-prose {
@@ -25,22 +30,62 @@
   margin-block: 0;
 }
 
-/* A new section: group instead of content above its heading. */
+/*
+ * Headings belong to what follows: more room above than below. The gap of the container is the rule content, so the
+ * margins add to it or take from it. A heading that starts the container, or follows another heading, adds nothing.
+ */
 .medo-prose > h2:not(:first-child) {
-  margin-block-start: calc(var(--medo-layout-gap-group) - var(--medo-layout-gap-content));
+  margin-block-start: calc(var(--medo-space-16) - var(--medo-layout-gap-content));
 }
 
-.medo-prose h2 {
-  font: var(--medo-typography-heading-lg);
+.medo-prose > h3:not(:first-child) {
+  margin-block-start: calc(var(--medo-space-8) - var(--medo-layout-gap-content));
+}
+
+.medo-prose > h4:not(:first-child) {
+  margin-block-start: calc(var(--medo-space-6) - var(--medo-layout-gap-content));
+}
+
+.medo-prose > :is(h3, h4):not(:last-child) {
+  margin-block-end: calc(var(--medo-space-2) - var(--medo-layout-gap-content));
+}
+
+.medo-prose > :is(h2, h3) + :is(h3, h4):not(:first-child) {
+  margin-block-start: 0;
+}
+
+/* Before another heading: no pull, the next heading sets the distance. As specific as the rule above, so it wins. */
+.medo-prose > :is(h3, h4):not(:last-child):has(+ :is(h2, h3, h4)) {
+  margin-block-end: 0;
+}
+
+/* Headings without a class. One with a class – a text style, the title of a Card – keeps its own type. */
+.medo-prose h2:not([class]) {
+  font: var(--medo-typography-heading-xl);
   letter-spacing: var(--medo-font-tracking-snug);
 }
 
-.medo-prose h3 {
-  font: var(--medo-typography-heading-sm);
+.medo-prose h3:not([class]) {
+  font: var(--medo-typography-heading-md);
 }
 
-.medo-prose h4 {
+.medo-prose h4:not([class]) {
   font: var(--medo-typography-label-lg-strong);
+}
+
+/* Breakpoint mobile (< 640 px): one step smaller, sections closer; queries cannot read tokens. */
+@media (max-width: 639.98px) {
+  .medo-prose > h2:not(:first-child) {
+    margin-block-start: calc(var(--medo-space-12) - var(--medo-layout-gap-content));
+  }
+
+  .medo-prose h2:not([class]) {
+    font: var(--medo-typography-heading-lg);
+  }
+
+  .medo-prose h3:not([class]) {
+    font: var(--medo-typography-heading-sm);
+  }
 }
 
 .medo-prose :is(h2, h3, h4) {
@@ -48,4 +93,9 @@
   overflow-wrap: normal;
   /* Jumps to a heading (On this page) leave room for a sticky header. */
   scroll-margin-block-start: var(--medo-space-20);
+}
+
+/* Words stay whole in table cells; only a word longer than its line breaks. */
+.medo-prose :is(th, td) {
+  overflow-wrap: break-word;
 }

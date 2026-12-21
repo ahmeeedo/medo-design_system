@@ -163,12 +163,12 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <SpecTable
   head={['Element', 'Look']}
   rows={[
-    ['h2 · h3 · h4', <><Tok>heading/lg</Tok> · <Tok>heading/sm</Tok> · <Tok>label/lg-strong</Tok></>],
+    ['h2 · h3 · h4', <><Tok>heading/xl</Tok> · <Tok>heading/md</Tok> · <Tok>label/lg-strong</Tok>; below 640 px <Tok>heading/lg</Tok> · <Tok>heading/sm</Tok></>],
     ['p, lists', <><Tok>body/md</Tok>, <Tok>text/primary</Tok></>],
     ['ul · ol', 'Like List: bullets, numbers, a ring and “a.” on level 2'],
     ['a', 'Like an inline Link'],
     ['code', 'Like Code (inline code)'],
-    ['Spacing', <>Rule <Tok>content</Tok> between elements; a new section (h2) starts one <Tok>group</Tok> further down</>],
+    ['Spacing', <>Rule <Tok>content</Tok> between elements. 64 px above a section (h2), 48 px below 640 px. 32 px above a subsection (h3), 24 px above an h4, 8 px below both. A heading right after a heading keeps the rule <Tok>content</Tok></>],
   ]}
 />
 

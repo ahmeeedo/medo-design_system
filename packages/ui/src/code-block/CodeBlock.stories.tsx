@@ -121,7 +121,7 @@ const meta = {
           ['medo-code-block--tabs', 'With tabs in the header.'],
           ['medo-code-block__header', 'Title or tabs, and the copy button.'],
           ['medo-code-block__title', 'File name or language, label/sm.'],
-          ['medo-code-block__code', 'The scroll area (`<pre>`), code/sm.'],
+          ['medo-code-block__code', 'The scroll area (`<pre>`), code/md.'],
           ['medo-code-block__code--numbers', 'Shows line numbers.'],
           ['medo-code-block__line', 'One line; `data-highlighted` marks it.'],
           ['medo-code-block__token--{role}', 'keyword, string, function, constant, comment, punctuation – colors code/*.'],
@@ -186,6 +186,9 @@ export const InteractionTest: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const write = spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     const [cardCopy, tabsCopy, longCopy] = canvas.getAllByRole('button', { name: 'Copy' });
+
+    // Code is set in code/md: the size of inline code next to body text.
+    await expect(parseFloat(getComputedStyle(canvasElement.querySelector('pre')!).fontSize)).toBe(14);
 
     // Copies the code as it is – line numbers are CSS, not text.
     await userEvent.click(cardCopy);
