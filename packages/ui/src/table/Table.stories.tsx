@@ -298,7 +298,7 @@ export const ContentOnPhone: Story = {
     docs: {
       description: {
         story:
-          'Narrower than 640 px – its container, so a table in a narrow column stacks too – a content table shows one block per row, each value under its column header. ' +
+          'Narrower than 640 px – its container, so a table in a narrow column stacks too – a content table with three or more columns shows one block per row, each value beside its column header. Two columns fit a phone and stay a grid; `stack` stacks them too. ' +
           'Screen readers still get a table and hear each header once. A comparison table that must stay a grid sets `stack={false}` and scrolls sideways. ' +
           'Data tables do not stack unless `stack` is set; on phones show records as List view cards.',
       },
@@ -306,7 +306,7 @@ export const ContentOnPhone: Story = {
   },
   render: () => (
     <Examples>
-      <Example label="Stacked (default for content)" style={phone}>
+      <Example label="Stacked (default from three columns)" style={phone}>
         <ButtonColorsTable />
       </Example>
       <Example label="stack={false}: stays a grid" style={phone}>
@@ -315,6 +315,17 @@ export const ContentOnPhone: Story = {
     </Examples>
   ),
 };
+
+/** A row that is a component: the table cannot see its cells while rendering. */
+function FactRow({ name, value, note }: { name: string; value: string; note: string }) {
+  return (
+    <tr>
+      <th scope="row">{name}</th>
+      <td>{value}</td>
+      <td>{note}</td>
+    </tr>
+  );
+}
 
 export const StackTest: Story = {
   ...interactionTest,
@@ -333,7 +344,7 @@ export const StackTest: Story = {
         <ButtonColorsTable />
       </div>
       <div style={phone} data-testid="headless">
-        <StaticTable variant="content" caption="Package facts" captionHidden>
+        <StaticTable variant="content" stack caption="Package facts" captionHidden>
           <tbody>
             <tr>
               <th scope="row">Package</th>
@@ -342,28 +353,166 @@ export const StackTest: Story = {
           </tbody>
         </StaticTable>
       </div>
+      <div style={phone} data-testid="two-columns">
+        <StaticTable variant="content" caption="Keys" captionHidden>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Tab</th>
+              <td>Moves the focus to the button.</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+      <div style={phone} data-testid="two-stacked">
+        <StaticTable variant="content" stack caption="Keys, stacked" captionHidden>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tab</td>
+              <td>Moves the focus to the button.</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+      <div style={phone} data-testid="edge">
+        <StaticTable variant="content" caption="Names of the parts" captionHidden>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Accessible name for screen readers</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-testid="edge-title">Close button</th>
+              <td data-testid="edge-long">The name says what closes, in the words of the trigger that opened the layer, never only “Close”.</td>
+              <td data-testid="edge-block">
+                <p style={{ margin: 0 }}>A paragraph inside the cell.</p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Icon</th>
+              <td data-testid="edge-short">None</td>
+              <td>Decorative.</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+      <div style={phone} data-testid="row-span">
+        <StaticTable variant="content" caption="Colors by mode" captionHidden>
+          <thead>
+            <tr>
+              <th scope="col" rowSpan={2}>
+                Element
+              </th>
+              <th scope="colgroup" colSpan={2}>
+                Color
+              </th>
+            </tr>
+            <tr>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Container</td>
+              <td>White</td>
+              <td>Navy</td>
+            </tr>
+          </tbody>
+        </StaticTable>
+      </div>
+      <div style={phone} data-testid="component-rows">
+        <StaticTable variant="content" caption="Rows from a component" captionHidden>
+          <tbody>
+            <FactRow name="Package" value="@med-o/ui" note="React 19" />
+          </tbody>
+        </StaticTable>
+      </div>
     </Examples>
   ),
   play: async ({ canvas }) => {
-    const [narrow, grid, wide, headless] = ['narrow', 'grid', 'wide', 'headless'].map((id) => canvas.getByTestId(id));
+    const [narrow, grid, wide, headless, twoColumns, twoStacked, edge, rowSpan, componentRows] = ['narrow', 'grid', 'wide', 'headless', 'two-columns', 'two-stacked', 'edge', 'row-span', 'component-rows'].map((id) =>
+      canvas.getByTestId(id),
+    );
     const cell = (box: HTMLElement) => box.querySelector('tbody td') as HTMLElement;
     // The labels come from the header row while rendering (server HTML included), not from an effect.
     await expect(narrow.querySelector('table')?.getAttribute('style')).toContain('--_label-3: "Token"');
-    // Narrow container: one block per row, each cell with its column header above it.
+    // Narrow container: one block per row, each cell with its column header beside it – label and value share a line.
     await expect(getComputedStyle(cell(narrow).parentElement!).display).toBe('block');
     await expect(getComputedStyle(cell(narrow), '::before').content).toMatch(/^"Element"/);
+    // Label and value share a line; the label fills the first third of the row, the value starts where it ends.
+    const short = [...narrow.querySelectorAll('tbody td')].find((td) => td.classList.contains('medo-table__cell--code')) as HTMLElement;
+    const lines = (el: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()];
+    };
+    const lineHeight = (el: Element) => parseFloat(getComputedStyle(el).lineHeight);
+    const inset = (el: Element) => parseFloat(getComputedStyle(el).paddingInlineStart);
+    const left = (el: Element) => el.getBoundingClientRect().left;
+    const top = (el: Element) => el.getBoundingClientRect().top;
+    await expect(lines(short)[0].top - top(short)).toBeLessThan(lineHeight(short) / 2);
+    await expect(inset(short)).toBeGreaterThan(short.parentElement!.clientWidth / 4);
+    await expect(Math.abs(lines(short)[0].left - left(short) - inset(short))).toBeLessThan(1);
+    // A header that takes several lines: the value beside it stays one block – every line at the same edge, no band
+    // between the lines – and a short value's cell is as high as its label.
+    const long = canvas.getByTestId('edge-long');
+    const longLines = lines(long);
+    await expect(longLines.length).toBeGreaterThan(2);
+    for (const line of longLines) await expect(Math.abs(line.left - left(long) - inset(long))).toBeLessThan(1);
+    for (let i = 1; i < longLines.length; i++) await expect(longLines[i].top - longLines[i - 1].top).toBeLessThan(lineHeight(long) + 1);
+    const shortValue = canvas.getByTestId('edge-short');
+    await expect(shortValue.getBoundingClientRect().height).toBeGreaterThan(1.5 * lineHeight(shortValue));
+    // A block inside the cell (a paragraph, a list) starts on the label's line, at the value's edge.
+    const block = canvas.getByTestId('edge-block');
+    await expect(Math.abs(top(block.firstElementChild!) - top(block))).toBeLessThan(1);
+    await expect(Math.abs(left(block.firstElementChild!) - left(block) - inset(block))).toBeLessThan(1);
+    // An empty header: no label and no empty label column, the value takes the full width.
+    const title = canvas.getByTestId('edge-title');
+    await expect(getComputedStyle(title, '::before').content).toBe('none');
+    await expect(inset(title)).toBe(0);
+    await expect(edge.querySelector('table')?.getAttribute('style')).not.toContain('--_label-1:');
     // The header row is hidden on screen only: the cells keep their column headers for screen readers.
     const head = narrow.querySelector('thead')!;
     await expect(head.getBoundingClientRect().height).toBeLessThanOrEqual(1);
     await expect(within(narrow).getAllByRole('columnheader')).toHaveLength(3);
+    // Token names in code cells: code/md, the size of the text around them.
+    await expect(parseFloat(getComputedStyle(wide.querySelector('.medo-table__cell--code')!).fontSize)).toBe(14);
     // stack={false} and a wide container: a grid, without labels.
     for (const box of [grid, wide]) {
       await expect(getComputedStyle(cell(box).parentElement!).display).toBe('table-row');
       await expect(getComputedStyle(cell(box), '::before').content).toBe('none');
     }
-    // Without a header row: stacked rows, no labels.
+    // Without a header row (stack set by hand): stacked rows, no labels, the value at the start of the row.
     await expect(getComputedStyle(cell(headless).parentElement!).display).toBe('block');
     await expect(getComputedStyle(cell(headless), '::before').content).toBe('none');
+    await expect(getComputedStyle(cell(headless)).paddingInlineStart).toBe('0px');
+    // Two columns fit a phone: such a table keeps its grid unless stack is set.
+    await expect(getComputedStyle(cell(twoColumns).parentElement!).display).toBe('table-row');
+    // With stack it stacks like any other, with its labels.
+    await expect(getComputedStyle(cell(twoStacked).parentElement!).display).toBe('block');
+    await expect(getComputedStyle(cell(twoStacked), '::before').content).toMatch(/^"Key"/);
+    // Three columns count as three when a header cell spans two rows, and when the rows are components the table
+    // cannot look into: both stack.
+    await expect(getComputedStyle(cell(rowSpan).parentElement!).display).toBe('block');
+    // A header cell that spans two rows keeps its column: every value has the header that stands above it in the grid.
+    const spanned = [...rowSpan.querySelectorAll('tbody td')].map((td) => getComputedStyle(td, '::before').content.match(/^"([^"]*)"/)?.[1]);
+    await expect(spanned).toEqual(['Element', 'Light', 'Dark']);
+    await expect(getComputedStyle(cell(componentRows).parentElement!).display).toBe('block');
   },
 };
 

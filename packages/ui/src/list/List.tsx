@@ -5,12 +5,12 @@ import { Check, X } from 'lucide-react';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
 
-export type ListType = 'bullet' | 'number' | 'check';
+export type ListType = 'bullet' | 'number' | 'check' | 'cross';
 
 const ListTypeContext = createContext<ListType>('bullet');
 
 export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children'> {
-  /** bullet: unordered points (ul) · number: order matters (ol) · check: features, included first (ul). */
+  /** bullet: unordered points (ul) · number: order matters (ol) · check: features, included first, or what to do (ul) · cross: what to avoid, under a heading that says so (ul). */
   type?: ListType;
   /** Without it the list takes the size of the surrounding text. sm body/sm · md body/md · lg body/lg. */
   size?: 'sm' | 'md' | 'lg';
@@ -21,8 +21,9 @@ export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOL
 }
 
 /**
- * List – a real list in running text: bullets, numbers or a feature list.
- * Plain markup, no library needed. Markers are neutral (text/secondary) in their own column; long items
+ * List – a real list in running text: bullets, numbers, a feature list (check) or a list of what to avoid (cross).
+ * Check and cross lists side by side, as do and don’t: name each by its heading (aria-labelledby) – the icons are
+ * hidden from screen readers. Plain markup, no library needed. Markers are neutral (text/secondary) in their own column; long items
  * wrap flush with their first line. Level 2 (a List inside a ListItem) switches the marker: ring, “a.”.
  */
 export function List({ type = 'bullet', size, start, className, style, children, ...props }: ListProps) {
@@ -47,7 +48,7 @@ export function List({ type = 'bullet', size, start, className, style, children,
 
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children'> {
   children: ReactNode;
-  /** Feature list: not included – cross, muted text and a hidden “Not included:” for screen readers. */
+  /** Feature list (`check`) only: not included – cross, muted text and a hidden “Not included:” for screen readers. No effect in other types. */
   excluded?: boolean;
   /** Hidden prefix of excluded items. */
   excludedLabel?: string;
@@ -58,11 +59,12 @@ export function ListItem({ children, excluded, excludedLabel, className, ...prop
   const m = useMessages();
   const type = useContext(ListTypeContext);
   const check = type === 'check';
+  const cross = type === 'cross';
   return (
     <li {...props} className={cx('medo-list__item', check && excluded && 'medo-list__item--excluded', className)}>
-      {check && (
+      {(check || cross) && (
         <span className="medo-list__icon" aria-hidden="true">
-          {excluded ? <X /> : <Check />}
+          {cross || excluded ? <X /> : <Check />}
         </span>
       )}
       {check && excluded && <span className="medo-visually-hidden">{excludedLabel ?? m.list.notIncluded} </span>}

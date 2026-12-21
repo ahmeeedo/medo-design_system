@@ -94,7 +94,7 @@
   margin: 0;
   padding-block: var(--_pad);
   overflow-x: auto;
-  font: var(--medo-typography-code-sm);
+  font: var(--medo-typography-code-md);
   tab-size: 2;
   outline: none;
 }

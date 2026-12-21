@@ -1,7 +1,7 @@
 /**
  * List – med.o Design System
  *
- *   <ul class="medo-list medo-list--bullet [medo-list--md]">       bullets · <ol class="medo-list--number"> · <ul role="list" class="medo-list--check">
+ *   <ul class="medo-list medo-list--bullet [medo-list--md]">       bullets · <ol class="medo-list--number"> · <ul role="list" class="medo-list--check"> · medo-list--cross
  *     <li class="medo-list__item">Text <ul class="medo-list …">level 2</ul></li>
  *     <li class="medo-list__item medo-list__item--excluded"><span class="medo-list__icon">×</span>…</li>
  *   </ul>
@@ -17,6 +17,8 @@
   --_icon: max(var(--medo-size-icon-sm), 1em);
 
   display: grid;
+  /* In a grid or flex row beside a taller neighbor, the rows keep their height instead of sharing the extra room. */
+  align-content: start;
   gap: var(--medo-space-2);
   margin: 0;
   padding: 0;
@@ -115,6 +117,11 @@
 .medo-list__icon > svg {
   inline-size: var(--_icon);
   block-size: var(--_icon);
+}
+
+/* What to avoid: the cross in the danger color; the heading above the list says what it is. */
+.medo-list--cross > .medo-list__item > .medo-list__icon {
+  color: var(--medo-color-text-danger);
 }
 
 .medo-list__item--excluded {

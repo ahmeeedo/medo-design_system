@@ -525,6 +525,46 @@ export const NestedGroups: Story = {
   },
 };
 
+export const SectionsInGroupTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: sections in a group',
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ maxInlineSize: 'var(--medo-size-width-sm)' }}>
+      <NavList aria-label="Docs">
+        <NavGroup label="Guides">
+          <NavItem href="#theming">Theming</NavItem>
+        </NavGroup>
+        <NavGroup label="Components">
+          <NavSection title="Actions">
+            <NavItem href="#button" isCurrent>
+              Button
+            </NavItem>
+            <NavItem href="#link">Link</NavItem>
+          </NavSection>
+          <NavSection title="Forms">
+            <NavItem href="#checkbox">Checkbox</NavItem>
+          </NavSection>
+        </NavGroup>
+      </NavList>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const components = canvas.getByRole('button', { name: 'Components' });
+    // A long group can title its parts with sections. It still opens by itself when one of them holds the current page.
+    await expect(components).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvas.getByRole('button', { name: 'Guides' })).toHaveAttribute('aria-expanded', 'false');
+    await expect(canvas.getByRole('link', { name: 'Button' })).toBeVisible();
+    // Each section names its list.
+    await expect(within(canvas.getByRole('list', { name: 'Actions' })).getAllByRole('link')).toHaveLength(2);
+    // Closed, the group carries the current mark.
+    await userEvent.click(components);
+    await expect(components).toHaveAttribute('data-current', 'true');
+  },
+};
+
 export const AppShell: Story = {
   name: 'Side navigation',
   parameters: {
