@@ -8,7 +8,7 @@
  *
  * Text left, numbers right with tabular figures (class medo-table__cell--number or align="end").
  * IDs, dates and codes on one line: class medo-table__cell--nowrap or Cell wrap={false}; token names and keys in code
- * type: class medo-table__cell--code.
+ * type: class medo-table__cell--code. Inline code inside a cell has the same type, without the chip.
  * Density: standard (rows 48, header 40) · compact (rows 40, header 36).
  * Content (StaticTable variant="content", class medo-table--content): a table in documentation – no frame, no header
  * fill, rows as high as their content.
@@ -185,6 +185,23 @@
 .medo-table :is(td, th, .medo-table__cell).medo-table__cell--code {
   font: var(--medo-typography-code-md);
   white-space: nowrap;
+}
+
+/*
+ * Inline code in a cell (Code, or plain <code> in prose): code type without the chip, the look of a code cell. In a
+ * table every token name reads alike, alone in its cell or inside a sentence.
+ */
+.medo-table :is(td, th, .medo-table__cell) :is(.medo-code, code:not([class])) {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font: var(--medo-typography-code-md);
+}
+
+@media (forced-colors: active) {
+  .medo-table :is(td, th, .medo-table__cell) :is(.medo-code, code:not([class])) {
+    outline: 0;
+  }
 }
 
 /* Utility columns (checkbox, actions, chevron) */
