@@ -8,6 +8,7 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from './Table';
 import { StaticTable } from './StaticTable';
 import { ColumnsMenu } from './ColumnsMenu';
 import { Badge, type BadgeTone } from '../badge/Badge';
+import { Code } from '../code-block/Code';
 import { Skeleton } from '../progress/Progress';
 import { EmptyState } from '../empty-state/EmptyState';
 import { BulkActionBar } from '../bulk-action-bar/BulkActionBar';
@@ -366,6 +367,12 @@ export const StackTest: Story = {
               <th scope="row">Tab</th>
               <td>Moves the focus to the button.</td>
             </tr>
+            <tr>
+              <th scope="row">Enter</th>
+              <td data-testid="code-in-text">
+                Runs <Code>onPress</Code>, then <Code>onPressEnd</Code>.
+              </td>
+            </tr>
           </tbody>
         </StaticTable>
       </div>
@@ -503,6 +510,13 @@ export const StackTest: Story = {
     await expect(getComputedStyle(cell(headless)).paddingInlineStart).toBe('0px');
     // Two columns fit a phone: such a table keeps its grid unless stack is set.
     await expect(getComputedStyle(cell(twoColumns).parentElement!).display).toBe('table-row');
+    // Inline code in a cell: code type without the chip, the same look as a code cell – in a table every token reads alike.
+    const inline = canvas.getByTestId('code-in-text').querySelector('code')!;
+    const codeCell = wide.querySelector('.medo-table__cell--code')!;
+    await expect(getComputedStyle(inline).backgroundColor).toBe(getComputedStyle(inline.parentElement!).backgroundColor);
+    await expect(getComputedStyle(inline).paddingInlineStart).toBe('0px');
+    await expect(getComputedStyle(inline).fontSize).toBe(getComputedStyle(codeCell).fontSize);
+    await expect(getComputedStyle(inline).fontFamily).toBe(getComputedStyle(codeCell).fontFamily);
     // With stack it stacks like any other, with its labels.
     await expect(getComputedStyle(cell(twoStacked).parentElement!).display).toBe('block');
     await expect(getComputedStyle(cell(twoStacked), '::before').content).toMatch(/^"Key"/);
