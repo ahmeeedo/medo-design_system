@@ -1,5 +1,15 @@
 # @med-o/design-tokens
 
+## 0.31.0
+
+_Released 2026-12-22_
+
+### Minor Changes
+
+- af45e2d: Improved: no initials smaller than 11 px. The text styles `avatar/xs` (was 9 px) and `avatar/sm` (was 10 px) are 11 px, and an `Avatar` in size `xs` shows the first letter only.
+
+  Docs pages affected: Avatar (guidelines, styling), Typography (tokens).
+
 ## 0.30.0
 
 _Released 2026-12-22_
