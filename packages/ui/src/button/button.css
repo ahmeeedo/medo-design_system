@@ -46,7 +46,8 @@
   transition:
     background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
     color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
-    box-shadow var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+    box-shadow var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
+    scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
 }
 
 .medo-button[data-hovered] {
@@ -96,9 +97,25 @@
   cursor: not-allowed;
 }
 
-/* Pressed shows at once and fades out on release, so a tap feels immediate. Color fades stay with reduced motion. */
+/*
+ * Pressed shows at once and fades out on release, so a tap feels immediate. Color fades stay with reduced motion.
+ * The button also gives way a little while it is pressed and springs back on release: quick in, snappy out.
+ * Not the text variant, which is a link in running text, and not with reduced motion.
+ */
 .medo-button:is([data-pressed], :not([data-rac]):active) {
-  transition-duration: 0s;
+  scale: 0.97;
+  transition-duration: 0s, 0s, 0s, var(--medo-motion-duration-fast);
+  transition-timing-function: var(--medo-motion-easing-standard);
+}
+
+.medo-button--text:is([data-pressed], :not([data-rac]):active) {
+  scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-button:is([data-pressed], :not([data-rac]):active) {
+    scale: none;
+  }
 }
 
 /* ---------- Sizes ---------- */

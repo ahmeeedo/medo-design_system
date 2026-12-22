@@ -16,6 +16,7 @@ import { IconButton } from '../icon-button/IconButton';
 import { IconTile } from '../empty-state/EmptyState';
 import { ProgressBar } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { leave } from '../utils/leave';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { en, useMessages } from '../i18n/I18n';
 
@@ -627,9 +628,13 @@ export function UploadField({
       (onCancel ?? onRemove)(id);
     },
     onRemove: (id: string) => {
-      remember(id);
-      if (rejected.some((r) => r.id === id)) setRejected((r) => r.filter((x) => x.id !== id));
-      else onRemove(id);
+      // The row fades and gives up its height first (a tile only fades: a grid cell cannot shrink), then it is removed.
+      const item = rootRef.current?.querySelectorAll('.medo-upload__item')[all.findIndex((f) => f.id === id)];
+      leave(item, grid ? 'fade' : 'block', () => {
+        remember(id);
+        if (rejected.some((r) => r.id === id)) setRejected((r) => r.filter((x) => x.id !== id));
+        else onRemove(id);
+      });
     },
   };
 

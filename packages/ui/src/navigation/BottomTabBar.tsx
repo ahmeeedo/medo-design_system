@@ -4,8 +4,8 @@
  * Bottom tab bar in its own module: “More” brings the Bottom Sheet, which a website shell does not need. Bundlers drop
  * unused exports per module, so in Navigation.tsx one tab bar anywhere in an app put it into every page.
  */
-import type { ReactNode } from 'react';
-import { Button as AriaButton, DialogTrigger, Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Button as AriaButton, DialogTrigger, Link as AriaLink, type ButtonProps as AriaButtonProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Ellipsis } from 'lucide-react';
 import { BadgeDot } from '../badge/Badge';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
@@ -14,22 +14,63 @@ import { useMessages } from '../i18n/I18n';
 import { containsCurrent, NavVariantContext } from './Navigation';
 
 export interface BottomTabBarProps {
-  /** 3–5 TabBarItems; the last can be TabBarMore. */
+  /** 3–5 entries: TabBarItems for destinations, TabBarButtons for what opens in a sheet; the last can be TabBarMore. */
   children: ReactNode;
   'aria-label'?: string;
-  /** mobile: only below 640 px (default) · always (e.g. in a native-like web app). */
+  /** mobile: only below 640 px (default); always (e.g. in a native-like web app). */
   display?: 'mobile' | 'always';
+  /** fixed: a bar across the bottom edge (default); floating: a rounded bar above the content, with a gap to the edges. */
+  variant?: 'fixed' | 'floating';
+  /**
+   * The bar leaves downwards while the page scrolls down and returns when it scrolls up, at the top of the page and
+   * when it takes the focus. For pages to read; the bar of an app stays. Follows the scrolling of the page (window).
+   */
+  hideOnScroll?: boolean;
+  className?: string;
 }
+
+/** Scrolled less than this since the last change of direction: not a decision to hide or show. */
+const SCROLL_SLACK = 8;
 
 /**
  * Bottom tab bar: the main destinations of an app on phones, in thumb reach.
  * Max 4 destinations + “More”. Fixed to the bottom with the safe area; set `--medo-toast-offset` so toasts stay above it.
+ * `variant="floating"` lifts it off the edge as a rounded bar; `hideOnScroll` gives the screen to the content while
+ * people read on.
  */
-export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mobile' }: BottomTabBarProps) {
+export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mobile', variant = 'fixed', hideOnScroll, className }: BottomTabBarProps) {
   const m = useMessages();
   const label = labelProp ?? m.navigation.app;
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const bar = ref.current;
+    if (!hideOnScroll || !bar) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < SCROLL_SLACK) return;
+      // Down hides it. Not at the top of the page, not while it has the focus, not while an entry shows its sheet.
+      const busy = bar.contains(document.activeElement) || bar.querySelector('[aria-expanded="true"]');
+      bar.toggleAttribute('data-hidden', y > last && y > bar.offsetHeight && !busy);
+      last = y;
+    };
+    const show = () => bar.removeAttribute('data-hidden');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    bar.addEventListener('focusin', show);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      bar.removeEventListener('focusin', show);
+      show();
+    };
+  }, [hideOnScroll]);
+
   return (
-    <nav aria-label={label} className={cx('medo-tab-bar', display === 'always' && 'medo-tab-bar--always')}>
+    <nav
+      ref={ref}
+      aria-label={label}
+      className={cx('medo-tab-bar', display === 'always' && 'medo-tab-bar--always', variant === 'floating' && 'medo-tab-bar--floating', className)}
+    >
       <ul className="medo-tab-bar__list">{children}</ul>
     </nav>
   );
@@ -53,6 +94,29 @@ export function TabBarItem({ children, icon, isCurrent, dot, dotLabel = 'new', .
         <TabBarIcon icon={icon} dot={dot} dotLabel={dotLabel} />
         <span className="medo-tab-bar-item__label">{children}</span>
       </AriaLink>
+    </li>
+  );
+}
+
+export interface TabBarButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
+  /** Always visible – icons alone are ambiguous. */
+  children: string;
+  icon: ReactNode;
+  /** What the button opened is showing (a sheet, a dialog): the entry is marked. A DialogTrigger around it sets this by itself. */
+  isExpanded?: boolean;
+}
+
+/**
+ * An entry that does something instead of leading to a page: it opens a sheet with the menu, the search or the
+ * sections of the page. Put it in a DialogTrigger with a BottomSheet, or open the layer from `onPress`.
+ */
+export function TabBarButton({ children, icon, isExpanded, ...props }: TabBarButtonProps) {
+  return (
+    <li className="medo-tab-bar__entry">
+      <AriaButton {...props} aria-expanded={isExpanded ?? props['aria-expanded']} className="medo-tab-bar-item">
+        <TabBarIcon icon={icon} />
+        <span className="medo-tab-bar-item__label">{children}</span>
+      </AriaButton>
     </li>
   );
 }

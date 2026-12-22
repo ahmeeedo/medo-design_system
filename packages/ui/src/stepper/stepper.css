@@ -4,7 +4,8 @@
  *   <nav class="medo-stepper" aria-label="Checkout">
  *     <ol class="medo-stepper__list">
  *       <li class="medo-stepper__item" data-state="complete">
- *         <a class="medo-stepper__step" href="#cart"><span class="medo-stepper__marker">✓</span>
+ *         <a class="medo-stepper__step" href="#cart"><span class="medo-stepper__marker"><svg class="medo-stepper__check">…</svg>
+ *           <span class="medo-stepper__number">1</span></span>
  *           <span class="medo-stepper__text"><span class="medo-stepper__label">Cart</span>
  *           <span class="medo-stepper__description">3 items</span></span></a>
  *         <span class="medo-stepper__connector"></span></li>
@@ -81,6 +82,48 @@
   stroke-width: 2.5;
 }
 
+/*
+ * Motion: number and check share the marker and the state shows one of them. When a step is completed in place, the
+ * marker fills, the check sets itself with a snappy spring and the line to the next step fills. A step that becomes
+ * a link is rendered anew, so the check of the step just completed (the one before the current step) also sets itself
+ * when it appears; the earlier steps of a page that loads show as they are, without motion.
+ */
+.medo-stepper__marker {
+  transition:
+    background-color var(--medo-motion-duration-normal) var(--medo-motion-easing-standard),
+    border-color var(--medo-motion-duration-normal) var(--medo-motion-easing-standard),
+    color var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
+}
+
+.medo-stepper__number,
+.medo-stepper__check {
+  grid-area: 1 / 1;
+}
+
+.medo-stepper__check {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.medo-stepper__item[data-state='complete'] .medo-stepper__check {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-enter),
+    scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
+}
+
+.medo-stepper__item[data-state='complete'] .medo-stepper__number {
+  opacity: 0;
+}
+
+@starting-style {
+  .medo-stepper__item[data-state='complete']:has(+ .medo-stepper__item[data-state='current']) .medo-stepper__check {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 /* 2 px down: the first line sits centered on the 24 px marker. */
 .medo-stepper__text {
   display: grid;
@@ -104,6 +147,22 @@
   block-size: var(--medo-border-width-thin);
   margin-block-start: calc(var(--medo-space-1) + var(--medo-space-3));
   background: var(--medo-color-border-default);
+  position: relative;
+}
+
+/* The done part of the line: it fills from the completed step towards the next one. */
+.medo-stepper__connector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--medo-color-action-primary);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale var(--medo-motion-duration-fast) var(--medo-motion-easing-exit);
+}
+
+.medo-stepper__connector:dir(rtl)::after {
+  transform-origin: right;
 }
 
 /* Done: check on the brand color, label is a link back. */
@@ -117,8 +176,9 @@
   color: var(--medo-color-text-brand);
 }
 
-.medo-stepper__item[data-state='complete'] .medo-stepper__connector {
-  background: var(--medo-color-action-primary);
+.medo-stepper__item[data-state='complete'] .medo-stepper__connector::after {
+  scale: 1 1;
+  transition: scale var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
 }
 
 a.medo-stepper__step {
@@ -187,13 +247,30 @@ a.medo-stepper__step[data-focus-visible] {
   block-size: var(--medo-space-1);
   border-radius: var(--medo-radius-full);
   background: var(--medo-color-surface-subtle);
+  transition: background-color var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
 }
 
 .medo-stepper__segment[data-done] {
   background: var(--medo-color-action-primary);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  /* No scaling check and no growing line: the colors change with a short fade. */
+  .medo-stepper__check,
+  .medo-stepper__item[data-state='complete'] .medo-stepper__check {
+    scale: none;
+    transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+  }
+  .medo-stepper__connector::after,
+  .medo-stepper__item[data-state='complete'] .medo-stepper__connector::after {
+    transition: none;
+  }
+}
+
 @media (forced-colors: active) {
+  .medo-stepper__item[data-state='complete'] .medo-stepper__connector::after {
+    background: Highlight;
+  }
   .medo-stepper__marker,
   .medo-stepper__segment {
     border: var(--medo-border-width-thin) solid CanvasText;

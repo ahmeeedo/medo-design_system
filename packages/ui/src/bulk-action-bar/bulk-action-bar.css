@@ -96,3 +96,11 @@
     border: var(--medo-border-width-thin) solid CanvasText;
   }
 }
+
+/*
+ * On a phone the bar sits at the bottom edge, where a bottom tab bar is too. While rows are selected the bulk action
+ * bar takes that place and the tab bar steps back, so neither covers the other.
+ */
+:root:has(.medo-bulk-bar--mobile) .medo-tab-bar {
+  display: none;
+}

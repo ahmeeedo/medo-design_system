@@ -18,6 +18,7 @@ import { Check, X } from 'lucide-react';
 import { FieldLabel } from '../field/Field';
 import { Tooltip } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { leave } from '../utils/leave';
 import { useMessages } from '../i18n/I18n';
 
 type TagSize = 'sm' | 'md';
@@ -69,9 +70,17 @@ export function TagGroup<T extends object>({
   const handleRemove =
     onRemove &&
     ((keys: Set<Key>) => {
-      const labels = [...keys].map((key) => ref.current?.querySelector(`[data-key="${CSS.escape(String(key))}"] .medo-tag__label`)?.textContent ?? String(key));
-      onRemove(keys);
-      setAnnouncement(removedMessage(labels));
+      const tags = [...keys].map((key) => ref.current?.querySelector(`[data-key="${CSS.escape(String(key))}"]`));
+      const labels = [...keys].map((key, i) => tags[i]?.querySelector('.medo-tag__label')?.textContent ?? String(key));
+      // The tags fade and give up their width first, so the others close up instead of jumping; then they are removed.
+      let removed = false;
+      const remove = () => {
+        if (removed) return;
+        removed = true;
+        onRemove(keys);
+        setAnnouncement(removedMessage(labels));
+      };
+      for (const tag of tags) leave(tag?.closest('.medo-tag') ?? tag, 'inline', remove);
     });
 
   return (

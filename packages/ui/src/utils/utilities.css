@@ -15,3 +15,36 @@
   border: 0;
 }
 /* stylelint-enable unit-disallowed-list */
+
+/*
+ * Leaving (utils/leave.ts): an alert that is dismissed, a file row or a tag that is removed fades and gives up its
+ * size, and the gap to its neighbor with it, so what follows moves up instead of jumping. Then the app removes it.
+ * Rows give up their height, tags their width, a tile in the upload grid only fades (a grid cell cannot shrink).
+ * The start size is an inline style, which only an important value replaces.
+ */
+:is(.medo-alert, .medo-upload__item, .medo-tag)[data-leaving] {
+  overflow: clip;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
+}
+
+:is(.medo-alert, .medo-upload__item)[data-leaving='block'] {
+  block-size: 0 !important;
+  min-block-size: 0;
+  margin-block-end: calc(-1 * var(--_leave-gap, var(--medo-space-0)));
+  padding-block: 0;
+  border-block-width: 0;
+}
+
+.medo-tag[data-leaving='inline'] {
+  inline-size: 0 !important;
+  min-inline-size: 0;
+  margin-inline-end: calc(-1 * var(--_leave-gap, var(--medo-space-0)));
+  padding-inline: 0;
+  border-inline-width: 0;
+}
+
+.medo-upload__item[data-leaving='fade'] {
+  overflow: visible;
+}

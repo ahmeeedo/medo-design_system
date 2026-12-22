@@ -77,6 +77,32 @@
   color: var(--medo-color-text-brand);
 }
 
+/*
+ * Once the list is measured, one bar marks the current link and slides to the next with a snappy spring, so the eye
+ * follows it; the link's own bar steps back. Position and size come from the component (--_bar-y, --_bar-size).
+ */
+.medo-on-this-page--rail .medo-on-this-page__list[data-bar] {
+  position: relative;
+}
+
+.medo-on-this-page--rail .medo-on-this-page__list[data-bar]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(-1 * var(--medo-border-width-thin));
+  inline-size: var(--medo-border-width-thick);
+  block-size: var(--_bar-size);
+  background-color: var(--medo-color-text-brand);
+  translate: 0 var(--_bar-y);
+  transition:
+    translate var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy),
+    block-size var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
+}
+
+.medo-on-this-page--rail .medo-on-this-page__list[data-bar] .medo-on-this-page__link[data-current] {
+  border-inline-start-color: transparent;
+}
+
 /* ---------- disclosure ---------- */
 
 .medo-on-this-page__disclosure {
@@ -144,7 +170,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .medo-on-this-page__chevron {
+  .medo-on-this-page__chevron,
+  .medo-on-this-page--rail .medo-on-this-page__list[data-bar]::before {
     transition: none;
   }
 }
@@ -157,5 +184,11 @@
   }
   .medo-on-this-page--rail .medo-on-this-page__link[data-current] {
     border-inline-start-color: Highlight;
+  }
+  .medo-on-this-page--rail .medo-on-this-page__list[data-bar]::before {
+    background-color: Highlight;
+  }
+  .medo-on-this-page--rail .medo-on-this-page__list[data-bar] .medo-on-this-page__link[data-current] {
+    border-inline-start-color: transparent;
   }
 }

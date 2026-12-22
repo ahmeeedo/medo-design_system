@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Step, Stepper, type StepperProps } from './Stepper';
 import { Button, ButtonGroup } from '../button/Button';
 import { interactionTest, Examples, semantic } from '../story-helpers';
@@ -161,12 +161,20 @@ export const InteractionTest: Story = {
     // Start: the first step is current, nothing is a link yet – no skipping ahead.
     await expect(within(nav).queryAllByRole('link')).toHaveLength(0);
     await expect(within(nav).getByText('Account').closest('[aria-current="step"]')).not.toBeNull();
+    const lines = () => [...nav.querySelectorAll('.medo-stepper__connector')].map((line) => getComputedStyle(line, '::after').scale);
+    await expect(lines()).toEqual(['0 1', '0 1']);
     // Next twice: the two steps before are done and become links.
     await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
     const links = within(nav).getAllByRole('link');
     await expect(links).toHaveLength(2);
     await expect(links[0]).toHaveAccessibleName(/^Account ?, completed$/);
+    // Every marker holds its number and the check; the state shows one of them, so the change can move.
+    const markers = [...nav.querySelectorAll('.medo-stepper__marker')];
+    const shown = (marker: Element, part: string) => getComputedStyle(marker.querySelector(`.medo-stepper__${part}`) as Element).opacity;
+    await waitFor(() => expect(markers.map((marker) => `${shown(marker, 'check')}${shown(marker, 'number')}`)).toEqual(['10', '10', '01']));
+    // The line to the next step fills behind a completed step only.
+    await waitFor(() => expect(lines()).toEqual(['1', '1']));
     // A done step leads back.
     await userEvent.click(links[1]);
     await expect(within(nav).getByText('Address').closest('[aria-current="step"]')).not.toBeNull();

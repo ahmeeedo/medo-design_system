@@ -166,13 +166,47 @@
   color: var(--medo-color-text-primary);
 }
 
-/* Sidebar and sheet: children indented; up to two levels. */
-.medo-nav-group__list {
-  margin-block-start: var(--medo-space-0-5);
-  padding-inline-start: var(--medo-space-4);
+/*
+ * Sidebar and sheet: the list opens in place. The fold is a grid whose one row grows from 0 to the height of the
+ * list, with the smooth spring of the Accordion; the list fades with it. Closing is quicker than opening. A closed
+ * list is hidden for the keyboard and screen readers once it has closed.
+ */
+.medo-nav-group__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows var(--medo-motion-duration-normal) var(--medo-motion-easing-standard),
+    margin-block-start var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
 }
 
-.medo-nav-item--sidebar + .medo-nav-group__list {
+.medo-nav-group__fold[data-open] {
+  grid-template-rows: 1fr;
+  margin-block-start: var(--medo-space-0-5);
+  transition-duration: var(--medo-motion-spring-smooth-duration);
+  transition-timing-function: var(--medo-motion-spring-smooth);
+}
+
+/* Children indented; up to two levels. */
+.medo-nav-group__list {
+  min-block-size: 0;
+  overflow: clip;
+  padding-inline-start: var(--medo-space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-exit),
+    visibility 0s var(--medo-motion-duration-normal);
+}
+
+.medo-nav-group__fold[data-open] > .medo-nav-group__list {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-enter),
+    visibility 0s;
+}
+
+.medo-nav-item--sidebar + .medo-nav-group__fold > .medo-nav-group__list {
   /* Child labels line up with the parent label (icon + gap). */
   padding-inline-start: calc(var(--medo-size-icon-sm) + var(--medo-space-3));
 }
@@ -195,11 +229,29 @@
   border-radius: var(--medo-radius-md);
   background-color: var(--medo-color-surface-raised);
   box-shadow: var(--medo-shadow-elevation-2);
+  /* Motion as the Popover: grows from its button with a snappy spring and fades in; out: a quick fade. */
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.96;
+  visibility: hidden;
+  transition:
+    opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-exit),
+    scale var(--medo-motion-duration-fast) var(--medo-motion-easing-exit),
+    visibility 0s var(--medo-motion-duration-fast);
 }
 
-.medo-nav-group__panel[hidden],
-.medo-nav-group__list[hidden] {
-  display: none;
+.medo-nav-group__panel:dir(rtl) {
+  transform-origin: top right;
+}
+
+.medo-nav-group__panel[data-open] {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  transition:
+    opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-enter),
+    scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy),
+    visibility 0s;
 }
 
 /* ---------- Section (sidebar) ---------- */
@@ -616,6 +668,57 @@
   box-shadow: var(--medo-shadow-focus-ring-inset);
 }
 
+/* A button entry whose sheet is open is marked like the current destination. */
+.medo-tab-bar-item[aria-expanded='true'] {
+  color: var(--medo-color-text-primary);
+}
+
+.medo-tab-bar-item[aria-expanded='true'] .medo-tab-bar-item__indicator {
+  background-color: var(--medo-color-action-selected);
+}
+
+.medo-tab-bar-item[data-disabled] {
+  color: var(--medo-color-text-disabled);
+  cursor: default;
+}
+
+/*
+ * Floating: a rounded bar above the content, space/4 from the edges and the safe area, on the raised surface with the
+ * blur of the translucent header, so the page shows through faintly.
+ */
+.medo-tab-bar--floating {
+  inset-inline: var(--medo-space-4);
+  inset-block-end: calc(var(--medo-space-4) + env(safe-area-inset-bottom));
+  padding-block-end: 0;
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-full);
+  background-color: color-mix(in oklab, var(--medo-color-surface-raised) 80%, transparent);
+  -webkit-backdrop-filter: blur(var(--medo-blur-media));
+  backdrop-filter: blur(var(--medo-blur-media));
+  box-shadow: var(--medo-shadow-elevation-3);
+}
+
+.medo-tab-bar--floating .medo-tab-bar__list {
+  padding: var(--medo-space-1);
+}
+
+.medo-tab-bar--floating .medo-tab-bar-item {
+  border-radius: var(--medo-radius-full);
+}
+
+/*
+ * hideOnScroll: the bar leaves downwards, past the edge and its own shadow, and springs back. Out is quicker than in.
+ * A hidden bar still takes the focus, and shows again when it does.
+ */
+.medo-tab-bar {
+  transition: translate var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
+}
+
+.medo-tab-bar[data-hidden] {
+  translate: 0 calc(100% + var(--medo-space-8) + env(safe-area-inset-bottom));
+  transition: translate var(--medo-motion-duration-normal) var(--medo-motion-easing-exit);
+}
+
 /* Only on phones by default – the side navigation takes over from 640 px. */
 @media (min-width: 640px) {
   .medo-tab-bar:not(.medo-tab-bar--always) {
@@ -700,6 +803,30 @@
   }
   .medo-nav-group__chevron {
     transition: rotate var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+  }
+  /* The tab bar does not slide: it fades, and lets taps through while it is hidden. */
+  .medo-tab-bar,
+  .medo-tab-bar[data-hidden] {
+    translate: none;
+    transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+  }
+  .medo-tab-bar[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* No growing list and no scaling panel: both appear with a short fade. */
+  .medo-nav-group__fold,
+  .medo-nav-group__fold[data-open] {
+    transition: none;
+  }
+  .medo-nav-group__list,
+  .medo-nav-group__fold[data-open] > .medo-nav-group__list,
+  .medo-nav-group__panel,
+  .medo-nav-group__panel[data-open] {
+    scale: none;
+    transition:
+      opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
+      visibility 0s;
   }
   .medo-nav-fullscreen {
     transition: none;
