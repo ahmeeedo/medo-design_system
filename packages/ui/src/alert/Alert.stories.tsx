@@ -183,7 +183,11 @@ export const InteractionTest: Story = {
   render: () => <DismissDemo />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }));
-    await expect(canvas.queryByText('New export format')).toBeNull();
+    // The alert leaves first (it fades and gives up its height), then it is gone. With reduced motion at once.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await expect(canvas.getByText('New export format').closest('.medo-alert')).toHaveAttribute('data-leaving', 'block');
+    }
+    await waitFor(() => expect(canvas.queryByText('New export format')).toBeNull());
     await userEvent.click(canvas.getByRole('button', { name: 'Show alert again' }));
     // It fades in (motion) – wait until it is fully visible.
     await waitFor(() => expect(canvas.getByText('New export format')).toBeVisible());

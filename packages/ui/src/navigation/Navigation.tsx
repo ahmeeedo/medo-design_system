@@ -229,6 +229,12 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
   }, [tooDeep, label]);
   const hasCurrent = containsCurrent(children);
   const [open, setOpen] = useState(defaultOpen ?? (variant !== 'header' && (hasCurrent || sideNav?.openGroup === label)));
+  // A page reached from elsewhere (a link in the content, the search) opens its group; leaving a group closes nothing.
+  const [hadCurrent, setHadCurrent] = useState(hasCurrent);
+  if (hasCurrent !== hadCurrent) {
+    setHadCurrent(hasCurrent);
+    if (hasCurrent && variant !== 'header') setOpen(true);
+  }
   const panelId = useId();
   const itemRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -304,9 +310,19 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
       </AriaButton>
       <NavVariantContext.Provider value={floating ? 'sidebar' : variant}>
         <NavGroupDepthContext.Provider value={{ depth: depth + 1, inHeader: inHeader || floating }}>
-          <ul id={panelId} hidden={!isOpen} className={cx('medo-nav__list', floating ? 'medo-nav-group__panel' : 'medo-nav-group__list')}>
-            <NavFilterContext.Provider value={{ query: filter.query, showAll: filter.showAll || labelMatch }}>{children}</NavFilterContext.Provider>
-          </ul>
+          {/* Closed lists stay in the page, so opening and closing can move: visibility takes them out of the tab
+              order and away from screen readers. Header: the panel itself; elsewhere a fold around the list. */}
+          {floating ? (
+            <ul id={panelId} data-open={isOpen || undefined} className="medo-nav__list medo-nav-group__panel">
+              <NavFilterContext.Provider value={{ query: filter.query, showAll: filter.showAll || labelMatch }}>{children}</NavFilterContext.Provider>
+            </ul>
+          ) : (
+            <div className="medo-nav-group__fold" data-open={isOpen || undefined}>
+              <ul id={panelId} className="medo-nav__list medo-nav-group__list">
+                <NavFilterContext.Provider value={{ query: filter.query, showAll: filter.showAll || labelMatch }}>{children}</NavFilterContext.Provider>
+              </ul>
+            </div>
+          )}
         </NavGroupDepthContext.Provider>
       </NavVariantContext.Provider>
     </li>
@@ -443,6 +459,11 @@ export interface SiteHeaderProps {
   menuActions?: ReactNode;
   /** Icon of the menu button below 768 px. Default: the menu (hamburger) icon. */
   menuIcon?: ReactNode;
+  /**
+   * Below 768 px: the menu button with its fullscreen menu. Default: true. Set false for a site whose menu opens from
+   * a bottom bar (`BottomTabBar` with a `TabBarButton`); the header then shows the logo and the compact actions.
+   */
+  compactMenu?: boolean;
   /** Name of the navigation region. */
   'aria-label'?: string;
   /** Mobile: label of the menu button and title of the fullscreen menu. */
@@ -469,6 +490,7 @@ export function SiteHeader({
   menuContent,
   menuActions,
   menuIcon,
+  compactMenu = true,
   'aria-label': labelProp,
   menuLabel: menuLabelProp,
   closeLabel: closeLabelProp,
@@ -514,9 +536,11 @@ export function SiteHeader({
       {layout !== 'desktop' && (
         <div className="medo-site-header__actions medo-site-header__narrow">
           {narrowActions}
-          <NavFullscreen logo={logo} actions={list ?? []} menuContent={menuContent} menuActions={menuActions} menuIcon={menuIcon} aria-label={label} menuLabel={menuLabel} closeLabel={closeLabel}>
-            {children}
-          </NavFullscreen>
+          {compactMenu && (
+            <NavFullscreen logo={logo} actions={list ?? []} menuContent={menuContent} menuActions={menuActions} menuIcon={menuIcon} aria-label={label} menuLabel={menuLabel} closeLabel={closeLabel}>
+              {children}
+            </NavFullscreen>
+          )}
         </div>
       )}
     </header>

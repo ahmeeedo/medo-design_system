@@ -37,7 +37,7 @@ export interface PopoverProps {
   cancelLabel?: string;
   /** Accessible name of the close button. */
   closeLabel?: string;
-  /** auto: popover on desktop, Bottom Sheet below 640 px · popover · sheet. */
+  /** auto: popover on desktop, Bottom Sheet below 640 px; popover; sheet. */
   overlay?: 'auto' | 'popover' | 'sheet';
   /** Default bottom start; flips when there is no space. */
   placement?: AriaPopoverProps['placement'];

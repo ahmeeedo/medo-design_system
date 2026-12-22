@@ -78,8 +78,10 @@ export function Stepper({ children, current, layout = 'auto', 'aria-label': aria
           const state = i < index ? 'complete' : i === index ? 'current' : 'upcoming';
           const content = (
             <>
+              {/* Number and check are both there and the state shows one, so a step completed in place changes with motion. */}
               <span className="medo-stepper__marker" aria-hidden="true">
-                {state === 'complete' ? <Check /> : i + 1}
+                <Check className="medo-stepper__check" />
+                <span className="medo-stepper__number">{i + 1}</span>
               </span>
               <span className="medo-stepper__text">
                 <span className="medo-stepper__label">

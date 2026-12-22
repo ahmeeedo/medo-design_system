@@ -172,11 +172,17 @@ export const InteractionTest: Story = {
     // findAll: wait until React Aria has rendered the collection.
     await expect(await canvas.findAllByRole('row')).toHaveLength(4);
     await userEvent.click(canvas.getAllByRole('button', { name: /Remove/ })[0]);
-    await expect(canvas.queryByText('Design')).toBeNull();
+    // The tag leaves first (it fades and gives up its width), then it is gone. With reduced motion it is gone at once.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await expect(canvas.getByText('Design').closest('.medo-tag')).toHaveAttribute('data-leaving', 'inline');
+    }
+    await waitFor(() => expect(canvas.queryByText('Design')).toBeNull());
     // Keyboard: Backspace removes the focused tag.
     await userEvent.tab();
     await userEvent.keyboard('{Backspace}');
-    await expect(canvas.getAllByRole('row')).toHaveLength(2);
+    await waitFor(() => expect(canvas.getAllByRole('row')).toHaveLength(2));
+    // What stays is in its normal state again.
+    await expect(canvas.getAllByRole('row').every((row) => !row.hasAttribute('data-leaving'))).toBe(true);
   },
 };
 

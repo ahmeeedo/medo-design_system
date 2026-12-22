@@ -136,5 +136,16 @@ export const InteractionTest: Story = {
     await userEvent.click(rail.querySelector('a[href="#test-content"]') as HTMLElement);
     await waitFor(() => expect(rail.querySelectorAll('[aria-current="location"]')).toHaveLength(1));
     await expect(nav.querySelectorAll('[aria-current]')).toHaveLength(0);
+
+    // One bar for the rail sits on the current link, so it slides there instead of jumping; the disclosure has none.
+    const list = rail.querySelector('ol') as HTMLElement;
+    const currentLink = rail.querySelector('[aria-current="location"]') as HTMLElement;
+    await waitFor(() => expect(list).toHaveAttribute('data-bar'));
+    const offset = currentLink.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    await waitFor(() => expect(Math.abs(parseFloat(list.style.getPropertyValue('--_bar-y')) - offset)).toBeLessThan(1));
+    await expect(parseFloat(list.style.getPropertyValue('--_bar-size'))).toBe(currentLink.offsetHeight);
+    // The link's own bar steps back: its border no longer has the color of the current link.
+    await expect(getComputedStyle(currentLink).borderInlineStartColor).not.toBe(getComputedStyle(currentLink).color);
+    await expect(nav.querySelector('ol')).not.toHaveAttribute('data-bar');
   },
 };

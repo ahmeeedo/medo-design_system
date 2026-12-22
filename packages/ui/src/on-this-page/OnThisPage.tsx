@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { Button as AriaButton, Disclosure, DisclosurePanel } from 'react-aria-components';
 import { ChevronDown } from 'lucide-react';
 import { cx } from '../utils/cx';
@@ -88,11 +88,32 @@ export function OnThisPage({ items, variant = 'rail', label, className }: OnThis
     variant === 'rail',
   );
   const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // Rail: one bar for the whole list, placed on the current link, so it slides from section to section instead of
+  // jumping. Measured in the browser; before that (and without JavaScript) the current link shows its own bar.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || variant !== 'rail') return;
+    const place = () => {
+      const link = el.querySelector<HTMLElement>('[data-current]');
+      if (!link) return el.removeAttribute('data-bar');
+      const top = link.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      el.style.setProperty('--_bar-y', `${top}px`);
+      el.style.setProperty('--_bar-size', `${link.offsetHeight}px`);
+      el.setAttribute('data-bar', '');
+    };
+    place();
+    // A label that wraps after the fonts load, or a rail that changes its width, moves the links.
+    const observer = new ResizeObserver(place);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [current, variant, items]);
 
   if (!items.length) return null;
 
   const list = (
-    <ol className="medo-on-this-page__list">
+    <ol ref={listRef} className="medo-on-this-page__list">
       {items.map((item) => {
         const isCurrent = variant === 'rail' && current === item.id;
         return (

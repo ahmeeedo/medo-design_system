@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { RouterProvider } from 'react-aria-components';
+import { DialogTrigger, RouterProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
-import { Bell, BookOpen, Calendar, ExternalLink, FolderClosed, Grip, House, LayoutDashboard, ListChecks, MessageSquare, Search, Settings, Users } from 'lucide-react';
+import { Bell, BookOpen, Calendar, ExternalLink, FolderClosed, Grip, House, LayoutDashboard, List as ListIcon, ListChecks, Menu as MenuIcon, MessageSquare, Search, Settings, Users } from 'lucide-react';
 import { NavGroup, NavItem, NavList, NavSection, SiteHeader, SkipLink, type NavAction } from './Navigation';
 import { AppHeader } from './AppHeader';
-import { BottomTabBar, TabBarItem, TabBarMore } from './BottomTabBar';
+import { BottomTabBar, TabBarButton, TabBarItem, TabBarMore } from './BottomTabBar';
 import { SideNav } from './SideNav';
 import { Avatar } from '../avatar/Avatar';
 import { Badge } from '../badge/Badge';
+import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { TextField } from '../text-field/TextField';
@@ -525,6 +526,60 @@ export const NestedGroups: Story = {
   },
 };
 
+/** A tree whose current page changes from outside the tree, as a link in the content or the search does. */
+function FollowingTree() {
+  const [current, setCurrent] = useState('button');
+  return (
+    <div className="medo-stack medo-gap-content" style={{ maxInlineSize: 'var(--medo-size-width-sm)' }}>
+      <Button variant="secondary" size="sm" onPress={() => setCurrent('checkbox')}>
+        Go to Checkbox
+      </Button>
+      <NavList aria-label="Docs">
+        <NavGroup label="Actions">
+          <NavItem href="#button" isCurrent={current === 'button'}>
+            Button
+          </NavItem>
+        </NavGroup>
+        <NavGroup label="Forms">
+          <NavItem href="#checkbox" isCurrent={current === 'checkbox'}>
+            Checkbox
+          </NavItem>
+        </NavGroup>
+      </NavList>
+    </div>
+  );
+}
+
+export const GroupFollowsPageTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: a group opens for its page',
+  parameters: { layout: 'padded' },
+  render: () => <FollowingTree />,
+  play: async ({ canvas, userEvent }) => {
+    const actions = canvas.getByRole('button', { name: 'Actions' });
+    const forms = canvas.getByRole('button', { name: 'Forms' });
+    await expect(forms).toHaveAttribute('aria-expanded', 'false');
+    // A closed list stays in the page, so it can move when it opens, but not for the keyboard or a screen reader.
+    await expect(canvas.queryByRole('link', { name: 'Checkbox' })).toBeNull();
+    const fold = forms.nextElementSibling as HTMLElement;
+    await expect(fold).toHaveClass('medo-nav-group__fold');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await expect(getComputedStyle(fold).transitionProperty).toContain('grid-template-rows');
+    }
+    // The page changes from outside the tree: its group opens, and the group it left stays as it was.
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to Checkbox' }));
+    await expect(forms).toHaveAttribute('aria-expanded', 'true');
+    await expect(actions).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(canvas.getByRole('link', { name: 'Checkbox' })).toBeVisible());
+    await expect(canvas.getByRole('link', { name: 'Checkbox' })).toHaveAttribute('aria-current', 'page');
+    // Closing takes the list away again.
+    await userEvent.click(forms);
+    await waitFor(() => expect(canvas.queryByRole('link', { name: 'Checkbox' })).toBeNull());
+  },
+};
+
 export const SectionsInGroupTest: Story = {
   ...interactionTest,
   // Literal, so the story index (and the tag filters of the test projects) see it too.
@@ -663,6 +718,121 @@ export const TabBar: Story = {
       </div>
     </div>
   ),
+};
+
+/** The entries of a page to read: each opens a sheet instead of leading to a page. */
+function ReadingBar({ hideOnScroll }: { hideOnScroll?: boolean }) {
+  return (
+    <BottomTabBar display="always" variant="floating" hideOnScroll={hideOnScroll} aria-label="Page">
+      <DialogTrigger>
+        <TabBarButton icon={<MenuIcon />}>Menu</TabBarButton>
+        <BottomSheet title="Menu">
+          <NavList variant="sheet" aria-label="Pages">
+            <NavItem href="#introduction">Introduction</NavItem>
+            <NavItem href="#components">Components</NavItem>
+          </NavList>
+        </BottomSheet>
+      </DialogTrigger>
+      <TabBarButton icon={<Search />}>Search</TabBarButton>
+      <TabBarButton icon={<ListIcon />} isDisabled>
+        On this page
+      </TabBarButton>
+    </BottomTabBar>
+  );
+}
+
+export const FloatingTabBar: Story = {
+  name: 'Floating tab bar',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`variant="floating"` lifts the bar off the edge: a rounded bar on the raised surface, with a gap to the edges, and the page shows through faintly. For pages to read, such as docs, where the entries open the menu, the search and the sections of the page in a sheet (`TabBarButton`). With `hideOnScroll` it leaves downwards while the page scrolls down and returns when it scrolls up, at the top of the page and when it takes the focus. An entry that has nothing to open is disabled, not left out, so the others keep their place.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ padding: 'var(--medo-space-6)' }}>
+      {/* transform: the fixed tab bar is positioned inside the phone frame. */}
+      <div
+        style={{
+          position: 'relative',
+          transform: 'translateZ(0)',
+          inlineSize: 'var(--medo-size-width-xl)',
+          maxInlineSize: '100%',
+          blockSize: 'var(--medo-size-width-5xl)',
+          overflow: 'hidden',
+          border: 'var(--medo-border-width-thin) solid var(--medo-color-border-default)',
+          borderRadius: 'var(--medo-radius-xl)',
+          background: 'var(--medo-color-surface-subtle)',
+        }}
+      >
+        <div style={content}>
+          <div style={block} />
+          <div style={block} />
+          <div style={block} />
+        </div>
+        <ReadingBar />
+      </div>
+    </div>
+  ),
+};
+
+export const FloatingTabBarTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: floating tab bar',
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <>
+      {/* The menu opens from the bar, so the header has no menu button. */}
+      <SiteHeader logo={<Logo />} layout="mobile" compactMenu={false}>
+        <NavItem href="#docs">Docs</NavItem>
+      </SiteHeader>
+      {/* Taller than any viewport, so the page scrolls. */}
+      <div style={{ ...content, minBlockSize: '300vh' }}>
+        <div style={block} />
+        <div style={block} />
+      </div>
+      <ReadingBar hideOnScroll />
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const bar = canvas.getByRole('navigation', { name: 'Page' });
+    await expect(bar).toHaveClass('medo-tab-bar--floating');
+    // The only Menu button is the one in the bar.
+    await expect(canvas.getAllByRole('button', { name: 'Menu' })).toHaveLength(1);
+    await expect(within(bar).getByRole('button', { name: 'Menu' })).toBeVisible();
+    // It floats: a gap to the edges, round corners.
+    const box = bar.getBoundingClientRect();
+    await expect(box.left).toBeGreaterThan(0);
+    await expect(window.innerHeight - box.bottom).toBeGreaterThan(0);
+    // An entry with nothing to open keeps its place and cannot be pressed.
+    await expect(canvas.getByRole('button', { name: 'On this page' })).toBeDisabled();
+
+    // Scrolling down hides the bar, scrolling up brings it back.
+    window.scrollTo(0, 600);
+    await waitFor(() => expect(bar).toHaveAttribute('data-hidden'));
+    window.scrollTo(0, 500);
+    await waitFor(() => expect(bar).not.toHaveAttribute('data-hidden'));
+    // Hidden, it still takes the focus and shows again.
+    window.scrollTo(0, 900);
+    await waitFor(() => expect(bar).toHaveAttribute('data-hidden'));
+    canvas.getByRole('button', { name: 'Search' }).focus();
+    await waitFor(() => expect(bar).not.toHaveAttribute('data-hidden'));
+
+    // A button entry opens its sheet and is marked while it shows.
+    const menu = canvas.getByRole('button', { name: 'Menu' });
+    await userEvent.click(menu);
+    const sheet = await within(document.body).findByRole('dialog', { name: 'Menu' });
+    // The sheet slides in (motion): wait until its content shows.
+    await waitFor(() => expect(within(sheet).getByRole('link', { name: 'Components' })).toBeVisible());
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull());
+    window.scrollTo(0, 0);
+  },
 };
 
 export const InteractionTest: Story = {
