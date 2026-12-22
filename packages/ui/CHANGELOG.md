@@ -6,42 +6,6 @@ _Released 2026-12-21_
 
 ### Minor Changes
 
-- 43a1c84: Improved: `CodeBlock` shows code in `code-md` (14 px).
-
-  Code cells in tables (`medo-table__cell--code`) use it too. Before, both used `code-sm` and looked smaller than the inline code next to them.
-
-  Docs pages affected: Code Block (guidelines, styling), Table (styling).
-
-- 43a1c84: New: `List` has the type `cross` for what to avoid.
-
-  Use it next to a `check` list for do and don’t rules. Each item shows a cross in the danger color; the class is `medo-list--cross`. The icons are hidden from screen readers: put a heading above each list and name the list by it with `aria-labelledby`.
-
-  Docs pages affected: List (guidelines, code, styling, accessibility).
-
-- 43a1c84: Improved: text in `medo-prose` has a clearer scale and rhythm.
-
-  - Section headings (`h2`) use `heading-xl`, subsection headings (`h3`) `heading-md`. Below 640 px they keep `heading-lg` and `heading-sm`.
-  - A section starts 64 px below the text before it, 48 px below 640 px.
-  - A subsection heading stands 32 px below the text before it (`h4`: 24 px) and 8 px above its own text, so it reads as part of what follows. A heading right after a heading keeps the normal gap.
-  - Table cells in prose no longer break inside a word.
-  - A heading with a class keeps its own type, so the title of a `Card` in prose stays `heading-sm`.
-
-  Docs pages affected: Long content, Typography (guidelines).
-
-- 43a1c84: Improved: a stacked `StaticTable` shows each column header beside its value.
-
-  - Before, the header stood above the value. A row now takes about half the height on a phone.
-  - The label takes the first third of the row in `label-md`. A long value wraps under itself, a long header wraps inside its third.
-  - A column with an empty header has no label: its value takes the full width, e.g. as the title of the row.
-  - A content table whose columns cannot be counted (rows that are components) stacks as before.
-  - A header cell with `rowSpan` keeps its column. Before, the labels of the columns after it were shifted.
-  - The table has the attribute `data-labeled` when it shows labels.
-
-  **Breaking:** a content table (`variant="content"`) with two columns no longer stacks by default.
-  Update: set `stack` on a two-column content table that should still stack below 640 px.
-
-  Docs pages affected: Table (guidelines, code, styling).
-
 - 43a1c84: Improved: inline `Code` in a table cell shows in code type without the gray chip.
 
   It has the look of a code cell (`medo-table__cell--code`), so a token name reads the same alone in its cell and inside a sentence. Outside tables inline code keeps its chip.
@@ -49,16 +13,6 @@ _Released 2026-12-21_
   Docs pages affected: Table (guidelines, styling), Inline Code (guidelines).
 
 ### Patch Changes
-
-- 43a1c84: Fixed: a `List` beside a taller neighbor keeps the height of its rows.
-
-  In a grid or flex row its items were stretched to fill the row.
-
-- 43a1c84: Fixed: a `NavGroup` opens by itself when the current page stands in a `NavSection` inside it.
-
-  Before, only items and nested groups counted, so a long group whose parts have section titles stayed closed on its own pages and did not show the current mark while closed.
-
-  Docs pages affected: Navigation (guidelines).
 
 - @med-o/design-tokens@0.28.0
 
