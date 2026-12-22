@@ -1,5 +1,63 @@
 # @med-o/ui
 
+## 0.30.0
+
+_Released 2026-12-22_
+
+### Minor Changes
+
+- b3df03d: Improved: a `Button` gives way a little while it is pressed (it scales to 97 %) and springs back on release. This also applies to `IconButton` and to links in the button look. Not for the `text` variant, and not with reduced motion.
+
+  Docs pages affected: Button (guidelines), Icon Button (guidelines).
+
+- b3df03d: New: `BottomTabBar` has a floating variant and can hide while the page scrolls, and `TabBarButton` is an entry that opens a sheet instead of leading to a page.
+
+  - `variant="floating"`: a rounded bar above the content, with a gap to the edges, on the raised surface with a blur.
+  - `hideOnScroll`: the bar leaves downwards while the page scrolls down and returns when it scrolls up, at the top of the page and when it takes the focus. It stays while one of its sheets is open.
+  - `TabBarButton`: a button entry with an icon and a label, for the menu, the search or the sections of a page. Put it in a `DialogTrigger` with a `BottomSheet`, or open the layer from `onPress`. `isDisabled` keeps an entry in place that has nothing to open.
+  - `className` on `BottomTabBar`.
+  - `SiteHeader` has `compactMenu`: set it to `false` and the header shows no menu button below 768 px, for a site whose menu opens from the bar.
+
+  Docs pages affected: Navigation (guidelines, code, styling).
+
+- b3df03d: Improved: a `Tag` that is removed, an `Alert` that is dismissed and a file taken out of the list of `UploadField` leave with motion. They fade and give up their space, so what follows moves up instead of jumping. A tile in the upload grid only fades. With reduced motion they are gone at once.
+
+  **Breaking:** `onRemove` of `TagGroup` and `UploadField` and `onDismiss` of `Alert` run after the leaving motion (about a quarter of a second), no longer in the same moment as the press.
+  Update: a test that expects the handler or the removed element right after the click waits for it (`waitFor`, `findBy…`). Your handlers stay as they are.
+
+  Docs pages affected: Tag (guidelines), Alert (guidelines), Upload (guidelines).
+
+- b3df03d: Improved: a `NavGroup` opens and closes with motion. In the sidebar, the drawer and the sheet its list grows with the smooth spring of the Accordion and fades in; closing is quicker. In the site header its dropdown grows from the button, like a Popover. With reduced motion both appear with a short fade.
+
+  A closed list now stays in the page (it is hidden for the keyboard and for screen readers), so it can move. The list is wrapped in `medo-nav-group__fold`.
+
+  **Breaking:** the list of a closed group no longer has the `hidden` attribute.
+  Update: a test or a style that looks for `[hidden]` on `medo-nav-group__list` or `medo-nav-group__panel` checks `aria-expanded` on the group button instead.
+
+  Docs pages affected: Navigation (guidelines, styling).
+
+- b3df03d: Improved: the bar that marks the current section in the rail of `OnThisPage` slides to the next section instead of jumping. With reduced motion it changes place at once.
+
+  Docs pages affected: On this page (guidelines, styling).
+
+- b3df03d: Improved: when a step of the `Stepper` is completed, its marker fills, the check sets itself and the line to the next step fills. Below 640 px the segment of the step fades in. With reduced motion the colors change with a short fade.
+
+  The marker now always holds the check (`medo-stepper__check`) and the number (`medo-stepper__number`), and the state shows one of them.
+
+  Docs pages affected: Stepper (guidelines, styling).
+
+### Patch Changes
+
+- b3df03d: Fixed: on a phone the `BulkActionBar` no longer lies on a `BottomTabBar`. While rows are selected, the bulk action bar takes the place at the bottom edge and the tab bar steps back.
+
+  Docs pages affected: Bulk Action Bar (guidelines), Navigation (guidelines).
+
+- b3df03d: Fixed: a `NavGroup` opens when the current page moves into it. Before, a page reached from outside the tree (a link in the content, Previous and next, the search) marked its group but left it closed. A group that the page leaves stays as it is.
+
+  Docs pages affected: Navigation (guidelines).
+
+- @med-o/design-tokens@0.30.0
+
 ## 0.29.0
 
 _Released 2026-12-22_
