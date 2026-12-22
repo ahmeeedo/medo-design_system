@@ -1,5 +1,69 @@
 # @med-o/ui
 
+## 0.31.0
+
+_Released 2026-12-22_
+
+### Minor Changes
+
+- af45e2d: Improved: no initials smaller than 11 px. The text styles `avatar/xs` (was 9 px) and `avatar/sm` (was 10 px) are 11 px, and an `Avatar` in size `xs` shows the first letter only.
+
+  Docs pages affected: Avatar (guidelines, styling), Typography (tokens).
+
+- af45e2d: New: the component manifest lists the `parts` of every import path, for example `MenuTrigger`, `MenuButton`, `Menu`, `MenuItem`, `MenuSection` and `Submenu` for `@med-o/ui/menu`. Each part has a description and its props with type, default and required flag. The Playground controls have a readable `label` and `optionLabels`, and every overlay and layout control starts at `auto`.
+
+  Docs pages affected: the Code tab and the Playground of every component.
+
+- af45e2d: Improved: `Option` and `ListBoxSection` are also exported from `@med-o/ui/select` and `@med-o/ui/combobox`, so a field and its options come from one import.
+
+  Docs pages affected: Select, Combobox (code).
+
+- af45e2d: Improved: a `Button` with `type="submit"` is pending by itself while its `Form` saves (`onSave`). It works inside the form and for a button outside that names it with `form`, so the main action of a `Dialog` with `primaryAction.form` follows the form too, and closing the dialog meanwhile does not ask about unsaved changes. `isPending` set on the button still wins.
+
+  Docs pages affected: Form (guidelines, code), Dialog (guidelines), Button (code), Getting started.
+
+- af45e2d: Improved: `Checkbox`, `Radio` and `Switch` in size `lg` have a hit area of at least 44 × 44 px. Their look stays. The options of a `CheckboxGroup` and a `RadioGroup` in `lg` stand 20 px apart instead of 8, so the areas meet and do not overlap.
+
+  Docs pages affected: Checkbox, Radio, Switch (guidelines, styling), Accessibility.
+
+- af45e2d: New: built-in texts for the rules of a field. A field without an `errorMessage` says which rule it breaks and what to do, in the language of the app: required, email, web address, too short, too long, out of range, wrong format. Before, the text came from the browser, in the browser's language. An `errorMessage`, a `validate` function and messages from the server still come first.
+
+  The range texts apply to a `NumberField` with `commitBehavior="validate"`; date fields keep their own texts for the range.
+
+  **Breaking:** new built-in texts `validation` (`required`, `requiredChoice`, `requiredCheck`, `email`, `url`, `format`, `minLength`, `maxLength`, `min`, `max`).
+  Update: if you pass your own language to `MessagesProvider`, add `validation`. TypeScript names the missing texts.
+
+  Docs pages affected: Languages, Getting started, Form (guidelines), Text Field (guidelines), Content.
+
+### Patch Changes
+
+- af45e2d: Fixed: an elevated `Card` stands out in Dark. It lies on `surface/raised` there, as a shadow hardly shows on a dark page. Light stays the same.
+
+  Docs pages affected: Card (styling), Elevation & motion.
+
+- af45e2d: Fixed: code selected and copied by hand from a `CodeBlock` keeps its blank lines. Every line ends with a real line break.
+
+  Docs pages affected: none.
+
+- af45e2d: Fixed: in the high contrast mode of the operating system (forced colors) a `Button` and an `IconButton` show a border, and the selected segment of a segmented `ToggleButtonGroup` keeps its color.
+
+  Docs pages affected: Accessibility.
+
+- af45e2d: Fixed: the hidden announcement of a `Form` (“2 fields need attention”) is cleared once every field is valid and the form saves.
+
+  Docs pages affected: none.
+
+- af45e2d: Fixed: after Esc in the menu of a `ListRow` the focus returns to the menu button. Before, it went to the row.
+
+  Docs pages affected: none.
+
+- af45e2d: Fixed: sentences in the component manifest that did not match the components: `Link` (`external` only shows the icon), `Drawer` (where the focus starts), `Checkbox` (what can be pressed), `BulkActionBar` (actions on phones), `Tag`, `Card`, `Breadcrumbs` and `Avatar`. The names are written Code Block, Inline Code and On This Page.
+
+  Docs pages affected: the same components, and every link to Code Block, Inline Code and On This Page.
+
+- Updated dependencies [af45e2d]
+  - @med-o/design-tokens@0.31.0
+
 ## 0.30.0
 
 _Released 2026-12-22_
