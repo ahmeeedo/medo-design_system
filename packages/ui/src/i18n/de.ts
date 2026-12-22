@@ -57,6 +57,18 @@ export const de: Messages = {
     errorCount: (n) => (n === 1 ? '1 Feld muss noch korrigiert werden' : `${n} Felder müssen noch korrigiert werden`),
     saveFailed: 'Speichern fehlgeschlagen. Die Eingaben bleiben erhalten. Bitte erneut versuchen.',
   },
+  validation: {
+    required: 'Bitte dieses Feld ausfüllen.',
+    requiredChoice: 'Bitte eine Option wählen.',
+    requiredCheck: 'Bitte ankreuzen, um fortzufahren.',
+    email: 'Bitte eine E-Mail-Adresse wie name@example.com eingeben.',
+    url: 'Bitte eine Webadresse wie https://example.com eingeben.',
+    format: 'Bitte das Format der Eingabe prüfen.',
+    minLength: (min) => `Bitte mindestens ${min} Zeichen eingeben.`,
+    maxLength: (max) => `Bitte höchstens ${max} Zeichen eingeben.`,
+    min: (min) => `Bitte ${min} oder mehr eingeben.`,
+    max: (max) => `Bitte ${max} oder weniger eingeben.`,
+  },
   stepper: { label: 'Fortschritt', count: (step, total) => `Schritt ${step} von ${total}`, completed: 'erledigt' },
   carousel: {
     carousel: 'Karussell',

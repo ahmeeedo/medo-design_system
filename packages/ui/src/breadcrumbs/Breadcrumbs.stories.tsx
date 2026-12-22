@@ -23,7 +23,7 @@ const meta = {
   title: 'Components/Navigation/Breadcrumbs',
   component: Breadcrumbs,
   tags: ['autodocs', 'status:beta'],
-  args: { items: four, size: 'md', homeIcon: true, layout: 'full' },
+  args: { items: four, size: 'md', homeIcon: true, layout: 'auto' },
   argTypes: {
     items: { ...slot({ '4 levels': four, '6 levels - collapsed': six, 'long label': long }), description: 'The path from the top; the last item is the current page.' },
     size: { control: 'inline-radio', options: ['sm', 'md'], description: 'sm: dense apps; md: websites.' },
@@ -39,7 +39,7 @@ const meta = {
       usage: {
         when: ['Deep hierarchies with 3 or more levels: docs, shops, file trees.', 'Users arrive from search and need to see where they are.'],
         whenNot: ['On the start page.', 'Flat sites with 1–2 levels.', 'Steps of a process: show the current step on the page, with Back and Next.'],
-        do: ['Put it above the page title.', 'Start with Home and end with the current page.', 'Use the page names users see in the navigation.'],
+        do: ['Put it above the page title.', 'Start with the first level (Home, or its name as text) and end with the current page.', 'Use the page names users see in the navigation.'],
         dont: ['Link the current page.', 'Use breadcrumbs as the only navigation.'],
       },
       a11y: {

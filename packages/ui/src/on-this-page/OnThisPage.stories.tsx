@@ -27,7 +27,7 @@ function Page({ prefix, children }: { prefix: string; children: ReactNode }) {
 }
 
 const meta = {
-  title: 'Components/Navigation/On this page',
+  title: 'Components/Navigation/On This Page',
   component: OnThisPage,
   tags: ['autodocs', 'status:experimental'],
   args: { items: sections('playground'), variant: 'rail' },

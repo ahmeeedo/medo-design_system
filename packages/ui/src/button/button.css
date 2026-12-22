@@ -79,6 +79,14 @@
 
 /* High contrast mode of the operating system (forced-colors) hides box-shadows: fall back to a real outline. */
 @media (forced-colors: active) {
+  /* Backgrounds go too: a border shows where the button is. Drawn inside, so no size changes. */
+  .medo-button:not(.medo-button--text) {
+    outline: var(--medo-border-width-thin) solid ButtonBorder;
+    outline-offset: calc(-1 * var(--medo-border-width-thin));
+  }
+  .medo-button:not(.medo-button--text):is(:disabled, [data-disabled], [aria-disabled='true']) {
+    outline-color: GrayText;
+  }
   .medo-button:is([data-focus-visible], :not([data-rac]):focus-visible) {
     outline: var(--medo-focus-ring-width) solid CanvasText;
     outline-offset: var(--medo-space-0-5);

@@ -7,8 +7,11 @@ import { ChoiceSizeContext, type ChoiceSize } from '../checkbox/Checkbox';
 import { cx } from '../utils/cx';
 
 export interface RadioProps extends Omit<RadioFieldProps, 'children' | 'className' | 'style'> {
+  /** The label. */
   children?: ReactNode;
+  /** Text under the label, for example what the option means or why it is disabled. */
   description?: ReactNode;
+  /** Set it on the RadioGroup; here only for a single option that differs. */
   size?: ChoiceSize;
   className?: string;
 }
@@ -56,7 +59,7 @@ export function RadioGroup({ label, description, errorMessage, size = 'md', chil
       <ChoiceSizeContext.Provider value={size}>
         <div className="medo-field__options">{children}</div>
       </ChoiceSizeContext.Provider>
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage} rules={{ kind: 'choice' }} />
     </AriaRadioGroup>
   );
 }

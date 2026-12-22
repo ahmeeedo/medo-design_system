@@ -112,8 +112,10 @@ export interface ListBoxSectionProps<T> {
   /** Group heading (overline). Use headings only with two or more groups. Without a title, set aria-label. */
   title?: ReactNode;
   'aria-label'?: string;
+  /** The Options, or a function that renders one item of `items`. */
   children: ReactNode | ((item: T) => ReactNode);
   items?: Iterable<T>;
+  /** Key of the group; only needed with `items`. */
   id?: string;
 }
 

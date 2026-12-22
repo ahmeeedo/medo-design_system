@@ -50,7 +50,7 @@ export function Checkbox({ children, description, errorMessage, size, className,
         </Text>
       )}
       {/* In a CheckboxGroup React Aria gives no validation here: nothing renders, the group shows its message. */}
-      <FieldErrorText errorMessage={errorMessage} />
+      <FieldErrorText errorMessage={errorMessage} rules={{ kind: 'check' }} />
     </CheckboxField>
   );
 }
@@ -80,7 +80,7 @@ export function CheckboxGroup({ label, description, errorMessage, size = 'md', o
       <ChoiceSizeContext.Provider value={size}>
         <div className="medo-field__options">{children}</div>
       </ChoiceSizeContext.Provider>
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage} rules={{ kind: 'choice' }} />
     </AriaCheckboxGroup>
   );
 }

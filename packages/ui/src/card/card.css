@@ -39,7 +39,9 @@
   --_pad: var(--medo-space-4);
 }
 
+/* In Dark a shadow hardly shows: the raised surface is lighter there, so the card still stands out. */
 .medo-card--elevated {
+  --_bg: var(--medo-color-surface-raised);
   box-shadow: var(--medo-shadow-elevation-1);
 }
 .medo-card--filled {

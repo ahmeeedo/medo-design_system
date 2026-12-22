@@ -31,7 +31,7 @@ const meta = {
     label: { control: 'text' },
     // The Playground switches to step 0.2 with ticks (render below), as the docs site does: ticks need ≤ 10 steps.
     showTicks: { control: 'boolean' },
-    showMinMax: { control: 'boolean' },
+    showMinMax: { control: 'boolean', label: 'Lowest and highest value' },
     isDisabled: { control: 'boolean' },
     showValue: { control: 'boolean' },
     defaultValue: { control: false },

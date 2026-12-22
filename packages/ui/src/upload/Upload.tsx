@@ -154,6 +154,7 @@ const percentOf = (file: UploadFile) => (file.loaded != null && file.size > 0 ? 
 /* ---------- File item (row) ---------- */
 
 export interface FileItemProps extends ItemActions {
+  /** The file with its status and progress. */
   file: UploadFile;
   className?: string;
 }
@@ -223,6 +224,7 @@ export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, classN
 /* ---------- File tile (grid, images) ---------- */
 
 export interface FileTileProps extends ItemActions {
+  /** The file with its status and progress. */
   file: UploadFile;
   className?: string;
 }
@@ -311,7 +313,9 @@ interface PickerProps {
   errorMessage?: ReactNode;
   /** Screen readers hear “required” with the button; a label gets an asterisk. Check “at least one file” on submit and pass `errorMessage`. */
   isRequired?: boolean;
+  /** Called with the chosen files that passed the checks. Start the upload here. */
   onSelect: (files: File[]) => void;
+  /** Replaces built-in texts of the upload. */
   texts?: Partial<UploadTexts>;
   className?: string;
 }
@@ -408,6 +412,7 @@ export function Dropzone({
 /* ---------- File trigger (compact) ---------- */
 
 export interface FileTriggerProps extends PickerProps {
+  /** Label above the button. */
   label?: ReactNode;
 }
 

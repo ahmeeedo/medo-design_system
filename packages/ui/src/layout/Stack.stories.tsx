@@ -33,7 +33,7 @@ const meta = {
     align: { control: 'select', options: [undefined, 'start', 'center', 'end', 'stretch', 'baseline'] },
     justify: { control: 'select', options: [undefined, 'start', 'center', 'end', 'between'] },
     wrap: { control: 'boolean' },
-    children: slot({ three: [box('First'), box('Second'), box('Third')], six: ['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map(box) }),
+    children: { ...slot({ three: [box('First'), box('Second'), box('Third')], six: ['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map(box) }), label: 'Items' },
     as: { control: false, table: { category: 'Semantics (no visual change)' } },
   },
   parameters: {

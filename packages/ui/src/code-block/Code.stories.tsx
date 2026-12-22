@@ -6,7 +6,7 @@ import { Example, Examples, interactionTest } from '../story-helpers';
 const text = { margin: 0, color: 'var(--medo-color-text-primary)' };
 
 const meta = {
-  title: 'Components/Data display/Inline code',
+  title: 'Components/Data display/Inline Code',
   component: Code,
   tags: ['autodocs', 'status:experimental'],
   args: { children: 'variant="primary"' },

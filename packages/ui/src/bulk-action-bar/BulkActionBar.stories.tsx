@@ -32,7 +32,7 @@ const meta = {
   argTypes: {
     count: { control: { type: 'number', min: 0 }, description: 'Selected items. 0 hides the bar.' },
     variant: { control: 'inline-radio', options: ['auto', 'desktop', 'mobile'], description: 'auto: mobile below 640 px.' },
-    actions: { ...slot({ three, 'five - overflow': five }), description: 'Desktop 3, mobile 2 (with more: 1 and “…”); the rest in “…”. Destructive last.' },
+    actions: { ...slot({ three, 'five - overflow': five }), optionLabels: { 'five - overflow': 'Five, two in the menu' }, description: 'Desktop 3, mobile 2 (with more: 1 and “…”); the rest in “…”. Destructive last.' },
     onClear: { control: false },
     countLabel: semantic,
     clearLabel: semantic,
@@ -47,7 +47,7 @@ const meta = {
         when: ['Actions for several selected rows of a Table or List view: export, archive, delete.'],
         whenNot: ['Actions for one row: put them into the row.', 'Actions for the whole page: put them into the page header.'],
         do: [
-          'Order actions by importance: desktop shows 3, mobile 2; the rest go into the “…” menu.',
+          'Order actions by importance: desktop shows 3 and puts the rest into the “…” menu. Mobile shows 2; with more than 2, only the first stays.',
           'Confirm destructive actions or offer Undo.',
           'Render it right after the list, so Tab reaches it next.',
         ],

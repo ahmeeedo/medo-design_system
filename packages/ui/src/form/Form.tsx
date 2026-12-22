@@ -5,6 +5,7 @@ import { Form as AriaForm, FormValidationContext, type FormProps as AriaFormProp
 import { Alert } from '../alert/Alert';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
+import { FormPendingContext, useReportPending } from './pending';
 
 /**
  * Errors the server found in the input – reject `onSave` (or a Dialog's `onAction`) with it.
@@ -38,7 +39,10 @@ export function focusField(root: HTMLElement, names: string[]) {
 }
 
 export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'> {
-  /** The fields. A function gets `{ isPending }` while `onSave` runs, for the submit button. */
+  /**
+   * The fields. While `onSave` runs, a Button with `type="submit"` shows the pending state by itself. A function gets
+   * `{ isPending }` for the rest, for example the label “Saving…”.
+   */
   children: ReactNode | ((state: { isPending: boolean }) => ReactNode);
   /**
    * Saves the input (gets the FormData). Runs only when every field is valid. Return a promise: while it runs the form
@@ -58,6 +62,7 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
  * - Errors appear at the field (client checks and server messages alike); on submit the focus goes to the first one.
  * - Screen readers also hear how many fields need attention (“2 fields need attention”), the overview a glance gives.
  * - An error of the whole form (no field) is an Alert above the fields and takes the focus.
+ * - While it saves, its submit button is pending: the Button in it, or one outside that names it with `form`.
  * - What was typed always stays. A server message disappears once its field was changed and left (React Aria).
  */
 export function Form({ children, onSave, onSubmit, formError: formErrorProp, saveErrorMessage, validationErrors, className, ...props }: FormProps) {
@@ -69,6 +74,7 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
   const [ownFormError, setOwnFormError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const invalid = useRef(0);
+  useReportPending(props.id, pending);
   const formError = formErrorProp ?? ownFormError;
   // A stable object: React Aria shows server messages again whenever it gets a new one, also after the field changed.
   // Messages from outside (a Dialog opened again after a background save failed) count too.
@@ -120,6 +126,8 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     if (pending) return;
     setOwnFormError(null);
     setServerErrors({});
+    // Every field is valid now: the count of the last try must not be found and read again.
+    setAnnouncement('');
     setPending(true);
     try {
       await onSave(new FormData(e.currentTarget));
@@ -147,7 +155,7 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
           <Alert tone="danger" title={formError} />
         </div>
       )}
-      {typeof children === 'function' ? children({ isPending: pending }) : children}
+      <FormPendingContext.Provider value={pending}>{typeof children === 'function' ? children({ isPending: pending }) : children}</FormPendingContext.Provider>
       <span className="medo-visually-hidden" aria-live="polite">
         {announcement}
       </span>

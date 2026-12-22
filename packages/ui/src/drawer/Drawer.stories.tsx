@@ -144,7 +144,7 @@ const meta = {
           ['Esc', 'Closes the drawer. With `isDirty` it asks first.'],
         ],
         notes: [
-          'Same behavior as the Dialog: the title names it, the page behind is blocked.',
+          'Like the Dialog, the title names it and the page behind is blocked. Unlike the Dialog, focus starts on the drawer itself, not in the first field.',
           'Focus returns to the trigger when it closes.',
           'It is never wider than the viewport − 56 px, so a strip of the scrim stays visible. On a phone that is its width. A swipe towards the edge closes it (touch and pen).',
           'Only the body scrolls; header and footer stay visible.',

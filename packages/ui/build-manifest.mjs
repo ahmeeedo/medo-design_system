@@ -3,6 +3,10 @@
  * file. Per component with a docs page: status, Storybook id, Figma link, the props as the Storybook Playground lists
  * them, the Playground controls, and the docs data of the story file (parameters.medo: usage, a11y, styling).
  *
+ * Parts: every component the import path of the page exports (Menu: MenuTrigger, MenuButton, Menu, MenuItem, Submenu …),
+ * in the order of the index, each with the first sentence of its JSDoc and its own props. The props of the main
+ * component are those of the page.
+ *
  * Import path: the subpath export of the module that exports meta.component (subpaths.mjs), so a site can load one
  * component on demand; without meta.component (Toast) the subpath named like the page.
  *
@@ -49,6 +53,30 @@ for (const file of globSync('src/**/*.tsx', { cwd: root })) {
 
 /* ---------- story files ---------- */
 
+/* ---------- labels of the Playground controls ---------- */
+
+/** Props whose name says little to somebody who does not write code. One control of a story sets its own with `label`. */
+const CONTROL_LABELS = { children: 'Text', 'aria-label': 'Accessible name', defaultValue: 'Selected', defaultPage: 'Page', current: 'Current step', isDirty: 'Unsaved changes', isDismissable: 'Dismissible', commit: 'Applies the choice', trailing: 'Button at the end' };
+
+const sentence = (words) => words.charAt(0).toUpperCase() + words.slice(1);
+
+/** “isPending” → “Pending”, “labelPosition” → “Label position”. */
+const controlLabel = (name) =>
+  CONTROL_LABELS[name] ?? sentence(name.replace(/^is(?=[A-Z])/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase());
+
+/** File types and languages are written in capitals. */
+const ACRONYMS = new Set(['css', 'html', 'json', 'jsx', 'ts', 'tsx', 'js']);
+
+/** “ghost-danger” → “Ghost danger”, “onClose” → “On close”, no value → “Default”. Sizes and numbers stay as they are: they are names. */
+const optionLabel = (option) => {
+  if (option === null || option === undefined) return 'Default';
+  const text = String(option);
+  if (/^[\d:]+$|^\d?x?[sl]$|^\d?xl$|^(sm|md|lg)$/.test(text)) return text;
+  if (ACRONYMS.has(text)) return text.toUpperCase();
+  const words = text.replaceAll(' - ', ', ').replace(/([a-z])([A-Z])/g, (_, a, b) => `${a} ${b.toLowerCase()}`).replace(/(?<=[a-z])-(?=[a-z])/g, ' ');
+  return sentence(words);
+};
+
 const server = await createServer({
   root,
   configFile: false,
@@ -83,10 +111,54 @@ try {
       subpaths.find((s) => s.subpath === name.split(' & ')[0].toLowerCase().replaceAll(' ', '-'));
     if (!subpath) problems.push(`${meta.title}: no subpath export for ${exportName ?? name}`);
     else entry.import = { path: `${pkg.name}/${subpath.subpath}`, ...(exportName ? { name: exportName } : {}) };
+    if (subpath) entry.parts = partsOf(subpath, exportName, entry.props, sharedPropDocs);
     components.push(entry);
   }
 } finally {
   await server.close();
+}
+
+/* ---------- parts ---------- */
+
+/** The JSDoc above `export const X = …` or `export function X`: docgen has no entry for a re-exported React Aria part. */
+function jsDocOf(source, name) {
+  const match = new RegExp(`/\\*\\*((?:(?!\\*/)[\\s\\S])*)\\*/\\s*export (?:const|function) ${name}\\b`).exec(source);
+  return match?.[1].replace(/^\s*\* ?/gm, '').trim();
+}
+
+/** The first sentence, without the name in front (“Avatar – picture of …”), with a capital letter. */
+function summaryOf(name, text) {
+  if (!text) return undefined;
+  const plain = text.replace(/\s+/g, ' ').trim().replace(/^[\w ]{2,30} – /, '');
+  const sentence = /^.*?(?<!e\.g|i\.e)[.](?=\s|$)/.exec(plain)?.[0] ?? plain;
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+}
+
+/** Every component of an import path. Hooks, functions in lower case, constants and errors are no parts. */
+function partsOf({ module, values }, main, mainProps, sharedPropDocs) {
+  const file = globSync(`src/${module}.tsx`, { cwd: root })[0];
+  const source = file ? readFileSync(`${root}${file}`, 'utf8') : '';
+  // What the module passes on from another one belongs to it as well (Select: Option, ListBoxSection).
+  const passed = [...source.matchAll(/^export \{([^}]+)\} from/gm)].flatMap(([, names]) => names.split(',').map((n) => n.trim()).filter(Boolean));
+  const names = [...new Set([...values.map(exportedName), ...passed.map(exportedName)])].filter((n) => /^[A-Z][a-z]/.test(n) && (docgen.has(n) || jsDocOf(source, n)));
+  return names.map((name) => {
+    const doc = docgen.get(name);
+    const props = name === main ? undefined : Object.entries(doc?.props ?? {}).filter(([prop]) => !EXCLUDED.has(prop));
+    return {
+      name,
+      description: summaryOf(name, doc?.description || jsDocOf(source, name)),
+      props:
+        props === undefined
+          ? mainProps
+          : props.map(([prop, info]) => ({
+              name: prop,
+              type: info.tsType?.raw ?? info.tsType?.name,
+              required: Boolean(info.required),
+              default: info.defaultValue?.value,
+              description: info.description || sharedPropDocs[prop],
+            })),
+    };
+  });
 }
 
 /* ---------- one component ---------- */
@@ -154,8 +226,11 @@ function playground(argTypes, args) {
     if (EXCLUDED.has(name) || argType?.control === false || argType?.control?.disable) continue;
     const control = argType?.control?.type ?? argType?.control ?? inferred(args[name]);
     if (!control) continue;
-    const entry = { name, control, default: serializable(args[name]) };
-    if (argType?.options) entry.options = [...argType.options];
+    const entry = { name, label: argType?.label ?? controlLabel(name), control, default: serializable(args[name]) };
+    if (argType?.options) {
+      entry.options = [...argType.options];
+      entry.optionLabels = entry.options.map((option) => argType.optionLabels?.[option] ?? optionLabel(option));
+    }
     // A mapping of plain values travels along (icon → the prop that gets the icon); one with elements does not.
     if (argType?.mapping && Object.values(argType.mapping).every((v) => v === undefined || typeof v === 'string')) entry.mapping = argType.mapping;
     if (argType?.description && argType.table?.category === PLAYGROUND) entry.description = argType.description;

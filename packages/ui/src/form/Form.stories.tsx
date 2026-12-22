@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { FieldErrors, Form, type FormProps } from './Form';
 import { Alert } from '../alert/Alert';
 import { Button } from '../button/Button';
+import { Checkbox } from '../checkbox/Checkbox';
+import { NumberField } from '../number-field/NumberField';
+import { Option, Select } from '../select/Select';
 import { TextField } from '../text-field/TextField';
 import { interactionTest } from '../story-helpers';
 
@@ -41,9 +45,8 @@ function SignUp() {
           <TextField label="Email" name="email" type="email" isRequired autoComplete="email" errorMessage="Enter a valid email address, e.g. name@example.com." />
           <TextField label="Invite code" name="code" description="From your invitation email." />
           <div>
-            <Button type="submit" isPending={isPending}>
-              Create account
-            </Button>
+            {/* A submit button is pending by itself while the form saves; the function is for the label. */}
+            <Button type="submit">{isPending ? 'Creating account…' : 'Create account'}</Button>
           </div>
         </>
       )}
@@ -64,10 +67,11 @@ const meta = {
         when: ['Every form that is submitted: sign-up, settings, a step of a checkout.'],
         whenNot: ['Filters and settings that apply at once: no form, no submit button.'],
         do: [
-          'Save in `onSave`: it runs only when every field is valid and keeps the form pending while it saves.',
+          'Save in `onSave`: it runs only when every field is valid. While it saves, the submit button is pending by itself.',
           'Reject with `FieldErrors` when the server finds a problem in a field (“already registered”): the message shows at the field.',
           'Messages from a server action (Next.js, React Router): pass them as `validationErrors`, shown and announced the same way.',
           'Use `formError` (or `FieldErrors` with a second argument) only for problems that belong to no field: an expired offer, a declined payment.',
+          'Write an `errorMessage` where you can be more exact than the built-in text (“Enter your name.”). Without one the field says which rule it breaks, in the language of the app.',
           'Say what to do in every message: “Sign in instead”, “Ask for a new one”.',
         ],
         dont: [
@@ -116,6 +120,70 @@ type Story = StoryObj<typeof meta>;
 
 export const ServerErrors: Story = {
   name: 'Errors from the server',
+};
+
+export const SubmitButton: Story = {
+  name: 'Submit button',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A Button with `type="submit"` follows its form: while `onSave` runs it shows the spinner and ignores a second press. This also works outside the form, when the button names it with `form` (the footer of a Dialog, a header bar). Set `isPending` only when the button should follow something else.',
+      },
+    },
+  },
+  render: () => (
+    <div className="medo-stack medo-gap-content" style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }}>
+      <Form id="workspace-form" className="medo-stack medo-gap-fields" onSave={() => new Promise((resolve) => setTimeout(resolve, 600))}>
+        <TextField label="Workspace name" name="workspace" defaultValue="Design" />
+        <div>
+          <Button type="submit">Save changes</Button>
+        </div>
+      </Form>
+      <div>
+        <Button type="submit" form="workspace-form" variant="secondary">
+          Save from outside
+        </Button>
+      </div>
+    </div>
+  ),
+};
+
+/** Every rule a field can break, without an errorMessage. */
+function BuiltInMessages() {
+  return (
+    <Form className="medo-stack medo-gap-fields" style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }} onSave={() => {}}>
+      <TextField label="Name" name="name" isRequired />
+      <TextField label="Email" name="email" type="email" defaultValue="anna" />
+      <TextField label="Website" name="website" type="url" defaultValue="example" />
+      <TextField label="Password" name="password" type="password" minLength={12} />
+      <TextField label="Invoice number" name="invoice" pattern="INV-[0-9]+" defaultValue="42" />
+      <NumberField label="Budget" name="budget" minValue={100} defaultValue={50} commitBehavior="validate" formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} />
+      <Select label="Role" name="role" isRequired>
+        <Option id="member">Member</Option>
+        <Option id="admin">Admin</Option>
+      </Select>
+      <Checkbox name="terms" isRequired>
+        I accept the terms
+      </Checkbox>
+      <div>
+        <Button type="submit">Send</Button>
+      </div>
+    </Form>
+  );
+}
+
+export const BuiltInMessagesStory: Story = {
+  name: 'Built-in messages',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Without an `errorMessage` a field says which of its rules is broken and what to do: required, email, web address, too short or too long, out of range, wrong format. The texts are part of the built-in texts (`validation`), in the language of the app and not of the browser. Press Send to see them.',
+      },
+    },
+  },
+  render: () => <BuiltInMessages />,
 };
 
 export const InteractionTest: Story = {
@@ -175,5 +243,75 @@ export const InteractionTest: Story = {
     await userEvent.type(name, 'Anna Müller');
     await send();
     await expect(await canvas.findByText('Account created')).toBeInTheDocument();
+  },
+};
+
+export const SubmitButtonTest: Story = {
+  ...interactionTest,
+  ...SubmitButton,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: submit button',
+  parameters: {
+    // As in the interaction test above: the announcer of an earlier pending state can outlive its button.
+    a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const inside = canvas.getByRole('button', { name: /Save changes/ });
+    const outside = canvas.getByRole('button', { name: /Save from outside/ });
+    await expect(inside).not.toHaveAttribute('data-pending');
+    await userEvent.click(inside);
+    // Both belong to the form, so both show that it saves; neither got isPending.
+    await waitFor(() => expect(inside).toHaveAttribute('data-pending'));
+    await expect(outside).toHaveAttribute('data-pending');
+    await expect(inside.querySelector('.medo-spinner')).not.toBeNull();
+    await waitFor(() => expect(inside).not.toHaveAttribute('data-pending'), { timeout: 3000 });
+    await waitFor(() => expect(outside).not.toHaveAttribute('data-pending'));
+    // The button outside submits the same form.
+    await userEvent.click(outside);
+    await waitFor(() => expect(outside).toHaveAttribute('data-pending'));
+    await waitFor(() => expect(outside).not.toHaveAttribute('data-pending'), { timeout: 3000 });
+  },
+};
+
+export const BuiltInMessagesTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: built-in messages',
+  parameters: {
+    // As in the interaction test above: the announcer of an earlier pending state can outlive its button.
+    a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
+  },
+  render: () => (
+    <>
+      <I18nProvider locale="en-US">
+        <BuiltInMessages />
+      </I18nProvider>
+      <I18nProvider locale="de-DE">
+        <Form onSave={() => {}}>
+          <TextField label="Vorname" name="vorname" isRequired />
+          <Button type="submit">Senden</Button>
+        </Form>
+      </I18nProvider>
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    // Too short is left out: browsers apply minlength only to real typing, not to a test's.
+    await userEvent.click(canvas.getByRole('button', { name: 'Send' }));
+    for (const message of [
+      'Fill in this field.',
+      'Enter an email address like name@example.com.',
+      'Enter a web address like https://example.com.',
+      'Check the format of this entry.',
+      'Enter €100 or more.',
+      'Choose an option.',
+      'Check this box to continue.',
+    ]) {
+      await expect(await canvas.findByText(message)).toBeInTheDocument();
+    }
+    // The language of the app, whatever the browser speaks.
+    await userEvent.click(canvas.getByRole('button', { name: 'Senden' }));
+    await expect(await canvas.findByText('Bitte dieses Feld ausfüllen.')).toBeInTheDocument();
   },
 };

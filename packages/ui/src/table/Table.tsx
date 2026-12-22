@@ -78,6 +78,7 @@ function SelectionCheckbox() {
   );
 }
 
+/** The header row with the Columns. Adds the selection column by itself when rows can be selected. */
 export function TableHeader<T extends object>({ columns, children, ...props }: Omit<AriaTableHeaderProps<T>, 'className'>) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
@@ -92,6 +93,7 @@ export function TableHeader<T extends object>({ columns, children, ...props }: O
 }
 
 export interface ColumnProps extends Omit<AriaColumnProps, 'className' | 'children'> {
+  /** The column title: one or two words. */
   children: ReactNode;
   /** end: numbers, amounts, dates – right-aligned with tabular figures. */
   align?: 'start' | 'end';
@@ -118,10 +120,12 @@ export function Column({ children, align = 'start', ...props }: ColumnProps) {
   );
 }
 
+/** The Rows, or a function that renders one item of `items`. `renderEmptyState` shows an Empty State when there are none. */
 export function TableBody<T extends object>(props: Omit<AriaTableBodyProps<T>, 'className'>) {
   return <AriaTableBody {...props} className="medo-table__body" />;
 }
 
+/** One row with a Cell per Column. Adds the checkbox by itself when rows can be selected. */
 export function Row<T extends object>({ id, columns, children, ...props }: Omit<AriaRowProps<T>, 'className'>) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
@@ -138,11 +142,13 @@ export function Row<T extends object>({ id, columns, children, ...props }: Omit<
 }
 
 export interface CellProps extends Omit<AriaCellProps, 'className'> {
+  /** The same as the Column: end for numbers, amounts and dates. */
   align?: 'start' | 'end';
   /** false: on one line – IDs, dates, codes that are hard to read when broken. The table scrolls instead. */
   wrap?: boolean;
 }
 
+/** One cell of a Row. */
 export function Cell({ align = 'start', wrap = true, ...props }: CellProps) {
   return <AriaCell {...props} data-align={align} data-nowrap={wrap ? undefined : true} className="medo-table__cell" />;
 }

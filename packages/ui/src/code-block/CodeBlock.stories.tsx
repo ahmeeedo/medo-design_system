@@ -63,7 +63,7 @@ const colored = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 };
 
 const meta = {
-  title: 'Components/Data display/Code block',
+  title: 'Components/Data display/Code Block',
   component: CodeBlock,
   subcomponents: { CodeBlockTabs: CodeBlockTabs as React.ComponentType<unknown> },
   tags: ['autodocs', 'status:experimental'],
@@ -196,7 +196,7 @@ export const InteractionTest: Story = {
     // The label changes after the clipboard answers – later in WebKit than in Chromium.
     await waitFor(() => expect(cardCopy).toHaveTextContent('Copied'));
     await waitFor(() => expect(canvas.getAllByRole('status')[0]).toHaveTextContent('Copied'));
-    await expect(canvasElement.querySelector('figure code')?.textContent).toBe(css.replace(/\n/g, ''));
+    await expect(canvasElement.querySelector('figure code')?.textContent).toBe(css);
 
     // Tabs: Left arrow / Right arrow switch, the copy button copies the selected variant.
     await userEvent.click(canvas.getByRole('tab', { name: 'npm' }));

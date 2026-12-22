@@ -507,29 +507,23 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.sans}",
-          "fontSize": {
-            "value": 9,
-            "unit": "px"
-          },
+          "fontSize": "{font.size.2xs}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Initials in the xs Avatar (9 px), sized to the circle."
+        "$description": "Initial in the xs Avatar (11 px): one letter, as nothing on a page is smaller than 11 px."
       },
       "sm": {
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.sans}",
-          "fontSize": {
-            "value": 10,
-            "unit": "px"
-          },
+          "fontSize": "{font.size.2xs}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Initials in the sm Avatar (10 px), sized to the circle."
+        "$description": "Initials in the sm Avatar (11 px), sized to the circle."
       },
       "md": {
         "$type": "typography",

@@ -42,11 +42,18 @@ export function MenuTrigger(props: MenuTriggerProps) {
   return <AriaMenuTrigger {...props} />;
 }
 
+export interface MenuButtonProps {
+  /** Names the button with its object: “More actions for Q3-Report.pdf”. */
+  'aria-label': string;
+  /** Size of the Icon Button. lg for touch. */
+  size?: 'sm' | 'md' | 'lg';
+}
+
 /**
  * Default trigger: ghost Icon Button with an ellipsis. The name includes the object
  * (“More actions for Q3-Report.pdf”); it looks pressed while the menu is open.
  */
-export function MenuButton({ 'aria-label': label, size = 'md' }: { 'aria-label': string; size?: 'sm' | 'md' | 'lg' }) {
+export function MenuButton({ 'aria-label': label, size = 'md' }: MenuButtonProps) {
   return <IconButton variant="ghost" size={size} icon={<Ellipsis />} aria-label={label} />;
 }
 
@@ -145,6 +152,7 @@ export function MenuItem({ children, icon, shortcut, variant = 'default', textVa
 export interface SubmenuProps {
   /** Label of the parent item. */
   label: string;
+  /** Icon before the label, as in MenuItem. */
   icon: ReactNode;
   /** The submenu's items (one level only). */
   children: ReactNode;
@@ -194,6 +202,7 @@ export interface MenuSectionProps {
   /** Optional overline heading. Without a title the group is only divided by a line; then set aria-label if it helps. */
   title?: ReactNode;
   'aria-label'?: string;
+  /** The MenuItems of the group. */
   children: ReactNode;
 }
 

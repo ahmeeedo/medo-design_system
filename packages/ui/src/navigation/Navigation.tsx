@@ -336,6 +336,7 @@ export interface NavListProps {
   variant?: NavVariant;
   /** Name of the navigation region (“Footer”, “Account”). */
   'aria-label': string;
+  /** NavItems, NavGroups and NavSections. */
   children: ReactNode;
   /**
    * Sidebar and sheet: a filter field above the tree (“Filter this menu”). Typing hides items that do not match,
@@ -366,6 +367,7 @@ export function NavList({ variant = 'sidebar', 'aria-label': label, children, fi
 export interface NavSectionProps {
   /** Overline heading (“Workspace”). In the rail the section is divided by a line. */
   title: string;
+  /** The NavItems and NavGroups of the section. */
   children: ReactNode;
 }
 
@@ -397,6 +399,7 @@ export function NavSection({ title, children }: NavSectionProps) {
 export interface SkipLinkProps {
   /** Id target of the main content. */
   href?: string;
+  /** Text of the link. Default: built-in text (“Skip to content”). */
   children?: string;
 }
 

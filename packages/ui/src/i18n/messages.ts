@@ -69,6 +69,28 @@ export interface Messages {
     /** Saving failed for another reason than the input (network, server). */
     saveFailed: string;
   };
+  /**
+   * Shown at a field that breaks one of its own rules and has no `errorMessage`. One sentence that says what to do.
+   */
+  validation: {
+    /** isRequired, for a field to type in. */
+    required: string;
+    /** isRequired, for a Select, Combobox, Radio group or Checkbox group. */
+    requiredChoice: string;
+    /** isRequired on a single Checkbox. */
+    requiredCheck: string;
+    /** type="email" */
+    email: string;
+    /** type="url" */
+    url: string;
+    /** pattern, or text that is no number or date. */
+    format: string;
+    minLength: (min: number) => string;
+    maxLength: (max: number) => string;
+    /** Number field with commitBehavior="validate". The value comes formatted: “€ 10”. */
+    min: (min: string) => string;
+    max: (max: string) => string;
+  };
   stepper: { label: string; count: (step: number, total: number) => string; completed: string };
   bulkActionBar: { label: string; count: (count: number) => string; clear: string; more: string };
   calendar: {
