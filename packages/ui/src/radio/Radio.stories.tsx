@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio, RadioGroup } from './Radio';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { interactionTest, tokenColor, transitionsEnded } from '../story-helpers';
 
 const meta = {
@@ -130,8 +130,12 @@ export const InvalidHoverTest: Story = {
     const danger = tokenColor('--medo-color-border-danger', canvasElement);
     await transitionsEnded(control);
     await expect(getComputedStyle(control).borderColor).toBe(danger);
-    await userEvent.hover(canvas.getByText('Express'));
-    await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    // The browser reports its own pointer over a new story a moment late, which ends a hover: then hover again.
+    await waitFor(async () => {
+      await userEvent.unhover(canvas.getByText('Express'));
+      await userEvent.hover(canvas.getByText('Express'));
+      await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    });
     await transitionsEnded(control);
     await expect(getComputedStyle(control).borderColor).toBe(danger);
   },
