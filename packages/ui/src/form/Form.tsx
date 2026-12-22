@@ -38,7 +38,7 @@ export function focusField(root: HTMLElement, names: string[]) {
 }
 
 export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'> {
-  /** The fields. A function gets `{ isPending }` while `onSave` runs – for the submit button. */
+  /** The fields. A function gets `{ isPending }` while `onSave` runs, for the submit button. */
   children: ReactNode | ((state: { isPending: boolean }) => ReactNode);
   /**
    * Saves the input (gets the FormData). Runs only when every field is valid. Return a promise: while it runs the form

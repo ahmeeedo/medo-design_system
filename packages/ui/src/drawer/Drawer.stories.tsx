@@ -109,7 +109,7 @@ const meta = {
   args: { title: 'Account', side: 'right', size: 'sm', footer: 'none' as never, isDirty: false, children: null, onOpenChange: fn() },
   argTypes: {
     title: { control: 'text' },
-    side: { control: 'inline-radio', options: ['right', 'left'], description: 'right: account, filters, details · left: navigation only.' },
+    side: { control: 'inline-radio', options: ['right', 'left'], description: 'right: account, filters, details; left: navigation only.' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     footer: slot({ none: undefined, 'Reset and Apply': filterFooter }),
     isDirty: { control: 'boolean', description: 'Unsaved input: the scrim no longer closes, X and Esc ask “Discard changes?”.' },
@@ -123,7 +123,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '239:26',
-      subtitle: 'A modal panel that slides in from the side – for account settings, filters, details or navigation.',
+      subtitle: 'A modal panel that slides in from the side, for account settings, filters, details or navigation.',
       usage: {
         when: ['Account settings, filters or details next to a list.', 'Navigation on tablets (left).'],
         whenNot: [
@@ -146,7 +146,7 @@ const meta = {
         notes: [
           'Same behavior as the Dialog: the title names it, the page behind is blocked.',
           'Focus returns to the trigger when it closes.',
-          'It is never wider than the viewport − 56 px, so a strip of the scrim stays visible – on a phone that is its width. A swipe towards the edge closes it (touch and pen).',
+          'It is never wider than the viewport − 56 px, so a strip of the scrim stays visible. On a phone that is its width. A swipe towards the edge closes it (touch and pen).',
           'Only the body scrolls; header and footer stay visible.',
           'Without a visible header (`hideHeader`) the title stays the name of the dialog; there is no close button, so Esc, a tap on the scrim and a swipe close it. Keep the header when the drawer holds a form.',
         ],
@@ -189,7 +189,7 @@ export const UseCases: Story = {
     docs: {
       description: {
         story:
-          'Account: right sm, no footer. Filters: right md, footer Reset · Apply (Reset does not close). Details: right lg, the list stays visible. Navigation: left sm with `hideHeader` – the tree starts at the top; Esc, the scrim and a swipe close it.',
+          'Account: right sm, no footer. Filters: right md, footer Reset, Apply (Reset does not close). Details: right lg, the list stays visible. Navigation: left sm with `hideHeader`, so the tree starts at the top; Esc, the scrim and a swipe close it.',
       },
     },
   },
@@ -214,7 +214,7 @@ export const UseCases: Story = {
       <DialogTrigger>
         <Button variant="secondary">Invoice #1042</Button>
         <Drawer title="Invoice #1042" size="lg">
-          <p style={{ margin: 'var(--medo-space-2)', color: 'var(--medo-color-text-secondary)' }}>Details of the selected record – the list behind stays visible.</p>
+          <p style={{ margin: 'var(--medo-space-2)', color: 'var(--medo-color-text-secondary)' }}>Details of the selected record: the list behind stays visible.</p>
         </Drawer>
       </DialogTrigger>
       <DialogTrigger>

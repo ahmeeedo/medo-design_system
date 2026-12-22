@@ -28,7 +28,7 @@ function ProjectTabs({ icons = false, count = true, ...props }: React.ComponentP
         </Tab>
       </TabList>
       <TabPanel id="overview">
-        <p style={panel}>24 open tasks · 7 due this week · 12 members.</p>
+        <p style={panel}>24 open tasks, 7 due this week, 12 members.</p>
       </TabPanel>
       <TabPanel id="activity">
         <p style={panel}>3 new comments since your last visit.</p>
@@ -38,7 +38,7 @@ function ProjectTabs({ icons = false, count = true, ...props }: React.ComponentP
       </TabPanel>
       <TabPanel id="settings">
         <div style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
-          <TextField label="Project name" defaultValue="Website relaunch" description="Type something, switch tabs and come back – the input is kept." />
+          <TextField label="Project name" defaultValue="Website relaunch" description="Type something, switch tabs and come back: the input is kept." />
         </div>
       </TabPanel>
     </Tabs>
@@ -64,7 +64,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '216:284',
-      subtitle: 'Switch between views of the same context – one panel visible at a time.',
+      subtitle: 'Switch between views of the same context: one panel visible at a time.',
       usage: {
         when: ['2–6 views of the same context: overview, activity, settings.', 'Content that users switch between, not compare.'],
         whenNot: [
@@ -78,7 +78,7 @@ const meta = {
       a11y: {
         keyboard: [
           ['Tab', 'Moves to the selected tab, then into the panel.'],
-          ['← / →', 'Moves to the next tab and selects it.'],
+          ['Left arrow / Right arrow', 'Moves to the next tab and selects it.'],
           ['Home / End', 'First or last tab.'],
         ],
         notes: [
@@ -91,7 +91,7 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the first tab.', '“Overview, tab, selected, 1 of 4” (position where the screen reader says it).'],
-            ['Move to the next tab (arrow right; on the phone swipe right) and activate it if it is not selected yet.', '“Activity, 3 new, tab” – and selected.'],
+            ['Move to the next tab (arrow right; on the phone swipe right) and activate it if it is not selected yet.', '“Activity, 3 new, tab”, and selected.'],
             ['Move into the panel (Tab, or next element after the tabs).', '“3 new comments since your last visit.”'],
             ['Turn on Disabled (`isDisabled`), then go to the tabs with the next element.', 'The tabs with “dimmed” or “disabled”. Tab skips them.'],
           ],
@@ -123,13 +123,13 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Sizes: Story = {
-  parameters: { docs: { description: { story: 'md (tab 32, track 40) on desktop. lg (40 / 48) for touch – automatic below 640 px.' } } },
+  parameters: { docs: { description: { story: 'md (tab 32, track 40) on desktop. lg (40 / 48) for touch: automatic below 640 px.' } } },
   render: () => (
     <Examples>
       <Example label="md">
         <ProjectTabs size="md" />
       </Example>
-      <Example label="lg · fullWidth">
+      <Example label="lg, fullWidth">
         <Tabs size="lg" fullWidth defaultSelectedKey="overview">
           <TabList aria-label="Project">
             <Tab id="overview">Overview</Tab>
@@ -139,7 +139,7 @@ export const Sizes: Story = {
             <Tab id="settings">Settings</Tab>
           </TabList>
           <TabPanel id="overview">
-            <p style={panel}>24 open tasks · 7 due this week.</p>
+            <p style={panel}>24 open tasks, 7 due this week.</p>
           </TabPanel>
           <TabPanel id="activity">
             <p style={panel}>3 new comments.</p>
@@ -155,7 +155,7 @@ export const Sizes: Story = {
 
 export const Content: Story = {
   name: 'Icons and counts',
-  parameters: { docs: { description: { story: 'An icon helps when tabs are scanned often – then all tabs get one. The count shows items waiting in the tab.' } } },
+  parameters: { docs: { description: { story: 'An icon helps when tabs are scanned often, then all tabs get one. The count shows items waiting in the tab.' } } },
   render: () => <ProjectTabs icons defaultSelectedKey="activity" />,
 };
 

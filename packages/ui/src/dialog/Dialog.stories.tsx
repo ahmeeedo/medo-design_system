@@ -98,9 +98,9 @@ const meta = {
           'Put the main action at the end of the footer and name it with a verb.',
           'Set `isDirty` once the user has typed something, so closing asks “Discard changes?”.',
           'Submit a form with `primaryAction.form`; return a promise from `onAction` to show the pending state.',
-          'Let people close the dialog while it saves – the saving goes on. Set `backgroundToast` with texts that name the object (“Invite sent to anna@example.com”); a failure then shows a Toast with Retry.',
+          'Let people close the dialog while it saves: the saving goes on. Set `backgroundToast` with texts that name the object (“Invite sent to anna@example.com”); a failure then shows a Toast with Retry.',
           'When saving fails while the dialog is open, keep it open and show the error inside it, with the input kept.',
-          'Reject with `FieldErrors` when the server finds a problem in the input: the message shows at the field – also after the dialog was closed, through “Open again” in the Toast. Keep the values in the app (controlled fields) for that.',
+          'Reject with `FieldErrors` when the server finds a problem in the input: the message shows at the field, also after the dialog was closed, through “Open again” in the Toast. Keep the values in the app (controlled fields) for that.',
           'Set `primaryAction.blocking` only for actions whose result people must see before they go on (a payment, deleting many records): the dialog cannot be closed while it runs.',
           'Saving in the background: warn before the page is left while requests run (`beforeunload`, in the app).',
         ],
@@ -117,7 +117,7 @@ const meta = {
           ['Enter', 'In a field: submits the form.'],
         ],
         notes: [
-          'The title names the dialog, and the description is linked to it (`aria-describedby`) – as a dialog, fullscreen and as a Bottom Sheet.',
+          'The title names the dialog, and the description is linked to it (`aria-describedby`), as a dialog, fullscreen and as a Bottom Sheet.',
           'As a dialog or fullscreen, focus starts in the first field, else on the first button; as a Bottom Sheet it starts on the sheet itself. It returns to the trigger when the dialog closes.',
           'The page behind does not scroll and is hidden from screen readers.',
           'Only the body scrolls; header and footer stay visible.',
@@ -216,7 +216,7 @@ export const Scrolling: Story = {
   render: () => (
     <DialogTrigger>
       <Button variant="secondary">Terms of use</Button>
-      <Dialog title="Terms of use" description="Version 3 · valid from 1 November 2026" primaryAction={{ label: 'Accept terms' }}>
+      <Dialog title="Terms of use" description="Version 3, valid from 1 November 2026" primaryAction={{ label: 'Accept terms' }}>
         {Array.from({ length: 12 }, (_, i) => (
           <p key={i} style={paragraph}>
             {i + 1}. The workspace owner decides who gets access to projects. Members can invite others only with the Admin role. Files stay in the workspace until an
@@ -327,7 +327,7 @@ export const Blocking: Story = {
     docs: {
       description: {
         story:
-          '`primaryAction.blocking`: while the action runs, Cancel and × are disabled and Esc does nothing. Only for results people must see before they go on – everything else can save in the background.',
+          '`primaryAction.blocking`: while the action runs, Cancel and × are disabled and Esc does nothing. Only for results people must see before they go on. Everything else can save in the background.',
       },
     },
   },
@@ -350,7 +350,7 @@ export const Mobile: Story = {
     docs: {
       description: {
         story:
-          'Below 640 px (`overlay="auto"`) a form opens fullscreen: Cancel left, title centered, main action right – the keyboard never covers the action. ' +
+          'Below 640 px (`overlay="auto"`) a form opens fullscreen: Cancel left, title centered, main action right, so the keyboard never covers the action. ' +
           'Short content uses `mobile="sheet"` and opens as a Bottom Sheet. Forced here with `overlay`.',
       },
     },

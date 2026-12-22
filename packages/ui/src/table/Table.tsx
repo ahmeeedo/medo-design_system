@@ -26,13 +26,13 @@ type Density = 'standard' | 'compact';
 /* ---------- Interactive table: React Aria Table (grid) ---------- */
 
 export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> {
-  /** Row height: standard · compact (dense data, more rows on screen). */
+  /** Row height: standard, compact (dense data, more rows on screen). */
   density?: Density;
   /** Bar above the header: search (Input sm 240), filter, ColumnsMenu, primary action on the right (Buttons sm). */
   toolbar?: ReactNode;
   /** Bar below the rows, usually Pagination. */
   footer?: ReactNode;
-  /** Every second row tinted – helps reading wide rows across. */
+  /** Every second row tinted. Helps reading wide rows across. */
   striped?: boolean;
   plain?: boolean;
   className?: string;

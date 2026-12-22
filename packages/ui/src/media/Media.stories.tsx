@@ -41,8 +41,8 @@ const meta = {
     bordered: { control: 'boolean' },
     overlay: slot({
       none: undefined,
-      bottom: { title: 'Evening light in the valley', meta: 'Photo · 3 min read' },
-      top: { title: 'Evening light in the valley', meta: 'Photo · 3 min read', position: 'top' },
+      bottom: { title: 'Evening light in the valley', meta: 'Photo, 3 min read' },
+      top: { title: 'Evening light in the valley', meta: 'Photo, 3 min read', position: 'top' },
     }),
     badge: slot({ none: undefined, featured: <Badge size="sm">Featured</Badge> }),
     play: slot({ none: undefined, md: 'md', lg: 'lg' }),
@@ -56,7 +56,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '279:29',
-      subtitle: 'Images, figures and third-party embeds – with reserved space, calm loading states and consent before anything loads.',
+      subtitle: 'Images, figures and third-party embeds, with reserved space, calm loading states and consent before anything loads.',
       usage: {
         when: ['Images in content and cards (`Image`).', 'An image with caption and credit (`Figure`).', 'Videos and maps from other providers (`EmbedConsent`).'],
         whenNot: ['Icons: use Lucide icons.', 'People: use an Avatar.'],
@@ -109,7 +109,7 @@ export const Ratios: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Fixed ratios reserve the space. “original” keeps the file’s ratio – pass width and height so the space is reserved too. 3:4 for portrait tiles.',
+        story: 'Fixed ratios reserve the space. “original” keeps the file’s ratio. Pass width and height so the space is reserved too. 3:4 for portrait tiles.',
       },
     },
   },
@@ -141,7 +141,7 @@ export const States: Story = {
         {[
           { name: 'Loaded', props: { src: photo } },
           { name: 'Blur-up preview', props: { placeholder: preview } },
-          { name: 'Skeleton · no preview', props: {} },
+          { name: 'Skeleton, no preview', props: {} },
           { name: 'Error', props: { src: 'missing-image.jpg' } },
         ].map(({ name, props }) => (
           <div key={name}>
@@ -160,7 +160,7 @@ export const Fit: Story = {
     docs: {
       description: {
         story:
-          'Cover fills the frame and crops – right for photos. Contain shows everything – right for logos, screenshots, product shots and charts; surface/subtle fills the free space.',
+          'Cover fills the frame and crops: right for photos. Contain shows everything: right for logos, screenshots, product shots and charts; surface/subtle fills the free space.',
       },
     },
   },
@@ -168,15 +168,15 @@ export const Fit: Story = {
     <div style={grid}>
       <div>
         <Image src={photo} alt="Evening light over the foothills" ratio="16:9" />
-        <p style={label}>Cover · photo ✓</p>
+        <p style={label}>Cover, photo: right</p>
       </div>
       <div>
         <Image src={sampleScreenshot()} alt="Dashboard with two tiles" ratio="16:9" />
-        <p style={label}>Cover · screenshot cropped ✕</p>
+        <p style={label}>Cover, screenshot: cropped, wrong</p>
       </div>
       <div>
         <Image src={sampleScreenshot()} alt="Dashboard with two tiles" ratio="16:9" fit="contain" />
-        <p style={label}>Contain · screenshot ✓</p>
+        <p style={label}>Contain, screenshot: right</p>
       </div>
     </div>
   ),
@@ -188,14 +188,14 @@ export const Overlays: Story = {
     docs: {
       description: {
         story:
-          'Text sits only on a gradient, at the bottom (default) or at the top. One badge at most, top left. Play marks video – the whole thumbnail is the click target (here a link); hover, pressed and focus show on the play button.',
+          'Text sits only on a gradient, at the bottom (default) or at the top. One badge at most, top left. Play marks video: the whole thumbnail is the click target (here a link); hover, pressed and focus show on the play button.',
       },
     },
   },
   render: () => (
     <div style={grid}>
-      <Image src={photo} alt="" ratio="4:3" overlay={{ title: 'Evening light in the valley', meta: 'Photo · 3 min read' }} />
-      <Image src={photo} alt="" ratio="4:3" overlay={{ title: 'Evening light in the valley', meta: 'Photo · 3 min read', position: 'top' }} />
+      <Image src={photo} alt="" ratio="4:3" overlay={{ title: 'Evening light in the valley', meta: 'Photo, 3 min read' }} />
+      <Image src={photo} alt="" ratio="4:3" overlay={{ title: 'Evening light in the valley', meta: 'Photo, 3 min read', position: 'top' }} />
       <Image src={photo} alt="Evening light over the foothills" ratio="4:3" badge={<Badge size="sm">Featured</Badge>} />
       <a href="#video" aria-label="Play video: Evening light in the valley, 2:14" style={{ display: 'block', borderRadius: 'var(--medo-radius-md)' }}>
         <Image src={samplePhoto(1)} alt="" ratio="4:3" play="md" />
@@ -223,13 +223,13 @@ export const FigureStory: Story = {
     docs: {
       description: {
         story:
-          'The caption describes what matters, the credit names the source. The alt text replaces the image, the caption adds to it – never repeat one in the other.',
+          'The caption describes what matters, the credit names the source. The alt text replaces the image, the caption adds to it. Never repeat one in the other.',
       },
     },
   },
   render: () => (
     <div style={{ maxInlineSize: 'var(--medo-size-width-3xl)' }}>
-      <Figure caption="Evening light over the foothills, seen from the eastern ridge." credit="© Sample image · med.o Design System">
+      <Figure caption="Evening light over the foothills, seen from the eastern ridge." credit="© Sample image, med.o Design System">
         <Image src={photo} alt="Sun low above a mountain ridge, valley in shadow" ratio="3:2" />
       </Figure>
     </div>
@@ -242,7 +242,7 @@ export const Embed: Story = {
     docs: {
       description: {
         story:
-          'Nothing loads from the provider – not even its thumbnail – until the click (GDPR, TTDSG § 25); even “privacy-enhanced” embed URLs still send the IP address. Default from 480 px width, Compact below (measured on the component). After the click the iframe replaces the placeholder and takes the focus; “Always load …” goes to `onConsent(true)` – store it in the consent manager. Here the iframe shows a local demo page.',
+          'Nothing loads from the provider (not even its thumbnail) until the click (GDPR, TTDSG § 25); even “privacy-enhanced” embed URLs still send the IP address. Default from 480 px width, Compact below (measured on the component). After the click the iframe replaces the placeholder and takes the focus; “Always load …” goes to `onConsent(true)`: store it in the consent manager. Here the iframe shows a local demo page.',
       },
     },
   },

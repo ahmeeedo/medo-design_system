@@ -12,7 +12,7 @@ type AccordionSize = 'md' | 'lg';
 const AccordionContext = createContext<{ size: AccordionSize; headingLevel: 2 | 3 | 4 }>({ size: 'md', headingLevel: 3 });
 
 export interface AccordionProps extends Omit<DisclosureGroupProps, 'className' | 'style' | 'children'> {
-  /** md: apps and settings · lg: websites and FAQs. */
+  /** md: apps and settings; lg: websites and FAQs. */
   size?: AccordionSize;
   /** Heading level of the item titles (h2–h4), matching the page outline. */
   headingLevel?: 2 | 3 | 4;

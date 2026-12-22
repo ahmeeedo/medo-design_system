@@ -12,7 +12,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
   /** Visual weight. One primary button per area. */
   variant?: ButtonVariant;
-  /** sm 32 px · md 40 px · lg 48 px (touch). */
+  /** sm 32 px, md 40 px, lg 48 px (touch). */
   size?: ButtonSize;
   /** Icon before the label (decorative, hidden from screen readers). */
   startIcon?: ReactNode;
@@ -25,8 +25,8 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'classNa
   /** Inline style on the button – for layout only (e.g. width), like className. */
   style?: CSSProperties;
   /**
-   * Navigates instead of acting: renders a link (`<a href>`) with the button look – “Get started”, “Give feedback”.
-   * Works with client-side routers through RouterProvider. isPending has no effect on a link.
+   * Navigates instead of acting: renders a link (`<a href>`) with the button look, such as “Get started” or “Give
+   * feedback”. Works with client-side routers through RouterProvider. isPending has no effect on a link.
    */
   href?: string;
   /** With href: “_blank” opens a new tab, adds rel="noopener noreferrer" and the hidden new-tab text. */

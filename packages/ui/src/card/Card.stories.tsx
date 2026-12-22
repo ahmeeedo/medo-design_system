@@ -99,7 +99,7 @@ const meta = {
       description: {
         component:
           'Rendered as an `<article>` with a real heading. A card is either **interactive** (`href`: the title link covers the card) ' +
-          'or holds **actions** (buttons in the footer) – buttons stay clickable above the link. ' +
+          'or holds **actions** (buttons in the footer). Buttons stay clickable above the link. ' +
           'Styles: `medo-card medo-card--outlined`, `medo-card--compact`, `medo-card--horizontal`.',
       },
     },
@@ -154,7 +154,7 @@ export const WithActions: Story = {
 export const Interactive: Story = {
   parameters: { docs: { description: { story: 'The whole card opens the item. One link, one tab stop, read once by screen readers.' } } },
   render: () => (
-    <Card href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
+    <Card href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article, 5 min read">
       What changed in colors, spacing and typography.
     </Card>
   ),
@@ -164,7 +164,7 @@ export const Horizontal: Story = {
   parameters: { width: 'var(--medo-size-width-4xl)', docs: { description: { story: 'Media on the left, for lists. Compact density for dense layouts and mobile.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-items)' }}>
-      <Card layout="horizontal" href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
+      <Card layout="horizontal" href="/articles/design-tokens-2" media={media} title="Design tokens 2.0" subtitle="Article, 5 min read">
         What changed in colors, spacing and typography.
       </Card>
       <Card
@@ -190,7 +190,7 @@ export const InteractionTest: Story = {
   tags: ['!autodocs'],
   render: () => (
     <div style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
-      <Card href="#tokens" media={media} title="Design tokens 2.0" subtitle="Article · 5 min read">
+      <Card href="#tokens" media={media} title="Design tokens 2.0" subtitle="Article, 5 min read">
         What changed in colors, spacing and typography.
       </Card>
     </div>

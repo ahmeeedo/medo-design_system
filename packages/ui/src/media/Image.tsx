@@ -36,17 +36,17 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
   alt: string;
   /** Reserves the space before the file arrives. original: from width/height (fallback 3:2 while loading). */
   ratio?: ImageRatio;
-  /** cover: photos (fills, crops) · contain: logos, screenshots, product shots, charts (shows everything). */
+  /** cover: photos (fills, crops); contain: logos, screenshots, product shots, charts (shows everything). */
   fit?: 'cover' | 'contain';
   /** Default radius/md; in cards the image takes the card's radius (none). */
   radius?: 'none' | 'sm' | 'md' | 'lg';
-  /** 1 px border/media inside – for images on a similar background. */
+  /** 1 px border/media inside, for images on a similar background. */
   bordered?: boolean;
   /** Tiny preview (≈ 20 px, data URI) for blur-up. Without it a Skeleton shows. */
   placeholder?: string;
   /** Hero / largest image at the top: loads first (eager, fetchpriority high). Everything else loads lazily. */
   priority?: boolean;
-  /** Text on a gradient – translatable, searchable, read by screen readers. Never bake text into images. */
+  /** Text on a gradient: translatable, searchable, read by screen readers. Never bake text into images. */
   overlay?: { title: ReactNode; meta?: ReactNode; position?: 'bottom' | 'top' };
   /** One Badge (sm), top left. */
   badge?: ReactNode;

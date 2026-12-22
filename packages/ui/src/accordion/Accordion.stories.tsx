@@ -73,8 +73,8 @@ const meta = {
   tags: ['autodocs', 'status:beta'],
   args: { size: 'md', allowsMultipleExpanded: true, children: null },
   argTypes: {
-    size: { control: 'inline-radio', options: ['md', 'lg'], description: 'md: apps and settings · lg: websites and FAQs.' },
-    allowsMultipleExpanded: { ...semantic, description: 'Several open at once (default). false: one at a time – see the story “One at a time”.' },
+    size: { control: 'inline-radio', options: ['md', 'lg'], description: 'md: apps and settings; lg: websites and FAQs.' },
+    allowsMultipleExpanded: { ...semantic, description: 'Several open at once (default). false: one at a time. See the story “One at a time”.' },
     headingLevel: semantic,
     expandAll: { control: false, description: 'Shown above groups with more than 6 sections.' },
     expandAllLabel: semantic,
@@ -84,7 +84,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '288:26',
-      subtitle: 'Sections that open and close in place – settings groups in apps, FAQs on websites.',
+      subtitle: 'Sections that open and close in place: settings groups in apps, FAQs on websites.',
       usage: {
         when: ['Settings groups and long forms in apps.', 'FAQs and details on websites that not everyone needs.'],
         whenNot: ['Content everyone needs: show it.', 'Switching between views: use Tabs.', 'A single “show more”: use a disclosure button.'],
@@ -150,7 +150,7 @@ export const Single: Story = {
     docs: {
       description: {
         story:
-          '`allowsMultipleExpanded={false}`: opening a section closes the other. Only for short, mutually exclusive steps – never for content users want to compare.',
+          '`allowsMultipleExpanded={false}`: opening a section closes the other. Only for short, mutually exclusive steps, never for content users want to compare.',
       },
     },
   },
@@ -189,7 +189,7 @@ export const ExpandAll: Story = {
 
 export const DeepLink: Story = {
   name: 'Deep link',
-  parameters: { docs: { description: { story: 'A link to an item’s id opens it and scrolls to it – on load and on every hash change. Try the link below.' } } },
+  parameters: { docs: { description: { story: 'A link to an item’s id opens it and scrolls to it, on load and on every hash change. Try the link below.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-content)' }}>
       <p style={{ margin: 0 }}>

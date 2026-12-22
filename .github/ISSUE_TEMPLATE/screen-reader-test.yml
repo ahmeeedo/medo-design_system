@@ -23,8 +23,8 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Screen reader, browser and system – the docs page shows them as “Tested with …”.
-      placeholder: NVDA 2026.3 · Chrome 156 · Windows 11
+      description: Screen reader, browser and system. The docs page shows them as “Tested with …”.
+      placeholder: NVDA 2026.3, Chrome 156, Windows 11
     validations:
       required: true
   - type: textarea
@@ -39,12 +39,12 @@ body:
     attributes:
       label: Result
       options:
-        - Passed – every step worked
-        - Issues – see the steps
+        - Passed, every step worked
+        - Issues, see the steps
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Anything else – confusing words, too much or too little announced.
+      description: Anything else, such as confusing words, or too much or too little announced.

@@ -17,15 +17,15 @@ export type InputSize = 'sm' | 'md' | 'lg';
 
 interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'className' | 'style'> {
   /**
-   * Visible label. Always set one – a placeholder is no label. Without it set `aria-label` – only where the
-   * context names the field (a table row, a filter bar), like Select and NumberField.
+   * Visible label. Always set one: a placeholder is no label. Without it set `aria-label`, only where the context
+   * names the field (a table row, a filter bar), like Select and NumberField.
    */
   label?: ReactNode;
   /** Helper text below the field. Replaced by the error message when invalid. */
   description?: ReactNode;
   /** Error text shown when the field is invalid (isInvalid or failed validation). */
   errorMessage?: ReactNode;
-  /** Example of the expected input (“name@example.com”). Disappears when typing – never put needed information here. */
+  /** Example of the expected input (“name@example.com”). Disappears when typing. Never put needed information here. */
   placeholder?: string;
   /** Decorative icon before the text (hidden from screen readers). */
   leadingIcon?: ReactNode;
@@ -33,7 +33,7 @@ interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'clas
   trailing?: ReactNode;
   /** Soft limit: typing beyond is allowed, the counter turns red. Validate on submit. */
   characterLimit?: number;
-  /** sm 32 · md 40 · lg 48 px. Use lg on mobile and touch. Multi-line: md or lg only. */
+  /** sm 32, md 40, lg 48 px. Use lg on mobile and touch. Multi-line: md or lg only. */
   size?: InputSize;
   /** Multi-line text (Textarea): min 3 rows, grows up to 8 rows. */
   multiline?: boolean;

@@ -81,7 +81,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '644:432',
-      subtitle: 'Code to read and copy – plain, with a file name or with tabs for variants.',
+      subtitle: 'Code to read and copy: plain, with a file name or with tabs for variants.',
       usage: {
         when: ['Examples and commands people copy: install, setup, usage of a component.', 'Short code that the text around it explains.'],
         whenNot: [
@@ -89,25 +89,25 @@ const meta = {
           'Logs, long files or code people edit: use an editor or a download.',
         ],
         do: [
-          'Keep examples short and complete – they must work when copied.',
+          'Keep examples short and complete. They must work when copied.',
           'Name the file with `title` when the file matters.',
           'Use `CodeBlockTabs` for the same code in variants: npm / pnpm / yarn, Vite / Next.js.',
           'Mark one or two lines the text talks about with `highlightLines`.',
         ],
         dont: [
-          'Put real keys, tokens or personal data in examples – use example.com and placeholders.',
+          'Put real keys, tokens or personal data in examples. Use example.com and placeholders.',
           'Highlight in the browser in production: call `highlight()` at build time or in a server component.',
           'Use tabs for unrelated examples.',
         ],
       },
       a11y: {
         keyboard: [
-          ['Tab', 'Moves to the copy button; to the code when it is wider than the block, then ← → scroll it.'],
+          ['Tab', 'Moves to the copy button; to the code when it is wider than the block, then the Left and Right arrow keys scroll it.'],
           ['Enter / Space', 'Copies the code.'],
-          ['← →', 'Tabs: switch between the variants.'],
+          ['Left arrow / Right arrow', 'Tabs: switch between the variants.'],
         ],
         notes: [
-          'Real text in `<pre><code>`: selectable, zoomable and read as it is. Line numbers are CSS – not copied, not read.',
+          'Real text in `<pre><code>`: selectable, zoomable and read as it is. Line numbers are CSS: not copied, not read.',
           'Every syntax color reaches 4.5 : 1 on surface/subtle and surface/default in Light and Dark; the code reads the same without color.',
           'The copy button has a visible label. “Copied” is announced by a polite live region; if the browser blocks the clipboard, the message says how to copy by hand.',
           'Code wider than the block becomes a focusable region named by the title (WCAG 2.1.1).',
@@ -124,7 +124,7 @@ const meta = {
           ['medo-code-block__code', 'The scroll area (`<pre>`), code/md.'],
           ['medo-code-block__code--numbers', 'Shows line numbers.'],
           ['medo-code-block__line', 'One line; `data-highlighted` marks it.'],
-          ['medo-code-block__token--{role}', 'keyword, string, function, constant, comment, punctuation – colors code/*.'],
+          ['medo-code-block__token--{role}', 'keyword, string, function, constant, comment, punctuation: colors code/*.'],
         ],
         states: ['data-highlighted', 'data-language'],
       },
@@ -134,7 +134,7 @@ const meta = {
         component:
           'A `<figure>` with `<pre><code>` and a copy button with a visible label. Long lines scroll, they never wrap. ' +
           'Syntax colors come from `highlight()` in `@med-o/ui/highlight` (Shiki, optional peer dependency): call it at build time or in a server component and pass the result as `tokens`. ' +
-          'Each piece gets a role, and the role takes its color from the code/* tokens – Light, Dark and your brand apply without highlighting again.',
+          'Each piece gets a role, and the role takes its color from the code/* tokens: Light, Dark and your brand apply without highlighting again.',
       },
     },
   },
@@ -146,7 +146,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Header: Story = {
-  parameters: { docs: { description: { story: 'Title for a file name or language. Without it the copy button sits in the corner – for short snippets.' } } },
+  parameters: { docs: { description: { story: 'Title for a file name or language. Without it the copy button sits in the corner, for short snippets.' } } },
   render: () => (
     <div style={column}>
       <Highlighted code={css} language="css" title="styles/card.css" lineNumbers />
@@ -162,7 +162,7 @@ export const Tabs: Story = {
 
 export const LongLines: Story = {
   name: 'Long lines',
-  parameters: { docs: { description: { story: 'Long lines scroll instead of wrapping. The code area is then reachable with Tab and scrolls with ← →.' } } },
+  parameters: { docs: { description: { story: 'Long lines scroll instead of wrapping. The code area is then reachable with Tab and scrolls with Left arrow / Right arrow.' } } },
   args: {
     title: 'app/layout.tsx',
     highlightLines: undefined,
@@ -198,7 +198,7 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(canvas.getAllByRole('status')[0]).toHaveTextContent('Copied'));
     await expect(canvasElement.querySelector('figure code')?.textContent).toBe(css.replace(/\n/g, ''));
 
-    // Tabs: ← → switch, the copy button copies the selected variant.
+    // Tabs: Left arrow / Right arrow switch, the copy button copies the selected variant.
     await userEvent.click(canvas.getByRole('tab', { name: 'npm' }));
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('tab', { name: 'pnpm' })).toHaveAttribute('aria-selected', 'true');

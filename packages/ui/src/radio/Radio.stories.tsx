@@ -48,18 +48,18 @@ const meta = {
           steps: [
             ['Go to the heading “Playground”, then to the radio group.', '“Delivery, radio group” and “Choose one option.”, then “Standard, radio button, checked, 1 of 3” with “3–5 working days”.'],
             ['Go to “Express” and activate it.', '“Express, radio button, checked” and “Next working day”. Standard is no longer checked.'],
-            ['Set Orientation to “horizontal” (`orientation`), then go back to the radio group.', 'The same group in one row – the order stays Standard, Express, Pick-up.'],
+            ['Set Orientation to “horizontal” (`orientation`), then go back to the radio group.', 'The same group in one row: the order stays Standard, Express, Pick-up.'],
             ['Set Orientation to “vertical” and turn on Invalid (`isInvalid`). Go back to the radio group.', '“Delivery”, “invalid” and “Choose a delivery option.”'],
             ['Turn off Invalid and turn on Disabled (`isDisabled`). Go to the group with the next element (not Tab).', 'The options with “unavailable”, “dimmed” or “disabled”. Tab skips the group.'],
           ],
         },
         keyboard: [
           ['Tab', 'Moves into the group, to the selected option.'],
-          ['↑ ↓ / ← →', 'Moves to the next option and selects it.'],
+          ['Arrow keys', 'Moves to the next option and selects it.'],
         ],
         notes: [
           'The group is announced with its label, the number of options and the selected one.',
-          'A selection cannot be removed again – add a “None” option if needed.',
+          'A selection cannot be removed again. Add a “None” option if needed.',
           'Real radio inputs: forms and validation keep working.',
         ],
       },

@@ -30,7 +30,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '258:26',
-      subtitle: 'A picture of a person or an organization – with a reliable fallback.',
+      subtitle: 'A picture of a person or an organization, with a reliable fallback.',
       usage: {
         when: ['Show who did something: comments, assignees, accounts.', 'Show an organization (square).'],
         whenNot: ['Decorative pictures: use an Image.', 'Status without a person: use a Badge.'],
@@ -44,7 +44,7 @@ const meta = {
       a11y: {
         notes: [
           'The avatar is an image named by the person (`role="img"`); `decorative` hides it.',
-          'Fallback: image → initials → icon; a broken image never shows.',
+          'Fallback: image, then initials, then icon; a broken image never shows.',
           'The status is part of the name, for example “Lea M., online”.',
         ],
       },
@@ -62,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Fallback: image → initials → icon. Circle = person, square = organization. The initials color comes from ' +
+          'Fallback: image, then initials, then icon. Circle = person, square = organization. The initials color comes from ' +
           '`colorKey` (user id), so it stays the same. Next to a visible name set `decorative`. ' +
           'Styles: `medo-avatar medo-avatar--md medo-avatar--circle medo-avatar--teal`.',
       },
@@ -76,7 +76,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Fallback: Story = {
-  parameters: { docs: { description: { story: 'Photo; broken photo → initials; no name → icon (person / organization).' } } },
+  parameters: { docs: { description: { story: 'Photo; a broken photo falls back to the initials; without a name, to the icon (person / organization).' } } },
   render: () => (
     <div style={row}>
       <Avatar name="Lea Meyer" src={photo} size="lg" />

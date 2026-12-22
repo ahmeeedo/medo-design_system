@@ -23,7 +23,7 @@ export interface CheckboxProps extends Omit<CheckboxFieldProps, 'children' | 'cl
   description?: ReactNode;
   /** A single checkbox only (e.g. “Accept the terms”): shown when it is invalid. In a CheckboxGroup the group has the message. */
   errorMessage?: ReactNode;
-  /** md (16 px box, 14 px text) · lg (20 px box, 16 px text, mobile). Inherits from a group. */
+  /** md (16 px box, 14 px text), lg (20 px box, 16 px text, mobile). Inherits from a group. */
   size?: ChoiceSize;
   /** Extra class on the root element – for layout (margin, width), not to restyle the component. */
   className?: string;
@@ -56,7 +56,7 @@ export function Checkbox({ children, description, errorMessage, size, className,
 }
 
 export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'children' | 'className' | 'style'> {
-  /** Group label (rendered like a legend). Without it set `aria-label` – only where the context names the group (e.g. an Accordion title). */
+  /** Group label (rendered like a legend). Without it set `aria-label`, only where the context names the group (e.g. an Accordion title). */
   label?: ReactNode;
   /** Help text below the label, e.g. “Select all that apply.” */
   description?: ReactNode;

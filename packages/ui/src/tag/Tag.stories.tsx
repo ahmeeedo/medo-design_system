@@ -64,7 +64,7 @@ const meta = {
     selectionMode: {
       control: 'inline-radio',
       options: ['none', 'single', 'multiple'],
-      description: 'none: removable values (with onRemove) · single / multiple: filters.',
+      description: 'none: removable values (with onRemove); single / multiple: filters.',
     },
     label: { control: 'text' },
     description: { control: 'text' },
@@ -85,7 +85,7 @@ const meta = {
       },
       a11y: {
         keyboard: [
-          ['← / →', 'Moves between the tags.'],
+          ['Left arrow / Right arrow', 'Moves between the tags.'],
           ['Backspace / Delete', 'Removes the focused tag.'],
           ['Space', 'Toggles a filter tag.'],
         ],
@@ -108,7 +108,7 @@ const meta = {
     },
     docs: {
       description: {
-        component: 'Use tags for removable values (`onRemove`) or as filters (`selectionMode`) – never both in one group. Built on React Aria TagGroup.',
+        component: 'Use tags for removable values (`onRemove`) or as filters (`selectionMode`). Never both in one group. Built on React Aria TagGroup.',
       },
     },
   },

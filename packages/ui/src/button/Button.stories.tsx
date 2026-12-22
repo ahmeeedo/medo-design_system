@@ -61,16 +61,16 @@ const meta = {
         screenReader: {
           // Through the Playground only, so the same steps work in Storybook and on the docs site.
           steps: [
-            ['Go to the heading “Playground”, then to the button with the next element.', '“Button, button”. (With the mouse over it, NVDA reads only the text – that is fine.)'],
-            ['Activate it.', 'Nothing new – the focus stays on the button.'],
-            ['In the Playground, set Icon to “start”, then go back to the button.', 'Still “Button, button” – the icon is not read.'],
-            ['Set Icon to “none” and turn on Disabled (`isDisabled`). Go back to the button with the next element (not Tab).', '“Button, button” with “unavailable”, “dimmed” or “disabled”. Tab skips it – that is right.'],
+            ['Go to the heading “Playground”, then to the button with the next element.', '“Button, button”. (With the mouse over it, NVDA reads only the text. That is fine.)'],
+            ['Activate it.', 'Nothing new: the focus stays on the button.'],
+            ['In the Playground, set Icon to “start”, then go back to the button.', 'Still “Button, button”. The icon is not read.'],
+            ['Set Icon to “none” and turn on Disabled (`isDisabled`). Go back to the button with the next element (not Tab).', '“Button, button” with “unavailable”, “dimmed” or “disabled”. Tab skips it. That is right.'],
             ['Turn off Disabled and turn on Pending (`isPending`). Go back to the button and activate it.', '“Button, button” with “unavailable” or “dimmed”. Nothing happens and the focus stays on the button.'],
           ],
           tested: [
-            { reader: 'nvda', versions: 'NVDA 2026.3 · Chrome 156 · Windows 11', date: '2026-11-07', result: 'passed', issue: 17 },
-            { reader: 'voiceover', versions: 'iOS 27.0.1 · Safari', date: '2026-11-07', result: 'passed', issue: 18 },
-            { reader: 'talkback', versions: 'Android 13 · Chrome 156', date: '2026-11-07', result: 'passed', issue: 19 },
+            { reader: 'nvda', versions: 'NVDA 2026.3, Chrome 156, Windows 11', date: '2026-11-07', result: 'passed', issue: 17 },
+            { reader: 'voiceover', versions: 'iOS 27.0.1, Safari', date: '2026-11-07', result: 'passed', issue: 18 },
+            { reader: 'talkback', versions: 'Android 13, Chrome 156', date: '2026-11-07', result: 'passed', issue: 19 },
           ],
         },
       },
@@ -251,7 +251,7 @@ export const InteractiveStates: Story = {
     docs: {
       description: {
         story:
-          'Every state of every variant at a glance – a picture, rendered as plain HTML with the state attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-pending`). To try the button, use the Playground.',
+          'Every state of every variant at a glance: a picture, rendered as plain HTML with the state attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-pending`). To try the button, use the Playground.',
       },
     },
   },

@@ -65,13 +65,13 @@ const meta = {
         whenNot: ['Filters and settings that apply at once: no form, no submit button.'],
         do: [
           'Save in `onSave`: it runs only when every field is valid and keeps the form pending while it saves.',
-          'Reject with `FieldErrors` when the server finds a problem in a field (“already registered”) – the message shows at the field.',
-          'Messages from a server action (Next.js, React Router): pass them as `validationErrors` – shown and announced the same way.',
+          'Reject with `FieldErrors` when the server finds a problem in a field (“already registered”): the message shows at the field.',
+          'Messages from a server action (Next.js, React Router): pass them as `validationErrors`, shown and announced the same way.',
           'Use `formError` (or `FieldErrors` with a second argument) only for problems that belong to no field: an expired offer, a declined payment.',
           'Say what to do in every message: “Sign in instead”, “Ask for a new one”.',
         ],
         dont: [
-          'Collect the errors in a summary above the form – show them at the fields; split long forms into steps instead.',
+          'Collect the errors in a summary above the form. Show them at the fields; split long forms into steps instead.',
           'Clear the input after an error.',
           'Disable the submit button until the form is valid.',
         ],
@@ -88,14 +88,14 @@ const meta = {
         keyboard: [['Enter', 'In a single-line field: submits the form.']],
         notes: [
           'On submit with errors the focus goes to the first invalid field; its message is read with it.',
-          'Screen readers also hear how many fields need attention (“2 fields need attention”) – a polite announcement, nothing visible.',
+          'Screen readers also hear how many fields need attention (“2 fields need attention”): a polite announcement, nothing visible.',
           'An error of the whole form takes the focus, so it is read first.',
           'A server message disappears once its field was changed and left.',
         ],
       },
       styling: {
         classes: [
-          ['medo-form', 'The form; no layout of its own – space the fields with `medo-gap-fields`.'],
+          ['medo-form', 'The form. It has no layout of its own: space the fields with `medo-gap-fields`.'],
           ['medo-form__error', 'Holds the Alert for an error of the whole form.'],
         ],
         states: ['data-pending'],
@@ -166,7 +166,7 @@ export const InteractionTest: Story = {
     await userEvent.clear(name);
     await userEvent.type(name, 'Offline');
     await send();
-    const failed = await canvas.findByText('Could not save. Your input is kept – try again.');
+    const failed = await canvas.findByText('Could not save. Your input is kept. Try again.');
     await waitFor(() => expect(failed.closest('.medo-form__error')).toHaveFocus());
     await expect(email).toHaveValue('anna@example.com');
 

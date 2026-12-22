@@ -69,7 +69,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '125:2936',
-      subtitle: 'A Select you can type into. Typing filters the list – for long lists, people, places or tags.',
+      subtitle: 'A Select you can type into. Typing filters the list. For long lists, people, places or tags.',
       usage: {
         when: ['More than about 10 options: countries, people, places.', 'Users know what to type.', 'Tags with “Add …” for new values.'],
         whenNot: ['Fewer than about 10 options: use a Select.', 'Free text without suggestions: use a Text Field.', 'A site search: use Search.'],
@@ -83,8 +83,8 @@ const meta = {
       a11y: {
         keyboard: [
           ['Letters', 'Filter the list.'],
-          ['↓ / Alt + ↓', 'Opens the list.'],
-          ['↑ / ↓', 'Moves through the options while the focus stays in the field.'],
+          ['Down arrow / Alt + Down arrow', 'Opens the list.'],
+          ['Up arrow / Down arrow', 'Moves through the options while the focus stays in the field.'],
           ['Enter', 'Picks the highlighted option.'],
           ['Esc', 'Closes the list.'],
           ['Backspace', 'Multiple: removes the last tag when the field is empty.'],
@@ -100,8 +100,8 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Assignee”, combo box (or edit text), the value “Anna Müller”, then the description “Type a name …”.'],
-            ['Delete the text, then type “mul”. On the phone the field opens a sheet with its own search field – type there.', 'How many options are available, for example “2 options available”.'],
-            ['Move down to the first option (arrow key; on the phone swipe right into the list).', 'The person’s name – the bold match is not read separately.'],
+            ['Delete the text, then type “mul”. On the phone the field opens a sheet with its own search field: type there.', 'How many options are available, for example “2 options available”.'],
+            ['Move down to the first option (arrow key; on the phone swipe right into the list).', 'The person’s name. The bold match is not read separately.'],
             ['Activate it.', 'The list closes; the field has the name as its value.'],
             ['Delete the text, type “xyz”.', '“No results for “xyz”” or that no options are available.'],
             ['Leave the field.', 'The last chosen name is back in the field.'],

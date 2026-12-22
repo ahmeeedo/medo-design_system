@@ -15,7 +15,7 @@ const six = [
 const long = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Annual report 2026 – marketing and communication', href: '#report' },
+  { label: 'Annual report 2026: marketing and communication', href: '#report' },
   { label: 'Design review' },
 ];
 
@@ -26,7 +26,7 @@ const meta = {
   args: { items: four, size: 'md', homeIcon: true, layout: 'full' },
   argTypes: {
     items: { ...slot({ '4 levels': four, '6 levels - collapsed': six, 'long label': long }), description: 'The path from the top; the last item is the current page.' },
-    size: { control: 'inline-radio', options: ['sm', 'md'], description: 'sm: dense apps · md: websites.' },
+    size: { control: 'inline-radio', options: ['sm', 'md'], description: 'sm: dense apps; md: websites.' },
     homeIcon: { control: 'boolean', description: 'The first item as a house icon (its label stays the accessible name).' },
     layout: { control: 'inline-radio', options: ['auto', 'full', 'back'], description: 'auto: below 640 px only a link to the parent page.' },
     'aria-label': semantic,
@@ -86,10 +86,10 @@ export const Layouts: Story = {
   render: () => (
     <Examples>
       {(['md', 'sm'] as const).flatMap((size) => [
-        <Example key={`full-${size}`} label={`full · ${size}`}>
+        <Example key={`full-${size}`} label={`full, ${size}`}>
           <Breadcrumbs layout="full" size={size} items={four} aria-label={`Breadcrumb, full ${size}`} />
         </Example>,
-        <Example key={`collapsed-${size}`} label={`collapsed · ${size}`}>
+        <Example key={`collapsed-${size}`} label={`collapsed, ${size}`}>
           <Breadcrumbs layout="full" size={size} items={six} aria-label={`Breadcrumb, collapsed ${size}`} />
         </Example>,
       ])}

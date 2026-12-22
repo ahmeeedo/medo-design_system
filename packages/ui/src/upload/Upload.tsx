@@ -120,7 +120,7 @@ export interface UploadTexts {
   retryShort: string;
   /** Name of the progress bar. */
   uploading: (name: string) => string;
-  /** “1.6 of 2.4 MB · 64%”. All three values come formatted for the locale. */
+  /** “1.6 of 2.4 MB (64%)”. All three values come formatted for the locale. */
   progress: (loaded: string, total: string, percent: string) => string;
   /** Validation. */
   typeNotAllowed: (names: string, types: string) => string;
@@ -496,7 +496,7 @@ export interface UploadFieldProps extends ItemActions {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
   'aria-label'?: string;
-  /** The files – controlled. The app uploads them (fetch, S3, tus …) and updates status and `loaded`. */
+  /** The files, controlled. The app uploads them (fetch, S3, tus …) and updates status and `loaded`. */
   files: UploadFile[];
   /** Files that passed type, size and count. Start the upload right away. */
   onAdd: (files: File[]) => void;
@@ -514,7 +514,7 @@ export interface UploadFieldProps extends ItemActions {
   maxFiles?: number;
   /** Mobile: open the camera first (“environment” = back camera). */
   defaultCamera?: 'user' | 'environment';
-  /** Default: “{typesLabel} · max. {maxSize} each”. */
+  /** Default: “{typesLabel}, max. {maxSize} each”. */
   hint?: ReactNode;
   /** Field error from the app (e.g. required on submit). Wins over the built-in validation message. */
   errorMessage?: ReactNode;
@@ -564,7 +564,7 @@ export function UploadField({
   const grid = layout === 'grid';
   const allowsMultiple = maxFiles !== 1;
   const maxLabel = maxSize ? formatBytes(maxSize, locale) : undefined;
-  const shownHint = hint ?? ([typesLabel, maxLabel && `max. ${maxLabel}${allowsMultiple ? ' each' : ''}`].filter(Boolean).join(' · ') || undefined);
+  const shownHint = hint ?? ([typesLabel, maxLabel && `max. ${maxLabel}${allowsMultiple ? ' each' : ''}`].filter(Boolean).join(', ') || undefined);
 
   const add = (picked: File[]) => {
     const wrongType = picked.filter((f) => !isAccepted(f, acceptedFileTypes));

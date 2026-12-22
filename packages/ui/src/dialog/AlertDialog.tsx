@@ -24,7 +24,7 @@ const TONE_ICONS: Record<AlertDialogTone, typeof Info> = {
 };
 
 export interface AlertDialogProps extends OpenProps {
-  /** danger: irreversible or destructive · warning: risk of data loss · info: must be acknowledged. */
+  /** danger: irreversible or destructive; warning: risk of data loss; info: must be acknowledged. */
   tone?: AlertDialogTone;
   /** Required. A question (“Delete Q3-Report.pdf?”). */
   title: ReactNode;

@@ -10,7 +10,7 @@ const meta = {
   tags: ['autodocs', 'status:beta'],
   args: { 'aria-label': 'Add item', icon: 'plus', variant: 'ghost', size: 'md', isDisabled: false, onPress: fn() },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['ghost', 'secondary', 'primary', 'danger'], description: 'media · media-ghost: on images and video – see “On media”.' },
+    variant: { control: 'inline-radio', options: ['ghost', 'secondary', 'primary', 'danger'], description: 'media, media-ghost: on images and video. See “On media”.' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     icon: slot({ plus: <Plus />, edit: <Pencil />, delete: <Trash2 />, close: <X /> }),
     'aria-label': { control: 'text', description: 'Accessible name. Also shown as the tooltip (hover or focus).' },
@@ -111,7 +111,7 @@ export const OnMedia: Story = {
     docs: {
       description: {
         story:
-          'Media icon button: remove, cancel, close and player controls on images and video. `media` – overlay/media circle on busy images (ring outside on focus). `media-ghost` – no fill, on a gradient bar (ring inside). Hover and pressed tint with state/hover-on-media · state/pressed-on-media, the same in both themes. sm 28 · md 40 · lg 48.',
+          'Media icon button: remove, cancel, close and player controls on images and video. `media`: overlay/media circle on busy images (ring outside on focus). `media-ghost`: no fill, on a gradient bar (ring inside). Hover and pressed tint with state/hover-on-media, state/pressed-on-media, the same in both themes. sm 28, md 40, lg 48.',
       },
     },
   },

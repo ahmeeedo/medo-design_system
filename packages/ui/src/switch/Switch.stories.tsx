@@ -63,7 +63,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'On / off with immediate effect – no save button. ' +
+          'On / off with immediate effect, without a save button. ' +
           'The label names the setting and never changes with the state. For choices that are submitted with a form, use a Checkbox. ' +
           'Built on React Aria `SwitchField` (role switch).',
       },

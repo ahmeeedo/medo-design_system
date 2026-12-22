@@ -50,7 +50,7 @@ const hits: Hit[] = [
     path: 'Files › Finance › 2026',
     snippet: '… the total amount of this invoice is due within 14 days. Please quote the invoice number with every payment …',
     badge: 'PDF',
-    meta: '2.4 MB · Edited by Lea M. · Sep 28',
+    meta: '2.4 MB, edited by Lea M. on Sep 28',
     group: 'files',
   },
   {
@@ -58,9 +58,9 @@ const hits: Hit[] = [
     type: 'person',
     title: 'Lea Müller',
     path: 'People › Finance',
-    snippet: 'Finance lead · Owner of invoice approvals · lea.mueller@example.com',
+    snippet: 'Finance lead, Owner of invoice approvals, lea.mueller@example.com',
     badge: 'Person',
-    meta: 'Finance team · Berlin',
+    meta: 'Finance team, Berlin',
     group: 'people',
   },
   {
@@ -70,7 +70,7 @@ const hits: Hit[] = [
     path: 'Media › Tutorials',
     snippet: 'A short video on how to create, send and track an invoice from start to finish.',
     badge: 'Video',
-    meta: '4:32 · Sep 12',
+    meta: '4:32, Sep 12',
     group: 'files',
   },
   {
@@ -90,7 +90,7 @@ const hits: Hit[] = [
     path: 'Files › Templates',
     snippet: 'Word template with our letterhead for manual invoices.',
     badge: 'Word',
-    meta: '84 KB · Aug 30',
+    meta: '84 KB, Aug 30',
     group: 'files',
   },
   {
@@ -114,7 +114,7 @@ const meta = {
   args: { label: 'Search', placeholder: 'Search invoices', size: 'md', onSubmit: fn(), onChange: fn(), onClear: fn() },
   argTypes: {
     label: { ...slot({ visible: 'Search', 'aria-label only': undefined }), description: 'Visible label. Without it set `aria-label` (toolbars, header).' },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'sm in toolbars · md · lg on the search page, in Quick search and on mobile.' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'sm in toolbars; md; lg on the search page, in Quick search and on mobile.' },
     placeholder: { control: 'text' },
     description: { control: 'text' },
     isDisabled: { control: 'boolean' },
@@ -147,7 +147,7 @@ const meta = {
           ['Enter, in the search field', 'Submits the search.'],
           ['Esc', 'Search field: clears it. Quick search: closes it, also with text in the field.'],
           ['Cmd / Ctrl + K', 'Opens the quick search.'],
-          ['↑ / ↓', 'Quick search: moves through the hits while the focus stays in the field.'],
+          ['Up arrow / Down arrow', 'Quick search: moves through the hits while the focus stays in the field.'],
           ['Enter, in Quick search', 'Opens the highlighted hit.'],
         ],
         notes: [
@@ -311,7 +311,7 @@ function SearchPage() {
     >
       {shown.map((h) => (
         <li key={h.id}>
-          <Card variant="plain" href={`#${h.id}`} media={thumb} title={h.title} subtitle={`${h.badge} · ${h.meta}`} />
+          <Card variant="plain" href={`#${h.id}`} media={thumb} title={h.title} subtitle={`${h.badge}, ${h.meta}`} />
         </li>
       ))}
     </ul>
@@ -619,7 +619,7 @@ export const Sidebar: Story = {
     docs: {
       description: {
         story:
-          'More than 4 filter groups: a sidebar (264) with an Accordion – Type and Date open. Every open panel is a group named by its Accordion title: checkboxes go straight into it; radios keep a RadioGroup for the arrow keys. Active filters are removable tags plus “Clear all”; the count is announced.',
+          'More than 4 filter groups: a sidebar (264) with an Accordion: Type and Date open. Every open panel is a group named by its Accordion title: checkboxes go straight into it; radios keep a RadioGroup for the arrow keys. Active filters are removable tags plus “Clear all”; the count is announced.',
       },
     },
   },
@@ -710,7 +710,7 @@ export const Quick: Story = {
     docs: {
       description: {
         story:
-          'Press Cmd / Ctrl + K or the button. Empty: recent searches and suggestions. Type “inv”: hits grouped by type (max 5 each), the match in bold. ↑ ↓ move while focus stays in the field, Enter opens, Esc closes (also with text; × clears). “All results” opens the search page with the same term. Below 640 px it opens full screen with “Cancel”. Suggestions and results replace each other: give their sections different ids and a `key` equal to the `id`.',
+          'Press Cmd / Ctrl + K or the button. Empty: recent searches and suggestions. Type “inv”: hits grouped by type (max 5 each), the match in bold. The Up and Down arrow keys move while focus stays in the field, Enter opens, Esc closes (also with text; × clears). “All results” opens the search page with the same term. Below 640 px it opens full screen with “Cancel”. Suggestions and results replace each other: give their sections different ids and a `key` equal to the `id`.',
       },
     },
   },
@@ -723,7 +723,7 @@ export const QuickTrigger: Story = {
     docs: {
       description: {
         story:
-          'From 1280 px a field-like button opens Quick search: the Input look, a search icon, the placeholder and the shortcut hint (⌘ K on Apple, Ctrl K elsewhere). It is a button – it only opens the dialog. Narrower: the IconButton with the same shortcut.',
+          'From 1280 px a field-like button opens Quick search: the Input look, a search icon, the placeholder and the shortcut hint (⌘ K on Apple, Ctrl K elsewhere). It is a button. It only opens the dialog. Narrower: the IconButton with the same shortcut.',
       },
     },
   },

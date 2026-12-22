@@ -46,7 +46,7 @@ export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
   errorMessage?: ReactNode;
   /** A hint like “Search…”. */
   placeholder?: string;
-  /** sm 32 · md 40 · lg 48 px. lg on mobile. */
+  /** sm 32, md 40, lg 48 px. lg on mobile. */
   size?: InputSize;
   /** Decorative icon before the text, e.g. a search icon. */
   leadingIcon?: ReactNode;
@@ -58,9 +58,9 @@ export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
   onCreate?: (text: string) => Key | void;
   /** Option and ListBoxSection elements, or a render function with items / defaultItems. */
   children: ReactNode | ((item: T) => ReactNode);
-  /** auto (default): popover on desktop, Bottom Sheet with search below 640 px · popover · sheet. */
+  /** auto (default): popover on desktop, Bottom Sheet with search below 640 px; popover; sheet. */
   overlay?: 'auto' | 'popover' | 'sheet';
-  /** Multi in the sheet: live (forms, footer “Done”) · onClose (filters: onApply once when the sheet closes, if changed). */
+  /** Multi in the sheet: live (forms, footer “Done”), onClose (filters: onApply once when the sheet closes, if changed). */
   commit?: 'live' | 'onClose';
   /** commit="onClose": apply the selection (load results, write the URL …). */
   onApply?: (value: Key[]) => void;

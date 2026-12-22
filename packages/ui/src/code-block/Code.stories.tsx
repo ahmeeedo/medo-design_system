@@ -20,7 +20,7 @@ const meta = {
       usage: {
         when: ['Props, values, tokens, file names and commands inside a sentence.'],
         whenNot: ['Code with more than one line, or code to copy: use a CodeBlock.', 'Emphasis: use bold text.', 'Keyboard keys.'],
-        do: ['Write the code exactly as it is typed.', 'Keep it short – a word or a value.'],
+        do: ['Write the code exactly as it is typed.', 'Keep it short: a word or a value.'],
         dont: ['Put a whole sentence in code.', 'Link inline code. Put the link on the words around it.'],
       },
       a11y: {

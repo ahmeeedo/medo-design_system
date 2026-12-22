@@ -83,8 +83,8 @@ const meta = {
       },
       a11y: {
         keyboard: [
-          ['Enter / Space / ↓', 'Opens the list.'],
-          ['↑ / ↓', 'Moves through the options.'],
+          ['Enter / Space / Down arrow', 'Opens the list.'],
+          ['Up arrow / Down arrow', 'Moves through the options.'],
           ['Home / End', 'First or last option.'],
           ['Letters', 'Jumps to the matching option.'],
           ['Enter', 'Picks the option. Single closes the list, multiple stays open.'],
@@ -100,7 +100,7 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Country”, that it is a pop-up button or combo box, its value (“Germany”, or “Select…” while empty) and “Used for shipping and taxes.”'],
-            ['Activate it.', 'That a list opened, and the selected or the first option. On the phone the system picker opens – then pick “Austria” there and go on with the step “Set Selection mode”.'],
+            ['Activate it.', 'That a list opened, and the selected or the first option. On the phone the system picker opens. Then pick “Austria” there and go on with the step “Set Selection mode”.'],
             ['Move down through the options (arrow keys; on the phone swipe right).', 'Each country, and its position (for example “2 of 8”) where the screen reader says it.'],
             ['Activate “Austria”.', 'The list closes; the focus is back on the field with the value “Austria”.'],
             ['Set Selection mode to “multiple” (`selectionMode`). Open the field and activate two options that are not selected yet.', 'Each option as selected or checked; the list stays open.'],
@@ -254,7 +254,7 @@ export const Mobile: Story = {
       description: {
         story:
           'Below 640 px (`overlay="auto"`) a simple Select uses the system picker, multi opens a Bottom Sheet. Forced here with `overlay`. ' +
-          '**Live** (forms): “3 selected” + Done. **On close** (filters): `onApply` runs once when the sheet closes – any way – if the selection changed; ' +
+          '**Live** (forms): “3 selected” + Done. **On close** (filters): `onApply` runs once when the sheet closes, any way, if the selection changed; ' +
           'the primary button shows the result count, Reset sits below.',
       },
     },

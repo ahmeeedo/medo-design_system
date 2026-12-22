@@ -24,7 +24,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, 'titl
   type?: EmptyStateType;
   /** page: a whole view · section: a card or panel · inline: inside a list or table (header stays). */
   size?: EmptyStateSize;
-  /** Required. The situation in plain words – never “No data”. */
+  /** Required. The situation in plain words, never “No data”. */
   title: ReactNode;
   /** Why it is empty or what comes next, in one or two sentences. */
   description?: ReactNode;

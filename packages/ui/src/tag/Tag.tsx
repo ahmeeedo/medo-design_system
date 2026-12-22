@@ -28,7 +28,7 @@ export interface TagGroupProps<T> extends Omit<AriaTagGroupProps, 'children' | '
   label?: ReactNode;
   /** Helper text below the tags. */
   description?: ReactNode;
-  /** sm 24 px · md 32 px. Follows the field size (Select sm/md → sm, lg/mobile → md). */
+  /** sm 24 px, md 32 px. Follows the field size (Select sm/md: sm, lg/mobile: md). */
   size?: TagSize;
   /** Tags, or a render function together with `items`. */
   children: TagListProps<T>['children'];

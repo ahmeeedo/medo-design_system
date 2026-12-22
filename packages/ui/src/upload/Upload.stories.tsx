@@ -123,7 +123,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '303:26',
-      subtitle: 'Add files by drag and drop or by choosing them – with clear limits, progress and fixable errors.',
+      subtitle: 'Add files by drag and drop or by choosing them, with clear limits, progress and fixable errors.',
       usage: {
         when: ['Attach documents or images to a form or a record.', 'Upload several files with progress.'],
         whenNot: ['Choose one image as a profile picture with cropping: use a dedicated flow.', 'Very large or many files: a dedicated upload page.'],
@@ -138,11 +138,11 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the drop area.', '“DropZone, Drag and drop files here, Documents and photos, button”.'],
-            ['Next element.', '“Choose files, button” and “PDF, JPG or PNG · max. 10 MB each”.'],
+            ['Next element.', '“Choose files, button” and “PDF, JPG or PNG, max. 10 MB each”.'],
             ['Go on to the list.', '“Uploaded files, list, 4 items”; each file with its name and size, then “Remove …, button”.'],
-            ['In the list, go to the file that is uploading.', 'Its name, its progress (“… of … MB · …%”), “Uploading …, progress bar” with the percentage and “Cancel upload of …, button”.'],
+            ['In the list, go to the file that is uploading.', 'Its name, its progress (“… of … MB, …%”), “Uploading …, progress bar” with the percentage and “Cancel upload of …, button”.'],
             ['Go to the last file.', 'Its name, why it failed and “Retry …, button”.'],
-            ['Set Layout to “compact” (`layout`), then go to the field.', '“Documents and photos, Choose files, button” and the hint – there is no drop area.'],
+            ['Set Layout to “compact” (`layout`), then go to the field.', '“Documents and photos, Choose files, button” and the hint. There is no drop area.'],
             ['Set Layout to “auto” and turn on Disabled (`isDisabled`). Go to the drop area with the next element (not Tab).', 'The drop area and “Choose files” with “unavailable”, “dimmed” or “disabled”. Tab skips them.'],
           ],
         },
@@ -247,16 +247,16 @@ export const DropzoneStates: Story = {
     docs: {
       description: {
         story:
-          'Dashed border = “drop here”. Dragging files over it turns the border solid action/primary on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring – paste works then. Error: dashed border/danger + message. Disabled: dashed border/default, texts in text/disabled.',
+          'Dashed border = “drop here”. Dragging files over it turns the border solid action/primary on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring: paste works then. Error: dashed border/danger + message. Disabled: dashed border/default, texts in text/disabled.',
       },
     },
   },
   render: () => (
     <Examples>
       <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-content)' }}>
-        <Dropzone hint="PDF, JPG or PNG · max. 10 MB each" onSelect={fn()} />
-        <Dropzone hint="PDF, JPG or PNG · max. 10 MB each" errorMessage="“Contract.docx” is not allowed. Use PDF, JPG or PNG." onSelect={fn()} />
-        <Dropzone hint="PDF, JPG or PNG · max. 10 MB each" isDisabled onSelect={fn()} />
+        <Dropzone hint="PDF, JPG or PNG, max. 10 MB each" onSelect={fn()} />
+        <Dropzone hint="PDF, JPG or PNG, max. 10 MB each" errorMessage="“Contract.docx” is not allowed. Use PDF, JPG or PNG." onSelect={fn()} />
+        <Dropzone hint="PDF, JPG or PNG, max. 10 MB each" isDisabled onSelect={fn()} />
       </div>
     </Examples>
   ),
@@ -279,7 +279,7 @@ export const Files: Story = {
         <FileItem {...actions} file={{ id: '2', name: 'Invoice_2026-10_final.pdf', size: 2.4 * MB, type: pdf, status: 'done' }} />
         <FileItem
           {...actions}
-          file={{ id: '3', name: 'Invoice_2026-10_final.pdf', size: 14 * MB, type: pdf, status: 'error', error: 'File is 14 MB – max. 10 MB allowed', canRetry: false }}
+          file={{ id: '3', name: 'Invoice_2026-10_final.pdf', size: 14 * MB, type: pdf, status: 'error', error: 'File is 14 MB, max. 10 MB allowed', canRetry: false }}
         />
         <FileItem
           {...actions}
@@ -294,7 +294,7 @@ export const Files: Story = {
       <div style={tiles}>
         <FileTile {...actions} file={{ id: 'a', name: 'Team-offsite.jpg', size: 3 * MB, status: 'uploading', loaded: 1.92 * MB, previewUrl: photo }} />
         <FileTile {...actions} file={{ id: 'b', name: 'Team-offsite.jpg', size: 3 * MB, status: 'done', previewUrl: photo2 }} />
-        <FileTile {...actions} file={{ id: 'c', name: 'Team-offsite.jpg', size: 14 * MB, status: 'error', error: 'Too large · 14 MB', previewUrl: photo }} />
+        <FileTile {...actions} file={{ id: 'c', name: 'Team-offsite.jpg', size: 14 * MB, status: 'error', error: 'Too large, 14 MB', previewUrl: photo }} />
       </div>
     </Examples>
   ),
@@ -325,7 +325,7 @@ export const LongNames: Story = {
             size: 14 * MB,
             type: pdf,
             status: 'error',
-            error: 'File is 14 MB – max. 10 MB allowed',
+            error: 'File is 14 MB, max. 10 MB allowed',
           }}
         />
       </div>
@@ -349,8 +349,8 @@ export const Compact: Story = {
   render: () => (
     <Examples>
       <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
-        <FileTrigger label="Attachments" hint="PDF or JPG · max. 10 MB" allowsMultiple={false} onSelect={fn()} />
-        <FileTrigger label="Attachments" isRequired hint="PDF or JPG · max. 10 MB" errorMessage="Add at least one file." allowsMultiple={false} onSelect={fn()} />
+        <FileTrigger label="Attachments" hint="PDF or JPG, max. 10 MB" allowsMultiple={false} onSelect={fn()} />
+        <FileTrigger label="Attachments" isRequired hint="PDF or JPG, max. 10 MB" errorMessage="Add at least one file." allowsMultiple={false} onSelect={fn()} />
       </div>
     </Examples>
   ),
@@ -395,7 +395,7 @@ export const InteractionTest: Story = {
     await expect((await canvas.findAllByText('“Contract.docx” is not allowed. Use PDF.')).some((el) => el.checkVisibility())).toBe(true);
     // Too large: an error row at the file.
     pick(canvasElement, [new File([new Uint8Array(1_400_000)], 'Big.pdf', { type: 'application/pdf' })]);
-    await expect((await canvas.findAllByText('File is 1.4 MB – max. 1 MB allowed')).some((el) => el.checkVisibility())).toBe(true);
+    await expect((await canvas.findAllByText('File is 1.4 MB, max. 1 MB allowed')).some((el) => el.checkVisibility())).toBe(true);
     // Valid: uploads with its own progress, then “uploaded” is announced.
     pick(canvasElement, [new File([new Uint8Array(400_000)], 'Offer.pdf', { type: 'application/pdf' })]);
     await expect(await canvas.findByRole('progressbar', { name: 'Uploading Offer.pdf' })).toBeInTheDocument();
@@ -466,7 +466,7 @@ export const ProgressTextTest: Story = {
     // The percent format of the locale: “64%” in English, “64 %” (no-break space) in German – never a space added by hand.
     const percent = document.documentElement.lang === 'de' ? '64\u00a0%' : '64%';
     const row = canvasElement.querySelector('.medo-file-item__meta')!.textContent;
-    await expect(row).toBe(document.documentElement.lang === 'de' ? `1,6 von 2,5 MB · ${percent}` : `1.6 of 2.5 MB · ${percent}`);
+    await expect(row).toBe(document.documentElement.lang === 'de' ? `1,6 von 2,5 MB (${percent})` : `1.6 of 2.5 MB (${percent})`);
     await expect(canvasElement.querySelector('.medo-file-tile__percent')!.textContent).toBe(percent);
   },
 };

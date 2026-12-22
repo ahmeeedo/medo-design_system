@@ -94,7 +94,7 @@ export interface CodeBlockTabsProps {
 }
 
 /**
- * Code block with tabs – the same code in variants. Built on Tabs (React Aria): ← → switch the tab,
+ * Code block with tabs – the same code in variants. Built on Tabs (React Aria): Left arrow / Right arrow switch the tab,
  * the copy button copies the code of the selected tab.
  */
 export function CodeBlockTabs({

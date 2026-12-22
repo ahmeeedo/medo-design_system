@@ -170,7 +170,7 @@ export const Playground: Story = {
     density: { control: 'inline-radio', options: ['standard', 'compact'] },
     striped: { control: 'boolean' },
     plain: { control: 'boolean', description: 'Without border and radius, for example inside a card.' },
-    toolbar: { control: false, description: 'Bar above the header – see “Toolbar, columns, bulk actions, pagination”.' },
+    toolbar: { control: false, description: 'Bar above the header. See “Toolbar, columns, bulk actions, pagination”.' },
     footer: { control: false, description: 'Bar below the rows, usually Pagination.' },
     className: { control: false },
     style: { control: false },
@@ -299,7 +299,7 @@ export const ContentOnPhone: Story = {
     docs: {
       description: {
         story:
-          'Narrower than 640 px – its container, so a table in a narrow column stacks too – a content table with three or more columns shows one block per row, each value beside its column header. Two columns fit a phone and stay a grid; `stack` stacks them too. ' +
+          'Narrower than 640 px (its container, so a table in a narrow column stacks too) a content table with three or more columns shows one block per row, each value beside its column header. Two columns fit a phone and stay a grid; `stack` stacks them too. ' +
           'Screen readers still get a table and hear each header once. A comparison table that must stay a grid sets `stack={false}` and scrolls sideways. ' +
           'Data tables do not stack unless `stack` is set; on phones show records as List view cards.',
       },
@@ -599,7 +599,7 @@ export const Selectable: Story = {
     docs: {
       description: {
         story:
-          'Checkbox column first; the header checkbox selects the page (indeterminate when some are selected). With ≥ 1 selected the Bulk action bar floats in – the layout never shifts. The count is announced; Esc or × clears the selection.',
+          'Checkbox column first; the header checkbox selects the page (indeterminate when some are selected). With ≥ 1 selected the Bulk action bar floats in: the layout never shifts. The count is announced; Esc or × clears the selection.',
       },
     },
   },
@@ -919,7 +919,7 @@ export const FullExample: Story = {
     docs: {
       description: {
         story:
-          'Toolbar (search Input sm 240, Filter, ColumnsMenu, primary action), sortable header, selection with the Bulk action bar, Pagination in the footer – one bordered surface. ' +
+          'Toolbar (search Input sm 240, Filter, ColumnsMenu, primary action), sortable header, selection with the Bulk action bar, Pagination in the footer: one bordered surface. ' +
           '“Columns” shows or hides columns; Invoice and Actions are locked. Search for “xyz” for the empty state. Below 640 px the same data becomes Table cards (next story).',
       },
     },

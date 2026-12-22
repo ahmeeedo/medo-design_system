@@ -29,9 +29,9 @@ type ValueOf<M extends SelectMode> = M extends 'multiple' ? Key[] : Key | null;
 export type SelectOverlay = 'auto' | 'popover' | 'sheet' | 'native';
 
 export interface SelectProps<T extends object, M extends SelectMode = 'single'> extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'style' | 'placeholder'> {
-  /** Visible label. Without it set `aria-label` – only where the context names the field (filter bars, toolbars). */
+  /** Visible label. Without it set `aria-label`, only where the context names the field (filter bars, toolbars). */
   label?: ReactNode;
-  /** top: label above the field (default) · start: label in a 64 px column next to it, for compact settings in sizes sm and md (a theme select). */
+  /** top: label above the field (default); start: label in a 64 px column next to it, for compact settings in sizes sm and md (a theme select). */
   labelPosition?: 'top' | 'start';
   /** Helper text below the field. Replaced by the error message when invalid. */
   description?: ReactNode;
@@ -39,7 +39,7 @@ export interface SelectProps<T extends object, M extends SelectMode = 'single'> 
   errorMessage?: ReactNode;
   /** A hint like “Select…”. Never required information. */
   placeholder?: string;
-  /** sm 32 · md 40 · lg 48 px. lg on mobile (opens the lg list). */
+  /** sm 32, md 40, lg 48 px. lg on mobile (opens the lg list). */
   size?: InputSize;
   /** Decorative icon before the value. */
   leadingIcon?: ReactNode;
@@ -51,11 +51,11 @@ export interface SelectProps<T extends object, M extends SelectMode = 'single'> 
   items?: Iterable<T>;
   /** Option and ListBoxSection elements, or a render function with items. */
   children: ReactNode | ((item: T) => ReactNode);
-  /** auto (default) · popover · sheet (Bottom Sheet) · native (system picker, single only). */
+  /** auto (default), popover, sheet (Bottom Sheet), native (system picker, single only). */
   overlay?: SelectOverlay;
   /**
-   * Multi: what happens with the selection. live (forms): it is the value, nothing else happens.
-   * onClose (filters, reloads): `onApply` runs once when the list closes – any way – and only if the selection changed.
+   * Multi: what happens with the selection. live (forms): it is the value, nothing else happens. onClose (filters,
+   * reloads): `onApply` runs once when the list closes, any way, and only if the selection changed.
    */
   commit?: 'live' | 'onClose';
   /** commit="onClose": apply the selection (load results, write the URL …). */

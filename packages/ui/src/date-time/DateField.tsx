@@ -68,7 +68,7 @@ export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldP
 
 /**
  * Date field – type a date without a calendar. React Aria DateField: every segment is a
- * spinbutton (“day”, “month”, “year”), ↑ ↓ change it, ← → move, Backspace clears, a pasted date fills all.
+ * spinbutton (“day”, “month”, “year”), Up arrow / Down arrow change it, Left arrow / Right arrow move, Backspace clears, a pasted date fills all.
  * `granularity="minute"` adds the time. For a calendar use DatePicker.
  */
 export function DateField<T extends DateValue>({ label, description, errorMessage, size = 'md', className, ...props }: DateFieldProps<T>) {

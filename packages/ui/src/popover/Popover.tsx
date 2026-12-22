@@ -29,9 +29,9 @@ export interface PopoverProps {
   'aria-label'?: string;
   /** Interactive content. A function gets `close`. */
   children: ReactNode | ((close: () => void) => ReactNode);
-  /** sm 240 · md 320 · lg 400 · fit: width from the content with padding, up to 400 (a short link list) · auto: hugs content without padding (e.g. a calendar). */
+  /** sm 240; md 320; lg 400; fit: width from the content with padding, up to 400 (a short link list); auto: hugs content without padding (e.g. a calendar). */
   size?: 'sm' | 'md' | 'lg' | 'fit' | 'auto';
-  /** Footer, only when changes must be confirmed – otherwise apply them live. Cancel + main action (Button sm). */
+  /** Footer, only when changes must be confirmed. Otherwise apply them live. Cancel + main action (Button sm). */
   primaryAction?: DialogAction;
   /** Text of the cancel button in the footer. Default: built-in text (“Cancel”). */
   cancelLabel?: string;

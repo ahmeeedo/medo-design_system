@@ -11,10 +11,10 @@ export const sharedPropDocs: Record<string, string> = {
   isRequired: 'Must be filled in before the form is sent. Screen readers announce it as required.',
   isReadOnly: 'Shows the value but cannot be changed. Stays focusable and readable.',
   isInvalid: 'Marks the value as wrong. Show what to fix with `errorMessage`.',
-  isIndeterminate: 'Partly checked – some of the items below are selected. Wins over `isSelected` visually.',
+  isIndeterminate: 'Partly checked: some of the items below are selected. Wins over `isSelected` visually.',
   isOpen: 'Open or closed, controlled. Use with `onOpenChange`.',
   defaultOpen: 'Open on first render, uncontrolled.',
-  isKeyboardDismissDisabled: 'Esc does not close it – for content that must be confirmed.',
+  isKeyboardDismissDisabled: 'Esc does not close it. For content that must be confirmed.',
   // Values
   value: 'Current value, controlled. Use with `onChange`.',
   defaultValue: 'Value on first render, uncontrolled.',
@@ -39,7 +39,7 @@ export const sharedPropDocs: Record<string, string> = {
   // Events
   onPress: 'Called on click, tap, Enter and Space. Use it instead of `onClick`.',
   onChange: 'Called with the new value.',
-  onChangeEnd: 'Called once when dragging ends – for saving.',
+  onChangeEnd: 'Called once when dragging ends, for saving.',
   onOpenChange: 'Called when it opens or closes.',
   onSelectionChange: 'Called with the new selection.',
   onAction: 'Called with the key of the item that was activated.',

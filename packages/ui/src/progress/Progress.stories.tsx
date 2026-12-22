@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Feedback/Progress',
   component: ProgressBar,
   tags: ['autodocs', 'status:beta'],
-  args: { label: 'Uploading 3 files', value: 64, description: '2 of 3 files · about 12 s left', size: 'md', status: 'default', showValue: true },
+  args: { label: 'Uploading 3 files', value: 64, description: '2 of 3 files, about 12 s left', size: 'md', status: 'default', showValue: true },
   argTypes: {
     label: { control: 'text' },
     description: { control: 'text' },
@@ -19,7 +19,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '244:26',
-      subtitle: 'Show that something is happening – and, when possible, how long it will take.',
+      subtitle: 'Show that something is happening, and, when possible, how long it will take.',
       usage: {
         when: [
           'Spinner: a short wait inside a button or a small area.',
@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Nothing under 300 ms · Spinner for short waits · Skeleton while content loads · Progress bar for long or measurable work. ' +
+          'Nothing under 300 ms, a Spinner for short waits, a Skeleton while content loads, a Progress bar for long or measurable work. ' +
           'Spinner and Progress bar are built on React Aria ProgressBar (role progressbar). Reduced motion: slower spinner, static skeleton and segment.',
       },
     },
@@ -94,7 +94,7 @@ export const ProgressBars: Story = {
   name: 'Progress bars',
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
-      <ProgressBar label="Uploading 3 files" value={64} description="2 of 3 files · about 12 s left" />
+      <ProgressBar label="Uploading 3 files" value={64} description="2 of 3 files, about 12 s left" />
       <ProgressBar label="Upload complete" value={100} status="success" description="3 of 3 files" />
       <ProgressBar label="Upload failed" value={64} status="error" description="Connection lost. Try again." />
       <ProgressBar label="Preparing export" isIndeterminate description="This can take a minute" />

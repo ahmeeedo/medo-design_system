@@ -75,7 +75,7 @@ const meta = {
       a11y: {
         keyboard: [
           ['Tab', 'Moves the focus into the group.'],
-          ['← / →', 'Moves between the buttons of a group.'],
+          ['Left arrow / Right arrow', 'Moves between the buttons of a group.'],
           ['Enter / Space', 'Toggles the button.'],
         ],
         notes: [
@@ -98,7 +98,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use a toggle button for an on/off action with an immediate, local effect – alone, as a segmented control or in a toolbar. Built on React Aria ToggleButton.',
+          'Use a toggle button for an on/off action with an immediate, local effect: alone, as a segmented control or in a toolbar. Built on React Aria ToggleButton.',
       },
     },
   },

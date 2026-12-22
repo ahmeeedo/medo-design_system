@@ -143,7 +143,7 @@ const meta = {
   argTypes: {
     layout: { control: 'inline-radio', options: ['auto', 'desktop', 'mobile'], description: 'auto: menu button below 768 px (CSS).' },
     translucent: { control: 'boolean' },
-    align: { control: 'inline-radio', options: ['start', 'center'], description: 'start: links after the logo · center: links in the middle.' },
+    align: { control: 'inline-radio', options: ['start', 'center'], description: 'start: links after the logo; center: links in the middle.' },
     compactActions: { control: false },
     menuContent: { control: false },
     actions: slot({ none: [], 'Log in + Get started': siteActions }),
@@ -307,7 +307,7 @@ export const Centered: Story = {
     docs: {
       description: {
         story:
-          '`align="center"` puts the links in the exact middle. `actions` takes any content: a search button and a `Button` with `href`. Below 768 px `compactActions` stay in the bar, `menuIcon` sets the icon of the menu button, `menuContent` adds sections to the fullscreen menu – here external links with an icon before or after the label – and `menuActions` are pinned at its bottom. Choosing a link closes the menu.',
+          '`align="center"` puts the links in the exact middle. `actions` takes any content: a search button and a `Button` with `href`. Below 768 px `compactActions` stay in the bar, `menuIcon` sets the icon of the menu button, `menuContent` adds sections to the fullscreen menu (here external links with an icon before or after the label) and `menuActions` are pinned at its bottom. Choosing a link closes the menu.',
       },
     },
   },
@@ -438,7 +438,7 @@ export const FilterAndBadges: Story = {
     docs: {
       description: {
         story:
-          'Long trees, such as docs: `filter` puts a field above the tree. Typing hides items that do not match – case and accents do not count –, opens groups with a match and shows the whole group when its own label matches. Nothing left: “No pages match”. `badge` marks pages that are not Stable, after the label (sidebar and sheet).',
+          'Long trees, such as docs: `filter` puts a field above the tree. Typing hides items that do not match (case and accents do not count), opens groups with a match and shows the whole group when its own label matches. Nothing left: “No pages match”. `badge` marks pages that are not Stable, after the label (sidebar and sheet).',
       },
     },
   },
@@ -482,7 +482,7 @@ export const NestedGroups: Story = {
     docs: {
       description: {
         story:
-          'Sidebar and sheet take a second level: a `NavGroup` inside a `NavGroup` (Components › Actions › Button). It indents one more step and opens when it holds the current page. Never deeper; header and rail stay one level.',
+          'Sidebar and sheet take a second level: a `NavGroup` inside a `NavGroup` (Components, Actions, Button). It indents one more step and opens when it holds the current page. Never deeper; header and rail stay one level.',
       },
     },
   },

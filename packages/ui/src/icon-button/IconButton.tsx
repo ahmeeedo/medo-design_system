@@ -11,7 +11,7 @@ import { useMessages } from '../i18n/I18n';
 export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
   /** Required: describes the action (“Delete file”), because there is no visible label. */
   'aria-label': string;
-  /** The icon (lucide-react). Decorative – the name comes from `aria-label`. */
+  /** The icon (lucide-react). Decorative: the name comes from `aria-label`. */
   icon: ReactNode;
   /**
    * ghost (default for toolbars) · secondary · primary · danger.
@@ -19,7 +19,7 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'cla
    * media-ghost – no fill, on a gradient bar (video controls).
    */
   variant?: 'ghost' | 'secondary' | 'primary' | 'danger' | 'media' | 'media-ghost';
-  /** sm 32 · md 40 · lg 48 px with 16 / 20 / 24 px icons. Media variants: sm 28 with a 44 px hit area. */
+  /** sm 32, md 40, lg 48 px with 16 / 20 / 24 px icons. Media variants: sm 28 with a 44 px hit area. */
   size?: 'sm' | 'md' | 'lg';
   /**
    * Tooltip text. Default: the aria-label, so sighted users see the same name.
@@ -28,7 +28,7 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'cla
   tooltip?: ReactNode | false;
   /** Keyboard shortcut in aria-keyshortcuts syntax (e.g. “Control+C”). Exposed to screen readers and shown in the tooltip. */
   shortcut?: string;
-  /** Visible form of the shortcut. Default: “Control+C” → “Ctrl C”, “Meta+C” → “⌘ C”. */
+  /** Visible form of the shortcut. Default: “Control+C” becomes “Ctrl C”, “Meta+C” becomes “⌘ C”. */
   shortcutLabel?: string;
   /** Navigates instead of acting: renders a link (`<a href>`) in the icon button look, like Button with `href`. */
   href?: string;

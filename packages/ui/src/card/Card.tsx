@@ -11,11 +11,11 @@ export interface CardProps {
   subtitle?: ReactNode;
   /** Heading level of the title. Match the page outline (default h3). */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
-  /** outlined (default) · elevated (needs attention, draggable) · filled (inside white areas) · brand (one per view) · plain (editorial). */
+  /** outlined (default), elevated (needs attention, draggable), filled (inside white areas), brand (one per view), plain (editorial). */
   variant?: 'outlined' | 'elevated' | 'filled' | 'brand' | 'plain';
-  /** standard 24 px · compact 16 px (dense layouts and mobile). */
+  /** standard 24 px, compact 16 px (dense layouts and mobile). */
   density?: 'standard' | 'compact';
-  /** vertical (media on top, 16:9) · horizontal (media 200 px left, for lists). */
+  /** vertical (media on top, 16:9), horizontal (media 200 px left, for lists). */
   layout?: 'vertical' | 'horizontal';
   /** Image or video. Decorative images use alt="". */
   media?: ReactNode;

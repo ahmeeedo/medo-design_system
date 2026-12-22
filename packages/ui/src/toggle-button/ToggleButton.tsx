@@ -28,7 +28,7 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'children
   children?: ReactNode;
   /** Leading icon; alone it makes an icon-only toggle (then aria-label is required). */
   icon?: ReactNode;
-  /** sm 32 · md 40 · lg 48 px, like Button. Inside a group the group sets it. */
+  /** sm 32, md 40, lg 48 px, like Button. Inside a group the group sets it. */
   size?: ToggleSize;
   /** Icon only: tooltip text. Default: the aria-label. false turns it off. */
   tooltip?: ReactNode | false;

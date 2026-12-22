@@ -45,9 +45,9 @@ export interface AvatarProps {
   name?: string;
   /** Photo URL. Falls back to initials if it is missing or fails to load. */
   src?: string;
-  /** xs 20 · sm 24 · md 32 · lg 40 · xl 56 · 2xl 80 px. */
+  /** xs 20, sm 24, md 32, lg 40, xl 56, 2xl 80 px. */
   size?: AvatarSize;
-  /** circle = person · square = organization, team, workspace. */
+  /** circle = person; square = organization, team, workspace. */
   shape?: 'circle' | 'square';
   /** Stable id (user id) for the initials color, so it survives name changes. */
   colorKey?: string;

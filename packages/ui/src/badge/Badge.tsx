@@ -6,7 +6,7 @@ export type BadgeTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' |
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Meaning: success, warning, danger, info. Brand for “New”, neutral for everything else. */
   tone?: BadgeTone;
-  /** sm 20 px · md 24 px. */
+  /** sm 20 px, md 24 px. */
   size?: 'sm' | 'md';
   /** Leading dot in the text color, so the status does not rely on color alone. */
   dot?: boolean;

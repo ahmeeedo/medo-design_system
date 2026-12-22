@@ -29,9 +29,9 @@ export interface DialogProps extends OpenProps {
   title: ReactNode;
   /** One or two sentences under the title. Screen readers read it after the title when the dialog opens (`aria-describedby`). */
   description?: ReactNode;
-  /** Content or form. A function gets `close`: closes without asking – call it after saving (X, Cancel and Esc still ask when isDirty). */
+  /** Content or form. A function gets `close`: closes without asking. Call it after saving (X, Cancel and Esc still ask when isDirty). */
   children?: ReactNode | ((close: () => void) => ReactNode);
-  /** sm 400 (one or two fields) · md 560 · lg 720 (tables, two-column forms). */
+  /** sm 400 (one or two fields), md 560, lg 720 (tables, two-column forms). */
   size?: 'sm' | 'md' | 'lg';
   /** Main action at the end of the footer, next to Cancel. On mobile fullscreen it moves to the header. Without it, no footer. */
   primaryAction?: DialogAction;
@@ -48,7 +48,7 @@ export interface DialogProps extends OpenProps {
   isDirty?: boolean;
   /** Text of the “Discard changes?” Alert dialog. */
   discardText?: Partial<DialogDiscardText>;
-  /** auto: dialog on desktop, `mobile` below 640 px · dialog · fullscreen · sheet. */
+  /** auto: dialog on desktop, `mobile` below 640 px, dialog, fullscreen, sheet. */
   overlay?: 'auto' | 'dialog' | 'fullscreen' | 'sheet';
   /** Pattern below 640 px: fullscreen for forms (keyboard needs space), sheet for short content. */
   mobile?: 'fullscreen' | 'sheet';

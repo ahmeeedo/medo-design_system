@@ -22,11 +22,11 @@ export type ListBoxSize = 'md' | 'lg';
 const ListBoxSizeContext = createContext<ListBoxSize>('md');
 
 export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' | 'style'> {
-  /** md on desktop · lg on mobile and in the Bottom Sheet. */
+  /** md on desktop, lg on mobile and in the Bottom Sheet. */
   size?: ListBoxSize;
   /** While options load (server search): the list is marked busy (`aria-busy`). Show the loading row with `ListBoxMessage`. */
   isLoading?: boolean;
-  /** Options and sections – or a function that renders one item of `items`. */
+  /** Options and sections, or a function that renders one item of `items`. */
   children?: AriaListBoxProps<T>['children'];
   className?: string;
 }

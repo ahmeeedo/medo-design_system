@@ -41,8 +41,8 @@ const meta = {
   argTypes: {
     label: { control: 'text' },
     description: { control: 'text' },
-    size: { control: 'inline-radio', options: ['md', 'lg'], description: 'md 40 (desktop) · lg 48 (touch).' },
-    granularity: { control: 'inline-radio', options: ['day', 'minute'], description: 'minute: date + time – a time field in the panel.' },
+    size: { control: 'inline-radio', options: ['md', 'lg'], description: 'md 40 (desktop), lg 48 (touch).' },
+    granularity: { control: 'inline-radio', options: ['day', 'minute'], description: 'minute: date and time, with a time field in the panel.' },
     showWeekNumbers: { control: 'boolean', description: 'ISO week numbers in the calendar (open it).' },
     overlay: { control: 'inline-radio', options: ['auto', 'popover', 'sheet'], description: 'auto: Bottom Sheet below 640 px (open the calendar).' },
     isRequired: { control: 'boolean' },
@@ -61,7 +61,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '324:26',
-      subtitle: 'Type a date or pick it – date, range, time and date + time, formatted by locale.',
+      subtitle: 'Type a date or pick it: date, range, time and date + time, formatted by locale.',
       usage: {
         when: [
           'A known date like a birthday: DateField (typing only).',
@@ -90,10 +90,10 @@ const meta = {
         },
         keyboard: [
           ['Digits', 'Fill the segment; a complete segment jumps to the next.'],
-          ['↑ / ↓', 'Change the segment.'],
-          ['← / →', 'Move between segments.'],
+          ['Up arrow / Down arrow', 'Change the segment.'],
+          ['Left arrow / Right arrow', 'Move between segments.'],
           ['Backspace', 'Clears the segment.'],
-          ['Alt + ↓', 'Opens the calendar.'],
+          ['Alt + Down arrow', 'Opens the calendar.'],
           ['Arrow keys / Page Up / Page Down', 'In the calendar: day, week, month; with Shift: year.'],
         ],
         notes: [
@@ -129,7 +129,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use these fields to enter dates, ranges and times – typing first, the calendar as a helper. Built on React Aria; values are `@internationalized/date` objects (`parseDate("2026-10-12")`, `toString()` for your API), so there are no time-zone shifts.',
+          'Use these fields to enter dates, ranges and times: typing first, the calendar as a helper. Built on React Aria; values are `@internationalized/date` objects (`parseDate("2026-10-12")`, `toString()` for your API), so there are no time-zone shifts.',
       },
     },
   },
@@ -155,7 +155,7 @@ export const Fields: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'One field per value – never three selects. The placeholder shows the format until filled (de: TT.MM.JJJJ). Error and disabled like the Input.',
+        story: 'One field per value. Never three selects. The placeholder shows the format until filled (de: TT.MM.JJJJ). Error and disabled like the Input.',
       },
     },
   },
@@ -209,7 +209,7 @@ export const Range: Story = {
     docs: {
       description: {
         story:
-          'Two months side by side on desktop, one on mobile. The first click sets the start, the second the end; hovering previews the range. `presets` adds the default list (Today … Last month) or your own – for dashboards and filters.',
+          'Two months side by side on desktop, one on mobile. The first click sets the start, the second the end; hovering previews the range. `presets` adds the default list (Today … Last month) or your own, for dashboards and filters.',
       },
     },
   },
@@ -251,7 +251,7 @@ export const Validation: Story = {
     docs: {
       description: {
         story:
-          'Unavailable days are disabled in the calendar and checked again when typed. The message names the rule – never just “invalid date”. Here: from 12 October 2026 on, no weekends, until 31 December 2026. A fixed date, so the example looks the same every day.',
+          'Unavailable days are disabled in the calendar and checked again when typed. The message names the rule. Never just “invalid date”. Here: from 12 October 2026 on, no weekends, until 31 December 2026. A fixed date, so the example looks the same every day.',
       },
     },
   },
@@ -282,7 +282,7 @@ export const Mobile: Story = {
     docs: {
       description: {
         story:
-          'Below 640 px everything grows: field lg 48, calendar lg with 48 px days in the Bottom Sheet (handle, close, “Done”). Typing still works with the numeric keyboard. Here forced with `overlay="sheet"` – open the calendar.',
+          'Below 640 px everything grows: field lg 48, calendar lg with 48 px days in the Bottom Sheet (handle, close, “Done”). Typing still works with the numeric keyboard. Here forced with `overlay="sheet"`. Open the calendar.',
       },
     },
   },
@@ -299,7 +299,7 @@ export const Locales: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Order, separators, placeholders and 12/24 h come from the locale – never hard-coded: de TT.MM.JJJJ · en-GB DD/MM/YYYY · en-US MM/DD/YYYY.',
+        story: 'Order, separators, placeholders and 12/24 h come from the locale. Never hard-coded: de TT.MM.JJJJ, en-GB DD/MM/YYYY, en-US MM/DD/YYYY.',
       },
     },
   },

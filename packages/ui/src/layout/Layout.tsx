@@ -36,15 +36,15 @@ interface LayoutProps extends HTMLAttributes<HTMLElement> {
 /* ---------- Stack ---------- */
 
 export interface StackProps extends LayoutProps {
-  /** vertical (default) · horizontal. */
+  /** vertical (default), horizontal. */
   direction?: 'vertical' | 'horizontal';
   /** Spacing rule. Default: `content` when vertical, `inline` when horizontal. */
   gap?: SpacingRule;
-  /** Cross axis: start · center · end · stretch (default) · baseline. */
+  /** Cross axis: start, center, end, stretch (default), baseline. */
   align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';
-  /** Main axis: start · center · end · between. */
+  /** Main axis: start, center, end, between. */
   justify?: 'start' | 'center' | 'end' | 'between';
-  /** Wrap to the next line when space runs out – for horizontal stacks. A vertical stack wraps into a new column, and only when its height is limited. */
+  /** Wrap to the next line when space runs out, for horizontal stacks. A vertical stack wraps into a new column, and only when its height is limited. */
   wrap?: boolean;
 }
 
@@ -126,9 +126,9 @@ export function GridItem({ as: Tag = 'div', span = 1, className, style, ...props
 /* ---------- Container ---------- */
 
 export interface ContainerProps extends LayoutProps {
-  /** Width of the content: prose 680 (running text) · md 768 · lg 1024 · xl 1280 (default) · full. */
+  /** Width of the content: prose 680 (running text), md 768, lg 1024, xl 1280 (default), full. */
   size?: 'prose' | 'md' | 'lg' | 'xl' | 'full';
-  /** center: in the middle of the page (default) · start: at the page margin, like a page with a sidebar. */
+  /** center: in the middle of the page (default); start: at the page margin, like a page with a sidebar. */
   align?: 'center' | 'start';
 }
 

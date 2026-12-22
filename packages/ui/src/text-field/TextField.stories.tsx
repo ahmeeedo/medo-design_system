@@ -165,7 +165,7 @@ export const InteractiveStates: Story = {
     docs: {
       description: {
         story:
-          'Every state at a glance – a picture, rendered as plain HTML. Hover and focus follow the pointer and the focus; a preview or another framework sets `data-hovered` and `data-focused` on `medo-input`. To try the field, use the Playground.',
+          'Every state at a glance: a picture, rendered as plain HTML. Hover and focus follow the pointer and the focus; a preview or another framework sets `data-hovered` and `data-focused` on `medo-input`. To try the field, use the Playground.',
       },
     },
   },

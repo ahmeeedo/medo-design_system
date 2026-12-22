@@ -52,7 +52,7 @@ const meta = {
           'Let people go back to done steps without losing what they entered.',
           'End with a step to check the answers before the binding submit.',
         ],
-        dont: ['Let people skip ahead to steps they have not reached.', 'Use the Stepper as the only way forward – every step needs Back and Next buttons.'],
+        dont: ['Let people skip ahead to steps they have not reached.', 'Use the Stepper as the only way forward: every step needs Back and Next buttons.'],
       },
       a11y: {
         keyboard: [
@@ -60,7 +60,7 @@ const meta = {
           ['Enter', 'Goes back to that step.'],
         ],
         notes: [
-          'A navigation region (name it after the task, such as “Checkout”) with an ordered list – screen readers say “list, 4 items”.',
+          'A navigation region (name it after the task, such as “Checkout”) with an ordered list. Screen readers say “list, 4 items”.',
           'The current step has `aria-current="step"`; done steps say “completed”.',
           'Below 640 px one sentence is read: “Step 2 of 4: Address”. The bar segments are hidden from screen readers.',
           'Move the focus to the heading of the new step after Next or Back, so screen readers start there.',
@@ -112,7 +112,7 @@ export const States: Story = {
 export const WithDescriptions: Story = {
   name: 'With descriptions',
   args: { descriptions: true },
-  parameters: { docs: { description: { story: 'An optional second line says what each step is about. Keep it short – it shares the width with the other steps.' } } },
+  parameters: { docs: { description: { story: 'An optional second line says what each step is about. Keep it short. It shares the width with the other steps.' } } },
 };
 
 export const Compact: Story = {

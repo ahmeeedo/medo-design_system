@@ -16,9 +16,9 @@ const ICONS: Record<AlertTone, typeof Info> = {
 };
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** danger: failed or blocks · warning: risk ahead · success: done · info: good to know. */
+  /** danger: failed or blocks; warning: risk ahead; success: done; info: good to know. */
   tone?: AlertTone;
-  /** inline: in the content · banner: full width above the header, for app-wide states. */
+  /** inline: in the content; banner: full width above the header, for app-wide states. */
   variant?: 'inline' | 'banner';
   /** Required. Says what happened (“Your trial ends in 3 days”). */
   title: ReactNode;

@@ -61,10 +61,10 @@ const meta = {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to “Show toast” and activate it.', '“Q3-Report.pdf deleted” – without moving the focus. The focus stays on the button.'],
+            ['Go to the heading “Playground”, then to “Show toast” and activate it.', '“Q3-Report.pdf deleted”, without moving the focus. The focus stays on the button.'],
             ['Within 8 seconds (activate the button again if the toast is gone), press F6 (NVDA) or move to the next element until you reach the toast (VoiceOver, TalkBack).', 'The notifications region, then the message, then “Undo, button”.'],
             ['Activate “Undo”.', 'The toast closes; the focus goes back to the button.'],
-            ['Set Action to “Retry” and turn on Persistent (`persistent`). Activate “Show toast”.', 'The message – read without moving the focus.'],
+            ['Set Action to “Retry” and turn on Persistent (`persistent`). Activate “Show toast”.', 'The message, read without moving the focus.'],
             ['Wait 10 seconds, then move to the toast.', 'It is still there (a persistent toast stays until closed), with “Retry” and a close button.'],
           ],
         },

@@ -44,7 +44,7 @@ const meta = {
   tags: ['autodocs', 'status:beta'],
   args: { 'aria-label': 'Inbox', variant: 'plain', selectionMode: 'none', isLoading: false, onAction: fn(), onSelectionChange: fn(), children: null },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['plain', 'card'], description: 'plain: full-page lists · card: inside settings or dashboards.' },
+    variant: { control: 'inline-radio', options: ['plain', 'card'], description: 'plain: full-page lists; card: inside settings or dashboards.' },
     selectionMode: { control: 'inline-radio', options: ['none', 'multiple'], description: 'multiple: a checkbox per row; a click toggles the row.' },
     isLoading: { control: 'boolean' },
     'aria-label': semantic,
@@ -66,7 +66,7 @@ const meta = {
       },
       a11y: {
         keyboard: [
-          ['↑ / ↓', 'Moves between rows.'],
+          ['Up arrow / Down arrow', 'Moves between rows.'],
           ['Enter', 'Opens the row.'],
           ['Tab', 'Reaches the controls inside the row.'],
           ['Space', 'Selects the row (with selection).'],
@@ -129,7 +129,7 @@ export const Trailing: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'One trailing type per list. Meta + menu, chevron (the row navigates), switch (a setting), buttons (a decision – the row itself is not clickable).',
+        story: 'One trailing type per list. Meta + menu, chevron (the row navigates), switch (a setting), buttons (a decision: the row itself is not clickable).',
       },
     },
   },
@@ -140,7 +140,7 @@ export const Trailing: Story = {
         <ListRow
           id="billing"
           title="Billing"
-          description="Chevron – the whole row navigates"
+          description="Chevron: the whole row navigates"
           leading={
             <ListRowIcon>
               <CreditCard />
@@ -152,7 +152,7 @@ export const Trailing: Story = {
         <ListRow
           id="email"
           title="Email notifications"
-          description="Switch – changes a setting"
+          description="Switch: changes a setting"
           leading={
             <ListRowIcon>
               <Mail />
@@ -167,7 +167,7 @@ export const Trailing: Story = {
         <ListRow
           id="invite"
           title="med.o GmbH invited you"
-          description="Buttons – row not clickable"
+          description="Buttons: row not clickable"
           leading={<Avatar name="med.o GmbH" shape="square" decorative />}
           trailing={
             <>
@@ -284,7 +284,7 @@ export const IconTile: Story = {
     docs: {
       description: {
         story:
-          'ListRowIcon outside a list, next to a title – a feature grid, an empty state: `size` md 40 or lg 48, `tone="brand"` for surface/brand-subtle with a brand icon. In a ListRow it takes the row\'s size and stays neutral.',
+          'ListRowIcon outside a list, next to a title: a feature grid, an empty state: `size` md 40 or lg 48, `tone="brand"` for surface/brand-subtle with a brand icon. In a ListRow it takes the row\'s size and stays neutral.',
       },
     },
   },
@@ -404,8 +404,8 @@ export const Swipe: Story = {
     docs: {
       description: {
         story:
-          'Touch only (use device mode in the browser): swipe left reveals Delete, right Archive. From 88 px the action snaps open – tap it; a full swipe (≥ 50 % or a flick) triggers it at once. Only one row is open; a tap elsewhere, scrolling or Esc closes it. ' +
-          'Delete and archive remove the row at once and a Toast offers “Undo” for 8 s – no confirmation dialog. Mouse, keyboard and screen readers use the “…” menu with the same actions.',
+          'Touch only (use device mode in the browser): swipe left reveals Delete, right Archive. From 88 px the action snaps open: tap it; a full swipe (≥ 50 % or a flick) triggers it at once. Only one row is open; a tap elsewhere, scrolling or Esc closes it. ' +
+          'Delete and archive remove the row at once and a Toast offers “Undo” for 8 s: no confirmation dialog. Mouse, keyboard and screen readers use the “…” menu with the same actions.',
       },
     },
   },

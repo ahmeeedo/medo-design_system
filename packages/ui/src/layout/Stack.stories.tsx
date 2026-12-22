@@ -39,15 +39,15 @@ const meta = {
   parameters: {
     medo: {
       figma: '169:40',
-      subtitle: 'Elements below or next to each other – always with one of the six spacing rules.',
+      subtitle: 'Elements below or next to each other, always with one of the six spacing rules.',
       usage: {
         when: [
           'Content of one block below each other: heading, text, actions (`content`, the default).',
           'Buttons, tags or filters next to each other (`direction="horizontal"`, rule `inline`).',
           'Form fields (`gap="fields"`) and page sections (`gap="section"`).',
         ],
-        whenNot: ['Cards and tiles in columns: use Grid.', 'Buttons that finish a task: use a Button group (`ButtonGroup`) – it orders and spaces them.'],
-        do: ['Pick the rule by meaning: how closely do the elements belong together?', 'Nest stacks: sections → groups → content.'],
+        whenNot: ['Cards and tiles in columns: use Grid.', 'Buttons that finish a task: use a Button group (`ButtonGroup`). It orders and spaces them.'],
+        do: ['Pick the rule by meaning: how closely do the elements belong together?', 'Nest stacks: sections, then groups, then content.'],
         dont: ['Add margins to children to change the spacing.', 'Use `section` inside a card or `inline` between sections.'],
       },
       a11y: {
@@ -62,7 +62,7 @@ const meta = {
           ['medo-stack--horizontal', 'Horizontal, rule `inline`.'],
           ['medo-stack--wrap', 'Wraps to the next line; vertical: to a new column, when the height is limited.'],
           ['medo-stack--align-{value}, --justify-{value}', 'Alignment.'],
-          ['medo-gap-{rule}', 'Another rule – works on any flex or grid container.'],
+          ['medo-gap-{rule}', 'Another rule. Works on any flex or grid container.'],
         ],
       },
     },

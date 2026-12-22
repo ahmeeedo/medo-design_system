@@ -33,7 +33,7 @@ const examples: Record<NonNullable<EmptyStateProps['type']>, Omit<EmptyStateProp
   },
   error: {
     title: 'Couldn’t load projects',
-    description: 'Something went wrong on our side. Your data is safe – try again in a moment.',
+    description: 'Something went wrong on our side. Your data is safe. Try again in a moment.',
     action: { label: 'Try again', onPress: fn() },
   },
   'no-access': {
@@ -69,7 +69,7 @@ const meta = {
       options: ['first-use', 'no-results', 'error', 'no-access', 'all-done'],
       description: 'Sets the default icon, its tone and the look of the main action.',
     },
-    size: { control: 'inline-radio', options: ['page', 'section', 'inline'], description: 'page: a whole view · section: a card or panel · inline: a list or table.' },
+    size: { control: 'inline-radio', options: ['page', 'section', 'inline'], description: 'page: a whole view; section: a card or panel; inline: a list or table.' },
     title: { control: 'text' },
     description: { control: 'text' },
     action: {
@@ -86,13 +86,13 @@ const meta = {
       description: 'Second action: a Link with `href`, otherwise a text button.',
     },
     icon: { ...slot({ default: undefined, inbox: <Inbox /> }), description: 'Replaces the type’s default icon.' },
-    illustration: { ...slot({ none: undefined, placeholder: illustration }), description: 'Instead of the icon – only from the shared illustration style.' },
+    illustration: { ...slot({ none: undefined, placeholder: illustration }), description: 'Instead of the icon. Only from the shared illustration style.' },
     headingLevel: semantic,
   },
   parameters: {
     medo: {
       figma: '339:26',
-      subtitle: 'What users see when there is nothing to show – and what they can do next.',
+      subtitle: 'What users see when there is nothing to show, and what they can do next.',
       usage: {
         when: ['A list, table or view without content: first use, no results, error, no access, all done.'],
         whenNot: ['While content loads: use a Skeleton (part of Progress).', 'An error of a single field: use the field’s error text.'],
@@ -147,7 +147,7 @@ export const Sizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Match the size to the place: page for a whole view, section inside a card, inline inside a list or table – the card title and table header stay visible.',
+        story: 'Match the size to the place: page for a whole view, section inside a card, inline inside a list or table. The card title and table header stay visible.',
       },
     },
   },
@@ -158,12 +158,12 @@ export const Sizes: Story = {
           <EmptyState type="first-use" {...examples['first-use']} />
         </div>
       </Example>
-      <Example label="section · in a card">
+      <Example label="section, in a card">
         <Card title="Recent activity">
           <EmptyState type="all-done" size="section" headingLevel={4} title="No activity yet" description="Changes to your projects will show up here." />
         </Card>
       </Example>
-      <Example label="inline · in a table">
+      <Example label="inline, in a table">
         <Table aria-label="Invoices">
           <TableHeader>
             <Column isRowHeader>Invoice</Column>
@@ -181,7 +181,7 @@ export const Illustration: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'The illustration slot replaces the icon (240 × 160 · 160 × 120 · 120 × 88, radius/lg). Only from the shared style – a placeholder here. Decorative.',
+        story: 'The illustration slot replaces the icon (240 × 160, 160 × 120, 120 × 88, radius/lg). Only from the shared style. Here it is a placeholder. Decorative.',
       },
     },
   },

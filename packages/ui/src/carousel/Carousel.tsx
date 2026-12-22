@@ -26,11 +26,11 @@ export interface CarouselProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Name of the carousel when there is no visible title. */
   'aria-label'?: string;
-  /** single: one slide at a time, full width (media) · row: items side by side, the next one peeks in (cards). */
+  /** single: one slide at a time, full width (media); row: items side by side, the next one peeks in (cards). */
   layout?: 'single' | 'row';
-  /** base: clean and compact · aesthetic: larger title, radius and controls, centered indicator. One style per page. */
+  /** base: clean and compact; aesthetic: larger title, radius and controls, centered indicator. One style per page. */
   variant?: 'base' | 'aesthetic';
-  /** Width of the items in a row: sm 280 · md 320 · lg 400 px (below 640 px: 240 · 280 · 300). Default: md, lg for aesthetic. */
+  /** Width of the items in a row: sm 280, md 320, lg 400 px (below 640 px: 240, 280, 300). Default: md, lg for aesthetic. */
   itemSize?: 'sm' | 'md' | 'lg';
   /** A “View all” link next to the title, e.g. to the full list. */
   viewAll?: { href: string; label?: string };
@@ -41,7 +41,7 @@ export interface CarouselProps {
    */
   bleed?: boolean;
   /**
-   * Moves on by itself – only for marketing heroes, never for content to read or act on. true: every 6 s; a number:
+   * Moves on by itself, only for marketing heroes, never for content to read or act on. true: every 6 s; a number:
    * the interval in ms (at least 5000). Shows a Pause button, pauses on hover and focus and stops on the last slide.
    * With reduced motion it does not start by itself: Play starts it, and the slides change without animation.
    */

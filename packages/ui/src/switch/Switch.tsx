@@ -10,7 +10,7 @@ export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'classN
   children: ReactNode;
   /** Help text under the label: what changes when it is on. */
   description?: ReactNode;
-  /** md (36 × 20) · lg (44 × 24, mobile). */
+  /** md (36 × 20), lg (44 × 24, mobile). */
   size?: 'md' | 'lg';
   /** start: label first, switch at the end (settings lists). end: switch first (forms). */
   labelPosition?: 'start' | 'end';

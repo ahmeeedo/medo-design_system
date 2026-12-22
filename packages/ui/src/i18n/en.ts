@@ -51,7 +51,7 @@ export const en: Messages = {
   },
   form: {
     errorCount: (n) => (n === 1 ? '1 field needs attention' : `${n} fields need attention`),
-    saveFailed: 'Could not save. Your input is kept – try again.',
+    saveFailed: 'Could not save. Your input is kept. Try again.',
   },
   stepper: { label: 'Progress', count: (step, total) => `Step ${step} of ${total}`, completed: 'completed' },
   carousel: {
@@ -76,8 +76,8 @@ export const en: Messages = {
     nextYear: 'Next year',
     previousYears: 'Previous years',
     nextYears: 'Next years',
-    chooseMonth: (title) => `${title} – choose month and year`,
-    chooseYear: (year) => `${year} – choose year`,
+    chooseMonth: (title) => `${title}, choose month and year`,
+    chooseYear: (year) => `${year}, choose year`,
     weekNumber: 'Wk',
   },
   datePicker: {
@@ -165,9 +165,9 @@ export const en: Messages = {
     retry: (name) => `Retry ${name}`,
     retryShort: 'Retry',
     uploading: (name) => `Uploading ${name}`,
-    progress: (loaded, total, percent) => `${loaded} of ${total} · ${percent}`,
+    progress: (loaded, total, percent) => `${loaded} of ${total} (${percent})`,
     typeNotAllowed: (names, types) => `${names} ${names.includes(',') ? 'are' : 'is'} not allowed.${types ? ` Use ${types}.` : ''}`,
-    tooLarge: (size, max) => `File is ${size} – max. ${max} allowed`,
+    tooLarge: (size, max) => `File is ${size}, max. ${max} allowed`,
     tooMany: (max) => `You can add up to ${max} ${s(max, 'file', 'files')}. Remove one to add another.`,
     required: 'required',
     uploaded: (name) => `${name} uploaded`,

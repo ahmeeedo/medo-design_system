@@ -18,7 +18,7 @@ const meta = {
     pageSize: { control: 'inline-radio', options: [10, 20, 50, 100] },
     defaultPage: { control: { type: 'number', min: 1 } },
     variant: { control: 'inline-radio', options: ['auto', 'full', 'compact'], description: 'auto: compact below 640 px.' },
-    size: { control: 'inline-radio', options: ['md', 'lg'], if: { arg: 'variant', neq: 'compact' }, description: 'Full only: md 40 · lg 48 (touch).' },
+    size: { control: 'inline-radio', options: ['md', 'lg'], if: { arg: 'variant', neq: 'compact' }, description: 'Full only: md 40, lg 48 (touch).' },
     onPageSizeChange: { ...slot({ none: undefined, shown: fn() }), description: 'Shows “Rows per page” (Select sm).' },
     getPageHref: { ...semantic, description: 'Websites: every page becomes a real link (same look).' },
     page: { control: false },
@@ -36,7 +36,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '338:26',
-      subtitle: 'Move through long lists page by page – or load more with a simple button.',
+      subtitle: 'Move through long lists page by page, or load more with a simple button.',
       usage: {
         when: ['Long lists and tables where users need a place to come back to.', 'Search results on websites (real links with `getPageHref`).'],
         whenNot: ['Feeds and short lists: use a “Load more” button below the list.', 'Fewer than one page: nothing is shown.'],
@@ -56,7 +56,7 @@ const meta = {
           'A navigation region named “Pagination”.',
           'The current page has `aria-current="page"`.',
           'The summary is a polite live region.',
-          'Below 640 px: “‹ Page 5 of 19 ›” with 48 px buttons.',
+          'Below 640 px: Previous and Next around “Page 5 of 19”, with 48 px buttons.',
         ],
       },
       styling: {
@@ -89,7 +89,7 @@ export const Truncation: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Up to 7 pages all show. Near the start or end five pages in a row, in the middle the current page with one neighbor – first and last always.',
+        story: 'Up to 7 pages all show. Near the start or end five pages in a row, in the middle the current page with one neighbor. First and last always show.',
       },
     },
   },
@@ -126,7 +126,7 @@ export const Compact: Story = {
   name: 'Compact',
   parameters: {
     docs: {
-      description: { story: 'Below 640 px: ‹ Page 5 of 19 › with 48 px buttons, full width. No summary, no rows per page. Previous is disabled on the first page.' },
+      description: { story: 'Below 640 px: Previous and Next around “Page 5 of 19”, with 48 px buttons, full width. No summary, no rows per page. Previous is disabled on the first page.' },
     },
   },
   render: () => (
@@ -242,7 +242,7 @@ export const LoadMore: Story = {
     docs: {
       description: {
         story:
-          'For feeds and search results – no own component: the count and a Button secondary (ghost in quiet places) below the list. New items appear below; focus moves to the first new item.',
+          'For feeds and search results. No own component: the count and a Button secondary (ghost in quiet places) below the list. New items appear below; focus moves to the first new item.',
       },
     },
   },

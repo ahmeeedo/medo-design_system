@@ -9,20 +9,20 @@ import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
 
 export interface DrawerProps extends DirtyGuardProps {
-  /** Says what it is (“Account”, “Filter”, “Invoice #1042”). Can be a logo for a navigation drawer – then set aria-label. */
+  /** Says what it is (“Account”, “Filter”, “Invoice #1042”). Can be a logo for a navigation drawer. Then set aria-label. */
   title: ReactNode;
   /** Name of the drawer when the title is not text (e.g. a logo). */
   'aria-label'?: string;
-  /** Content; scrolls between header and footer. A function gets `close`: closes without asking – call it after saving. */
+  /** Content; scrolls between header and footer. A function gets `close`: closes without asking. Call it after saving. */
   children: ReactNode | ((close: () => void) => ReactNode);
   /**
-   * Only for decisions (Apply, Save) – usually a ButtonGroup. Links and switches act immediately.
-   * A function gets `close` (after applying or saving, never asks) and `cancel` (asks “Discard changes?” when isDirty).
+   * Only for decisions (Apply, Save), usually a ButtonGroup. Links and switches act immediately. A function gets
+   * `close` (after applying or saving, never asks) and `cancel` (asks “Discard changes?” when isDirty).
    */
   footer?: ReactNode | ((close: () => void, cancel: () => void) => ReactNode);
   /** right: account, filters, details (default) · left: navigation only. */
   side?: 'left' | 'right';
-  /** sm 320 (links) · md 400 (filters) · lg 560 (details, forms). */
+  /** sm 320 (links), md 400 (filters), lg 560 (details, forms). */
   size?: 'sm' | 'md' | 'lg';
   /** Accessible name of the close button. */
   closeLabel?: string;

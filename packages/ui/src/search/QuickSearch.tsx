@@ -18,7 +18,7 @@ export interface QuickSearchProps<T extends object> {
   onOpenChange?: (isOpen: boolean) => void;
   /** Opens with Cmd / Ctrl + K (ignored while the user types in another field). */
   shortcut?: boolean;
-  /** The search term (controlled) – e.g. to load suggestions from the server. */
+  /** The search term (controlled), e.g. to load suggestions from the server. */
   inputValue?: string;
   onInputChange?: (value: string) => void;
   /** Filters the options on the client (contains, case insensitive). Off when the server filters. */

@@ -47,7 +47,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '296:26',
-      subtitle: 'Pick an approximate value or range by dragging – volume, radius, price filters.',
+      subtitle: 'Pick an approximate value or range by dragging: volume, radius, price filters.',
       usage: {
         when: ['An approximate value where the effect is visible: volume, zoom, radius.', 'A range filter: price, size (`SliderField` with inputs).'],
         whenNot: ['An exact value: use a NumberField or a SliderField.', 'A few named options: use Radio or a Toggle Button group.'],
@@ -58,14 +58,14 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the slider.', '“Volume, slider, 40 %”.'],
-            ['Increase it (NVDA: arrow right · VoiceOver: swipe up · TalkBack: volume up).', '“41 %” – one step per press.'],
-            ['Turn on Show ticks (`showTicks`), then go back to the slider and increase it.', '“60 %” – with ticks the slider moves in steps of 20 %.'],
-            ['Turn off Show value (`showValue`), then go back to the slider.', 'Still “Volume, slider” with its value – it is read even when it is not shown.'],
+            ['Increase it (NVDA: arrow right; VoiceOver: swipe up; TalkBack: volume up).', '“41 %”. One step per press.'],
+            ['Turn on Show ticks (`showTicks`), then go back to the slider and increase it.', '“60 %”. With ticks the slider moves in steps of 20 %.'],
+            ['Turn off Show value (`showValue`), then go back to the slider.', 'Still “Volume, slider” with its value. It is read even when it is not shown.'],
             ['Turn on Show value and Disabled (`isDisabled`). Go to the slider with the next element (not Tab).', '“Volume, slider” with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
           ],
         },
         keyboard: [
-          ['← / → or ↑ / ↓', 'One step.'],
+          ['Left arrow / Right arrow or Up arrow / Down arrow', 'One step.'],
           ['Page Up / Page Down', '10 % of the range.'],
           ['Home / End', 'Minimum or maximum.'],
         ],
@@ -128,7 +128,7 @@ export const SingleAndRange: Story = {
 export const TicksAndLimits: Story = {
   name: 'Ticks and limits',
   parameters: {
-    docs: { description: { story: 'Ticks only for few fixed steps (≤ 10) – the thumb snaps to them. Min/max labels when the range is not obvious from the label.' } },
+    docs: { description: { story: 'Ticks only for few fixed steps (≤ 10): the thumb snaps to them. Min/max labels when the range is not obvious from the label.' } },
   },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-fields)', ...box }}>
@@ -169,7 +169,7 @@ export const Number: Story = {
     docs: {
       description: {
         story:
-          'The number input on its own: the Input look, formatted with Intl, clamps to min/max and rounds to the step on blur; ↑ ↓ change by one step. Tabular figures.',
+          'The number input on its own: the Input look, formatted with Intl, clamps to min/max and rounds to the step on blur; the Up and Down arrow keys change it by one step. Tabular figures.',
       },
     },
   },

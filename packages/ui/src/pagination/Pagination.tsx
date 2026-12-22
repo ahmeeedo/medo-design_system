@@ -30,7 +30,7 @@ export interface PaginationProps {
   pageSizeOptions?: number[];
   /** auto: compact below 640 px · full: summary, rows per page and pages · compact: ‹ Page 5 of 19 › (narrow panels). */
   variant?: 'auto' | 'full' | 'compact';
-  /** Full only: md 40 · lg 48 (touch). Compact is always lg. */
+  /** Full only: md 40, lg 48 (touch). Compact is always lg. */
   size?: 'md' | 'lg';
   /** Name of the navigation region. */
   'aria-label'?: string;

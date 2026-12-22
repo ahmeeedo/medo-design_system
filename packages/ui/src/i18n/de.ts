@@ -55,7 +55,7 @@ export const de: Messages = {
   },
   form: {
     errorCount: (n) => (n === 1 ? '1 Feld muss noch korrigiert werden' : `${n} Felder müssen noch korrigiert werden`),
-    saveFailed: 'Speichern fehlgeschlagen. Die Eingaben bleiben erhalten – bitte erneut versuchen.',
+    saveFailed: 'Speichern fehlgeschlagen. Die Eingaben bleiben erhalten. Bitte erneut versuchen.',
   },
   stepper: { label: 'Fortschritt', count: (step, total) => `Schritt ${step} von ${total}`, completed: 'erledigt' },
   carousel: {
@@ -80,8 +80,8 @@ export const de: Messages = {
     nextYear: 'Nächstes Jahr',
     previousYears: 'Vorherige Jahre',
     nextYears: 'Nächste Jahre',
-    chooseMonth: (title) => `${title} – Monat und Jahr wählen`,
-    chooseYear: (year) => `${year} – Jahr wählen`,
+    chooseMonth: (title) => `${title}, Monat und Jahr wählen`,
+    chooseYear: (year) => `${year}, Jahr wählen`,
     weekNumber: 'KW',
   },
   datePicker: {
@@ -176,9 +176,9 @@ export const de: Messages = {
     retry: (name) => `Hochladen von ${name} wiederholen`,
     retryShort: 'Wiederholen',
     uploading: (name) => `${name} wird hochgeladen`,
-    progress: (loaded, total, percent) => `${loaded} von ${total} · ${percent}`,
+    progress: (loaded, total, percent) => `${loaded} von ${total} (${percent})`,
     typeNotAllowed: (names, types) => `${names} ${names.includes(',') ? 'sind' : 'ist'} nicht erlaubt.${types ? ` Erlaubt: ${types}.` : ''}`,
-    tooLarge: (size, max) => `Datei ist ${size} groß – max. ${max} erlaubt`,
+    tooLarge: (size, max) => `Datei ist ${size} groß, max. ${max} erlaubt`,
     tooMany: (max) => `Höchstens ${max === 1 ? '1 Datei' : `${max} Dateien`}. Zum Hinzufügen bitte erst eine entfernen.`,
     required: 'erforderlich',
     uploaded: (name) => `${name} hochgeladen`,

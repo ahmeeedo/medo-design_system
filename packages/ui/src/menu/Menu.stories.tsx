@@ -97,10 +97,10 @@ const meta = {
       },
       a11y: {
         keyboard: [
-          ['Enter / Space / ↓', 'Opens the menu on the trigger.'],
-          ['↑ / ↓', 'Moves through the items.'],
+          ['Enter / Space / Down arrow', 'Opens the menu on the trigger.'],
+          ['Up arrow / Down arrow', 'Moves through the items.'],
           ['Letters', 'Jumps to the matching item.'],
-          ['→ / ←', 'Opens or closes a submenu.'],
+          ['Right arrow / Left arrow', 'Opens or closes a submenu.'],
           ['Enter', 'Runs the item and closes the menu.'],
           ['Esc', 'Closes the menu; focus returns to the trigger.'],
         ],
@@ -134,7 +134,7 @@ const meta = {
         <FileText aria-hidden="true" style={{ inlineSize: 'var(--medo-size-icon-md)', blockSize: 'var(--medo-size-icon-md)', color: 'var(--medo-color-text-secondary)' }} />
         <div style={{ flex: 1, display: 'grid' }}>
           <span style={{ font: 'var(--medo-typography-label-md)' }}>Q3-Report.pdf</span>
-          <span style={{ font: 'var(--medo-typography-caption)', color: 'var(--medo-color-text-secondary)' }}>PDF · 2.4 MB · edited 2 h ago</span>
+          <span style={{ font: 'var(--medo-typography-caption)', color: 'var(--medo-color-text-secondary)' }}>PDF, 2.4 MB, edited 2 h ago</span>
         </div>
         <MenuTrigger>
           <MenuButton aria-label="More actions for Q3-Report.pdf" />

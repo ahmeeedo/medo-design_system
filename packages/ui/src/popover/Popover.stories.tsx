@@ -207,7 +207,7 @@ export const Fit: Story = {
     docs: {
       description: {
         story:
-          '`size="fit"` is as wide as its content, with the padding of the other sizes, and never wider than lg (400). For a short list of links such as a resources menu – sm would leave empty space.',
+          '`size="fit"` is as wide as its content, with the padding of the other sizes, and never wider than lg (400). For a short list of links such as a resources menu: sm would leave empty space.',
       },
     },
   },
@@ -233,7 +233,7 @@ export const ToggletipStory: Story = {
     docs: {
       description: {
         story:
-          'For a short explanation next to a label or value. The info button opens it on click, so it works with touch, keyboard and screen readers – unlike a tooltip. ' +
+          'For a short explanation next to a label or value. The info button opens it on click, so it works with touch, keyboard and screen readers, unlike a tooltip. ' +
           'Its name names the topic (“About billing email”). Text plus an optional link. On mobile it stays a popover.',
       },
     },
@@ -254,7 +254,7 @@ export const Mobile: Story = {
     docs: {
       description: {
         story:
-          'Below 640 px (`overlay="auto"`) popovers open as Bottom Sheet – easier to reach with the thumb and with room for the keyboard. Forced here with `overlay="sheet"`.',
+          'Below 640 px (`overlay="auto"`) popovers open as Bottom Sheet: easier to reach with the thumb and with room for the keyboard. Forced here with `overlay="sheet"`.',
       },
     },
   },

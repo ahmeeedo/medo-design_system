@@ -58,7 +58,7 @@ const meta = {
             ['Activate it.', '“Checked”.'],
             ['Turn on Indeterminate (`isIndeterminate`), then go back to the checkbox.', 'The checkbox as “mixed” or “partly checked”.'],
             ['Turn off Indeterminate and turn on Invalid (`isInvalid`). Go back to the checkbox.', 'That it is invalid, and the error text where one is shown below it.'],
-            ['Turn off Invalid and turn on Disabled (`isDisabled`). Go back to the checkbox with the next element (not Tab).', 'Its label with “unavailable”, “dimmed” or “disabled”. Tab skips it – that is right.'],
+            ['Turn off Invalid and turn on Disabled (`isDisabled`). Go back to the checkbox with the next element (not Tab).', 'Its label with “unavailable”, “dimmed” or “disabled”. Tab skips it. That is right.'],
           ],
           // Checked on every change by the test ScreenReaderTest (Virtual Screen Reader).
           automated: CHECKBOX_PHRASES,
@@ -141,7 +141,7 @@ export const InteractiveStates: Story = {
     docs: {
       description: {
         story:
-          'Every state at a glance – a picture, rendered as plain HTML with the state attributes (`data-hovered`, `data-focus-visible`, `data-invalid`, `data-disabled`). To try the checkbox, use the Playground.',
+          'Every state at a glance: a picture, rendered as plain HTML with the state attributes (`data-hovered`, `data-focus-visible`, `data-invalid`, `data-disabled`). To try the checkbox, use the Playground.',
       },
     },
   },

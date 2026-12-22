@@ -426,7 +426,7 @@ function ActionLink({ action, size }: { action: NavAction; size: 'sm' | 'md' | '
 export interface SiteHeaderProps {
   /** Logo link with a name (“med.o home”). */
   logo: ReactNode;
-  /** NavItems and NavGroups – max 5 links; more go into a group. */
+  /** NavItems and NavGroups. Max 5 links; more go into a group. */
   children: ReactNode;
   /** start: links after the logo (default) · center: links in the middle of the header. */
   align?: 'start' | 'center';

@@ -159,7 +159,7 @@ export const Banner: Story = {
   parameters: {
     layout: 'fullscreen',
     docs: {
-      description: { story: 'Full width above the app header, for states that affect the whole app (maintenance, offline). One at a time – the most urgent one.' },
+      description: { story: 'Full width above the app header, for states that affect the whole app (maintenance, offline). One at a time: the most urgent one.' },
     },
   },
   render: () => (

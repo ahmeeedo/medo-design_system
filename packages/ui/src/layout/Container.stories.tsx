@@ -27,7 +27,7 @@ const meta = {
     align: { control: 'inline-radio', options: ['center', 'start'] },
     as: { control: false, table: { category: 'Semantics (no visual change)' } },
   },
-  render: (args) => <Container {...args}>{band(`Content · ${args.size}`)}</Container>,
+  render: (args) => <Container {...args}>{band(`Content, ${args.size}`)}</Container>,
   parameters: {
     layout: 'fullscreen',
     medo: {
@@ -35,17 +35,17 @@ const meta = {
       subtitle: 'Limits the content width and adds the page margin, in the middle of the page or at its start.',
       usage: {
         when: ['The content area of every page (`xl`, the default).', 'Running text: articles, help pages, legal texts (`prose`, about 70 characters per line).'],
-        whenNot: ['Inside cards, dialogs or sidebars – they have their own padding.'],
+        whenNot: ['Inside cards, dialogs or sidebars. They have their own padding.'],
         do: ['Use one container per page area and put sections inside it.', 'Let full-width bands (hero, footer) use `full` or sit outside, with a container inside.'],
-        dont: ['Nest containers.', 'Add your own side padding: the margin comes from the layout mode (16 · 24 · 32 px).'],
+        dont: ['Nest containers.', 'Add your own side padding: the margin comes from the layout mode (16, 24, 32 px).'],
       },
       a11y: {
-        notes: ['Use `as="main"` for the main content of the page, once per page – it is the target of the skip link.'],
+        notes: ['Use `as="main"` for the main content of the page, once per page. It is the target of the skip link.'],
       },
       styling: {
         classes: [
           ['medo-container', 'Width xl (1280) plus the page margin.'],
-          ['medo-container--{size}', '`prose` 680 · `md` 768 · `lg` 1024 · `full`.'],
+          ['medo-container--{size}', '`prose` 680, `md` 768, `lg` 1024, `full`.'],
           ['medo-container--start', 'At the page margin instead of the middle.'],
         ],
       },
@@ -86,7 +86,7 @@ export const Page: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Container → sections (`section`) → content of a section (`content`) → cards (`items`). No spacing value is chosen by hand.',
+        story: 'Container, then sections (`section`), then the content of a section (`content`), then cards (`items`). No spacing value is chosen by hand.',
       },
     },
   },

@@ -42,7 +42,7 @@ export interface CalendarTexts {
   nextYear: string;
   previousYears: string;
   nextYears: string;
-  /** Name of the month-and-year button: “October 2026 – choose month and year”. */
+  /** Name of the month-and-year button: “October 2026, choose month and year”. */
   chooseMonth: (title: string) => string;
   chooseYear: (year: string) => string;
   weekNumber: string;
@@ -52,7 +52,7 @@ export interface CalendarTexts {
 export const defaultCalendarTexts: CalendarTexts = en.calendar;
 
 interface SharedProps {
-  /** md: 40 px days for desktop popovers · lg: 48 px for touch (Bottom Sheet). */
+  /** md: 40 px days for desktop popovers; lg: 48 px for touch (Bottom Sheet). */
   size?: 'md' | 'lg';
   /** ISO week numbers (KW) before each row. */
   showWeekNumbers?: boolean;

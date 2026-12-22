@@ -66,7 +66,7 @@ interface PickerBase {
   description?: ReactNode;
   /** Own message or a function of the validation details. Default: the built-in messages (min, max, unavailable, reversed). */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** md 40 (desktop) · lg 48 (touch). */
+  /** md 40 (desktop), lg 48 (touch). */
   size?: 'md' | 'lg';
   /** auto: popover on desktop, Bottom Sheet with a lg calendar below 640 px · popover · sheet. */
   overlay?: 'auto' | 'popover' | 'sheet';
@@ -136,7 +136,7 @@ export interface DatePickerProps<T extends DateValue> extends Omit<AriaDatePicke
 
 /**
  * Date picker – type a date or pick it. The field is the main input, the calendar is a
- * helper: the button “Open calendar” (or Alt + ↓) opens it, picking a day closes it and focus returns to the
+ * helper: the button “Open calendar” (or Alt + Down arrow) opens it, picking a day closes it and focus returns to the
  * field. `granularity="minute"` makes it a date + time picker with a time field in the panel.
  */
 export function DatePicker<T extends DateValue>({

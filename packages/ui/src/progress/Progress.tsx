@@ -52,7 +52,7 @@ export interface ProgressBarProps extends Omit<AriaProgressBarProps, 'children' 
   label?: ReactNode;
   /** Helper below the bar: files, time left, or what to do after an error. */
   description?: ReactNode;
-  /** md 8 px in content · sm 4 px in dense rows (file list). */
+  /** md 8 px in content, sm 4 px in dense rows (file list). */
   size?: 'sm' | 'md';
   /** success when done, error when it failed. Announced politely. */
   status?: 'default' | 'success' | 'error';

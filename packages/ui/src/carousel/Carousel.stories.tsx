@@ -16,12 +16,12 @@ const EDITORIAL = [
   ['Open source', 'Free to use, fork and extend.'],
 ];
 const PHOTOS = [
-  ['Evening light', 'Landscapes · 12 photos'],
-  ['Green hills', 'Nature · 8 photos'],
-  ['Blue hour', 'City · 15 photos'],
-  ['Morning mist', 'Landscapes · 6 photos'],
-  ['Coastline', 'Travel · 10 photos'],
-  ['Mountains', 'Nature · 9 photos'],
+  ['Evening light', 'Landscapes, 12 photos'],
+  ['Green hills', 'Nature, 8 photos'],
+  ['Blue hour', 'City, 15 photos'],
+  ['Morning mist', 'Landscapes, 6 photos'],
+  ['Coastline', 'Travel, 10 photos'],
+  ['Mountains', 'Nature, 9 photos'],
 ];
 
 /** Cards: Card with an image, a title link and one line of text. */
@@ -55,7 +55,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '370:161',
-      subtitle: 'Shows a set of slides or cards in one row – browse by swipe, arrows or dots.',
+      subtitle: 'Shows a set of slides or cards in one row: browse by swipe, arrows or dots.',
       usage: {
         when: ['A few equal items to browse: features, photos, highlights.', 'Space for one row, where a grid would push the rest down.'],
         whenNot: [
@@ -78,7 +78,7 @@ const meta = {
         ],
         notes: [
           'A region announced as “carousel” with its title; each item as “slide, 3 of 5”.',
-          'Previous and Next are buttons, disabled at the ends – there is no loop.',
+          'Previous and Next are buttons, disabled at the ends. There is no loop.',
           'A change by Previous, Next or a dot is announced; slides that move on by themselves are not.',
           'Autoplay pauses on hover, on focus and in a hidden tab and stops on the last slide. With reduced motion it waits for Play, and the slides then change without animation.',
           'Touch screens get no arrows: swipe; dots stay, with a hit area of 24 × 24 px (the current dot 32 × 24). A mouse drags and throws the row; a drag does not open the card under it.',
@@ -88,7 +88,7 @@ const meta = {
       styling: {
         classes: [
           ['medo-carousel', 'The region; `--base` or `--aesthetic`, `--single` or `--row`, `--sm`, `--md`, `--lg` (item width), `--bleed`.'],
-          ['medo-carousel__header, __title', 'Title, View all and – for base rows – the arrows.'],
+          ['medo-carousel__header, __title', 'Title, View all and, for base rows, the arrows.'],
           ['medo-carousel__viewport', 'The scrolling row with scroll snapping.'],
           ['medo-carousel__item', 'One slide or card.'],
           ['medo-carousel__footer, __controls', 'Indicator and arrows below the items; `__footer--center` for aesthetic single slides.'],
@@ -175,7 +175,7 @@ export const Portrait: Story = {
     docs: {
       description: {
         story:
-          'Image 3:4 with the text on a gradient (`overlay`), at the bottom or at the top. For navigation, wrap each tile in one link – no extra buttons inside.',
+          'Image 3:4 with the text on a gradient (`overlay`), at the bottom or at the top. For navigation, wrap each tile in one link: no extra buttons inside.',
       },
     },
   },

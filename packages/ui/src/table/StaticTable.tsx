@@ -17,9 +17,9 @@ export interface StaticTableProps {
   /** Visible caption or, with captionHidden, a name for screen readers. */
   caption?: ReactNode;
   captionHidden?: boolean;
-  /** Row height: standard · compact (dense data, more rows on screen). */
+  /** Row height: standard, compact (dense data, more rows on screen). */
   density?: Density;
-  /** Every second row tinted – helps reading wide rows across. */
+  /** Every second row tinted. Helps reading wide rows across. */
   striped?: boolean;
   /** Without the border and radius, e.g. inside a card. */
   plain?: boolean;

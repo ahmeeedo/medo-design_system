@@ -18,14 +18,14 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
   isLoading?: boolean;
   /** Shown when there are no rows: an EmptyState with `size="inline"`. */
   emptyState?: ReactNode;
-  /** ListRows – or a function that renders one item of `items`. */
+  /** ListRows, or a function that renders one item of `items`. */
   children?: GridListProps<T>['children'];
   className?: string;
 }
 
 /**
- * List view – an interactive list of objects in apps: inbox, people, files, notifications, settings
- *. Built on React Aria GridList: ↑ ↓ move between rows, Enter opens a row, Tab reaches
+ * List view – an interactive list of objects in apps: inbox, people, files, notifications, settings.
+ * Built on React Aria GridList: ↑ ↓ move between rows, Enter opens a row, Tab reaches
  * the controls inside a row (menu, switch, buttons). `selectionMode="multiple"` shows a checkbox per row and a click
  * toggles the row – use it without `onAction` (React Aria would run the action on click instead).
  * Rows can have swipe actions on touch (`swipeActions`) – the same actions always sit in the row's “…” menu.

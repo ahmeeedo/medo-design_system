@@ -13,7 +13,7 @@ const meta = {
   tags: ['autodocs', 'status:beta'],
   args: { type: 'bullet', size: 'md', children: null },
   argTypes: {
-    type: { control: 'inline-radio', options: ['bullet', 'number', 'check', 'cross'], description: 'bullet: ul · number: ol (order matters) · check: feature list, or what to do · cross: what to avoid.' },
+    type: { control: 'inline-radio', options: ['bullet', 'number', 'check', 'cross'], description: 'bullet: ul; number: ol (order matters); check: feature list, or what to do; cross: what to avoid.' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Without it the list takes the size of the surrounding text.' },
     start: { control: 'number', if: { arg: 'type', eq: 'number' } },
     children: { control: false },
@@ -157,7 +157,7 @@ export const Sizes: Story = {
 export const FeatureList: Story = {
   name: 'Feature list',
   parameters: {
-    docs: { description: { story: 'Check for included, cross for not included – muted, with “Not included:” as hidden text. All items in one list, included first.' } },
+    docs: { description: { story: 'Check for included, cross for not included (muted, with “Not included:” as hidden text). All items in one list, included first.' } },
   },
   render: () => (
     <div style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
@@ -177,7 +177,7 @@ export const FeatureList: Story = {
 export const DoAndDont: Story = {
   name: 'Do and don’t',
   parameters: {
-    docs: { description: { story: 'Rules side by side: `check` for what to do, `cross` for what to avoid. Give each list a heading that says which is which and name the list by it (`aria-labelledby`) – the icons are hidden from screen readers.' } },
+    docs: { description: { story: 'Rules side by side: `check` for what to do, `cross` for what to avoid. Give each list a heading that says which is which and name the list by it (`aria-labelledby`): the icons are hidden from screen readers.' } },
   },
   render: function Render() {
     const id = useId();
@@ -270,18 +270,18 @@ export const Description: Story = {
     docs: {
       description: {
         story:
-          'Term–value pairs for details. `layout="auto"` (default) stacks as soon as the list is narrower than 22.5 rem (360 px) – on phones and in narrow panels like the Drawer.',
+          'Term–value pairs for details. `layout="auto"` (default) stacks as soon as the list is narrower than 22.5 rem (360 px), on phones and in narrow panels like the Drawer.',
       },
     },
   },
   render: () => (
     <Examples>
-      <Example label="auto · wide">
+      <Example label="auto, wide">
         <DescriptionList>
           <Details />
         </DescriptionList>
       </Example>
-      <Example label="auto · narrow (width/md)" style={{ maxInlineSize: 'var(--medo-size-width-md)' }}>
+      <Example label="auto, narrow (width/md)" style={{ maxInlineSize: 'var(--medo-size-width-md)' }}>
         <DescriptionList>
           <Details />
         </DescriptionList>
