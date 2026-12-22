@@ -1,7 +1,7 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, CheckboxGroup } from './Checkbox';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { interactionTest, spokenPhrases, stack, StateGrid, STATE_ATTRIBUTES, tokenColor, transitionsEnded } from '../story-helpers';
 import { Check, Minus } from 'lucide-react';
 
@@ -206,8 +206,12 @@ export const InvalidHoverTest: Story = {
     const danger = tokenColor('--medo-color-border-danger', canvasElement);
     await transitionsEnded(control);
     await expect(getComputedStyle(control).borderColor).toBe(danger);
-    await userEvent.hover(canvas.getByText('Accept the terms'));
-    await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    // The browser reports its own pointer over a new story a moment late, which ends a hover: then hover again.
+    await waitFor(async () => {
+      await userEvent.unhover(canvas.getByText('Accept the terms'));
+      await userEvent.hover(canvas.getByText('Accept the terms'));
+      await expect(control.closest('.medo-choice__button')).toHaveAttribute('data-hovered');
+    });
     await transitionsEnded(control);
     await expect(getComputedStyle(control).borderColor).toBe(danger);
   },
