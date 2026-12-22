@@ -1,5 +1,36 @@
 # @med-o/ui
 
+## 0.29.0
+
+_Released 2026-12-22_
+
+### Minor Changes
+
+- bb2f818: Improved: the built-in texts of `Form`, `Upload` and the calendar of the date fields no longer use a dash or a middle dot as a separator.
+
+  - `form.saveFailed`: “Could not save. Your input is kept. Try again.”
+  - `upload.progress`: “1.6 of 2.4 MB (64%)”
+  - `upload.tooLarge`: “File is 14 MB, max. 10 MB allowed”
+  - The default hint of `Dropzone`, `FileTrigger` and `UploadField`: “PDF or JPG, max. 10 MB each”
+  - `calendar.chooseMonth` and `calendar.chooseYear`, the names of the buttons in the calendar header: “October 2026, choose month and year”
+
+  The German texts change the same way.
+
+  **Breaking:** these five built-in texts and the default upload hint read differently.
+  Update: nothing to do in your code. A test that looks for one of the old texts needs the new one; your own texts in `MessagesProvider` stay as they are.
+
+  Docs pages affected: Form (guidelines), Upload (guidelines, accessibility), Date and time (accessibility), Content.
+
+### Patch Changes
+
+- bb2f818: Improved: the descriptions, usage rules, accessibility notes and prop descriptions of the components are written with plain punctuation: a comma, a colon or a new sentence instead of a dash, a comma or a semicolon instead of a middle dot, and key names in words (“Left arrow / Right arrow”) instead of arrow characters.
+
+  The screen reader test form on GitHub offers “Passed, every step worked” and “Issues, see the steps”, and asks for the versions as “NVDA 2026.3, Chrome 156, Windows 11”.
+
+  Docs pages affected: every component page (guidelines, code, accessibility), Screen reader testing.
+
+- @med-o/design-tokens@0.29.0
+
 ## 0.28.0
 
 _Released 2026-12-21_
