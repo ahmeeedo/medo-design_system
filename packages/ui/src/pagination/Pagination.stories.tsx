@@ -19,7 +19,7 @@ const meta = {
     defaultPage: { control: { type: 'number', min: 1 } },
     variant: { control: 'inline-radio', options: ['auto', 'full', 'compact'], description: 'auto: compact below 640 px.' },
     size: { control: 'inline-radio', options: ['md', 'lg'], if: { arg: 'variant', neq: 'compact' }, description: 'Full only: md 40, lg 48 (touch).' },
-    onPageSizeChange: { ...slot({ none: undefined, shown: fn() }), description: 'Shows “Rows per page” (Select sm).' },
+    onPageSizeChange: { ...slot({ none: undefined, shown: fn() }), label: 'Rows per page', description: 'Shows “Rows per page” (Select sm).' },
     getPageHref: { ...semantic, description: 'Websites: every page becomes a real link (same look).' },
     page: { control: false },
     totalPages: { control: false },

@@ -8,7 +8,7 @@ import { Select } from '../select/Select';
 import { Option } from '../listbox/ListBox';
 import { interactionTest, overlaysSettled, row, semantic, slot } from '../story-helpers';
 import { ToastRegion } from '../toast/Toast';
-import { FieldErrors } from '../form/Form';
+import { FieldErrors, Form } from '../form/Form';
 
 const roles = [
   { id: 'viewer', name: 'Viewer' },
@@ -54,7 +54,7 @@ const meta = {
     title: 'Invite member',
     description: 'New members get access to all projects in this workspace.',
     size: 'md',
-    overlay: 'dialog',
+    overlay: 'auto',
     showClose: true,
     isDirty: false,
     primaryAction: 'Send invite' as never,
@@ -674,5 +674,54 @@ export const DescriptionTest: Story = {
       await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
       await waitFor(() => expect(trigger).toHaveFocus());
     }
+  },
+};
+
+/** The dialog's main action submits a Form; nothing passes the pending state by hand. */
+export const FormPendingTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: submits a form',
+  parameters: {
+    // React Aria's announcer of a pending state outlives the closed dialog for a few seconds.
+    a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
+  },
+  render: () => (
+    <DialogTrigger>
+      <Button>Rename</Button>
+      <Dialog title="Rename project" isDirty primaryAction={{ label: 'Save name', form: 'rename-pending' }}>
+        {(close) => (
+          <Form
+            id="rename-pending"
+            onSave={async () => {
+              await new Promise((resolve) => setTimeout(resolve, 600));
+              close();
+            }}
+          >
+            <TextField label="Project name" name="name" defaultValue="Website relaunch" />
+          </Form>
+        )}
+      </Dialog>
+    </DialogTrigger>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Rename' }));
+    const dialog = await body.findByRole('dialog', { name: 'Rename project' });
+    const save = within(dialog).getByRole('button', { name: 'Save name' });
+    await userEvent.click(save);
+    await waitFor(() => expect(save).toHaveAttribute('data-pending'));
+    // Saved: the form closes the dialog, without the question about unsaved changes.
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull(), { timeout: 3000 });
+    // Closing while it saves does not ask either: the changes are being saved.
+    await userEvent.click(canvas.getByRole('button', { name: 'Rename' }));
+    const again = await body.findByRole('dialog', { name: 'Rename project' });
+    const saveAgain = within(again).getByRole('button', { name: 'Save name' });
+    await userEvent.click(saveAgain);
+    await waitFor(() => expect(saveAgain).toHaveAttribute('data-pending'));
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    await expect(body.queryByRole('alertdialog')).toBeNull();
   },
 };

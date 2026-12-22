@@ -5,6 +5,7 @@ import { Button as AriaButton, Link as AriaLink, type ButtonProps as AriaButtonP
 import { Spinner } from '../progress/Progress';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
+import { useFormPending } from '../form/pending';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'text' | 'ghost-danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -41,12 +42,16 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'classNa
  * Button – triggers an action. Built on React Aria: consistent press,
  * hover and focus behavior on mouse, touch, keyboard and screen readers.
  * Use onPress instead of onClick and isDisabled instead of disabled.
- * While saving, set isPending and change the label (“Saving…”): the button keeps its look and size.
+ * While saving, set isPending and change the label (“Saving…”): the button keeps its look and size. A submit button
+ * is pending by itself while its Form saves (`onSave`); `isPending` set on the button wins.
  */
 export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, className, children, href, target, rel, newTabLabel, ...props }: ButtonProps) {
   const m = useMessages();
   // isPending: React Aria keeps focus and announces the pending state; a spinner replaces the start icon.
-  const icon = props.isPending && !href ? <Spinner decorative /> : startIcon;
+  // A submit button follows its Form: the one around it, or the one it names with `form`.
+  const formPending = useFormPending(props.form);
+  const isPending = props.isPending ?? (props.type === 'submit' && formPending);
+  const icon = isPending && !href ? <Spinner decorative /> : startIcon;
   const classes = cx('medo-button', `medo-button--${variant}`, `medo-button--${size}`, className);
   const newTab = target === '_blank';
   const content = (
@@ -75,7 +80,7 @@ export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, c
     );
   }
   return (
-    <AriaButton {...props} className={classes}>
+    <AriaButton {...props} isPending={isPending} className={classes}>
       {content}
     </AriaButton>
   );

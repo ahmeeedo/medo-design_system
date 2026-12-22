@@ -87,7 +87,7 @@ export function TextField({
           {trailing}
         </div>
       )}
-      <FieldFooter description={description} errorMessage={errorMessage}>
+      <FieldFooter description={description} errorMessage={errorMessage} rules={{ type: props.type, minLength: props.minLength, maxLength: props.maxLength }}>
         {characterLimit !== undefined && <CharacterCount count={count} limit={characterLimit} />}
       </FieldFooter>
     </AriaTextField>

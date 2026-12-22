@@ -122,6 +122,7 @@ export interface SkeletonProps {
   lines?: number;
   /** Any CSS length, e.g. "60%", 160. Match the real content. */
   width?: CSSProperties['inlineSize'];
+  /** Any CSS length. Match the real content, so nothing moves when it arrives. */
   height?: CSSProperties['blockSize'];
   className?: string;
 }

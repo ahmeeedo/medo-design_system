@@ -31,12 +31,12 @@ const meta = {
         ],
         do: [
           'Name the target: “View all projects”, not “Click here”.',
-          'Use `external` for other sites; the icon and the hidden text say that it opens a new tab.',
+          'Use `external` for other sites: it shows the icon. Add `target="_blank"` only when the link must open a new tab; the hidden text for screen readers comes with it.',
           'Use standalone links on their own line, for example below a list.',
         ],
         dont: [
           'Remove the underline from inline links.',
-          'Style a button as a link or a link as a button.',
+          'Use a link to start an action. For a call to action that leads to another page, use a Button with `href`.',
           'Open internal pages in a new tab.',
         ],
       },

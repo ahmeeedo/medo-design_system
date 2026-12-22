@@ -82,12 +82,12 @@ function useValidationMessages(t: DatePickerTexts, minValue?: DateValue | null, 
   const { locale } = useLocale();
   const format = useMemo(() => new DateFormatter(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: getLocalTimeZone() }), [locale]);
   const show = (d: DateValue) => format.format(d.toDate(getLocalTimeZone()));
-  return ({ validationDetails: v, validationErrors }: ValidationResult) => {
+  return ({ validationDetails: v }: ValidationResult) => {
     if (v.rangeUnderflow && v.rangeOverflow) return t.reversed;
     if (v.rangeUnderflow && minValue) return t.beforeMin(show(minValue));
     if (v.rangeOverflow && maxValue) return t.afterMax(show(maxValue));
     if (v.badInput) return t.unavailable;
-    return validationErrors.join(' ');
+    return undefined; // the built-in message of the field
   };
 }
 

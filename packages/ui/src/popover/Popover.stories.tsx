@@ -48,7 +48,7 @@ const meta = {
   title: 'Components/Overlays/Popover',
   component: Popover,
   tags: ['autodocs', 'status:beta'],
-  args: { title: 'Filter', size: 'md', overlay: 'popover', primaryAction: 'none' as never, children: null, 'aria-label': 'Filter' },
+  args: { title: 'Filter', size: 'md', overlay: 'auto', primaryAction: 'none' as never, children: null, 'aria-label': 'Filter' },
   argTypes: {
     title: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'fit', 'auto'] },

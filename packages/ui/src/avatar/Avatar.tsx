@@ -31,7 +31,7 @@ function toneFor(key: string) {
   return TONES[Math.abs(hash) % TONES.length];
 }
 
-/** First letters of first and last name; one word: first two letters. */
+/** First letters of first and last name; one word: first two letters. Size xs has room for the first one only. */
 export function initialsOf(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return '';
@@ -83,7 +83,8 @@ export function Avatar({
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
 
-  const initials = name ? initialsOf(name) : '';
+  const letters = name ? initialsOf(name) : '';
+  const initials = finalSize === 'xs' ? (Array.from(letters)[0] ?? '') : letters;
   const showImage = Boolean(src) && !failed;
   const tone = initials ? toneFor(colorKey ?? name!) : 'neutral';
   const statusText = status ? (statusLabels?.[status] ?? m.avatar.status[status]) : undefined;

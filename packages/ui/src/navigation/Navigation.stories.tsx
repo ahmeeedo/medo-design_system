@@ -522,7 +522,8 @@ export const NestedGroups: Story = {
     await expect(components).toHaveAttribute('data-current', 'true');
     await userEvent.click(components);
     await userEvent.click(actions);
-    await expect(canvas.getByRole('link', { name: 'Button' })).toBeVisible();
+    // The groups open with motion: the link shows once there is room for it.
+    await waitFor(() => expect(canvas.getByRole('link', { name: 'Button' })).toBeVisible());
   },
 };
 

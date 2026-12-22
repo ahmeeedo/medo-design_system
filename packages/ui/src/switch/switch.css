@@ -35,6 +35,26 @@
   cursor: pointer;
 }
 
+/*
+ * lg is for touch: the hit area is 44 high and at least 44 wide (WCAG 2.5.5, Apple), the look stays. It lies behind
+ * the content, so a link in the label still works.
+ */
+.medo-switch--lg .medo-switch__button {
+  position: relative;
+  isolation: isolate;
+}
+
+.medo-switch--lg .medo-switch__button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: max(100%, calc(var(--medo-size-control-lg) - var(--medo-space-1))); /* 44 */
+  block-size: max(100%, calc(var(--medo-size-control-lg) - var(--medo-space-1)));
+  translate: 0 -50%;
+}
+
 .medo-switch--label-start .medo-switch__button {
   --_gap: var(--medo-space-4);
   flex-direction: row-reverse;

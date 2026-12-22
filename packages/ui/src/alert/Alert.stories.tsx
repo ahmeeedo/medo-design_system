@@ -55,7 +55,7 @@ const meta = {
         </>
       ),
     }),
-    onDismiss: { ...slot({ none: undefined, 'close button': fn() }), description: 'Shows the close button. Called when it is pressed.' },
+    onDismiss: { ...slot({ none: undefined, 'close button': fn() }), label: 'Close button', optionLabels: { 'close button': 'Shown' }, description: 'Shows the close button. Called when it is pressed.' },
     dismissLabel: semantic,
     announce: semantic,
   },

@@ -22,6 +22,9 @@ import { ValueTags } from '../utils/ValueTags';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
+/** The options belong to the field: from its own path one import is enough (`@med-o/ui/select`). */
+export { ListBoxSection, Option } from '../listbox/ListBox';
+
 type SelectMode = 'single' | 'multiple';
 type ValueOf<M extends SelectMode> = M extends 'multiple' ? Key[] : Key | null;
 
@@ -145,7 +148,7 @@ export function Select<T extends object, M extends SelectMode = 'single'>({
         {mode === 'native' && !isReadOnly && <NativePicker label={label ?? props['aria-label']} placeholder={placeholder} isRequired={props.isRequired} />}
         <ClearButton enabled={(multiple || !!clearable) && !isReadOnly && !props.isDisabled} onHasValue={setHasValue} />
       </div>
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage} rules={{ kind: 'choice' }} />
       {commit === 'onClose' && onApply && <ApplyOnClose onApply={onApply as (value: Key[] | Key | null) => void} />}
       {mode === 'sheet' ? (
         <BottomSheetPopover

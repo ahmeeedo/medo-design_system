@@ -168,6 +168,8 @@ function CodeContent({ code, language, tokens, lineNumbers, highlightLines, labe
                 token.content
               ),
             )}
+            {/* A real line break: copied by hand, blank lines stay, and the text of the block is the code. */}
+            {index < lines.length - 1 && '\n'}
           </span>
         ))}
       </code>

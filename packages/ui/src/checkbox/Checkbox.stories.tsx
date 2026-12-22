@@ -47,7 +47,7 @@ const meta = {
           ['Space', 'Checks or unchecks it.'],
         ],
         notes: [
-          'The whole row, label included, is clickable.',
+          'The box and its label can both be pressed; the space after a short label does nothing.',
           'A real checkbox input: forms and validation keep working.',
           'Description and error texts are linked to the checkbox.',
         ],
@@ -237,5 +237,39 @@ export const ScreenReaderTest: Story = {
     // Mixed comes from the native indeterminate state, which browsers announce (“mixed”, “half checked”) – the Virtual
     // Screen Reader reads attributes only and says “not checked”.
     await expect(canvasElement.querySelectorAll('input[type="checkbox"]')[2]).toHaveProperty('indeterminate', true);
+  },
+};
+
+export const HitAreaTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: hit area',
+  render: () => (
+    <CheckboxGroup label="Topics" size="lg" defaultValue={[]}>
+      <Checkbox value="a">Design</Checkbox>
+      <Checkbox value="b">Code</Checkbox>
+      <Checkbox value="c" aria-label="Without a label" />
+    </CheckboxGroup>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // lg is for touch: at least 44 × 44 to hit, also without a visible label; the box keeps its size.
+    const buttons = [...canvasElement.querySelectorAll('.medo-choice__button')];
+    const areas = buttons.map((button) => {
+      const area = getComputedStyle(button, '::before');
+      const box = button.getBoundingClientRect();
+      const height = parseFloat(area.height);
+      return { width: parseFloat(area.width), height, top: box.top + box.height / 2 - height / 2 };
+    });
+    for (const area of areas) {
+      await expect(area.width).toBeGreaterThanOrEqual(44);
+      await expect(area.height).toBeGreaterThanOrEqual(44);
+    }
+    // They meet and do not overlap, so a tap never hits the neighbor.
+    await expect(areas[1].top).toBeGreaterThanOrEqual(areas[0].top + areas[0].height - 0.5);
+    // A tap in the area above the text counts.
+    const first = buttons[0].getBoundingClientRect();
+    await expect(document.elementFromPoint(first.left + 4, first.top - 6)?.closest('.medo-choice__button')).toBe(buttons[0]);
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(3);
   },
 };

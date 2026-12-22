@@ -38,9 +38,11 @@ export function Badge({ tone = 'neutral', size = 'md', dot, icon, className, chi
 }
 
 export interface BadgeCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** The number to show. 0 hides the badge. */
   count: number;
   /** Above this number the badge shows “99+”. */
   max?: number;
+  /** danger: needs attention, brand: new, neutral: a plain number. */
   tone?: 'danger' | 'brand' | 'neutral';
   /** sm 16 px · md 20 px. */
   size?: 'sm' | 'md';
@@ -68,6 +70,7 @@ export function BadgeCount({ count, max = 99, tone = 'danger', size = 'md', labe
 }
 
 export interface BadgeDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** Color by meaning, as in Badge. */
   tone?: BadgeTone;
   /** Text for screen readers (“Unread”, “Online”). Without it the dot is decorative. */
   label?: string;

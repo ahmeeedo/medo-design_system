@@ -24,6 +24,38 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
 }
 
 /**
+ * Gives the focus back to the control in a row that opened a layer: after Esc in the row's menu it belongs on the “…”
+ * button. React Aria's grid takes it for the row when the menu goes, before the menu can return it.
+ */
+function useReturnToControl(isLoading: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    /** The control the focus left the list from. */
+    let left: HTMLElement | null = null;
+    const onFocusOut = (e: FocusEvent) => {
+      const control = e.target as HTMLElement;
+      left = list.contains(e.relatedTarget as Node | null) || control.matches('[role="row"]') ? null : control;
+    };
+    const onFocusIn = (e: FocusEvent) => {
+      const control = left;
+      left = null;
+      // From nowhere: the focused element was removed. Someone who tabs back or clicks comes from another element.
+      if (e.relatedTarget || !control?.isConnected || control.closest('[role="row"]') !== e.target) return;
+      control.focus();
+    };
+    list.addEventListener('focusout', onFocusOut);
+    list.addEventListener('focusin', onFocusIn);
+    return () => {
+      list.removeEventListener('focusout', onFocusOut);
+      list.removeEventListener('focusin', onFocusIn);
+    };
+  }, [isLoading]); // the list is another element once it has loaded
+  return ref;
+}
+
+/**
  * List view – an interactive list of objects in apps: inbox, people, files, notifications, settings.
  * Built on React Aria GridList: ↑ ↓ move between rows, Enter opens a row, Tab reaches
  * the controls inside a row (menu, switch, buttons). `selectionMode="multiple"` shows a checkbox per row and a click
@@ -31,6 +63,7 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
  * Rows can have swipe actions on touch (`swipeActions`) – the same actions always sit in the row's “…” menu.
  */
 export function ListView<T extends object>({ variant = 'plain', isLoading = false, emptyState, className, children, items, ...props }: ListViewProps<T>) {
+  const ref = useReturnToControl(isLoading);
   if (isLoading) {
     return (
       <div role="list" aria-busy="true" aria-label={props['aria-label']} className={cx('medo-list-view', `medo-list-view--${variant}`, className)}>
@@ -63,6 +96,7 @@ export function ListView<T extends object>({ variant = 'plain', isLoading = fals
   return (
     <GridList<T>
       {...props}
+      ref={ref}
       items={items}
       // Tab reaches the controls inside a row.
       keyboardNavigationBehavior="tab"

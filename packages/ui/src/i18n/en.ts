@@ -53,6 +53,18 @@ export const en: Messages = {
     errorCount: (n) => (n === 1 ? '1 field needs attention' : `${n} fields need attention`),
     saveFailed: 'Could not save. Your input is kept. Try again.',
   },
+  validation: {
+    required: 'Fill in this field.',
+    requiredChoice: 'Choose an option.',
+    requiredCheck: 'Check this box to continue.',
+    email: 'Enter an email address like name@example.com.',
+    url: 'Enter a web address like https://example.com.',
+    format: 'Check the format of this entry.',
+    minLength: (min) => `Enter at least ${min} ${s(min, 'character', 'characters')}.`,
+    maxLength: (max) => `Enter at most ${max} ${s(max, 'character', 'characters')}.`,
+    min: (min) => `Enter ${min} or more.`,
+    max: (max) => `Enter ${max} or less.`,
+  },
   stepper: { label: 'Progress', count: (step, total) => `Step ${step} of ${total}`, completed: 'completed' },
   carousel: {
     carousel: 'carousel',

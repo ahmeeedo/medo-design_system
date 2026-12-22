@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Archive, Bell, CreditCard, Eye, Globe, Mail, Trash2 } from 'lucide-react';
 import { ListCard, ListRow, ListRowIcon, ListView } from './ListView';
 import { Avatar } from '../avatar/Avatar';
@@ -428,5 +428,13 @@ export const InteractionTest: Story = {
     // A click opens it as well.
     await userEvent.click(canvas.getByText('Jonas B.'));
     await expect(args.onAction).toHaveBeenLastCalledWith('jonas');
+    // The “…” menu of a row: Esc closes it and the focus is back on its button, not on the row.
+    const more = canvas.getAllByRole('button', { name: /More|Actions/ })[0];
+    more.focus();
+    await userEvent.keyboard('{Enter}');
+    await within(document.body).findByRole('menu');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(within(document.body).queryByRole('menu')).toBeNull());
+    await waitFor(() => expect(more).toHaveFocus());
   },
 };

@@ -30,6 +30,9 @@ import { useFitCount } from '../utils/useFitCount';
 import { ValueTags } from '../utils/ValueTags';
 import { useMessages } from '../i18n/I18n';
 
+/** The options belong to the field: from its own path one import is enough (`@med-o/ui/combobox`). */
+export { ListBoxSection, Option } from '../listbox/ListBox';
+
 type ComboMode = 'single' | 'multiple';
 type Value = Key | null | Key[];
 
@@ -214,7 +217,7 @@ export function Combobox<T extends object, M extends ComboMode = 'single'>({
           </AriaButton>
         )}
       </Group>
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage} rules={{ kind: 'choice' }} />
       <span className="medo-visually-hidden" aria-live="polite">
         {announcement}
       </span>

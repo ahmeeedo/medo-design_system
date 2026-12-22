@@ -20,8 +20,8 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: sizes },
     shape: { control: 'inline-radio', options: ['circle', 'square'] },
-    status: { control: 'select', options: [undefined, 'online', 'away', 'busy', 'offline'] },
-    src: { ...slot({ none: undefined, photo }), description: 'Image URL. Without it the initials (or an icon) show.' },
+    status: { control: 'select', options: [undefined, 'online', 'away', 'busy', 'offline'], optionLabels: { undefined: 'None' } },
+    src: { ...slot({ none: undefined, photo }), label: 'Image', description: 'Image URL. Without it the initials (or an icon) show.' },
     colorKey: { control: 'text', description: 'Stable id (such as the user id) that picks the initials color. Remove the photo to see it.' },
     statusLabels: semantic,
     decorative: semantic,
@@ -45,7 +45,7 @@ const meta = {
         notes: [
           'The avatar is an image named by the person (`role="img"`); `decorative` hides it.',
           'Fallback: image, then initials, then icon; a broken image never shows.',
-          'The status is part of the name, for example “Lea M., online”.',
+          'The status is part of the name, for example “Lea Meyer, online”.',
         ],
       },
       styling: {

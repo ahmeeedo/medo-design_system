@@ -89,13 +89,14 @@ export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps,
   fullWidth?: boolean;
   /** Required when there is no visible label: names the group (“View”). */
   'aria-label'?: string;
+  /** The ToggleButtons. */
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
 }
 
 /**
- * Toggle button group. Built on React Aria ToggleButtonGroup:
+ * Toggle buttons that belong together: a segmented choice or several formats. Built on React Aria ToggleButtonGroup:
  * Tab enters once on the selected item, arrow keys move between items.
  */
 export function ToggleButtonGroup({

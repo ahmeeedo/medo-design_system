@@ -12,12 +12,19 @@ import {
 } from 'react-aria-components';
 import { cx } from '../utils/cx';
 
+export interface TooltipTriggerProps extends TooltipTriggerComponentProps {
+  /** Milliseconds from hover to the tooltip. Keyboard focus shows it at once. */
+  delay?: number;
+  /** Milliseconds until it closes after the pointer leaves. */
+  closeDelay?: number;
+}
+
 /**
  * Wraps a focusable trigger (e.g. Button, IconButton) and its Tooltip.
  * Timing: 500 ms delay on hover, 100 ms close delay, instant on keyboard focus.
  * React Aria handles warm-up between neighbors, Escape and touch (no tooltip on touch).
  */
-export function TooltipTrigger({ delay = 500, closeDelay = 100, ...props }: TooltipTriggerComponentProps) {
+export function TooltipTrigger({ delay = 500, closeDelay = 100, ...props }: TooltipTriggerProps) {
   return <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...props} />;
 }
 

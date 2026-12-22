@@ -68,7 +68,7 @@ const meta = {
   title: 'Components/Actions/Menu',
   component: Menu,
   tags: ['autodocs', 'status:beta'],
-  args: { overlay: 'popover', onAction: fn() },
+  args: { overlay: 'auto', onAction: fn() },
   argTypes: {
     overlay: { control: 'inline-radio', options: ['auto', 'popover', 'sheet'], description: 'auto: popover on desktop, Bottom Sheet below 640 px.' },
     title: { control: false },

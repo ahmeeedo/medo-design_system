@@ -47,6 +47,7 @@ export function List({ type = 'bullet', size, start, className, style, children,
 }
 
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children'> {
+  /** The text of the item, optionally followed by a nested List. */
   children: ReactNode;
   /** Feature list (`check`) only: not included – cross, muted text and a hidden “Not included:” for screen readers. No effect in other types. */
   excluded?: boolean;

@@ -78,7 +78,7 @@ const meta = {
       figma: '107:26',
       subtitle: 'Compact pill for a value. Removable in multi-select, selectable as a filter.',
       usage: {
-        when: ['Removable values in a multiple Select or Combobox.', 'Filters that users turn on and off.'],
+        when: ['Values that people can remove, such as topics or recipients. A multiple Combobox shows its choices this way.', 'Filters that users turn on and off.'],
         whenNot: ['A status: use a Badge.', 'An action: use a Button.', 'Navigation: use Links.'],
         do: ['Use one role per group: removable or selectable.', 'Keep labels short.', 'Name the remove button: “Remove Design”.'],
         dont: ['Mix removable and selectable tags.', 'Use tags for long text.'],

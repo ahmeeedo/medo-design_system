@@ -12,6 +12,7 @@ import { Button, type ButtonSize } from '../button/Button';
 import { useMessages } from '../i18n/I18n';
 import type { ToastOptions } from '../toast/Toast';
 import { FieldErrors } from '../form/Form';
+import { useFormPending } from '../form/pending';
 
 export interface DialogAction {
   /** Verb that says what happens (“Send invite”, “Delete”). Never “OK”, “Yes” or “Confirm”. */
@@ -40,12 +41,12 @@ export interface DialogAction {
    * nothing). For actions whose result people must see before they go on: a payment, a deletion of many records.
    */
   blocking?: boolean;
-  /** Id of a form in the dialog: the button submits it. The form's onSubmit saves and calls `close`. */
+  /** Id of a form in the dialog: the button submits it and is pending while the Form's `onSave` runs. The form calls `close`. */
   form?: string;
   /** Dialog only: danger for a destructive main action. */
   variant?: 'primary' | 'danger';
   isDisabled?: boolean;
-  /** Controlled pending state (for example while a submitted form saves). */
+  /** Controlled pending state. A submitted Form with `onSave` needs none: the button follows it. */
   isPending?: boolean;
 }
 
@@ -141,6 +142,8 @@ export function ActionButton({ action, close, size, variant }: { action: DialogA
   const m = useMessages();
   const [pending, setPending] = useState(false);
   const context = useContext(ActionRunContext);
+  // A submitted Form counts as saving too, so closing meanwhile does not ask “Discard changes?”.
+  const formPending = useFormPending(action.form);
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -149,8 +152,8 @@ export function ActionButton({ action, close, size, variant }: { action: DialogA
     };
   }, []);
   useEffect(() => {
-    context?.setSaving(pending);
-  }, [pending, context]);
+    context?.setSaving(pending || formPending);
+  }, [pending, formPending, context]);
 
   const run = async () => {
     const result = action.onAction?.();
@@ -182,7 +185,7 @@ export function ActionButton({ action, close, size, variant }: { action: DialogA
       type={action.form ? 'submit' : 'button'}
       form={action.form}
       isDisabled={action.isDisabled}
-      isPending={action.isPending || pending}
+      isPending={action.isPending || pending || formPending}
       onPress={action.form ? undefined : run}
     >
       {action.label}

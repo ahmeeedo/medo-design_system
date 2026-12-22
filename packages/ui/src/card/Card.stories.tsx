@@ -55,7 +55,7 @@ const meta = {
         </ButtonGroup>
       ),
     }),
-    href: { ...slot({ none: undefined, link: '#' }), description: 'Makes the whole card a link. Hover or focus it to see the state.' },
+    href: { ...slot({ none: undefined, link: '#' }), label: 'Link', optionLabels: { link: 'Whole card' }, description: 'Makes the whole card a link. Hover or focus it to see the state.' },
     headingLevel: semantic,
     linkProps: semantic,
   },
@@ -70,7 +70,7 @@ const meta = {
         whenNot: ['Lists of similar objects: use a List view or a Table.', 'Grouping fields of a form: use a section with a heading.'],
         do: [
           'Give every card a title.',
-          'Either link the whole card (`href`) or put actions in the footer.',
+          'Link the whole card (`href`) when it leads to one page. Buttons in its footer are only for a second action.',
           'Use the same variant for cards side by side.',
           'Place several cards in a Grid: they are always `items` apart (16 px on phones, 24 px from tablet).',
         ],

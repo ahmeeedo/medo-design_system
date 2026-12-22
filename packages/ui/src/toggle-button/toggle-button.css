@@ -134,6 +134,10 @@
     background-color: Highlight;
     color: HighlightText;
   }
+  /* The sliding fill of the selected segment lies on its background: it takes the system color too. */
+  .medo-toggle__indicator {
+    background-color: Highlight;
+  }
   .medo-toggle-group--segmented {
     border: var(--medo-border-width-thin) solid CanvasText;
   }
