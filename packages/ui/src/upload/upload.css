@@ -233,7 +233,7 @@
 }
 
 /* Touch: the icon buttons grow to 44 px targets. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-file-item__actions .medo-button--icon-only {
     inline-size: calc(var(--medo-space-10) + var(--medo-space-1));
     block-size: calc(var(--medo-space-10) + var(--medo-space-1));

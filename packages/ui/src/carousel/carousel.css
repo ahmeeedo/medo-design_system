@@ -259,7 +259,7 @@
 
 /* ---------- Mobile and touch ---------- */
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-carousel {
     --_gap: var(--medo-space-3);
     --_item: var(--medo-size-width-lg);

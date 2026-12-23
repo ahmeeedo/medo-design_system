@@ -15,7 +15,7 @@ import { useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 import { NavFilterContext, NavVariantContext, SideNavContext, useNavFilter, type NavFilterOptions } from './Navigation';
 
-const TABLET_QUERY = '(min-width: 640px) and (max-width: 1023.98px)';
+const TABLET_QUERY = '(min-width: 40em) and (max-width: 63.99875em)';
 
 export interface SideNavUser {
   /** Full name, also the source of the initials. */

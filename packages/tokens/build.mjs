@@ -33,6 +33,9 @@ const BASE = [
 const dims = JSON.parse(readFileSync('src/dimension.json', 'utf8'));
 const BP_TABLET = dims.breakpoint.sm.$value.value; // 640
 const BP_DESKTOP = dims.breakpoint.lg.$value.value; // 1024
+// Media queries are written in em (Tailwind: rem), so a larger font in the browser settings starts the layout for
+// smaller screens earlier. The breakpoint tokens themselves stay in px, as in the design library.
+const em = (px) => px / 16;
 
 /* ------------------------------------------------------------------ */
 /* Transforms                                                          */
@@ -218,7 +221,7 @@ StyleDictionary.registerFormat({
     for (const t of by((t) => t.path[0] === 'container')) out.push(line(`container-${t.path[1]}`, `var(${cssVar(t.path)})`));
 
     // Breakpoints must be literal values (media queries cannot read CSS variables).
-    const bps = by((t) => t.path[0] === 'breakpoint').map((t) => line(`breakpoint-${t.path[1]}`, `${value(t)}`));
+    const bps = by((t) => t.path[0] === 'breakpoint').map((t) => line(`breakpoint-${t.path[1]}`, `${em(parseFloat(value(t)))}rem`));
 
     return `/**
  * med.o Design System – Tailwind CSS v4 theme
@@ -433,13 +436,13 @@ ${darkBlock.replaceAll('\n  ', '\n    ').replace(/^  /, '    ')}
 ${contrastBlock}
 
 /* Layout: modes Mobile (default), Tablet (≥ ${BP_TABLET}px), Desktop (≥ ${BP_DESKTOP}px) */
-@media (min-width: ${BP_TABLET}px) {
+@media (min-width: ${em(BP_TABLET)}em) {
   :root {
 ${read('tablet').replaceAll('\n  ', '\n    ').replace(/^  /, '    ')}
   }
 }
 
-@media (min-width: ${BP_DESKTOP}px) {
+@media (min-width: ${em(BP_DESKTOP)}em) {
   :root {
 ${read('desktop').replaceAll('\n  ', '\n    ').replace(/^  /, '    ')}
   }

@@ -74,7 +74,7 @@
 }
 
 /* Breakpoint mobile (< 640 px): one step smaller, sections closer; queries cannot read tokens. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-prose > h2:not(:first-child) {
     margin-block-start: calc(var(--medo-space-12) - var(--medo-layout-gap-content));
   }

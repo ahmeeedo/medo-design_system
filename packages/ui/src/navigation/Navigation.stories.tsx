@@ -173,7 +173,7 @@ const meta = {
       a11y: {
         keyboard: [
           ['Tab', 'Moves through the links.'],
-          ['Enter', 'Follows a link or opens a group.'],
+          ['Enter', 'Follows a link or opens a group. In the filter field, it opens the first match.'],
           ['Esc', 'Closes an open group or the fullscreen menu.'],
         ],
         notes: [
@@ -473,6 +473,46 @@ export const FilterTest: Story = {
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(canvas.getByRole('link', { name: 'Introduction' })).toBeInTheDocument());
     await expect(canvas.getByRole('status')).toHaveTextContent('');
+  },
+};
+
+function RoutedDocsTree() {
+  const [page, setPage] = useState('/introduction');
+  const item = (href: string, label: string) => (
+    <NavItem href={href} isCurrent={page === href}>
+      {label}
+    </NavItem>
+  );
+  return (
+    <RouterProvider navigate={setPage}>
+      <NavList aria-label="Docs" filter>
+        {item('/introduction', 'Introduction')}
+        <NavGroup label="Forms">
+          {item('/select', 'Select')}
+          {item('/slider', 'Slider')}
+        </NavGroup>
+      </NavList>
+    </RouterProvider>
+  );
+}
+
+export const FilterOpensFirstMatch: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: filter, Enter and navigation',
+  parameters: { layout: 'padded' },
+  render: () => <RoutedDocsTree />,
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('searchbox', { name: 'Filter this menu' });
+    // Enter without a term opens nothing.
+    await userEvent.type(field, '{Enter}');
+    await expect(canvas.getByRole('link', { name: 'Introduction' })).toHaveAttribute('aria-current', 'page');
+    // Enter opens the first match; then the filter is gone and the group with the page is open.
+    await userEvent.type(field, 'sli{Enter}');
+    await waitFor(() => expect(canvas.getByRole('link', { name: 'Slider' })).toHaveAttribute('aria-current', 'page'));
+    await expect(field).toHaveValue('');
+    await expect(canvas.getByRole('link', { name: 'Introduction' })).toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Forms' })).toHaveAttribute('aria-expanded', 'true');
   },
 };
 

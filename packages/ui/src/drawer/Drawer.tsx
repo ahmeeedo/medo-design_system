@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { useDirtyGuard, type DirtyGuardProps } from '../dialog/AlertDialog';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
 export interface DrawerProps extends DirtyGuardProps {
@@ -103,6 +104,7 @@ function DrawerDialog({ children, side, ...props }: { 'aria-label'?: string; sid
     <AriaDialog {...props} ref={ref} className="medo-drawer__dialog">
       {({ close }) => (
         <>
+          <KeepFocusVisible />
           <SwipeToClose target={ref} side={side} onClose={close} />
           {children(close)}
         </>

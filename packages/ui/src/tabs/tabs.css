@@ -179,7 +179,7 @@
 
 /* ---------- Mobile < 640 px: always lg; up to 3 tabs fill, more scroll ---------- */
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-tabs {
     --_tab-h: var(--medo-size-control-md);
     --_tab-pad: var(--medo-space-4);

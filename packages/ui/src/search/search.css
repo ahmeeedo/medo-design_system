@@ -285,7 +285,7 @@
 
 /* Mobile: full screen, field + Cancel on top, list below. */
 .medo-dialog-overlay.medo-quick-search-overlay--mobile {
-  padding: 0;
+  padding: 0 0 var(--_keyboard);
 }
 
 .medo-dialog.medo-quick-search--mobile {

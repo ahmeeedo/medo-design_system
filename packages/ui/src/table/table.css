@@ -325,7 +325,7 @@
 }
 
 /* Breakpoint mobile (< 640 px), as in the media queries of the other components; queries cannot read tokens. */
-@container medo-table (max-width: 639.98px) {
+@container medo-table (max-width: 39.99875rem) {
   .medo-table.medo-table--stack,
   .medo-table--stack tbody,
   .medo-table--stack tbody tr {

@@ -326,7 +326,7 @@
   margin-inline-end: auto;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   /* breakpoint/sm (640) */
   .medo-button-group--footer,
   .medo-button-group--content {
