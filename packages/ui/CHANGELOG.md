@@ -1,5 +1,37 @@
 # @med-o/ui
 
+## 0.33.0
+
+_Released 2026-12-23_
+
+### Minor Changes
+
+- 99362b9: Improved: every breakpoint follows the font size of the browser. Whoever sets a larger font gets the layout for smaller screens earlier, before texts and controls run out of room.
+
+  At the default font size nothing changes. The media queries of `styles.css` and `tokens.css` are written in em, and the breakpoints of the Tailwind theme in rem.
+
+  **Breaking:** `MOBILE_QUERY` is `(max-width: 39.99875em)` instead of `(max-width: 639.98px)`.
+  Update: a test that replaces `matchMedia` compares with `MOBILE_QUERY` instead of the text.
+
+- 99362b9: Improved: the content of a `Drawer` stands in line with its title and its footer.
+
+  The body has 24 px of padding at the sides instead of 16. A `NavList` directly in it starts earlier by itself, so its icons stand on the same line.
+
+  **Breaking:** content that added 8 px of its own to meet the title now starts 8 px too far in.
+  Update: remove that padding.
+
+- 99362b9: New: Enter in the filter of a `NavList` or `SideNav` opens the first match.
+
+  The filter clears when the current page changes, so the whole tree is back on the new page.
+
+### Patch Changes
+
+- 99362b9: Fixed: `Form` without `onSave` no longer keeps the number of errors for screen readers after a submit that went through.
+- 99362b9: Fixed: `OnThisPage` marks the last section at the end of the page, also when the section is too short to reach the top.
+- 99362b9: Fixed: `BottomSheet`, `Drawer`, `Dialog` and `QuickSearch` end above the on-screen keyboard of a phone. Before, the last lines were behind it and could not be scrolled into view, such as the matches of a filter.
+- Updated dependencies [99362b9]
+  - @med-o/design-tokens@0.33.0
+
 ## 0.32.0
 
 _Released 2026-12-23_
