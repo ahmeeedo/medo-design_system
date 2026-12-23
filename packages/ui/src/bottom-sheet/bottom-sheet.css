@@ -11,13 +11,18 @@
  *       </section>
  *     </div>
  *   </div>
- * Height = content, max 90dvh (full: fixed 90dvh, e.g. with search). In: smooth spring; out: 250 ms ease-in; reduced motion: fade.
+ * Height = content, max 90 % of the height above the on-screen keyboard (full: fixed 90 %, e.g. with search). In: smooth spring; out: 250 ms ease-in; reduced motion: fade.
  * State contract: [data-entering] [data-exiting] on overlay and sheet (React Aria).
  */
 
 .medo-sheet-overlay {
+  /* The on-screen keyboard lies over the page. React Aria sets the height that is left above it. */
+  --_keyboard: calc(100dvh - var(--visual-viewport-height, 100dvh));
+
   position: fixed;
   inset: 0;
+  box-sizing: border-box;
+  padding-block-end: var(--_keyboard);
   z-index: var(--medo-layer-modal);
   display: flex;
   align-items: flex-end;
@@ -40,7 +45,7 @@
   display: flex;
   flex-direction: column;
   inline-size: 100%;
-  max-block-size: 90dvh;
+  max-block-size: calc(0.9 * (100dvh - var(--_keyboard)));
   border-start-start-radius: var(--medo-radius-xl);
   border-start-end-radius: var(--medo-radius-xl);
   background-color: var(--medo-color-surface-raised);
@@ -52,9 +57,9 @@
   transition: transform var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
 }
 
-/* With search: fixed height, so the sheet does not jump while typing or when the keyboard opens. */
+/* With search: fixed height, so the sheet does not jump while typing. */
 .medo-sheet--full {
-  block-size: 90dvh;
+  block-size: calc(0.9 * (100dvh - var(--_keyboard)));
 }
 
 .medo-sheet[data-entering],

@@ -5,6 +5,7 @@ import { Dialog, Heading, Modal, ModalOverlay, OverlayTriggerStateContext, Popov
 import { ChevronLeft, X } from 'lucide-react';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
 export interface BottomSheetProps extends Omit<ModalOverlayProps, 'children' | 'className' | 'style'> {
@@ -60,6 +61,7 @@ export function BottomSheet({
         <Dialog className="medo-sheet__dialog" aria-labelledby={labelledBy} aria-describedby={describedBy}>
           {({ close }) => (
             <>
+              <KeepFocusVisible />
               <SwipeArea onClose={close}>
                 <span className="medo-sheet__handle" aria-hidden="true" />
                 <div className="medo-sheet__header">

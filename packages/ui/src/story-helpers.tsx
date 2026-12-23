@@ -113,6 +113,20 @@ export async function resizeViewport(width: number, height = 900) {
   return true;
 }
 
+/**
+ * Opens the on-screen keyboard of a phone as the browser reports it: the visual viewport gets shorter, the page keeps its
+ * size. Returns a function that closes it again.
+ */
+export function openScreenKeyboard(height: number) {
+  const viewport = window.visualViewport as VisualViewport;
+  Object.defineProperty(viewport, 'height', { configurable: true, get: () => window.innerHeight - height });
+  viewport.dispatchEvent(new Event('resize'));
+  return () => {
+    Reflect.deleteProperty(viewport, 'height');
+    viewport.dispatchEvent(new Event('resize'));
+  };
+}
+
 /** True when the page scrolls sideways – content wider than the window. */
 export const overflowsHorizontally = () => document.documentElement.scrollWidth > document.documentElement.clientWidth;
 

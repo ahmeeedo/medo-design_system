@@ -11,6 +11,7 @@ import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button, ButtonGroup } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 import { Alert } from '../alert/Alert';
@@ -192,6 +193,7 @@ function DialogFrame({ title, description, fullscreen, primaryAction, cancelLabe
         // One structure for both layouts: the body (and the form in it) keeps its place, so typed input survives
         // when the window crosses 640 px – only header and footer change.
         <>
+          <KeepFocusVisible />
           {fullscreen ? (
             /* Mobile: Cancel left, title centered, main action right – always visible above the keyboard. */
             <div className="medo-dialog__bar">

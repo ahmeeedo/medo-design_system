@@ -53,7 +53,7 @@ function useCurrentSection(ids: string[], enabled: boolean) {
       const { scrollTop, clientHeight, scrollHeight } = document.documentElement;
       // One pixel of tolerance, because the scroll position can be a fraction. A page that does not scroll has no end.
       if (scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 1) {
-        next = chosen.current ?? ids.findLast((id) => document.getElementById(id)) ?? next;
+        next = chosen.current ?? [...ids].reverse().find((id) => document.getElementById(id)) ?? next;
       }
       setCurrent(next);
     };

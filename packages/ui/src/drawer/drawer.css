@@ -16,8 +16,13 @@
  */
 
 .medo-drawer-overlay {
+  /* The on-screen keyboard lies over the page. React Aria sets the height that is left above it. */
+  --_keyboard: calc(100dvh - var(--visual-viewport-height, 100dvh));
+
   position: fixed;
   inset: 0;
+  box-sizing: border-box;
+  padding-block-end: var(--_keyboard);
   z-index: var(--medo-layer-modal);
   display: flex;
   justify-content: flex-end;

@@ -17,12 +17,17 @@
  */
 
 .medo-dialog-overlay {
+  /* The on-screen keyboard lies over the page. React Aria sets the height that is left above it. */
+  --_keyboard: calc(100dvh - var(--visual-viewport-height, 100dvh));
+
   position: fixed;
   inset: 0;
+  box-sizing: border-box;
   z-index: var(--medo-layer-modal);
   display: grid;
   place-items: center;
   padding: var(--medo-space-8);
+  padding-block-end: calc(var(--medo-space-8) + var(--_keyboard));
   background-color: var(--medo-color-overlay-scrim);
 }
 
@@ -165,7 +170,7 @@
 /* ---------- Fullscreen (mobile forms) ---------- */
 
 .medo-dialog-overlay--fullscreen {
-  padding: 0;
+  padding: 0 0 var(--_keyboard);
 }
 
 .medo-dialog--fullscreen {
@@ -314,9 +319,10 @@
 @media (max-width: 39.99875em) {
   .medo-dialog-overlay {
     padding: var(--medo-space-4);
+    padding-block-end: calc(var(--medo-space-4) + var(--_keyboard));
   }
   .medo-dialog-overlay--fullscreen {
-    padding: 0;
+    padding: 0 0 var(--_keyboard);
   }
   /* Alert dialog: icon on top; the Button group stacks the buttons (main action on top). */
   .medo-alert-dialog__content {
