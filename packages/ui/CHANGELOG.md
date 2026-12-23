@@ -1,5 +1,18 @@
 # @med-o/ui
 
+## 0.32.0
+
+_Released 2026-12-23_
+
+### Minor Changes
+
+- 4f9d3b4: Improved: `manifest.json` lists everything you import for a component, functions such as `toast()` included, with the props that come from React Aria, the fields of object props and the bundle sizes.
+
+### Patch Changes
+
+- 4f9d3b4: Improved: the prop descriptions in your editor read as whole sentences, and more than 40 props without a description have one now, such as `icon` on `TabBarItem`.
+- @med-o/design-tokens@0.32.0
+
 ## 0.31.0
 
 _Released 2026-12-22_
