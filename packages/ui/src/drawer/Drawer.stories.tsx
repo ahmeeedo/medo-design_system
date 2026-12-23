@@ -35,7 +35,7 @@ const profile: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: 'var(--medo-space-3)',
-  padding: 'var(--medo-space-2) var(--medo-space-2) var(--medo-space-3)',
+  padding: 'var(--medo-space-2) 0 var(--medo-space-3)',
 };
 
 /** Example “Account” – links act immediately, so no footer. */
@@ -68,7 +68,7 @@ function AccountBody() {
         </NavItem>
       </NavList>
       <hr style={divider} />
-      <div style={{ padding: 'var(--medo-space-2) var(--medo-space-3)' }}>
+      <div style={{ paddingBlock: 'var(--medo-space-2)' }}>
         <Switch size="lg" labelPosition="start">
           Dark mode
         </Switch>
@@ -85,7 +85,7 @@ function AccountBody() {
 
 function FilterBody() {
   return (
-    <div style={{ padding: 'var(--medo-space-2)' }}>
+    <div style={{ paddingBlock: 'var(--medo-space-2)' }}>
       <CheckboxGroup label="Status" defaultValue={['open', 'progress']}>
         <Checkbox value="open">Open</Checkbox>
         <Checkbox value="progress">In progress</Checkbox>
@@ -214,7 +214,7 @@ export const UseCases: Story = {
       <DialogTrigger>
         <Button variant="secondary">Invoice #1042</Button>
         <Drawer title="Invoice #1042" size="lg">
-          <p style={{ margin: 'var(--medo-space-2)', color: 'var(--medo-color-text-secondary)' }}>Details of the selected record: the list behind stays visible.</p>
+          <p style={{ margin: 0, color: 'var(--medo-color-text-secondary)' }}>Details of the selected record: the list behind stays visible.</p>
         </Drawer>
       </DialogTrigger>
       <DialogTrigger>
@@ -279,7 +279,7 @@ export const UnsavedChanges: Story = {
           {(close) => (
             <form
               id="profile-form"
-              style={{ display: 'grid', gap: 'var(--medo-layout-gap-fields)', padding: 'var(--medo-space-2)' }}
+              style={{ display: 'grid', gap: 'var(--medo-layout-gap-fields)', paddingBlock: 'var(--medo-space-2)' }}
               onSubmit={(e) => {
                 e.preventDefault();
                 close(); // after saving: closes without asking
@@ -305,6 +305,10 @@ export const InteractionTest: Story = {
     const body = within(document.body);
     const drawer = await body.findByRole('dialog', { name: 'Account' });
     await waitFor(() => expect(drawer).toContainElement(document.activeElement as HTMLElement));
+    // One line at the start: the title, the first content and the icons of the links.
+    const start = (selector: string) => Math.round(drawer.querySelector(selector)!.getBoundingClientRect().left);
+    await expect(start('.medo-avatar')).toBe(start('.medo-drawer__title'));
+    await expect(start('.medo-nav-item__icon')).toBe(start('.medo-drawer__title'));
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
     // React Aria returns the focus one frame after the overlay is gone: wait for it.

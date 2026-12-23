@@ -131,8 +131,17 @@
   overscroll-behavior: contain;
   /* A scroll container starts its own touch-action: keep horizontal drags for the swipe. */
   touch-action: pan-y;
-  padding: var(--medo-space-2) var(--medo-space-4) var(--medo-space-4);
+  /* In line with the title and the footer. */
+  padding: var(--medo-space-2) var(--medo-space-6) var(--medo-space-6);
   font: var(--medo-typography-body-sm);
+}
+
+/*
+ * A list of links pads its own items, so it starts that much earlier: its texts and icons then stand in line with
+ * everything else, and the surface of a hovered item reaches past them.
+ */
+.medo-drawer__body nav:has(> .medo-nav__list) {
+  margin-inline: calc(-1 * var(--medo-space-3));
 }
 
 .medo-drawer__footer {

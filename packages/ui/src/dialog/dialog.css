@@ -311,7 +311,7 @@
 
 /* ---------- Mobile < 640 px (breakpoint/sm) ---------- */
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-dialog-overlay {
     padding: var(--medo-space-4);
   }

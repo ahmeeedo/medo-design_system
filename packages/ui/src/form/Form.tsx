@@ -125,13 +125,13 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     onSubmit?.(e);
+    // Every field is valid now: the count of the last try must not be found and read again.
+    setAnnouncement('');
     if (!onSave || e.defaultPrevented) return;
     e.preventDefault();
     if (pending) return;
     setOwnFormError(null);
     setServerErrors({});
-    // Every field is valid now: the count of the last try must not be found and read again.
-    setAnnouncement('');
     setPending(true);
     try {
       await onSave(new FormData(e.currentTarget));

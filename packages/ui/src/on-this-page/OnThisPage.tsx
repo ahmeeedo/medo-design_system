@@ -30,9 +30,14 @@ export interface OnThisPageProps {
   className?: string;
 }
 
-/** Id of the last section whose target has passed the upper third of the viewport. */
+/**
+ * Id of the last section whose target has passed the upper third of the viewport. At the end of the page it is the last
+ * section: a short one can never get that far up.
+ */
 function useCurrentSection(ids: string[], enabled: boolean) {
   const [current, setCurrent] = useState<string | undefined>(ids[0]);
+  /** The section of the last press. At the end of the page it stays marked, although a shorter way up is not possible. */
+  const chosen = useRef<string | null>(null);
   const key = ids.join('\u0000');
   useEffect(() => {
     if (!enabled) return;
@@ -45,22 +50,41 @@ function useCurrentSection(ids: string[], enabled: boolean) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) next = id;
       }
+      const { scrollTop, clientHeight, scrollHeight } = document.documentElement;
+      // One pixel of tolerance, because the scroll position can be a fraction. A page that does not scroll has no end.
+      if (scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 1) {
+        next = chosen.current ?? ids.findLast((id) => document.getElementById(id)) ?? next;
+      }
       setCurrent(next);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // Whoever scrolls on by hand has left the section of the last press.
+    const forget = () => {
+      chosen.current = null;
+    };
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('wheel', forget, { passive: true });
+    window.addEventListener('touchmove', forget, { passive: true });
+    window.addEventListener('keydown', forget);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('wheel', forget);
+      window.removeEventListener('touchmove', forget);
+      window.removeEventListener('keydown', forget);
     };
     // ids are compared by value through key, so a new array with the same ids does not restart the listener.
   }, [key, enabled]);
-  return [current, setCurrent] as const;
+  const choose = (id: string) => {
+    chosen.current = id;
+    setCurrent(id);
+  };
+  return [current, choose] as const;
 }
 
 /** Scrolls to the target, moves focus there (for keyboard and screen reader users) and updates the address. */

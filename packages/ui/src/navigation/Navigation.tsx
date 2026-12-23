@@ -56,6 +56,19 @@ function containsMatch(children: ReactNode, query: string): boolean {
   });
 }
 
+/** The current page in `children`, at any depth: its address, or its label for an item without one. */
+function currentIn(children: ReactNode): string | undefined {
+  for (const c of Children.toArray(children)) {
+    if (!isValidElement(c)) continue;
+    const props = c.props as Partial<NavItemProps & NavGroupProps & NavSectionProps>;
+    if (c.type === NavGroup || c.type === NavSection) {
+      const inside = currentIn(props.children);
+      if (inside !== undefined) return inside;
+    } else if (props.isCurrent) return props.href ?? String(props.children);
+  }
+  return undefined;
+}
+
 /** Options of the filter field above a NavList or SideNav. */
 export interface NavFilterOptions {
   /** Name of the field. Default: built-in text (“Filter this menu”). */
@@ -65,18 +78,31 @@ export interface NavFilterOptions {
 }
 
 /**
- * Filter field and state for a navigation tree. Returns the field, the term for NavFilterContext and whether
+ * Filter field and state for a navigation tree. Enter opens the first match, and the filter clears when the current page
+ * changes. Returns the field, the term for NavFilterContext and whether
  * anything matches; the caller places the field above its list and the status below it.
  */
 export function useNavFilter(filter: boolean | NavFilterOptions | undefined, children: ReactNode) {
   const m = useMessages();
   const [term, setTerm] = useState('');
   const query = filter ? normalise(term.trim()) : '';
+  // The page has changed: the filter has done its work, and the whole tree is back.
+  const current = filter ? currentIn(children) : undefined;
+  const [lastCurrent, setLastCurrent] = useState(current);
+  if (current !== lastCurrent) {
+    setLastCurrent(current);
+    if (term) setTerm('');
+  }
+  // Enter opens the first match, without a way through the list.
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const openFirst = () => {
+    if (query) fieldRef.current?.parentElement?.querySelector<HTMLElement>('.medo-nav__list a[href]')?.click();
+  };
   const options = typeof filter === 'object' ? filter : {};
   const label = options.label ?? m.navigation.filter;
   const field = filter ? (
-    <div className="medo-nav-filter">
-      <SearchField aria-label={label} placeholder={options.placeholder ?? label} icon={<Funnel />} value={term} onChange={setTerm} />
+    <div ref={fieldRef} className="medo-nav-filter">
+      <SearchField aria-label={label} placeholder={options.placeholder ?? label} icon={<Funnel />} value={term} onChange={setTerm} onSubmit={openFirst} />
     </div>
   ) : null;
   const none = Boolean(query) && !containsMatch(children, query);
@@ -340,7 +366,8 @@ export interface NavListProps {
   children: ReactNode;
   /**
    * Sidebar and sheet: a filter field above the tree (“Filter this menu”). Typing hides items that do not match,
-   * opens groups with a match and says “No pages match” when nothing does. For long trees, such as docs.
+   * opens groups with a match and says “No pages match” when nothing does. Enter opens the first match, and the field
+   * clears when the current page changes. For long trees, such as docs.
    */
   filter?: boolean | NavFilterOptions;
   className?: string;

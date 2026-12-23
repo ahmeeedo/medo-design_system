@@ -117,7 +117,7 @@
 
 /* ---------- Mobile < 640 px: full width, 16 px margin, above the safe area ---------- */
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-toast-region {
     inset-inline: var(--medo-space-4);
     /* lint-tokens-ignore: set by the app, see above. */

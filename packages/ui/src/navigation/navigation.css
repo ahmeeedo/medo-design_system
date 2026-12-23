@@ -720,7 +720,7 @@
 }
 
 /* Only on phones by default – the side navigation takes over from 640 px. */
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .medo-tab-bar:not(.medo-tab-bar--always) {
     display: none;
   }
@@ -741,7 +741,7 @@
   display: none;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .medo-site-header:not(.medo-site-header--wide) {
     gap: var(--medo-space-2);
     block-size: calc(var(--medo-size-control-md) + 2 * var(--medo-space-2)); /* 56 */
@@ -752,13 +752,13 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .medo-site-header:not(.medo-site-header--compact) .medo-site-header__narrow {
     display: none;
   }
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-sidenav {
     display: none;
   }
@@ -780,7 +780,7 @@
   padding: 0 var(--medo-space-2) var(--medo-space-4);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .medo-app-header__logo {
     display: none;
   }

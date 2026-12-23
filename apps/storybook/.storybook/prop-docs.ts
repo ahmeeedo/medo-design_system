@@ -49,7 +49,7 @@ export const sharedPropDocs: Record<string, string> = {
   'aria-label': 'Accessible name when there is no visible label. Only where the context names it.',
   href: 'Target of the link. Internal paths go through the app router (`RouterProvider`).',
   srcSet: 'Image files in several widths. The browser picks one with `sizes`.',
-  sizes: 'Display width of the image per layout, e.g. `(min-width: 640px) 50vw, 100vw`.',
+  sizes: 'Display width of the image per layout, e.g. `(min-width: 40em) 50vw, 100vw`.',
   acceptedFileTypes: 'Allowed file types as MIME types or extensions, e.g. `["image/*", ".pdf"]`.',
   ref: 'React ref to the DOM element.',
 };

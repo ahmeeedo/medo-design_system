@@ -149,7 +149,7 @@
 }
 
 /* Mobile: the toggletip stays a popover, full width minus 16 px on each side. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .medo-toggletip {
     inline-size: calc(100vw - 2 * var(--medo-space-4));
   }

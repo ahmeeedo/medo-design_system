@@ -2,10 +2,10 @@
 
 [![Storybook tests](https://github.com/ahmeeedo/medo-design_system/actions/workflows/storybook-tests.yml/badge.svg)](https://github.com/ahmeeedo/medo-design_system/actions/workflows/storybook-tests.yml)
 
-An accessible design system for web products: design tokens, CSS, a Tailwind CSS v4 theme and React components.
+An open-source design system for digital products: tokens, styles and React components.
 Light and Dark, responsive, WCAG 2.2 AA.
 
-**Documentation and live examples: [design.med-o.de](https://design.med-o.de)** – every component with a playground, its variants and the rules for using it.
+**Documentation and live examples: [design.med-o.de](https://design.med-o.de)**. Every component has a playground, its variants and the rules for using it.
 
 | Package | Contents |
 | --- | --- |

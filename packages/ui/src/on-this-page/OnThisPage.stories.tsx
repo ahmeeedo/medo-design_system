@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { OnThisPage, type OnThisPageItem } from './OnThisPage';
-import { interactionTest } from '../story-helpers';
+import { interactionTest, resizeViewport } from '../story-helpers';
 
 const sections = (prefix: string): OnThisPageItem[] =>
   ['Overview', 'Anatomy', 'Usage', 'Content', 'Accessibility'].map((label) => ({ id: `${prefix}-${label.toLowerCase()}`, label }));
@@ -147,5 +147,37 @@ export const InteractionTest: Story = {
     // The link's own bar steps back: its border no longer has the color of the current link.
     await expect(getComputedStyle(currentLink).borderInlineStartColor).not.toBe(getComputedStyle(currentLink).color);
     await expect(nav.querySelector('ol')).not.toHaveAttribute('data-bar');
+  },
+};
+
+export const EndOfPage: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: end of the page',
+  args: { items: sections('end'), variant: 'rail' },
+  render: (args) => (
+    <Page prefix="end">
+      <div style={{ position: 'fixed', insetBlockStart: 0, insetInlineEnd: 0 }}>
+        <OnThisPage {...args} />
+      </div>
+    </Page>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await resizeViewport(800, 420);
+    try {
+      const rail = canvas.getByRole('navigation', { name: 'On this page' });
+      const current = () => rail.querySelector('[aria-current="location"]')?.textContent;
+      await waitFor(() => expect(current()).toBe('Overview'));
+      // The last section is short: it never gets to the upper third, but at the end of the page it is the current one.
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+      await waitFor(() => expect(current()).toBe('Accessibility'));
+      // A section chosen from the list stays marked, although the page cannot scroll up to it.
+      await userEvent.click(rail.querySelector('a[href="#end-content"]') as HTMLElement);
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await expect(current()).toBe('Content');
+    } finally {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await resizeViewport(1280, 720);
+    }
   },
 };
