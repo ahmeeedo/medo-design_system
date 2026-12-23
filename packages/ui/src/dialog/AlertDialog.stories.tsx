@@ -76,6 +76,15 @@ const meta = {
         dont: ['Use it for routine confirmations; people stop reading them.', 'Add a close button: the user decides with the buttons.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button “Delete file” and activate it.', '“Delete Q3-Report.pdf?”, “alert dialog” or “dialog”, then the text of the consequences.'],
+            ['Where is the focus?', 'On “Cancel, button”, the safe choice.'],
+            ['Move to the previous and next element until you leave the dialog.', 'You never leave it: only the title, the text, Cancel and Delete. The page behind is not read.'],
+            ['Close the dialog (Cancel, or Esc / scrub / Back).', 'The focus is back on “Delete file, button”.'],
+          ],
+        },
         keyboard: [
           ['Tab / Shift + Tab', 'Moves between the buttons. The focus stays inside.'],
           ['Esc', 'Cancels.'],

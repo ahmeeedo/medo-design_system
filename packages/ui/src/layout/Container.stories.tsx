@@ -40,6 +40,12 @@ const meta = {
         dont: ['Nest containers.', 'Add your own side padding: the margin comes from the layout mode (16, 24, 32 px).'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the next element.', 'The content only. The Container has no role and no name.'],
+          ],
+        },
         notes: ['Use `as="main"` for the main content of the page, once per page. It is the target of the skip link.'],
       },
       styling: {

@@ -43,6 +43,15 @@ const meta = {
         dont: ['Link the current page.', 'Use breadcrumbs as the only navigation.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the path with the next element.', '“Breadcrumb, navigation”, then a list with 4 items and “Home, link”.'],
+            ['Go through the path to its end.', '“Projects, link”, “Website relaunch, link”, then “Design review, current page”. The separators are not read. Some screen readers call the last one a link that is unavailable.'],
+            ['Set Items to “6 levels, collapsed” (`items`), then go through the path again.', '“Show 2 more levels, button” in place of the levels in the middle.'],
+            ['Set Layout to “back” (`layout`), then go to the path.', 'One link only: the level above, “Website relaunch”.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves through the links.'],
           ['Enter', 'Follows the link or opens the “…” menu.'],

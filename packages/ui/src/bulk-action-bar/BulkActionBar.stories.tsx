@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Archive, Download, FolderInput, Tag, Trash2 } from 'lucide-react';
 import { BulkActionBar } from './BulkActionBar';
 import { ListRow, ListView } from '../list-view/ListView';
@@ -54,6 +54,15 @@ const meta = {
         dont: ['Show it without a selection.', 'Hide the count.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the bar with the next element.', '“Bulk actions, toolbar”, “3 selected”, then “Export, button”.'],
+            ['Move through the bar.', '“Archive, button”, “Delete, button”, “Clear selection, button”.'],
+            ['On the docs page: go back to the list and select one more row.', '“4 selected”, read without moving the focus.'],
+            ['On the docs page: activate “Clear selection”.', 'The bar is gone. The focus is back in the list, not at the top of the page.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves from the list to the bar.'],
           ['Esc', 'Clears the selection; focus returns to the list.'],
@@ -183,5 +192,33 @@ export const MobileOverflowTest: Story = {
         .map((i) => i.textContent),
     ).toEqual(['Archive', 'Delete']);
     await userEvent.keyboard('{Escape}');
+  },
+};
+
+function ClearableList() {
+  const [selected, setSelected] = useState<Selection>(new Set(['a', 'b']));
+  return (
+    <>
+      <button type="button">Before</button>
+      <ListView aria-label="Files" selectionMode="multiple" selectedKeys={selected} onSelectionChange={setSelected}>
+        <ListRow id="a" title="Report.pdf" />
+        <ListRow id="b" title="Budget.xlsx" />
+      </ListView>
+      <BulkActionBar count={selected === 'all' ? 2 : selected.size} actions={three} onClear={() => setSelected(new Set())} />
+    </>
+  );
+}
+
+export const FocusAfterClearTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: focus after Clear selection',
+  render: () => <ClearableList />,
+  play: async ({ canvas, userEvent }) => {
+    // As a screen reader does it: straight to the button, without a way through the list.
+    canvas.getByRole('button', { name: 'Clear selection' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(canvas.queryByRole('toolbar')).toBeNull());
+    await waitFor(() => expect(canvas.getByRole('grid', { name: 'Files' })).toContainElement(document.activeElement as HTMLElement));
   },
 };

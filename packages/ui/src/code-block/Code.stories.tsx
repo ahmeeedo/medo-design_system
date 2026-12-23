@@ -24,6 +24,12 @@ const meta = {
         dont: ['Put a whole sentence in code.', 'Link inline code. Put the link on the words around it.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the sentence with the next element.', 'The whole sentence with the code in it, in the right place. Some screen readers read the code as an element of its own.'],
+          ],
+        },
         notes: [
           'A `<code>` element. Screen readers read the text as it is.',
           '`translate="no"`: browser translation leaves the code alone.',

@@ -71,6 +71,16 @@ const meta = {
         dont: ['Put controls or text on the images.', 'Loop, or use it for infinite content.', 'Use autoplay for content to read or act on.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the carousel with the next element.', 'Its title with “carousel”, then “Previous slide, button, unavailable” and “Next slide, button”.'],
+            ['Activate “Next slide”.', 'The new position, such as “2 of 9”. The focus stays on the button.'],
+            ['Move into the slides.', '“Slide, 1 of 9” or the position of the slide, then its content.'],
+            ['Turn on Autoplay (`autoplay`), then wait 10 seconds without moving.', 'Nothing: slides that move on by themselves are not announced.'],
+            ['Go to the button that controls the slides.', '“Pause the slides, button”. With reduced motion “Play the slides, button”.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves through the controls and the items in view; items out of view are skipped.'],
           ['Enter / Space', 'Previous, Next, a dot or Pause.'],

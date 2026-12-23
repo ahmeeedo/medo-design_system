@@ -92,6 +92,16 @@ const meta = {
         dont: ['Close sections the user opened.', 'Put an accordion inside an accordion.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the first header with the next element.', '“Profile, button, collapsed”, as a heading of level 3. The order of the words differs between screen readers.'],
+            ['Activate it.', '“Expanded”. The focus stays on the header.'],
+            ['Move to the next element.', 'The content of the section, before the next header.'],
+            ['Go to the header “Billing”.', '“Billing, Payment failed, button, collapsed”. The badge is read with the title.'],
+            ['Go back to “Profile”, activate it again and move to the next element.', '“Collapsed”, then the header “Notifications”. Closed content is not read.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves between the headers and into open panels.'],
           ['Enter / Space', 'Opens or closes the section.'],

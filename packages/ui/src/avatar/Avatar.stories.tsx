@@ -42,6 +42,14 @@ const meta = {
         dont: ['Rely on the color to tell people apart.', 'Use the status dot alone without a text for important states.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the avatar with the next element.', '“Lea Meyer, image”, once.'],
+            ['Set Status to “online” (`status`), then go back to the avatar.', '“Lea Meyer, online, image”. The dot is part of the name.'],
+            ['Set Image to “none” (`src`), then go back to the avatar.', 'The same name. The initials are not read.'],
+          ],
+        },
         notes: [
           'The avatar is an image named by the person (`role="img"`); `decorative` hides it.',
           'Fallback: image, then initials, then icon; a broken image never shows.',

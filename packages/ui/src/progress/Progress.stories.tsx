@@ -35,6 +35,13 @@ const meta = {
         dont: ['Show several spinners at once.', 'Animate a progress bar that never moves.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the progress bar with the next element.', '“Uploading 3 files, progress bar, 64 %”, then “2 of 3 files, about 12 s left”.'],
+            ['Set Status to “error” (`status`), then go back to the progress bar.', '“Upload failed, progress bar”, then “Connection lost. Try again.” The words say it, not only the color.'],
+          ],
+        },
         notes: [
           'Spinner and progress bar are a `progressbar` with a name; the bar also has its value.',
           'Skeletons are hidden from screen readers.',

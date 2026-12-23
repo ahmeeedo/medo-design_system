@@ -51,6 +51,13 @@ const meta = {
         dont: ['Add margins to children to change the spacing.', 'Use `section` inside a card or `inline` between sections.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then through the items with the next element.', 'The items in the order you see them. The Stack itself is not read.'],
+            ['Set Direction to “horizontal” (`direction`), then go through the items again.', 'The same items in the same order.'],
+          ],
+        },
         notes: [
           'A Stack has no role. Use `as` for meaning: `ul` for a list, `section` for a page section, `form` for a form.',
           'The visual order is the DOM order: never reverse it with CSS, keyboard and screen readers follow the DOM.',

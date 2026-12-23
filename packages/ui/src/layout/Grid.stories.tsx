@@ -57,6 +57,13 @@ const meta = {
         dont: ['Set different gaps for cards on different pages.', 'Squeeze cards below their `minItemSize` with a fixed column count on phones.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the grid with the next element.', 'A list with the number of cards, then the title of the first card as a heading.'],
+            ['Set Columns to “2” (`columns`), then go through the cards again.', 'The same cards in the same order. Columns are not read.'],
+          ],
+        },
         notes: [
           'A grid has no role. With `as="ul"` screen readers announce the number of cards.',
           'Reading and Tab order follow the DOM; a span never moves an item.',

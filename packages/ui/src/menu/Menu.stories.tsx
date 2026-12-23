@@ -96,6 +96,15 @@ const meta = {
         dont: ['Use checkmarks for a selected state.', 'Nest more than one submenu level.', 'Hide the only way to do an important task in a menu.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button with the next element.', '“More actions for Q3-Report.pdf, button” with “menu”, “submenu” or “collapsed”.'],
+            ['Activate it.', '“Menu”, then “Edit” and “Rename”. The focus is on the first item.'],
+            ['Move to the next item (down arrow; on the phone swipe right).', '“Duplicate”. Shortcuts may be read after the name.'],
+            ['Close the menu (Esc / scrub / Back).', 'The focus is back on the button.'],
+          ],
+        },
         keyboard: [
           ['Enter / Space / Down arrow', 'Opens the menu on the trigger.'],
           ['Up arrow / Down arrow', 'Moves through the items.'],

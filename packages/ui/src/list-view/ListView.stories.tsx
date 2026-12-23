@@ -65,6 +65,15 @@ const meta = {
         dont: ['Put more than 2 buttons in a row.', 'Make swiping the only way to an action.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the list with the next element.', 'The name of the list with “table”, “grid” or “list”, then “Unread, Lea M., Approved the budget for Q4”.'],
+            ['Move to the next row (down arrow; on the phone swipe right).', '“Sam K.” with the text of the row, without “Unread”.'],
+            ['Move to the button in the row (Tab, or next element).', '“More actions for Sam K., button”.'],
+            ['Set Selection mode to “multiple” (`selectionMode`), then select the first row (Space; on the phone double-tap the checkbox).', '“Select Lea M., checkbox”, then “selected” or “checked”.'],
+          ],
+        },
         keyboard: [
           ['Up arrow / Down arrow', 'Moves between rows.'],
           ['Enter', 'Opens the row.'],

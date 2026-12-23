@@ -139,6 +139,14 @@ const meta = {
         dont: ['Open two drawers at once.', 'Put a long multi-step flow into a drawer.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button and activate it.', '“Account, dialog”. The focus is on the drawer, not on a link.'],
+            ['Move to the previous and next element until you leave the drawer.', 'You never leave it: only the title, the content and Close. The page behind is not read.'],
+            ['Close the drawer (Close, or Esc / scrub / Back).', 'The focus is back on the button that opened it.'],
+          ],
+        },
         keyboard: [
           ['Tab / Shift + Tab', 'Moves through the drawer. The focus stays inside.'],
           ['Esc', 'Closes the drawer. With `isDirty` it asks first.'],

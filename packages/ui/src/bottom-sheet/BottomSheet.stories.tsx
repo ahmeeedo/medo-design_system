@@ -47,6 +47,14 @@ const meta = {
         dont: ['Open a sheet from a sheet.', 'Make swiping the only way to close it.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button and activate it.', 'The title of the sheet with “dialog”. The focus is in the sheet.'],
+            ['Move to the previous and next element until you leave the sheet.', 'You never leave it: only the title, the content and Close. The page behind is not read.'],
+            ['Close the sheet (Close, or Esc / scrub / Back).', 'The focus is back on the button that opened it.'],
+          ],
+        },
         keyboard: [
           ['Tab / Shift + Tab', 'Moves through the sheet. The focus stays inside.'],
           ['Esc', 'Closes the sheet.'],

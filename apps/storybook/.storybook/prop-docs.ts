@@ -25,7 +25,7 @@ export const sharedPropDocs: Record<string, string> = {
   placeholderValue: 'Date the empty field and the calendar start from.',
   isDateUnavailable: 'Returns `true` for dates that cannot be picked, e.g. booked days.',
   orientation: 'Direction of the items.',
-  placement: 'Preferred side; flips when there is no room.',
+  placement: 'The side it prefers. Without room there it opens on the opposite side by itself, so there is no `auto`.',
   offset: 'Distance from the trigger in px.',
   // Collections
   items: 'Items for a dynamic collection; `children` then renders one item.',

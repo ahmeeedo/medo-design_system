@@ -73,6 +73,14 @@ const meta = {
         dont: ['Change the label or icon to show the state.', 'Mix single and multiple selection in one group.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button with the next element.', '“Favorite, toggle button, not pressed”. VoiceOver and TalkBack may say “button” and “off” or “not selected”.'],
+            ['Activate it.', '“Pressed”, “on” or “selected”. The name stays “Favorite”.'],
+            ['Turn on Disabled (`isDisabled`), then go back to the button with the next element (not Tab).', 'The same name with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves the focus into the group.'],
           ['Left arrow / Right arrow', 'Moves between the buttons of a group.'],

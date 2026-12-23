@@ -42,6 +42,14 @@ const meta = {
         ],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button with the next element.', 'The name of the action, such as “Add file”, and “button”. The icon is not read. Some screen readers read the tooltip too, which has the same words.'],
+            ['Activate it.', 'Nothing new: the focus stays on the button.'],
+            ['Turn on Disabled (`isDisabled`), then go back to the button with the next element (not Tab).', 'The same name with “unavailable”, “dimmed” or “disabled”. Tab skips it. That is right.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves the focus to the button and shows the tooltip.'],
           ['Enter / Space', 'Runs the action.'],

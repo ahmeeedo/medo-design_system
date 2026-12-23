@@ -101,6 +101,14 @@ const meta = {
         ],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the code block with the next element.', 'The title, then “Copy, button”.'],
+            ['Move on into the code.', 'The code as text. The line numbers are not read.'],
+            ['Go back to “Copy” and activate it.', '“Copied”. The focus stays on the button.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves to the copy button; to the code when it is wider than the block, then the Left and Right arrow keys scroll it.'],
           ['Enter / Space', 'Copies the code.'],

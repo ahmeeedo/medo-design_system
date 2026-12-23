@@ -127,6 +127,15 @@ const meta = {
         dont: ['Put many actions in each row; use a menu.', 'Hide important columns on small screens without an alternative.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the table with the next element.', 'The name of the table with “table” or “grid”, then the column “Invoice”.'],
+            ['Move down to the first row and then to the right (arrow keys; on the phone swipe right).', '“INV-1046”, then each cell with its content. NVDA and VoiceOver also name the column.'],
+            ['Move down one row in the same column.', 'The cell below, with the number of the invoice of its row.'],
+            ['Leave the table (Tab, or next element after the last cell).', 'The first setting of the Playground. The table does not hold you.'],
+          ],
+        },
         keyboard: [
           ['Arrow keys', 'Interactive table: move between cells.'],
           ['Enter', 'Sorts a sortable column or opens a row.'],

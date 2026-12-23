@@ -171,6 +171,15 @@ const meta = {
         dont: ['Use a Menu for navigation; groups are disclosures.', 'Show more than 5 links in a header or tab bar.', 'Hide the current location.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the navigation with the next element.', '“Navigation” with its name, a list with the number of items, then the first entry.'],
+            ['Go to the first entry, a group, and activate it.', '“Button, collapsed”, then “expanded”. The next element is the first link of the group.'],
+            ['Close the group (Esc / scrub / Back).', '“Collapsed”. The focus is on the button of the group.'],
+            ['Set Layout to “mobile” (`layout`), then go to the button of the menu and activate it.', '“Menu” in its name and “button”, then a dialog with the same links.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves through the links.'],
           ['Enter', 'Follows a link or opens a group. In the filter field, it opens the first match.'],

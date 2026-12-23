@@ -29,6 +29,14 @@ const meta = {
         dont: ['Nest more than 2 levels.', 'Use a list for layout.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the list with the next element.', '“List, 3 items”, then the first item. TalkBack may say “in list”.'],
+            ['Set Type to “number” (`type`), then go through the list again.', 'A list with 3 items. Most screen readers read the number of each item too.'],
+            ['Set Type to “check” (`type`), then go through the list again.', 'The texts without the check marks. An item that is left out starts with “Not included:”.'],
+          ],
+        },
         notes: [
           'Real `ul`, `ol` and `dl`; `role="list"` keeps the list for screen readers when the markers come from CSS.',
           'Excluded items get a hidden “Not included:”.',

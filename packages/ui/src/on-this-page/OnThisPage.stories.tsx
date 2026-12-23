@@ -51,6 +51,14 @@ const meta = {
         dont: ['Nest a second level.', 'Show the rail and the disclosure at the same time.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the list of sections with the next element.', 'Its title with “navigation”, a list with 5 items, then the first section as a link.'],
+            ['Go through the links.', 'Exactly one of them with “current location” or “current”.'],
+            ['Set Variant to “disclosure” (`variant`), then go to the button and activate it.', 'The title with “button, collapsed”, then “expanded”. The next elements are the links.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves through the links (and the disclosure button).'],
           ['Enter', 'Jumps to the section and moves focus there. In the disclosure, also closes it.'],

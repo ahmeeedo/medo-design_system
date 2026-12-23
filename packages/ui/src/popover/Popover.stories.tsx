@@ -78,6 +78,15 @@ const meta = {
         dont: ['Open a popover on hover.', 'Put a popover inside a popover.', 'Show more than one at a time.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button “Filter” with the next element.', '“Filter, button, collapsed”. Some screen readers add “dialog”.'],
+            ['Activate it.', '“Filter, dialog”. The focus is on the first checkbox: “Open, checkbox, checked”.'],
+            ['Close it (Esc / scrub / Back).', 'The focus is back on “Filter, button, collapsed”.'],
+            ['Set Overlay to “sheet” (`overlay`) and open it again.', '“Filter, dialog”. The focus is on the sheet; the first checkbox comes after the title.'],
+          ],
+        },
         keyboard: [
           ['Enter / Space', 'Opens the popover on the trigger.'],
           ['Tab', 'Moves through the content.'],
