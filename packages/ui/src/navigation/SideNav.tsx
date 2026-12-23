@@ -18,8 +18,11 @@ import { NavFilterContext, NavVariantContext, SideNavContext, useNavFilter, type
 const TABLET_QUERY = '(min-width: 640px) and (max-width: 1023.98px)';
 
 export interface SideNavUser {
+  /** Full name, also the source of the initials. */
   name: string;
+  /** Second line under the name. */
   email?: string;
+  /** Photo. Without it the Avatar shows the initials. */
   src?: string;
 }
 
@@ -34,11 +37,15 @@ export interface SideNavProps {
   user?: SideNavUser;
   /** Collapsed to the 64 px rail (controlled). Remember it per user via onCollapsedChange. */
   isCollapsed?: boolean;
+  /** Collapsed on first render, uncontrolled. */
   defaultCollapsed?: boolean;
+  /** Called when the user collapses or expands it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Name of the navigation region. */
   'aria-label'?: string;
+  /** Accessible name of the button that collapses it. Default: built-in text. */
   collapseLabel?: string;
+  /** Accessible name of the button that expands it. Default: built-in text. */
   expandLabel?: string;
   /** Close button of the tablet drawer. */
   closeLabel?: string;

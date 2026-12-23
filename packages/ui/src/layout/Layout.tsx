@@ -74,8 +74,8 @@ export function Stack({ as: Tag = 'div', direction = 'vertical', gap, align, jus
 
 export interface GridProps extends LayoutProps {
   /**
-   * Columns. Without it: as many as fit, each at least `minItemSize` wide – no breakpoints needed.
-   * A number: that many equal columns. `layout`: the layout grid (4 · 8 · 12 columns), place children with `GridItem`.
+   * Columns. Without it: as many as fit, each at least `minItemSize` wide, no breakpoints needed. A number: that
+   * many equal columns. `layout`: the layout grid (4, 8 or 12 columns), place children with `GridItem`.
    */
   columns?: number | 'layout';
   /** Without `columns`: the narrowest a column may get (CSS length). Default `var(--medo-size-width-md)` (240 px). */

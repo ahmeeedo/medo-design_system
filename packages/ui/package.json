@@ -410,6 +410,26 @@
       "limit": "21 kB"
     },
     {
+      "name": "Form screen: Form, TextField, Select, Checkbox, Button",
+      "path": "dist/index.js",
+      "import": "{ Form, TextField, Select, Checkbox, Button }",
+      "gzip": true,
+      "limit": "76 kB"
+    },
+    {
+      "name": "Form screen by paths",
+      "path": "dist/index.js",
+      "import": {
+        "./dist/form/Form.js": "{ Form }",
+        "./dist/text-field/TextField.js": "{ TextField }",
+        "./dist/select/Select.js": "{ Select }",
+        "./dist/checkbox/Checkbox.js": "{ Checkbox }",
+        "./dist/button/Button.js": "{ Button }"
+      },
+      "gzip": true,
+      "limit": "76 kB"
+    },
+    {
       "name": "QuickSearch",
       "path": "dist/index.js",
       "import": "{ QuickSearch }",

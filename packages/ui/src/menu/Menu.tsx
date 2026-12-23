@@ -60,7 +60,7 @@ export function MenuButton({ 'aria-label': label, size = 'md' }: MenuButtonProps
 export interface MenuProps<T> extends Omit<AriaMenuProps<T>, 'className' | 'style'> {
   /** Mobile sheet title: the object the actions apply to (“Q3-Report.pdf”). */
   title?: ReactNode;
-  /** auto: popover on desktop, Bottom Sheet below 640 px · popover · sheet. */
+  /** auto: popover on desktop, Bottom Sheet below 640 px. popover and sheet set one of the two. */
   overlay?: 'auto' | 'popover' | 'sheet';
   /** MenuItems, MenuSections and Submenus, or a function that renders one item of `items`. */
   children?: AriaMenuProps<T>['children'];
@@ -110,7 +110,7 @@ function SheetMenu<T extends object>({ title, className, ...props }: Omit<MenuPr
 export interface MenuItemProps extends Omit<AriaMenuItemProps, 'children' | 'className' | 'style'> {
   /** Label, starting with a verb (“Duplicate”). “…” only when a dialog or second step follows. */
   children: string;
-  /** Required: shows the action. Decorative for screen readers – the label carries the meaning. */
+  /** Required: shows the action. Decorative for screen readers, the label carries the meaning. */
   icon: ReactNode;
   /** Keyboard shortcut in aria-keyshortcuts syntax; “Mod” = ⌘ on Apple, Ctrl elsewhere. Desktop only. It must also work without the menu. */
   shortcut?: string;

@@ -16,7 +16,7 @@ export interface AccordionProps extends Omit<DisclosureGroupProps, 'className' |
   size?: AccordionSize;
   /** Heading level of the item titles (h2–h4), matching the page outline. */
   headingLevel?: 2 | 3 | 4;
-  /** Several sections open at once (default). false: one at a time – only for short, mutually exclusive steps. */
+  /** Several sections open at once (default). false: one at a time, only for short steps that exclude each other. */
   allowsMultipleExpanded?: boolean;
   /** “Expand all” / “Collapse all” above groups with more than 6 sections (multiple only). */
   expandAll?: boolean;
@@ -116,10 +116,10 @@ export interface AccordionItemProps {
   description?: ReactNode;
   /** Decorative icon before the title (20 md / 24 lg). */
   icon?: ReactNode;
-  /** Badge sm – part of the button name (“Billing, Payment failed”). */
+  /** Badge sm, part of the button name (“Billing, Payment failed”). */
   badge?: ReactNode;
   isDisabled?: boolean;
-  /** Panel content – text, a form or a list. No accordion inside. */
+  /** Panel content: text, a form or a list. No accordion inside. */
   children: ReactNode;
 }
 

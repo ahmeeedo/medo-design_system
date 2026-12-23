@@ -16,7 +16,7 @@ export interface PaginationProps {
   defaultPage?: number;
   /** Called with the new page (apps). Not needed with `getPageHref`. */
   onChange?: (page: number) => void;
-  /** Websites: every page becomes a real link (“?page=5”) – shareable, back button works. Works with RouterProvider. */
+  /** Websites: every page becomes a real link (“?page=5”), so it can be shared and the back button works. Works with RouterProvider. */
   getPageHref?: (page: number) => string;
   /** Number of pages. Default: totalItems / pageSize. With 1 page nothing is shown. */
   totalPages?: number;
@@ -28,7 +28,7 @@ export interface PaginationProps {
   onPageSizeChange?: (pageSize: number) => void;
   /** Choices in “Rows per page”, e.g. [10, 20, 50]. */
   pageSizeOptions?: number[];
-  /** auto: compact below 640 px · full: summary, rows per page and pages · compact: ‹ Page 5 of 19 › (narrow panels). */
+  /** auto: compact below 640 px. full: summary, rows per page and pages. compact: “Page 5 of 19” between two arrows (narrow panels). */
   variant?: 'auto' | 'full' | 'compact';
   /** Full only: md 40, lg 48 (touch). Compact is always lg. */
   size?: 'md' | 'lg';

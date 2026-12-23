@@ -34,7 +34,12 @@ function unitOf(bytes: number) {
   return { value, i, digits: i < 2 ? 0 : 1 };
 }
 
-/** “2.4 MB”, “860 kB” – decimal units like the operating systems' file dialogs. */
+/**
+ * A file size as text (“2.4 MB”, “860 kB”), in decimal units like the operating systems' file dialogs.
+ *
+ * @param bytes The size in bytes.
+ * @param locale The language of the number, such as `de-DE`.
+ */
 export function formatBytes(bytes: number, locale = 'en-US') {
   const { value, i, digits } = unitOf(bytes);
   return new Intl.NumberFormat(locale, { style: 'unit', unit: units[i], unitDisplay: 'short', maximumFractionDigits: digits }).format(value);
@@ -91,11 +96,13 @@ function FileName({ name, className }: { name: string; className?: string }) {
 export interface UploadFile {
   /** Stable id (e.g. crypto.randomUUID() when the file is added). */
   id: string;
+  /** File name with its extension. */
   name: string;
   /** Size in bytes. */
   size: number;
   /** MIME type. image/* with a `previewUrl` shows a thumbnail, everything else a type icon. */
   type?: string;
+  /** Where the upload is. You set it; the field announces the change. */
   status: 'uploading' | 'done' | 'error';
   /** Uploaded bytes (ProgressEvent.loaded). Without it the bar is indeterminate. */
   loaded?: number;
@@ -114,7 +121,7 @@ export interface UploadTexts {
   chooseFiles: string;
   chooseFile: string;
   listLabel: string;
-  /** File actions – always name the file. */
+  /** File actions: always name the file. */
   cancel: (name: string) => string;
   remove: (name: string) => string;
   retry: (name: string) => string;
@@ -300,14 +307,14 @@ export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, classN
 /* ---------- Dropzone ---------- */
 
 interface PickerProps {
-  /** Accepted types as for <input accept>: [“.pdf”, “image/*”]. Checked again before upload. */
+  /** Accepted types as for <input accept>: `['.pdf', 'image/*']`. Checked again before upload. */
   acceptedFileTypes?: string[];
   /** Several files at once. Default true. */
   allowsMultiple?: boolean;
   /** Mobile: open the camera first (“environment” = back camera). */
   defaultCamera?: 'user' | 'environment';
   isDisabled?: boolean;
-  /** Types, size and count – shown before the user picks a file. */
+  /** Types, size and count, shown before the user picks a file. */
   hint?: ReactNode;
   /** Validation or required message. Never only by color. */
   errorMessage?: ReactNode;
@@ -507,8 +514,9 @@ export interface UploadFieldProps extends ItemActions {
   /** Files that passed type, size and count. Start the upload right away. */
   onAdd: (files: File[]) => void;
   /**
-   * auto: Dropzone + list, below 640 px the File trigger (default) · list · compact (File trigger + list, forms) ·
-   * grid (images only: tiles; below 640 px with the File trigger).
+   * auto: Dropzone and list, below 640 px the File trigger (default). list: always the Dropzone. compact: File
+   * trigger and list, for forms. grid: tiles, images only;
+   * below 640 px with the File trigger.
    */
   layout?: 'auto' | 'list' | 'compact' | 'grid';
   acceptedFileTypes?: string[];

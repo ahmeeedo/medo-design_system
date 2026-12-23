@@ -87,9 +87,9 @@ export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, c
 }
 
 export interface ButtonGroupProps {
-  /** footer: right, primary last · header: right, next to a title · content: left, primary first. */
+  /** footer: right, main action last. header: right, next to a title. content: left, main action first. */
   context?: 'footer' | 'header' | 'content';
-  /** Buttons in reading order (footer: Cancel, Save · content: Get started, Learn more). */
+  /** Buttons in reading order. Footer: Cancel, Save. Content: Get started, Learn more. */
   children: ReactNode;
   /** Footer only: a destructive action, placed on the far left and separated. */
   destructive?: ReactNode;

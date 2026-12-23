@@ -8,9 +8,9 @@ import { useMessages } from '../i18n/I18n';
 /* ---------- Spinner ---------- */
 
 export interface SpinnerProps {
-  /** sm 16 · md 20 · lg 24 · xl 40 px. */
+  /** sm 16 px, md 20 px, lg 24 px, xl 40 px. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
-  /** current = text color of the parent (default, fits every button) · brand · neutral · on-brand. */
+  /** current: the text color of the parent (default, fits every button). Or brand, neutral, on-brand. */
   tone?: 'current' | 'brand' | 'neutral' | 'on-brand';
   /** Name for screen readers. */
   'aria-label'?: string;
@@ -116,7 +116,7 @@ export function ProgressBar({
 /* ---------- Skeleton ---------- */
 
 export interface SkeletonProps {
-  /** text: 12 px line · circle: avatar · rect: image or card. */
+  /** text: 12 px line. circle: avatar. rect: image or card. */
   shape?: 'text' | 'circle' | 'rect';
   /** Number of text lines; the last one is shorter. */
   lines?: number;

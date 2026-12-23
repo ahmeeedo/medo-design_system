@@ -98,7 +98,7 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 /* ---------- Nav item ---------- */
 
 export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
-  /** Required. 1–2 words, a noun – the same name in header, sidebar, tab bar and page title. */
+  /** Required. A noun of 1 or 2 words, the same name in header, sidebar, tab bar and page title. */
   children: string;
   /** Sidebar, rail and sheet: icon before the label (decorative). Header items have no icon. */
   icon?: ReactNode;
@@ -194,8 +194,8 @@ export interface NavGroupProps {
   /** Sidebar, rail and sheet: icon before the label. */
   icon?: ReactNode;
   /**
-   * NavItems. In the sidebar and the sheet also NavGroups, for a second level (Components › Actions › Button) – never
-   * deeper – or NavSections, which title the parts of a long group without a level of their own.
+   * NavItems. In the sidebar and the sheet also NavGroups for a second level (Components, Actions, Button), never
+   * deeper, or NavSections, which title the parts of a long group without a level of their own.
    */
   children: ReactNode;
   /** Open at start. Default: open when it contains the current page (sidebar, sheet). */
@@ -212,7 +212,7 @@ export function containsCurrent(children: ReactNode): boolean {
 }
 
 /**
- * A group of links behind a disclosure button (aria-expanded) – never a menu.
+ * A group of links behind a disclosure button (aria-expanded), never a menu.
  * Header: a dropdown panel on the popover surface; Tab moves through the links, Esc or a click outside closes.
  * Sidebar and sheet: opens in place, up to two levels; a nested group indents one more step.
  * A group shows “current” only while it is closed. Header and rail: one level.
@@ -332,7 +332,7 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
 /* ---------- Nav list ---------- */
 
 export interface NavListProps {
-  /** Form of the items: header (row) · sidebar · rail · sheet. */
+  /** Form of the items: header (a row), sidebar, rail or sheet. */
   variant?: NavVariant;
   /** Name of the navigation region (“Footer”, “Account”). */
   'aria-label': string;
@@ -346,7 +346,7 @@ export interface NavListProps {
   className?: string;
 }
 
-/** A named navigation region with items of one form – for navigation outside the ready-made headers and bars. */
+/** A named navigation region with items of one form, for navigation outside the ready-made headers and bars. */
 export function NavList({ variant = 'sidebar', 'aria-label': label, children, filter, className }: NavListProps) {
   const filtered = useNavFilter((variant === 'sidebar' || variant === 'sheet') && filter, children);
   return (
@@ -403,7 +403,7 @@ export interface SkipLinkProps {
   children?: string;
 }
 
-/** “Skip to content” – the first focusable element on every page (WCAG 2.4.1). Visible on focus only. */
+/** “Skip to content”: the first focusable element on every page (WCAG 2.4.1). Visible on focus only. */
 export function SkipLink({ href = '#main', children }: SkipLinkProps) {
   const m = useMessages();
   return (
@@ -416,11 +416,13 @@ export function SkipLink({ href = '#main', children }: SkipLinkProps) {
 /* ---------- Action links (header actions that navigate) ---------- */
 
 export interface NavAction {
+  /** Text of the button or link. */
   label: string;
   /** Usually a link (“Log in”, “Get started”). */
   href?: string;
+  /** Runs on press, for an action without a page of its own. */
   onPress?: (e: PressEvent) => void;
-  /** primary: max one · secondary · ghost. */
+  /** primary (max one), secondary or ghost. */
   variant?: 'primary' | 'secondary' | 'ghost';
 }
 
@@ -447,7 +449,7 @@ export interface SiteHeaderProps {
   logo: ReactNode;
   /** NavItems and NavGroups. Max 5 links; more go into a group. */
   children: ReactNode;
-  /** start: links after the logo (default) · center: links in the middle of the header. */
+  /** start: links after the logo (default). center: links in the middle of the header. */
   align?: 'start' | 'center';
   /**
    * Right side of the header. A list: max 2 actions, at most one primary (last); on mobile the primary stays in the
@@ -473,7 +475,7 @@ export interface SiteHeaderProps {
   menuLabel?: string;
   /** Close button of the fullscreen menu. Default: built-in text. */
   closeLabel?: string;
-  /** auto: menu button below 768 px (CSS, so static pages do not jump) · desktop · mobile (forced, e.g. for previews). */
+  /** auto: menu button below 768 px (CSS, so static pages do not jump). desktop and mobile force one of the two, e.g. for previews. */
   layout?: 'auto' | 'desktop' | 'mobile';
   /** No background at the top of the page, so a backdrop (`gradient/aurora`) or a hero image runs through the header; once the page scrolls, the surface at 80 % with a blur. */
   translucent?: boolean;

@@ -16,7 +16,7 @@ import { BadgeCount } from '../badge/Badge';
 import { cx } from '../utils/cx';
 
 export interface TabsProps extends Omit<AriaTabsProps, 'className' | 'style' | 'orientation'> {
-  /** md: tab 32 / track 40 · lg: 40 / 48. Below 640 px tabs are always lg. */
+  /** md: tab 32 px, track 40 px. lg: tab 40 px, track 48 px. Below 640 px tabs are always lg. */
   size?: 'md' | 'lg';
   /** The tabs share the full width. Below 640 px automatic: up to 3 tabs fill, more scroll. */
   fullWidth?: boolean;
@@ -54,7 +54,7 @@ export function TabList<T extends object>({ className, ...props }: TabListProps<
 export interface TabProps extends Omit<AriaTabProps, 'className' | 'style' | 'children'> {
   /** Required. 1–2 words, a noun (“Activity”). */
   children: string;
-  /** Optional, then on all tabs. Decorative – the label carries the meaning. */
+  /** Optional, then on all tabs. Decorative, the label carries the meaning. */
   icon?: ReactNode;
   /** Items waiting in the tab (Badge count, neutral). Hidden at 0. */
   count?: number;

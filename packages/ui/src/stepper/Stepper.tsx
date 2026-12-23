@@ -8,13 +8,13 @@ import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
 export interface StepProps {
-  /** Name of the step – the same words as the heading of that step (“Address”). */
+  /** Name of the step, the same words as the heading of that step (“Address”). */
   children: ReactNode;
   /** Optional second line: what the step is about (“Where we deliver”). */
   description?: ReactNode;
-  /** Done steps are links back: a URL (works with RouterProvider) … */
+  /** Page of the step. A done step links back to it. Works with RouterProvider. */
   href?: AriaLinkProps['href'];
-  /** … or a handler, for steps on one page. */
+  /** Goes back to a done step, for steps on one page. */
   onPress?: AriaLinkProps['onPress'];
 }
 
@@ -28,7 +28,7 @@ export interface StepperProps {
   children: ReactNode;
   /** Index of the current step, from 0. Steps before it are done, steps after it upcoming. */
   current: number;
-  /** auto: all steps from 640 px, below “Step 2 of 4” with one bar segment per step · horizontal · compact. */
+  /** auto: all steps from 640 px, below that “Step 2 of 4” with one bar segment per step. horizontal and compact set one of the two. */
   layout?: 'auto' | 'horizontal' | 'compact';
   /** Name of the navigation region, e.g. the task (“Checkout”). Default: built-in text. */
   'aria-label'?: string;

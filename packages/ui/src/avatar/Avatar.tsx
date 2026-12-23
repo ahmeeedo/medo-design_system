@@ -31,7 +31,11 @@ function toneFor(key: string) {
   return TONES[Math.abs(hash) % TONES.length];
 }
 
-/** First letters of first and last name; one word: first two letters. Size xs has room for the first one only. */
+/**
+ * First letters of first and last name; one word: first two letters. Size xs has room for the first one only.
+ *
+ * @param name The full name of a person or an organization.
+ */
 export function initialsOf(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return '';
@@ -63,7 +67,7 @@ export interface AvatarProps {
   style?: CSSProperties;
 }
 
-/** Avatar – picture of a person or organization with fallback image → initials → icon. */
+/** Avatar – picture of a person or organization. Without an image it shows the initials, without a name an icon. */
 export function Avatar({
   name,
   src,
@@ -126,7 +130,7 @@ export interface AvatarGroupProps {
   children: ReactNode;
   /** Visible avatars before “+N”. */
   max?: number;
-  /** xs · sm · md · lg. */
+  /** Size of every avatar in the group: xs, sm, md or lg. */
   size?: Exclude<AvatarSize, 'xl' | '2xl'>;
   /** Name of the group, e.g. “Assignees”. */
   'aria-label': string;

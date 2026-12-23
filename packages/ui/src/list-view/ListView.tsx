@@ -12,7 +12,10 @@ import { useMessages } from '../i18n/I18n';
 export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'style' | 'layout' | 'keyboardNavigationBehavior'> {
   /** Required: names the list (“Inbox”). */
   'aria-label'?: string;
-  /** plain: full-page lists (inbox) · card: inside settings or dashboards (border, radius/lg) · cards: records on mobile (Table cards, use ListCard). */
+  /**
+   * plain: full-page lists (inbox). card: inside settings or dashboards (border, radius/lg). cards: records on
+   * mobile (the cards of a table, use ListCard).
+   */
   variant?: 'plain' | 'card' | 'cards';
   /** Shows 3 skeleton rows instead of the items (aria-busy). */
   isLoading?: boolean;
@@ -121,15 +124,16 @@ export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'clas
   meta?: ReactNode;
   /** One trailing type per list: Badge, Menu (“…”), Switch or max 2 Button sm. With buttons the row has no action. */
   trailing?: ReactNode;
-  /** The row navigates (href) – shows a chevron. */
+  /** Shows a chevron, because the row leads to another page (href). */
   chevron?: boolean;
   /** New or unread: title and excerpt strong, meta in brand, dot below the meta, “Unread” for screen readers. */
   unread?: boolean;
   /** Screen-reader word for unread rows. */
   unreadLabel?: string;
   /**
-   * Touch only: end = swipe toward the start (left in LTR, e.g. Delete) · start = swipe toward the end (a safe action,
-   * e.g. Archive). Always put the same actions into the row's “…” menu – swipe is a shortcut, never the only way.
+   * Touch only. end: swipe toward the start (left in LTR, such as Delete). start: swipe toward the end (a safe
+   * action, such as Archive). Always put the same actions into the row's “…” menu: swipe is a shortcut, never the
+   * only way.
    */
   swipeActions?: { start?: SwipeAction; end?: SwipeAction };
 }
@@ -137,14 +141,15 @@ export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'clas
 export interface SwipeAction {
   /** Short verb (“Delete”, “Archive”). */
   label: string;
+  /** Lucide icon above the label. */
   icon: ReactNode;
   /** Runs on a full swipe or a tap on the revealed action. Delete: remove at once and offer “Undo” in a Toast. */
   onAction: () => void;
-  /** danger: feedback/danger/solid (Delete) · primary: action/primary (Archive). */
+  /** danger: the solid danger color (Delete). primary: the primary action color (Archive). */
   tone?: 'danger' | 'primary';
 }
 
-/** One row of a List view: leading – content – trailing. Height 48, 64 or 88 by lines. */
+/** One row of a List view: something in front, the content, something at the end. Height 48, 64 or 88 by lines. */
 export function ListRow({ title, description, lines, leading, meta, trailing, chevron, unread, unreadLabel, swipeActions, ...props }: ListRowProps) {
   const m = useMessages();
   const rowLines = description ? (lines ?? 2) : 1;
@@ -359,12 +364,9 @@ function Swipeable({ actions, children }: { actions: { start?: SwipeAction; end?
 export interface ListRowIconProps {
   /** The icon (decorative; the row's or the text's title names it). */
   children: ReactNode;
-  /**
-   * In a ListRow the tile takes the row's leading size. Outside a list – a feature grid, an empty state – choose one:
-   * md 40 · lg 48 px.
-   */
+  /** In a ListRow the tile takes the row's leading size. Outside a list, in a feature grid or an empty state, choose one: md 40 px, lg 48 px. */
   size?: 'md' | 'lg';
-  /** neutral: surface/subtle with a secondary icon (settings rows) · brand: surface/brand-subtle with a brand icon (features). */
+  /** neutral: subtle surface with a secondary icon (settings rows). brand: subtle brand surface with a brand icon (features). */
   tone?: 'neutral' | 'brand';
 }
 
@@ -380,7 +382,7 @@ export function ListRowIcon({ children, size, tone = 'neutral' }: ListRowIconPro
 export interface ListCardProps extends Omit<GridListItemProps, 'children' | 'className' | 'style' | 'textValue'> {
   /** Required. The record (“INV-2026-0140”). Also the card's accessible name. */
   title: string;
-  /** Key number on the right of the title (amount, count) – strong, never truncated. */
+  /** Key number on the right of the title (amount, count). Strong, never truncated. */
   amount?: ReactNode;
   /** Second line, e.g. the owner with an Avatar (sized xs automatically). */
   description?: ReactNode;

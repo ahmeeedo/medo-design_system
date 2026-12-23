@@ -56,6 +56,7 @@ interface SharedProps {
   size?: 'md' | 'lg';
   /** ISO week numbers (KW) before each row. */
   showWeekNumbers?: boolean;
+  /** Own texts for the buttons and the week number. Default: built-in texts. */
   texts?: Partial<CalendarTexts>;
   className?: string;
 }

@@ -44,7 +44,7 @@ export interface BadgeCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
   max?: number;
   /** danger: needs attention, brand: new, neutral: a plain number. */
   tone?: 'danger' | 'brand' | 'neutral';
-  /** sm 16 px · md 20 px. */
+  /** sm 16 px, md 20 px. */
   size?: 'sm' | 'md';
   /**
    * Text for screen readers, e.g. “3 unread messages”.

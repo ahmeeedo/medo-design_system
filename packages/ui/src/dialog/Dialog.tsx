@@ -48,7 +48,7 @@ export interface DialogProps extends OpenProps {
   isDirty?: boolean;
   /** Text of the “Discard changes?” Alert dialog. */
   discardText?: Partial<DialogDiscardText>;
-  /** auto: dialog on desktop, `mobile` below 640 px, dialog, fullscreen, sheet. */
+  /** auto: dialog on desktop, the shape of `mobile` below 640 px. dialog, fullscreen and sheet set one shape. */
   overlay?: 'auto' | 'dialog' | 'fullscreen' | 'sheet';
   /** Pattern below 640 px: fullscreen for forms (keyboard needs space), sheet for short content. */
   mobile?: 'fullscreen' | 'sheet';

@@ -83,7 +83,7 @@ export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps,
    * toolbar: formatting options, any combination (or selectionMode="single", e.g. text alignment), no container.
    */
   variant?: 'segmented' | 'toolbar';
-  /** Height of the group: md 40 · lg 48 (segmented items are one size smaller). */
+  /** Height of the group: md 40 px, lg 48 px (segmented items are one size smaller). */
   size?: 'md' | 'lg';
   /** Segmented only: full width, items share the space (mobile). */
   fullWidth?: boolean;

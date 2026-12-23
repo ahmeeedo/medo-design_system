@@ -21,7 +21,7 @@ export interface OnThisPageItem {
 }
 
 export interface OnThisPageProps {
-  /** Sections in page order. 3 or more – with fewer, leave the component out. */
+  /** Sections in page order, 3 or more. With fewer, leave the component out. */
   items: OnThisPageItem[];
   /** rail: desktop, next to the content. disclosure: mobile, below the page header. */
   variant?: 'rail' | 'disclosure';

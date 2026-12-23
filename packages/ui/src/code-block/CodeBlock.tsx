@@ -77,7 +77,7 @@ export interface CodeBlockTab extends CodeContentProps {
 export interface CodeBlockTabsProps {
   /** Variants of the same code, one tab each (npm / pnpm / yarn, Vite / Next.js). 2–4 tabs. */
   items: CodeBlockTab[];
-  /** Names the tabs (“Package manager”). Required – the tabs have no visible heading. */
+  /** Names the tabs (“Package manager”). Required, because the tabs have no visible heading. */
   'aria-label': string;
   /** Numbers before the lines of every tab. */
   lineNumbers?: boolean;

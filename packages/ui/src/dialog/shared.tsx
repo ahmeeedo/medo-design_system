@@ -19,21 +19,21 @@ export interface DialogAction {
   label: string;
   /**
    * Runs on press, then the dialog closes. Return a promise to show the pending state until it resolves; when it
-   * rejects, the dialog stays open (show the error inside the dialog).
-   * The dialog can be closed while the promise runs (Esc, Cancel, ×) – it never asks “Discard changes?” then, the
-   * saving goes on and `backgroundToast` reports the result. A result that arrives late never closes a dialog that
-   * was opened again in the meantime.
-   * Reject with `FieldErrors` when the server finds a problem in the input: open, the messages show at the fields;
-   * closed, the error Toast offers “Open again” instead of Retry – the dialog opens with the messages at the fields.
-   * For that the app must keep the values (controlled fields), the dialog content is new on every opening.
+   * rejects, the dialog stays open (show the error inside the dialog). The dialog can be closed while the promise
+   * runs (Esc, Cancel, the X). It never asks “Discard changes?” then: the saving goes on and `backgroundToast`
+   * reports the result. A result that arrives late never closes a dialog that was opened again in the meantime.
+   * Reject with `FieldErrors` when the server finds a problem in the input. Open, the messages show at the fields;
+   * closed, the error Toast offers “Open again” instead of Retry, and the dialog opens with the messages at the
+   * fields. For that the app must keep the values (controlled fields), because the dialog content is new on every
+   * opening.
    */
   onAction?: () => void | Promise<unknown>;
   /**
-   * Shown as a Toast when the promise settles after the dialog was closed – name the object, for example
-   * `{ success: 'Invite sent to anna@example.com', error: 'Invite to anna@example.com not sent' }`. The error toast
-   * stays until closed and offers Retry, which runs `onAction` again. Needs a ToastRegion in the app.
-   * While something saves in the background, the app can warn before the page is left (a `beforeunload` listener
-   * while its requests run) – the dialog does not know the app's other requests.
+   * Shown as a Toast when the promise settles after the dialog was closed. Name the object, for example `{ success:
+   * 'Invite sent to anna@example.com', error: 'Invite to anna@example.com not sent' }`. The error toast stays until
+   * closed and offers Retry, which runs `onAction` again. Needs a ToastRegion in the app. While something saves in
+   * the background, the app can warn before the page is left (a `beforeunload` listener while its requests run),
+   * because the dialog does not know the app's other requests.
    */
   backgroundToast?: { success: string; error: string };
   /**
@@ -45,6 +45,7 @@ export interface DialogAction {
   form?: string;
   /** Dialog only: danger for a destructive main action. */
   variant?: 'primary' | 'danger';
+  /** Cannot be pressed. Prefer to say what is missing at the field when the form is sent. */
   isDisabled?: boolean;
   /** Controlled pending state. A submitted Form with `onSave` needs none: the button follows it. */
   isPending?: boolean;

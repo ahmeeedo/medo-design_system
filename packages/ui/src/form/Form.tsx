@@ -8,7 +8,7 @@ import { useMessages } from '../i18n/I18n';
 import { FormPendingContext, useReportPending } from './pending';
 
 /**
- * Errors the server found in the input – reject `onSave` (or a Dialog's `onAction`) with it.
+ * Errors the server found in the input. Reject `onSave` (or a Dialog's `onAction`) with it.
  * `fields`: message per field name, shown at the field. `formError`: a problem of the whole form (no field), shown
  * above the fields. Everything else a promise rejects with counts as “could not save” (network, server down).
  *
@@ -17,6 +17,10 @@ import { FormPendingContext, useReportPending } from './pending';
 export class FieldErrors extends Error {
   readonly fields: Record<string, string | string[]>;
   readonly formError?: string;
+  /**
+   * @param fields Message per field `name`, shown at the field.
+   * @param formError A problem of the whole form that belongs to no field, shown above the fields.
+   */
   constructor(fields: Record<string, string | string[]>, formError?: string) {
     super(formError ?? Object.values(fields).flat().join(' '));
     this.name = 'FieldErrors';
@@ -58,7 +62,7 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
 }
 
 /**
- * Form – React Aria Form with the error rules of the system:
+ * Form – groups fields, checks them on submit and saves. React Aria Form with the error rules of the system:
  * - Errors appear at the field (client checks and server messages alike); on submit the focus goes to the first one.
  * - Screen readers also hear how many fields need attention (“2 fields need attention”), the overview a glance gives.
  * - An error of the whole form (no field) is an Alert above the fields and takes the focus.

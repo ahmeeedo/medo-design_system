@@ -7,7 +7,9 @@ import { Popover, PopoverTrigger } from '../popover/Popover';
 import { useMessages } from '../i18n/I18n';
 
 export interface ColumnOption {
+  /** The `id` of the Column. */
   id: string;
+  /** Name in the list, the same words as the header. */
   label: string;
   /** Can't be hidden: the first column (row header) and actions. */
   isLocked?: boolean;
@@ -18,6 +20,7 @@ export interface ColumnsMenuProps {
   columns: ColumnOption[];
   /** Ids of the visible columns. */
   visibleColumns: string[];
+  /** Called with the ids of the visible columns after a change. */
   onVisibleColumnsChange: (ids: string[]) => void;
   /** Button label. */
   label?: string;

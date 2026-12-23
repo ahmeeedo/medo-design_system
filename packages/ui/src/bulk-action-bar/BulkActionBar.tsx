@@ -14,7 +14,7 @@ export interface BulkAction {
   /** Verb (“Export”, “Archive”, “Delete”). */
   label: string;
   onAction: () => void;
-  /** danger: destructive – confirm it (Alert dialog) or offer Undo (Toast). Mobile: ghost danger. */
+  /** danger: destructive. Confirm it in an Alert Dialog or offer Undo in a Toast. Mobile: ghost danger. */
   variant?: 'default' | 'danger';
   /** Icon for the “…” menu (actions that do not fit in the bar). */
   icon?: ReactNode;
@@ -27,7 +27,7 @@ export interface BulkActionBarProps {
   actions: BulkAction[];
   /** Clears the selection (× and Esc). */
   onClear: () => void;
-  /** auto: floating dark bar on desktop, full-width bar at the bottom below 640 px · desktop · mobile. */
+  /** auto: a floating dark bar on desktop, a full-width bar at the bottom below 640 px. desktop and mobile set one of the two. */
   variant?: 'auto' | 'desktop' | 'mobile';
   /** Texts (localize). */
   countLabel?: (count: number) => string;

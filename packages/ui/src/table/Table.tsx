@@ -34,6 +34,7 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> 
   footer?: ReactNode;
   /** Every second row tinted. Helps reading wide rows across. */
   striped?: boolean;
+  /** Without the border and radius, e.g. inside a card. */
   plain?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -95,7 +96,7 @@ export function TableHeader<T extends object>({ columns, children, ...props }: O
 export interface ColumnProps extends Omit<AriaColumnProps, 'className' | 'children'> {
   /** The column title: one or two words. */
   children: ReactNode;
-  /** end: numbers, amounts, dates – right-aligned with tabular figures. */
+  /** end: numbers, amounts and dates, right-aligned with tabular figures. */
   align?: 'start' | 'end';
 }
 
@@ -144,7 +145,7 @@ export function Row<T extends object>({ id, columns, children, ...props }: Omit<
 export interface CellProps extends Omit<AriaCellProps, 'className'> {
   /** The same as the Column: end for numbers, amounts and dates. */
   align?: 'start' | 'end';
-  /** false: on one line – IDs, dates, codes that are hard to read when broken. The table scrolls instead. */
+  /** false: on one line, for IDs, dates and codes that are hard to read when broken. The table scrolls instead. */
   wrap?: boolean;
 }
 
