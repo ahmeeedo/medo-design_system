@@ -42,7 +42,8 @@ async function withKeyboard(check: (bottom: number) => Promise<void>) {
   }
 }
 
-const bottomOf = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().bottom;
+/** In whole pixels: WebKit places edges in fractions of a pixel. */
+const bottomOf = (element: Element) => Math.round(element.getBoundingClientRect().bottom);
 
 export const FilterInASheet: Story = {
   render: () => (
@@ -62,12 +63,12 @@ export const FilterInASheet: Story = {
   play: async ({ userEvent }) => {
     await withKeyboard(async (visible) => {
       await userEvent.type(document.querySelector('input')!, 'badge');
-      await waitFor(() => expect(bottomOf('.medo-sheet')).toBeLessThanOrEqual(visible));
+      await waitFor(() => expect(bottomOf(document.querySelector('.medo-sheet')!)).toBeLessThanOrEqual(visible));
       // The match can be reached: it is in view, or the sheet scrolls to it.
       const match = document.querySelector('.medo-nav__list a')!;
       match.scrollIntoView({ block: 'nearest' });
       await expect(match).toHaveTextContent('Badges');
-      await expect(match.getBoundingClientRect().bottom).toBeLessThanOrEqual(visible);
+      await expect(bottomOf(match)).toBeLessThanOrEqual(visible);
     });
   },
 };
@@ -79,7 +80,7 @@ const fieldStaysInView: Story['play'] = async ({ userEvent }) => {
   await userEvent.click(inputs[inputs.length - 1]);
   const close = openScreenKeyboard(KEYBOARD);
   try {
-    await waitFor(() => expect(document.activeElement!.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - KEYBOARD));
+    await waitFor(() => expect(bottomOf(document.activeElement!)).toBeLessThanOrEqual(window.innerHeight - KEYBOARD));
     await expect(document.activeElement!.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
   } finally {
     close();
@@ -117,7 +118,7 @@ export const SearchOnAPhone: Story = {
   ),
   play: async () => {
     await withKeyboard(async (visible) => {
-      await waitFor(() => expect(bottomOf('.medo-quick-search__scroll')).toBeLessThanOrEqual(visible));
+      await waitFor(() => expect(bottomOf(document.querySelector('.medo-quick-search__scroll')!)).toBeLessThanOrEqual(visible));
     });
   },
 };
