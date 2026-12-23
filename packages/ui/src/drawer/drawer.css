@@ -138,9 +138,10 @@
 
 /*
  * A list of links pads its own items, so it starts that much earlier: its texts and icons then stand in line with
- * everything else, and the surface of a hovered item reaches past them.
+ * everything else, and the surface of a hovered item reaches past them. Only directly in the body: an element around the
+ * list, such as one that scrolls, would cut it off.
  */
-.medo-drawer__body nav:has(> .medo-nav__list) {
+.medo-drawer__body > nav:has(> .medo-nav__list) {
   margin-inline: calc(-1 * var(--medo-space-3));
 }
 
