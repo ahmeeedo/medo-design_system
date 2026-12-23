@@ -77,7 +77,7 @@ const nearestTo = (el: HTMLElement, left: number) => {
 };
 
 /**
- * Carousel (W3C carousel pattern) – a row of slides or cards, browsed by swipe, Previous / Next and, for single
+ * Carousel – a row of slides or cards (W3C carousel pattern), browsed by swipe, Previous / Next and, for single
  * slides, dots. Native scroll snapping: touch and trackpads scroll as usual, a mouse drags the row. No loop: Previous is disabled on the
  * first position, Next on the last. Items that are not fully in view are inert, so Tab only reaches what is visible.
  * Controls sit outside the content and disappear when everything fits; on touch screens there are no arrows.

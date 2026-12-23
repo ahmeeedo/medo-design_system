@@ -141,7 +141,7 @@ export interface ListBoxMessageProps {
   size?: ListBoxSize;
 }
 
-/** Message row for empty and loading states – never an empty popup. Announced as status. */
+/** Message row for empty and loading states, so a popup is never empty. Announced as status. */
 export function ListBoxMessage({ children, loading, size: sizeProp }: ListBoxMessageProps) {
   const listSize = useContext(ListBoxSizeContext);
   const size = sizeProp ?? listSize;

@@ -14,9 +14,8 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'cla
   /** The icon (lucide-react). Decorative: the name comes from `aria-label`. */
   icon: ReactNode;
   /**
-   * ghost (default for toolbars) · secondary · primary · danger.
-   * On images and video: media – round overlay/media fill for busy images ·
-   * media-ghost – no fill, on a gradient bar (video controls).
+   * ghost (default, for toolbars), secondary, primary or danger. On images and video: media has a round fill for
+   * busy images, media-ghost has none and sits on a gradient bar (video controls).
    */
   variant?: 'ghost' | 'secondary' | 'primary' | 'danger' | 'media' | 'media-ghost';
   /** sm 32, md 40, lg 48 px with 16 / 20 / 24 px icons. Media variants: sm 28 with a 44 px hit area. */

@@ -16,6 +16,7 @@ export interface StaticTableProps {
   children: ReactNode;
   /** Visible caption or, with captionHidden, a name for screen readers. */
   caption?: ReactNode;
+  /** The caption is only read by screen readers, when a heading above names the table. */
   captionHidden?: boolean;
   /** Row height: standard, compact (dense data, more rows on screen). */
   density?: Density;
@@ -24,9 +25,10 @@ export interface StaticTableProps {
   /** Without the border and radius, e.g. inside a card. */
   plain?: boolean;
   /**
-   * data: the Table look (header on surface/subtle, fixed row heights) · content: a table in documentation and running
-   * text – no frame and no header fill, a line below each row, flush with the text, rows as high as their content.
-   * A content table may leave out the header row. Density, striped and plain do not apply to content.
+   * data: the Table look (header on a subtle surface, fixed row heights). content: a table in documentation and
+   * running text. It has no frame and no header fill, a line below each row, sits flush with the text, and its rows
+   * are as high as their content. A content table may leave out the header row. Density, striped and plain do not
+   * apply to content.
    */
   variant?: 'data' | 'content';
   /**

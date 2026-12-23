@@ -82,6 +82,9 @@ const queue = new MedoToastQueue({ maxVisibleToasts: MAX_VISIBLE, wrapUpdate });
  * Shows a toast: short, temporary feedback after an action.
  * Write the result, not the process (“Q3-Report.pdf deleted”), one line, max about 50 characters.
  * Returns the key for `toast.close(key)`. The same message is never shown twice at once.
+ *
+ * @param message One line that says what happened.
+ * @param options An action, how long it stays and what runs when it closes.
  */
 export function toast(message: string, { action, persistent = false, onClose }: ToastOptions = {}): string {
   const same = queue.visibleToasts.find((t) => t.content.message === message);

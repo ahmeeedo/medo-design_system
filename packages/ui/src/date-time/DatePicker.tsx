@@ -34,7 +34,7 @@ export interface DatePickerTexts extends CalendarTexts {
   done: string;
   time: string;
   presets: string;
-  /** Validation – name the rule, never just “invalid date”. */
+  /** Validation: name the rule, never just “invalid date”. */
   beforeMin: (date: string) => string;
   afterMax: (date: string) => string;
   unavailable: string;
@@ -68,7 +68,7 @@ interface PickerBase {
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
   /** md 40 (desktop), lg 48 (touch). */
   size?: 'md' | 'lg';
-  /** auto: popover on desktop, Bottom Sheet with a lg calendar below 640 px · popover · sheet. */
+  /** auto: popover on desktop, Bottom Sheet with a lg calendar below 640 px. popover and sheet set one of the two. */
   overlay?: 'auto' | 'popover' | 'sheet';
   /** ISO week numbers in the calendar. */
   showWeekNumbers?: boolean;
@@ -180,7 +180,9 @@ export function DatePicker<T extends DateValue>({
 /* ---------- Date range picker ---------- */
 
 export interface DateRangePreset {
+  /** Text of the preset (“Last 7 days”). */
   label: string;
+  /** First and last day. */
   value: { start: DateValue; end: DateValue };
 }
 
@@ -235,7 +237,7 @@ function Presets({ presets, label, size }: { presets: DateRangePreset[]; label: 
 }
 
 export interface DateRangePickerProps<T extends DateValue> extends Omit<AriaDateRangePickerProps<T>, 'children' | 'className' | 'style'>, PickerBase {
-  /** true: the default presets (Today … Last month) · own list · none. Fits dashboards and filters. */
+  /** true: the default presets (Today to Last month). An array: your own list. Fits dashboards and filters. */
   presets?: boolean | DateRangePreset[];
 }
 

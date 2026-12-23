@@ -10,7 +10,7 @@ export type ImageRatio = '1:1' | '3:4' | '4:3' | '3:2' | '16:9' | '21:9' | 'orig
 /* ---------- Media play button ---------- */
 
 export interface MediaPlayButtonProps {
-  /** md 48 (cards, lists) · lg 64 (hero, player). */
+  /** md 48 px (cards, lists), lg 64 px (hero, player). */
   size?: 'md' | 'lg';
   className?: string;
 }
@@ -147,7 +147,7 @@ export function Image({
 export interface FigureProps {
   /** The Image. */
   children: ReactNode;
-  /** Describes what matters (adds to the image – never repeat the alt text). */
+  /** Describes what matters. It adds to the image and never repeats the alt text. */
   caption?: ReactNode;
   /** Names the source (“© Photographer”). */
   credit?: ReactNode;

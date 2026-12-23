@@ -16,6 +16,7 @@ import { containsCurrent, NavVariantContext } from './Navigation';
 export interface BottomTabBarProps {
   /** 3–5 entries: TabBarItems for destinations, TabBarButtons for what opens in a sheet; the last can be TabBarMore. */
   children: ReactNode;
+  /** Name of the navigation region. Default: built-in text (“App”). */
   'aria-label'?: string;
   /** mobile: only below 640 px (default); always (e.g. in a native-like web app). */
   display?: 'mobile' | 'always';
@@ -77,12 +78,15 @@ export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mob
 }
 
 export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
-  /** Always visible – icons alone are ambiguous. */
+  /** Always visible, because icons alone are ambiguous. */
   children: string;
+  /** Lucide icon above the label. */
   icon: ReactNode;
+  /** The open page: sets `aria-current="page"` and marks the entry. */
   isCurrent?: boolean;
   /** Something new (dot). Name it for screen readers with dotLabel. */
   dot?: boolean;
+  /** What the dot means, for screen readers. Default “new”. */
   dotLabel?: string;
 }
 
@@ -99,8 +103,9 @@ export function TabBarItem({ children, icon, isCurrent, dot, dotLabel = 'new', .
 }
 
 export interface TabBarButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
-  /** Always visible – icons alone are ambiguous. */
+  /** Always visible, because icons alone are ambiguous. */
   children: string;
+  /** Lucide icon above the label. */
   icon: ReactNode;
   /** What the button opened is showing (a sheet, a dialog): the entry is marked. A DialogTrigger around it sets this by itself. */
   isExpanded?: boolean;
@@ -137,6 +142,7 @@ export interface TabBarMoreProps {
   label?: string;
   /** NavItems for the remaining destinations (rendered large in the Nav sheet). */
   children: ReactNode;
+  /** Accessible name of the close button of the sheet. Default: built-in text. */
   closeLabel?: string;
 }
 

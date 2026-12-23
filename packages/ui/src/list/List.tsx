@@ -10,9 +10,12 @@ export type ListType = 'bullet' | 'number' | 'check' | 'cross';
 const ListTypeContext = createContext<ListType>('bullet');
 
 export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children'> {
-  /** bullet: unordered points (ul) · number: order matters (ol) · check: features, included first, or what to do (ul) · cross: what to avoid, under a heading that says so (ul). */
+  /**
+   * bullet: unordered points (ul). number: the order matters (ol). check: features, included first, or what to do
+   * (ul). cross: what to avoid, under a heading that says so (ul).
+   */
   type?: ListType;
-  /** Without it the list takes the size of the surrounding text. sm body/sm · md body/md · lg body/lg. */
+  /** sm, md or lg, as the body text of the same size. Without it the list takes the size of the surrounding text. */
   size?: 'sm' | 'md' | 'lg';
   /** Number list: first number (e.g. a list that continues after a paragraph). */
   start?: number;
@@ -49,7 +52,7 @@ export function List({ type = 'bullet', size, start, className, style, children,
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children'> {
   /** The text of the item, optionally followed by a nested List. */
   children: ReactNode;
-  /** Feature list (`check`) only: not included – cross, muted text and a hidden “Not included:” for screen readers. No effect in other types. */
+  /** Feature list (`check`) only: not included. Shows a cross, muted text and a hidden “Not included:” for screen readers. No effect in other types. */
   excluded?: boolean;
   /** Hidden prefix of excluded items. */
   excludedLabel?: string;
@@ -75,7 +78,10 @@ export function ListItem({ children, excluded, excludedLabel, className, ...prop
 }
 
 export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
-  /** auto: stacked as soon as the list itself is narrower than 22.5 rem (360 px) (phone, Drawer, narrow column) · horizontal · stacked. */
+  /**
+   * auto: stacked as soon as the list itself is narrower than 22.5 rem (360 px), as on a phone, in a Drawer or a
+   * narrow column. horizontal and stacked set one of the two.
+   */
   layout?: 'auto' | 'horizontal' | 'stacked';
   /** DescriptionItems. */
   children: ReactNode;
@@ -97,7 +103,7 @@ export interface DescriptionItemProps {
   children: ReactNode;
 }
 
-/** One term–value pair (a div grouping dt and dd – valid inside dl). */
+/** One pair of term and value (a div with dt and dd, valid inside dl). */
 export function DescriptionItem({ term, children }: DescriptionItemProps) {
   return (
     <div className="medo-dl__row">

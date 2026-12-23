@@ -43,12 +43,13 @@ export function defaultEmbedTexts(type: EmbedType, provider?: string, company?: 
 const icons = { video: <Play />, map: <MapPin />, generic: <Globe /> };
 
 export interface EmbedConsentProps {
+  /** Kind of content: sets the icon and the texts. */
   type?: EmbedType;
   /** Name of the service that provides the content (“Example Video”). */
   provider?: string;
   /** Who receives the data, when it differs from the service (“Example Inc.”). */
   company?: string;
-  /** The embed URL – requested only after consent. Prefer the privacy-friendly embed URL of the service, if it offers one. */
+  /** The embed URL, requested only after consent. Prefer the privacy-friendly embed URL of the service, if it offers one. */
   src: string;
   /** Required: names the iframe (“Video: Product tour”). */
   title: string;
@@ -56,12 +57,13 @@ export interface EmbedConsentProps {
   ratio?: Exclude<ImageRatio, 'original'>;
   /** The provider's privacy policy (or your own). */
   privacyHref: string;
-  /** Stored consent from the consent manager – loads at once. */
+  /** Stored consent from the consent manager: the embed loads at once. */
   isConsented?: boolean;
-  /** The user clicked “Load”; `remember` = “Always load …” checked – store it per provider in the consent manager. */
+  /** The user clicked “Load”. `remember` is true when “Always load …” was checked: store it per provider in the consent manager. */
   onConsent?: (remember: boolean) => void;
   /** iframe permissions, e.g. “autoplay; encrypted-media; picture-in-picture; fullscreen”. */
   allow?: string;
+  /** Own texts. Default: built-in texts for the type. */
   texts?: Partial<EmbedTexts>;
   className?: string;
 }

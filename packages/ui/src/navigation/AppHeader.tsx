@@ -9,7 +9,7 @@ import { Heading } from 'react-aria-components';
 import { useScrolled } from './Navigation';
 
 export interface AppHeaderProps {
-  /** Page title – the same name as the current nav item. */
+  /** Page title, the same name as the current nav item. */
   title: ReactNode;
   /** Heading level of the title (default 1: the page title). */
   headingLevel?: 1 | 2 | 3;

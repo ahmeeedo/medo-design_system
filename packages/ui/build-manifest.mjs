@@ -3,9 +3,11 @@
  * file. Per component with a docs page: status, Storybook id, Figma link, the props as the Storybook Playground lists
  * them, the Playground controls, and the docs data of the story file (parameters.medo: usage, a11y, styling).
  *
- * Parts: every component the import path of the page exports (Menu: MenuTrigger, MenuButton, Menu, MenuItem, Submenu …),
- * in the order of the index, each with the first sentence of its JSDoc and its own props. The props of the main
- * component are those of the page.
+ * Parts: everything a developer imports for the page, components and functions (Menu: MenuTrigger, MenuItem, Submenu …;
+ * Toast: ToastRegion, toast()), with the props from the types – manifest-parts.mjs. `props` stays the list of the
+ * Storybook table; `parts` has the inherited ones too, such as `selectedKeys` on a Table.
+ *
+ * Sizes: the results of the size check (package.json, size-limit), for the page that tells what an import costs.
  *
  * Import path: the subpath export of the module that exports meta.component (subpaths.mjs), so a site can load one
  * component on demand; without meta.component (Toast) the subpath named like the page.
@@ -17,11 +19,13 @@
  * The story files are loaded with Vite (no Storybook build needed). The build fails when a docs page has no
  * component file for meta.component or a prop has no description – the rule of npm run check:docs.
  */
+import { spawnSync } from 'node:child_process';
 import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { builtinResolvers, parse } from 'react-docgen';
 import { sanitize } from 'storybook/internal/csf';
 import { createServer } from 'vite';
+import { createPartsReader } from './manifest-parts.mjs';
 import { exportedName, readSubpaths } from './subpaths.mjs';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
@@ -34,6 +38,11 @@ const FIGMA_FILE = 'https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-De
 const EXCLUDED = new Set(['className', 'style']);
 /** argTypes in this category are Playground helpers, not props (e.g. "icon" for startIcon / endIcon). */
 const PLAYGROUND = 'Playground';
+/** A module in a folder of its own without a page: the subpath of the page that documents it. */
+const WITH = { 'number-field': 'text-field' };
+/** What the docs do not write in running text: a middle dot, a dash as a pause, arrows. Code and quoted texts are left alone. */
+const MARKS = /·|—|(?<!\d) – | – (?!\d)|[←-⇿➔-➿›»✓✔✗✘]/u;
+const reads = (text) => !MARKS.test(text.replace(/`[^`]*`/g, '').replace(/“[^”]*”/g, ''));
 
 /* ---------- docgen: the component files ---------- */
 
@@ -90,8 +99,12 @@ const server = await createServer({
 let components = [];
 const problems = [];
 const subpaths = readSubpaths();
+let reader;
+/** Per page what its parts need; they are read once every page is known. */
+const pages = [];
 try {
   const { sharedPropDocs } = await server.ssrLoadModule(fileURLToPath(new URL('../../apps/storybook/.storybook/prop-docs.ts', import.meta.url)));
+  reader = createPartsReader(sharedPropDocs);
   for (const file of globSync('src/**/*.stories.tsx', { cwd: root }).sort()) {
     const module = await server.ssrLoadModule(`/${file}`);
     const meta = module.default;
@@ -111,8 +124,14 @@ try {
       subpaths.find((s) => s.subpath === name.split(' & ')[0].toLowerCase().replaceAll(' ', '-'));
     if (!subpath) problems.push(`${meta.title}: no subpath export for ${exportName ?? name}`);
     else entry.import = { path: `${pkg.name}/${subpath.subpath}`, ...(exportName ? { name: exportName } : {}) };
-    if (subpath) entry.parts = partsOf(subpath, exportName, entry.props, sharedPropDocs);
+    if (subpath) pages.push({ entry, main: subpath, exportName, folder: file.replaceAll('\\', '/').split('/')[1], title: meta.title });
     components.push(entry);
+  }
+  const taken = new Set(pages.map((page) => page.main));
+  const mains = new Set(pages.map((page) => page.exportName).filter(Boolean));
+  for (const { entry, main, exportName, folder, title } of pages) {
+    entry.parts = partsOf(modulesOf(main, folder, taken), exportName, mains);
+    checkParts(title, entry.parts);
   }
 } finally {
   await server.close();
@@ -120,45 +139,55 @@ try {
 
 /* ---------- parts ---------- */
 
-/** The JSDoc above `export const X = …` or `export function X`: docgen has no entry for a re-exported React Aria part. */
-function jsDocOf(source, name) {
-  const match = new RegExp(`/\\*\\*((?:(?!\\*/)[\\s\\S])*)\\*/\\s*export (?:const|function) ${name}\\b`).exec(source);
-  return match?.[1].replace(/^\s*\* ?/gm, '').trim();
-}
-
 /** The first sentence, without the name in front (“Avatar – picture of …”), with a capital letter. */
-function summaryOf(name, text) {
+function summaryOf(text) {
   if (!text) return undefined;
   const plain = text.replace(/\s+/g, ' ').trim().replace(/^[\w ]{2,30} – /, '');
   const sentence = /^.*?(?<!e\.g|i\.e)[.](?=\s|$)/.exec(plain)?.[0] ?? plain;
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
 
-/** Every component of an import path. Hooks, functions in lower case, constants and errors are no parts. */
-function partsOf({ module, values }, main, mainProps, sharedPropDocs) {
-  const file = globSync(`src/${module}.tsx`, { cwd: root })[0];
-  const source = file ? readFileSync(`${root}${file}`, 'utf8') : '';
-  // What the module passes on from another one belongs to it as well (Select: Option, ListBoxSection).
-  const passed = [...source.matchAll(/^export \{([^}]+)\} from/gm)].flatMap(([, names]) => names.split(',').map((n) => n.trim()).filter(Boolean));
-  const names = [...new Set([...values.map(exportedName), ...passed.map(exportedName)])].filter((n) => /^[A-Z][a-z]/.test(n) && (docgen.has(n) || jsDocOf(source, n)));
-  return names.map((name) => {
-    const doc = docgen.get(name);
-    const props = name === main ? undefined : Object.entries(doc?.props ?? {}).filter(([prop]) => !EXCLUDED.has(prop));
-    return {
-      name,
-      description: summaryOf(name, doc?.description || jsDocOf(source, name)),
-      props:
-        props === undefined
-          ? mainProps
-          : props.map(([prop, info]) => ({
-              name: prop,
-              type: info.tsType?.raw ?? info.tsType?.name,
-              required: Boolean(info.required),
-              default: info.defaultValue?.value,
-              description: info.description || sharedPropDocs[prop],
-            })),
-    };
-  });
+/**
+ * The modules a page documents: the one of its component, then the ones next to it that have no page of their own
+ * (Table: StaticTable, ColumnsMenu; Date & Time: Calendar, DateField).
+ */
+function modulesOf(main, folder, taken) {
+  const next = subpaths.filter((s) => s !== main && !taken.has(s) && (s.module.startsWith(`${folder}/`) || WITH[s.subpath] === main.subpath));
+  return [main, ...next];
+}
+
+/**
+ * What a developer imports for this page, the main component first, then in the order of the index. A module with
+ * several pages (Layout: Stack, Grid, Container) gives each page its own export and the ones named after it (GridItem).
+ */
+function partsOf(modules, main, mains) {
+  const parts = [];
+  for (const { subpath, module, values } of modules) {
+    const file = globSync(`src/${module}.tsx`, { cwd: root })[0];
+    const source = file ? readFileSync(`${root}${file}`, 'utf8') : '';
+    // What the module passes on from another one belongs to it as well (Select: Option, ListBoxSection).
+    const passed = [...source.matchAll(/^export \{([^}]+)\} from/gm)].flatMap(([, names]) => names.split(',').map((n) => n.trim()).filter(Boolean));
+    const shared = values.map(exportedName).filter((name) => mains.has(name));
+    for (const name of new Set([...values, ...passed].map(exportedName))) {
+      if (parts.some((part) => part.name === name)) continue;
+      if (shared.length > 1 && name !== main && (mains.has(name) || !name.startsWith(main))) continue;
+      const part = reader.readPart(module, name);
+      if (!part) continue;
+      const types = reader.typesOf(module, part.props);
+      parts.push({ ...part, description: summaryOf(part.description), import: `${pkg.name}/${subpath}`, types: types.length ? types : undefined });
+    }
+  }
+  return parts.sort((a, b) => Number(b.name === main) - Number(a.name === main));
+}
+
+/** Every part says what it is and what its props do, in whole sentences: the docs show these texts as they are. */
+function checkParts(title, parts) {
+  for (const part of parts) {
+    if (!part.description) problems.push(`${title}: part "${part.name}" has no description`);
+    const texts = [[part.name, part.description], ...[part, ...(part.types ?? [])].flatMap((t) => (t.props ?? t.fields).map((prop) => [`${t.name}.${prop.name}`, prop.description]))];
+    for (const [name, text] of texts) if (text && !reads(text)) problems.push(`${title}: ${name} is described with a separator or an arrow, write a sentence: ${text}`);
+    for (const prop of part.props) if (!prop.description) problems.push(`${title}: prop "${prop.name}" of ${part.name} has no description`);
+  }
 }
 
 /* ---------- one component ---------- */
@@ -248,6 +277,16 @@ function typeOf(value) {
   return { boolean: 'boolean', string: 'string', number: 'number', function: 'function' }[typeof value];
 }
 
+/* ---------- sizes ---------- */
+
+/** The bundle sizes of `npm run size` in bytes (minified, gzip): what an app loads for a few typical imports. */
+function sizes() {
+  const bin = fileURLToPath(new URL('./bin.js', import.meta.resolve('size-limit/package.json')));
+  // A size over its limit exits with 1 and still prints the list; the limit itself is the business of npm run size.
+  const { stdout } = spawnSync(process.execPath, [bin, '--json'], { cwd: root, encoding: 'utf8' });
+  return JSON.parse(stdout).map(({ name, size }) => ({ name, size }));
+}
+
 /* ---------- write ---------- */
 
 if (problems.length) {
@@ -257,5 +296,5 @@ if (problems.length) {
 
 components = components.sort((a, b) => a.name.localeCompare(b.name));
 mkdirSync(fileURLToPath(new URL('./dist/', import.meta.url)), { recursive: true });
-writeFileSync(out, `${JSON.stringify({ package: pkg.name, version: pkg.version, components }, null, 2)}\n`);
+writeFileSync(out, `${JSON.stringify({ package: pkg.name, version: pkg.version, sizes: sizes(), components }, null, 2)}\n`);
 console.log(`dist/manifest.json ${components.length} components`);

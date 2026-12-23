@@ -54,10 +54,11 @@ export function DateSegments({ size = 'md', children }: { size?: 'md' | 'lg'; ch
 interface FieldBase {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
+  /** Help text under the field, linked to it for screen readers. */
   description?: ReactNode;
-  /** A function gets the validation details (rangeUnderflow, rangeOverflow, badInput) – name the rule. */
+  /** A function gets the validation details (rangeUnderflow, rangeOverflow, badInput), so the message can name the rule. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** md 40 (desktop) · lg 48 (touch, below 640 px). */
+  /** md 40 px (desktop), lg 48 px (touch, below 640 px). */
   size?: 'md' | 'lg';
   className?: string;
 }
@@ -84,9 +85,11 @@ export function DateField<T extends DateValue>({ label, description, errorMessag
 /* ---------- Time field ---------- */
 
 export interface TimeSlot {
+  /** The time of the slot. */
   value: TimeValue;
   /** Booked slots stay visible, disabled, with the reason (“Booked”). */
   isDisabled?: boolean;
+  /** Why it is disabled (“Booked”), shown next to the time. */
   reason?: string;
 }
 

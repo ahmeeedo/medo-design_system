@@ -13,18 +13,23 @@ import { SearchField } from './SearchField';
 import { useMessages } from '../i18n/I18n';
 
 export interface QuickSearchProps<T extends object> {
+  /** Open or closed, controlled. Use with `onOpenChange`. */
   isOpen?: boolean;
+  /** Open on first render, uncontrolled. */
   defaultOpen?: boolean;
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Opens with Cmd / Ctrl + K (ignored while the user types in another field). */
   shortcut?: boolean;
   /** The search term (controlled), e.g. to load suggestions from the server. */
   inputValue?: string;
+  /** Called with the search term on every change. */
   onInputChange?: (value: string) => void;
   /** Filters the options on the client (contains, case insensitive). Off when the server filters. */
   clientFilter?: boolean;
   /** Empty field: Recent and Suggested. While typing: hits grouped by type (ListBoxSection), max 5 per group. */
   children: ReactNode | ((item: T) => ReactNode);
+  /** Hits for a dynamic list; `children` then renders one of them. */
   items?: Iterable<T>;
   /** Opens the highlighted hit (Enter or click). */
   onAction?: (key: React.Key) => void;
@@ -38,12 +43,19 @@ export interface QuickSearchProps<T extends object> {
   loadingLabel?: string;
   /** Texts (localize). */
   'aria-label'?: string;
+  /** Hint in the empty field. Default: built-in text. */
   placeholder?: string;
+  /** Text of the Cancel button on mobile. Default: built-in text. */
   cancelLabel?: string;
+  /** Accessible name of the list. Default: built-in text. */
   suggestionsLabel?: string;
+  /** Text of the link to all results. Gets the search term. */
   allResultsLabel?: (query: string) => string;
+  /** Text when nothing matches. Gets the search term. */
   noResultsLabel?: (query: string) => string;
+  /** Text of the button that searches all content when nothing matches. Gets the search term. */
   searchAllLabel?: (query: string) => string;
+  /** Texts of the key hints at the bottom, on desktop. */
   hints?: { navigate: string; open: string; close: string };
 }
 

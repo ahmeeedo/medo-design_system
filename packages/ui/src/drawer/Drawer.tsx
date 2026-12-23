@@ -20,7 +20,7 @@ export interface DrawerProps extends DirtyGuardProps {
    * `close` (after applying or saving, never asks) and `cancel` (asks “Discard changes?” when isDirty).
    */
   footer?: ReactNode | ((close: () => void, cancel: () => void) => ReactNode);
-  /** right: account, filters, details (default) · left: navigation only. */
+  /** right: account, filters, details (default). left: navigation only. */
   side?: 'left' | 'right';
   /** sm 320 (links), md 400 (filters), lg 560 (details, forms). */
   size?: 'sm' | 'md' | 'lg';

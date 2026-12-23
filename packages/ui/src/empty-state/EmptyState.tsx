@@ -14,7 +14,7 @@ export interface EmptyStateAction {
   label: string;
   /** Runs the action. */
   onPress?: () => void;
-  /** Second action only: navigates – rendered as a Link (“Learn more”, “View archive”). */
+  /** Second action only: goes to another page, so it renders as a Link (“Learn more”, “View archive”). */
   href?: string;
   isDisabled?: boolean;
 }
@@ -22,7 +22,7 @@ export interface EmptyStateAction {
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Sets the default icon, its tone and the look of the main action. */
   type?: EmptyStateType;
-  /** page: a whole view · section: a card or panel · inline: inside a list or table (header stays). */
+  /** page: a whole view. section: a card or panel. inline: inside a list or table (the header stays). */
   size?: EmptyStateSize;
   /** Required. The situation in plain words, never “No data”. */
   title: ReactNode;
@@ -34,7 +34,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, 'titl
   secondaryAction?: EmptyStateAction;
   /** Replaces the type's default icon (Lucide). */
   icon?: ReactNode;
-  /** Illustration instead of the icon – only from the shared illustration style. Decorative. */
+  /** Illustration instead of the icon, only from the shared illustration style. Decorative. */
   illustration?: ReactNode;
   /** Heading level of the title (page and section). Match the page outline. Default: page h2, section h3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;

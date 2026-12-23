@@ -66,7 +66,7 @@ import { Card, Container, Grid, Stack } from '@med-o/ui';
 
 ## Component manifest
 
-`@med-o/ui/manifest.json` describes every component with a docs page, for documentation sites and tools: status, Storybook id, Figma link, import path, the parts that belong together with the props of each (type, default, required and description), the Playground controls with their labels, and the usage, accessibility and styling notes.
+`@med-o/ui/manifest.json` describes every component with a docs page, for documentation sites and tools: status, Storybook id, Figma link, import path, everything you import for it (`parts`: components and functions, each with its props, type, default and description, and the fields of object props), the Playground controls with their labels, and the usage, accessibility and styling notes. `sizes` has the bundle sizes of a few typical imports in bytes (minified, gzip).
 
 ```ts
 import manifest from '@med-o/ui/manifest.json' with { type: 'json' };

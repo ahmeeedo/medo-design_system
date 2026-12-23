@@ -45,8 +45,10 @@ const isApple = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test
 export const resolveShortcut = (keys: string) => keys.replace(/\bMod\b/g, isApple() ? 'Meta' : 'Control');
 
 /**
- * Visible form of an aria-keyshortcuts value: “Control+C” → “Ctrl C”, “Meta+C” → “⌘ C”, “Mod+C” → per platform.
- * `control`: the name of the Control key in the current language (“Strg” in German: `useMessages().keys.control`).
+ * Visible form of an aria-keyshortcuts value: “Ctrl C” for “Control+C”, “⌘ C” for “Meta+C”, “Mod+C” by the platform.
+ *
+ * @param keys The shortcut in aria-keyshortcuts syntax (“Mod+C”).
+ * @param control The name of the Control key in the current language (“Strg” in German: `useMessages().keys.control`).
  */
 export const formatShortcut = (keys: string, control = 'Ctrl') =>
   resolveShortcut(keys)

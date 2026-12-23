@@ -10,7 +10,7 @@ import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
 export interface BreadcrumbItem {
-  /** The page name – the same words as its title. */
+  /** The page name, the same words as its title. */
   label: string;
   /** Link to the page. The last item is the current page and needs none. */
   href?: string;
@@ -19,11 +19,14 @@ export interface BreadcrumbItem {
 export interface BreadcrumbsProps {
   /** The path from the top: first the start page, last the current page (not a link). */
   items: BreadcrumbItem[];
-  /** sm: dense apps (caption, 24) · md: websites (body/sm, 28). */
+  /** sm for dense apps (caption, 24 px), md for websites (body/sm, 28 px). */
   size?: 'sm' | 'md';
   /** The first item shows a house icon; its label stays the accessible name (“Home”). */
   homeIcon?: boolean;
-  /** auto: full path, below 640 px only a link to the parent page · full · back. From 5 levels the middle collapses into “…”. */
+  /**
+   * auto: the full path, below 640 px only a link to the parent page. full and back set one of the two. From 5
+   * levels the middle collapses into “…”.
+   */
   layout?: 'auto' | 'full' | 'back';
   /** Texts (localize). */
   'aria-label'?: string;

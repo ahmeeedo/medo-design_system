@@ -14,9 +14,9 @@ export type SearchResultType = 'page' | 'document' | 'person' | 'media';
 export interface SearchResultProps {
   /** Sets the default leading icon: page (globe), document (file). Person and media take `leading`. */
   type?: SearchResultType;
-  /** base: divider between hits, title in brand color · aesthetic: no divider, larger title, rounded hover surface. */
+  /** base: divider between hits, title in brand color. aesthetic: no divider, larger title, rounded hover surface. */
   variant?: 'base' | 'aesthetic';
-  /** Required. The hit's title – a link to the result. */
+  /** Required. The hit's title, a link to the result. */
   title: string;
   href: string;
   /** Search term: shown in bold in title and snippet (every match), never by color alone. */
