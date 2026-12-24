@@ -84,6 +84,15 @@ const meta = {
         dont: ['Mix removable and selectable tags.', 'Use tags for long text.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the first tag with the next element.', 'The name of the group, then the first tag.'],
+            ['Move to the next tag (right arrow; on the phone swipe right).', 'The next tag, then its button “Remove” with the name of the tag.'],
+            ['Remove it (Delete; on the phone activate its button).', 'The name of the tag and “removed”. The focus is on the next tag.'],
+            ['Set Selection mode to “multiple” (`selectionMode`), then activate a tag.', '“Selected”. The check mark is not read.'],
+          ],
+        },
         keyboard: [
           ['Left arrow / Right arrow', 'Moves between the tags.'],
           ['Backspace / Delete', 'Removes the focused tag.'],

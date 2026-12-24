@@ -100,6 +100,14 @@ const meta = {
         dont: ['Write “No data”.', 'Show an empty state while content is still loading.', 'Offer more than one primary action.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the empty state with the next element.', '“No projects yet” as a heading, then the text. The icon is not read.'],
+            ['Move on.', '“Create project, button”, then “Learn more, link”.'],
+            ['Set Type to “no-results” (`type`).', 'The new title and text, read without moving the focus.'],
+          ],
+        },
         keyboard: [['Tab', 'Moves to the actions.']],
         notes: [
           'Page and section are a `<section>` named by their heading (`headingLevel`).',

@@ -63,14 +63,17 @@ export function BulkActionBar({
   const mobile = useMediaQuery(MOBILE_QUERY);
   const isMobile = variant === 'mobile' || (variant === 'auto' && mobile);
   const visible = count > 0;
-  // Where focus came from (a row checkbox): it goes back there when the bar disappears under it.
+  // Where focus came from (a row checkbox): it goes back there when the bar disappears under it. A screen reader can jump
+  // straight to the bar; then the focus goes to the list before it, never to the top of the page.
   const returnTo = useRef<HTMLElement | null>(null);
   const focusInside = useRef(false);
+  const statusRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (visible || !focusInside.current) return;
     focusInside.current = false;
-    if (returnTo.current?.isConnected) returnTo.current.focus();
+    const target = returnTo.current?.isConnected ? returnTo.current : focusableBefore(statusRef.current);
+    target?.focus();
   }, [visible]);
 
   // Mobile has room for two buttons next to × and the count: with more actions, the first stays and “…” takes the rest.
@@ -104,7 +107,7 @@ export function BulkActionBar({
   return (
     <>
       {/* Always mounted, so the count is announced reliably (a new live region is often missed). */}
-      <span role="status" className="medo-visually-hidden">
+      <span ref={statusRef} role="status" className="medo-visually-hidden">
         {visible ? countLabel(count) : ''}
       </span>
       {visible && (
@@ -158,6 +161,13 @@ export function BulkActionBar({
       )}
     </>
   );
+}
+
+/** The last element before `node` that Tab reaches: the list the bar belongs to, as the bar stands right after it. */
+function focusableBefore(node: HTMLElement | null) {
+  if (!node) return undefined;
+  const all = node.ownerDocument.querySelectorAll<HTMLElement>('a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex="0"]');
+  return [...all].reverse().find((el) => el.tabIndex >= 0 && node.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING && !el.closest('[inert]') && el.getClientRects().length > 0);
 }
 
 function OverflowMenu({ actions }: { actions: BulkAction[] }) {

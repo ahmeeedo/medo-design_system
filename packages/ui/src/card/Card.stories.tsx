@@ -77,6 +77,14 @@ const meta = {
         dont: ['Put a link card inside a link card.', 'Mix many variants on one page.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then through the card with the next element.', 'The title as a heading of level 3, then the subtitle and the text.'],
+            ['Set Link to “link” (`href`), then go through the card again.', 'The title is a heading and a link. The rest of the card is read as text, not as a link.'],
+            ['Set Footer to “buttons” (`footer`), then go through the card again.', 'After the text each button on its own, with its name.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves to the card link and then to the buttons.'],
           ['Enter', 'Follows the card link.'],

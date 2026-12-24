@@ -55,6 +55,15 @@ const meta = {
         dont: ['Let people skip ahead to steps they have not reached.', 'Use the Stepper as the only way forward: every step needs Back and Next buttons.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the steps with the next element.', 'The name of the task with “navigation”, a list with 4 items, then the first step with “completed, link”.'],
+            ['Move to the second step.', 'Its name with “current step”. It is not a link.'],
+            ['Move to the last step.', 'Its name as text. Upcoming steps are not links.'],
+            ['Set Layout to “compact” (`layout`), then go to the steps again.', 'One sentence, such as “Step 2 of 4” with the name of the step. The bar is not read.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves to the done steps (links); the current and upcoming steps are not focusable.'],
           ['Enter', 'Goes back to that step.'],

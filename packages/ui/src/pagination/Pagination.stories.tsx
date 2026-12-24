@@ -48,6 +48,15 @@ const meta = {
         dont: ['Use infinite scroll for lists with a footer or actions below.', 'Hide the first and last page.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then into the pagination with the next element.', '“Pagination, navigation”, “81–100 of 380”, then a list with “Previous page, button”.'],
+            ['Go through the pages.', '“Page 1, button”, “Page 4, button”, then “Page 5, button, current page”.'],
+            ['Go to “Next page” and activate it.', '“101–120 of 380”. The focus stays on the button.'],
+            ['Set Variant to “compact” (`variant`), then go through the pagination again.', '“Previous page, button”, “Page 5 of 19” or the page you are on, then “Next page, button”.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves through the page buttons.'],
           ['Enter / Space', 'Opens the page.'],

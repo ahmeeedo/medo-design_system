@@ -31,6 +31,14 @@ const meta = {
         dont: ['Put links or buttons inside.', 'Repeat the visible label in a tooltip.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the button. With NVDA use Tab, so the tooltip opens.', '“Copy link, button”. The tooltip has the same words and may be read a second time.'],
+            ['With NVDA: press Esc.', 'The tooltip closes. The focus stays on the button.'],
+            ['On the phone: go to the button with the next element.', '“Copy link, button”. No tooltip opens on touch, and the name says enough without it.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Focus shows the tooltip at once.'],
           ['Esc', 'Hides the tooltip.'],
@@ -121,5 +129,39 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(body.queryByRole('tooltip')).toBeNull());
     await expect(body.getByRole('button', { name: 'Copy link' })).toHaveFocus();
+  },
+};
+
+const CORNERS = [
+  { placement: 'top', opens: 'bottom', style: { insetBlockStart: 0, insetInlineStart: '50%' } },
+  { placement: 'bottom', opens: 'top', style: { insetBlockEnd: 0, insetInlineStart: '50%' } },
+  { placement: 'start', opens: 'right', style: { insetBlockStart: '50%', insetInlineStart: 0 } },
+  { placement: 'end', opens: 'left', style: { insetBlockStart: '50%', insetInlineEnd: 0 } },
+] as const;
+
+export const NoRoomTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: no room on the preferred side',
+  render: () => (
+    <>
+      {CORNERS.map(({ placement, style }) => (
+        <div key={placement} style={{ position: 'fixed', ...style }}>
+          <TooltipTrigger>
+            <IconButton aria-label={`Edge ${placement}`} tooltip={false} icon={<Settings />} />
+            <Tooltip placement={placement}>Open settings</Tooltip>
+          </TooltipTrigger>
+        </div>
+      ))}
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    for (const { placement, opens } of CORNERS) {
+      await userEvent.tab(); // keyboard focus opens it at once
+      await expect(canvas.getByRole('button', { name: `Edge ${placement}` })).toHaveFocus();
+      await waitFor(() => expect(document.querySelector('.medo-tooltip:not([data-exiting])')).toHaveAttribute('data-placement', opens));
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(document.querySelector('.medo-tooltip')).toBeNull());
+    }
   },
 };

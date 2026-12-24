@@ -284,7 +284,7 @@ apps/storybook      Documentation site: foundations, guides, patterns, Storybook
 
 ## Contributing
 
-Issues and pull requests are welcome. Please follow these rules:
+Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system/issues), so nobody works for nothing: a change to the design, the code or the docs always touches the other two. If we agree on a change there, a pull request is welcome. Please follow these rules:
 
 - **Reuse before you build.** Use the existing components and tokens. Add something new only when nothing fits, and explain why.
 - **Proven libraries for behavior.** Interactive behavior and accessibility come from React Aria Components, not from own implementations.
@@ -317,7 +317,7 @@ Issues and pull requests are welcome. Please follow these rules:
 - **Status.** A new component starts as `status:experimental` (tag in the meta of its stories). It becomes Stable only when it passes the checklist in Guides / Component status – the pull request template lists the same points. Change the status in the tag and in the table above; the test “Status” compares them.
 - **Deprecate before you remove.** Mark the old API `@deprecated` with its replacement, keep it working for the time given in [Support and versioning](#support-and-versioning), and remove it in a later release.
 
-Token values come from the design library and are generated (see [Maintaining](#maintaining)). To propose a token change, please open an issue.
+Token values come from the design library and are generated (see [Maintaining](#maintaining)). To propose a token change, open an issue.
 
 ## Maintaining
 

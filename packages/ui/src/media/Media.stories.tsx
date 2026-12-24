@@ -64,6 +64,13 @@ const meta = {
         dont: ['Put text into images.', 'Load embeds before the user agrees.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the image with the next element.', 'What the picture shows, then “image”. No file name.'],
+            ['Set Badge to “featured” (`badge`), then go to the image again.', 'The same description, then “Featured” as text.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves to links, play and consent buttons.'],
           ['Enter / Space', 'Loads the embed after consent.'],

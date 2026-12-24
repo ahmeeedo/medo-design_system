@@ -44,6 +44,13 @@ const meta = {
         dont: ['Make a badge clickable.', 'Put several badges with the same tone side by side.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the badge with the next element.', 'Its text and nothing else: no role and no color.'],
+            ['Set Tone to “danger” (`tone`), then go back to the badge.', 'The same text. The meaning has to be in the words.'],
+          ],
+        },
         notes: [
           'Badges are plain text; screen readers read the label.',
           'Counts above `max` show “99+”. Give a count a `label` like “3 unread messages”, or let the parent name it.',

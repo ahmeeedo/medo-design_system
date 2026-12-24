@@ -77,6 +77,14 @@ const meta = {
         dont: ['Stack several alerts; combine them.', 'Use danger for information.', 'Show an alert that cannot be acted on and never goes away.'],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then through the alert with the next element.', '“New export format”, then “You can now export reports as CSV.” The icon is not read.'],
+            ['Set Tone to “danger” (`tone`), then go through the alert again.', 'The same words. The color is not read, so the text has to say what is wrong.'],
+            ['Set Actions to “one” (`actions`) and show the close button (`onDismiss`). Go through the alert again.', 'The title, the text, the action as a button, then “Dismiss, button”.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves to the actions and the close button.'],
           ['Enter / Space', 'Runs the action or closes the alert.'],

@@ -41,6 +41,13 @@ const meta = {
         ],
       },
       a11y: {
+        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        screenReader: {
+          steps: [
+            ['Go to the heading “Playground”, then to the link with the next element.', '“View all projects, link”. The arrow is not read.'],
+            ['Set Variant to “inline” (`variant`), then go back to the link.', 'The same words.'],
+          ],
+        },
         keyboard: [
           ['Tab', 'Moves the focus to the link.'],
           ['Enter', 'Follows the link.'],
