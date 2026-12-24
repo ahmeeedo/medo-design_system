@@ -1,5 +1,16 @@
 # @med-o/ui
 
+## 0.34.2
+
+_Released 2026-12-24_
+
+### Patch Changes
+
+- 2daa7bd: Fixed: A read-only `DateField`, `TimeField`, `DatePicker` and `DateRangePicker` has the gray surface of a read-only `TextField`.
+- 2daa7bd: Fixed: An `Image` whose file fails shows only the icon, no longer the broken image of the browser behind it.
+- 2daa7bd: Improved: The usage rules of all components, such as `Button`, are written in plain words and hold design rules only.
+- @med-o/design-tokens@0.34.2
+
 ## 0.34.1
 
 _Released 2026-12-24_
