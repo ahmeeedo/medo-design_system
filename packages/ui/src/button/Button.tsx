@@ -26,7 +26,7 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'classNa
   /** Inline style on the button – for layout only (e.g. width), like className. */
   style?: CSSProperties;
   /**
-   * Navigates instead of acting: renders a link (`<a href>`) with the button look, such as “Get started” or “Give
+   * Navigates instead of acting: renders a link (`<a href>`) with the button look, such as “Request a quote” or “Give
    * feedback”. Works with client-side routers through RouterProvider. isPending has no effect on a link.
    */
   href?: string;
@@ -39,7 +39,7 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'classNa
 }
 
 /**
- * Button – triggers an action. Built on React Aria: consistent press,
+ * Button – starts an action or leads to the next important step (`href`). Built on React Aria: consistent press,
  * hover and focus behavior on mouse, touch, keyboard and screen readers.
  * Use onPress instead of onClick and isDisabled instead of disabled.
  * While saving, set isPending and change the label (“Saving…”): the button keeps its look and size. A submit button

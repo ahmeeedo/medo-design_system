@@ -29,26 +29,34 @@ const meta = {
   parameters: {
     medo: {
       figma: '66:177',
-      subtitle: 'Triggers an action.',
+      subtitle: 'Starts an action or leads to the next important step.',
       usage: {
-        when: ['Start an action on the current page: save, send, delete, open a dialog.', 'Submit a form (`type="submit"`).'],
+        when: [
+          'Start an action: save, send, delete, open a dialog.',
+          'Submit a form.',
+          'Lead to the next important step, also on another page: request a quote, book an appointment, buy a plan.',
+        ],
         whenNot: [
-          'Go to another page: use a Link.',
+          'Links in a text, a list or a footer: use a Link.',
           'Turn a setting on or off: use a Switch or a Toggle Button.',
           'An action shown only as an icon: use an Icon Button.',
         ],
         do: [
           'One primary button per area.',
-          'Name the action with a verb: “Save changes”, not “OK”.',
-          'Show `isPending` while the action runs.',
-          'Put related buttons into a `ButtonGroup`.',
+          'Name the result with a verb: “Save changes” or “Request a quote”, not “OK”.',
+          'Say what is happening while the action runs: “Saving…”.',
+          'Keep related buttons together, all in one size.',
         ],
-        dont: ['Several primary buttons side by side.', '`danger` for actions that are not destructive.', 'Disable a button without telling why.'],
+        dont: [
+          'Give every link of a page the look of a button. The important step then no longer stands out.',
+          'Use the danger look for an action that destroys nothing.',
+          'Disable a button without telling why.',
+        ],
       },
       a11y: {
         keyboard: [
           ['Tab', 'Moves the focus to the button.'],
-          ['Enter / Space', 'Runs the action.'],
+          ['Enter / Space', 'Runs the action. With `href` only Enter works: it follows the link.'],
         ],
         notes: [
           'The label names the button. Icons are decorative and hidden from screen readers.',
@@ -88,7 +96,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use a button to start an action, like saving or sending. Built on React Aria: use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`. ' +
+          'Use a button to start an action, like saving or sending, or to lead to the next important step, like a request form (`href`). Built on React Aria: use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`. ' +
           'The CSS also works on a plain HTML `<button>`.',
       },
     },

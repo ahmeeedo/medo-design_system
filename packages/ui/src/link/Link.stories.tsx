@@ -27,6 +27,7 @@ const meta = {
         when: ['Go to another page, a place on the page or a file.', 'References inside running text.'],
         whenNot: [
           'Start an action (save, delete, open a dialog): use a Button.',
+          'The main step of a page, such as “Request a quote”: use a Button with `href`.',
           'Navigation menus and side navigation: use the Navigation items.',
         ],
         do: [
@@ -36,7 +37,7 @@ const meta = {
         ],
         dont: [
           'Remove the underline from inline links.',
-          'Use a link to start an action. For a call to action that leads to another page, use a Button with `href`.',
+          'Use a link to start an action.',
           'Open internal pages in a new tab.',
         ],
       },
