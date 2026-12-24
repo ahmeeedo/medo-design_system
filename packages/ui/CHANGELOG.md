@@ -1,5 +1,14 @@
 # @med-o/ui
 
+## 0.34.1
+
+_Released 2026-12-24_
+
+### Patch Changes
+
+- 8d4edd9: Improved: The usage rules of `Button`, `Link` and `IconButton` say that a button also leads to the next important step on another page, such as a request form or a checkout.
+- @med-o/design-tokens@0.34.1
+
 ## 0.34.0
 
 _Released 2026-12-24_
