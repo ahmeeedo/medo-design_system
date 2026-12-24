@@ -1,5 +1,22 @@
 # @med-o/ui
 
+## 0.34.0
+
+_Released 2026-12-24_
+
+### Minor Changes
+
+- b379d98: Improved: headings in `medo-prose` show the levels of a text more clearly. An h3 stands 40 px below what comes before it instead of 32, and on a phone a section stands 64 px apart instead of 48.
+- b379d98: New: `manifest.json` has the steps of a screen reader test for every component. Before, 16 had them.
+
+  The docs show them on the Accessibility tab of each component, with the keys and gestures for NVDA, VoiceOver and TalkBack.
+
+### Patch Changes
+
+- b379d98: Fixed: `BulkActionBar` returns the focus to the list after “Clear selection”, also when a screen reader jumped straight to the bar. Before, the focus was lost to the top of the page.
+- b379d98: Improved: the description of `placement` on `Tooltip` says that it changes to the opposite side by itself when it has no room.
+- @med-o/design-tokens@0.34.0
+
 ## 0.33.0
 
 _Released 2026-12-23_
