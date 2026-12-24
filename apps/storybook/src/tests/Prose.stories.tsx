@@ -87,7 +87,7 @@ export const HeadingScaleAndRhythm: Story = {
     // Desktop: section 30, subsection 20; a subsection sits closer to its own text than to the text before it.
     await expect(size('h2')).toBe(30);
     await expect(size('h3')).toBe(20);
-    await expect(gapAbove(get('h3'))).toBe(32);
+    await expect(gapAbove(get('h3'))).toBe(40);
     await expect(gapBelow(get('h3'))).toBe(8);
     await expect(gapAbove(get('h4'))).toBe(24);
     await expect(gapBelow(get('h4'))).toBe(8);
@@ -98,7 +98,7 @@ export const HeadingScaleAndRhythm: Story = {
     await expect(Math.round(box(get('first-child-h3')).top)).toBe(Math.round(box(get('starts-with-h3')).top));
     // A heading right after a heading keeps the content gap; a higher one after a lower one keeps its own distance.
     await expect(gapAbove(get('h4-after-h3'))).toBe(16);
-    await expect(gapAbove(get('h3-after-h4'))).toBe(32);
+    await expect(gapAbove(get('h3-after-h4'))).toBe(40);
     // A heading that ends the container has nothing below it and does not pull the container's edge up.
     await expect(Math.round(box(get('last-child-h3')).bottom)).toBe(Math.round(box(get('headings-in-a-row')).bottom));
     // A heading with a class – a text style, or the title of a component – keeps its own look.
@@ -106,12 +106,12 @@ export const HeadingScaleAndRhythm: Story = {
     await expect(px(getComputedStyle(canvas.getByRole('heading', { name: 'A card in running text' })).fontSize)).toBe(18);
     // Words stay whole in a narrow table cell.
     await expect(lineCount(get('narrow-header'))).toBe(1);
-    // Phone: one step smaller, sections 48 px apart.
+    // Phone: one step smaller, with the same distances.
     if (await resizeViewport(390)) {
       await expect(size('h2')).toBe(24);
       await expect(size('h3')).toBe(18);
-      await expect(gapAbove(get('second-h2'))).toBe(48);
-      await expect(gapAbove(get('h3'))).toBe(32);
+      await expect(gapAbove(get('second-h2'))).toBe(64);
+      await expect(gapAbove(get('h3'))).toBe(40);
       await resizeViewport(1200);
     }
   },

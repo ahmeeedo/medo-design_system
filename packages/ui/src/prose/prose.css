@@ -5,9 +5,9 @@
  *   <div class="medo-prose">  h2 · h3 · h4 · p · ul / ol · a · code · pre and components  </div>
  * Text styles: h2 heading/xl, h3 heading/md (below 640 px: heading/lg and heading/sm), h4 label/lg-strong, text and
  * lists body/md, all text/primary.
- * Spacing: the rule content between elements. A section (h2) starts space/16 further down (below 640 px space/12).
- * A subsection heading belongs to the text below it: h3 space/8 above and space/2 below, h4 space/6 above and space/2
- * below; a heading right after a heading keeps the rule content.
+ * Spacing: the rule content between elements. A section (h2) starts space/16 further down.
+ * A subsection heading belongs to the text below it: h3 space/10 above and space/2 below, h4 space/6 above and space/2
+ * below. The distances are the same on a phone: the headings are smaller there, so the room has to tell the levels apart; a heading right after a heading keeps the rule content.
  * Table cells keep words whole: a narrow column gets as wide as its longest word.
  * Plain lists, links and inline code (without a class) look like List, Link and Code – their rules name
  * .medo-prose next to their own class. Elements with a class (components, a heading with a text style) keep their
@@ -39,7 +39,7 @@
 }
 
 .medo-prose > h3:not(:first-child) {
-  margin-block-start: calc(var(--medo-space-8) - var(--medo-layout-gap-content));
+  margin-block-start: calc(var(--medo-space-10) - var(--medo-layout-gap-content));
 }
 
 .medo-prose > h4:not(:first-child) {
@@ -73,12 +73,8 @@
   font: var(--medo-typography-label-lg-strong);
 }
 
-/* Breakpoint mobile (< 640 px): one step smaller, sections closer; queries cannot read tokens. */
+/* Breakpoint mobile (< 640 px): one step smaller; queries cannot read tokens. */
 @media (max-width: 39.99875em) {
-  .medo-prose > h2:not(:first-child) {
-    margin-block-start: calc(var(--medo-space-12) - var(--medo-layout-gap-content));
-  }
-
   .medo-prose h2:not([class]) {
     font: var(--medo-typography-heading-lg);
   }
