@@ -42,13 +42,13 @@ const meta = {
       subtitle: 'Elements below or next to each other, always with one of the six spacing rules.',
       usage: {
         when: [
-          'Content of one block below each other: heading, text, actions (`content`, the default).',
-          'Buttons, tags or filters next to each other (`direction="horizontal"`, rule `inline`).',
-          'Form fields (`gap="fields"`) and page sections (`gap="section"`).',
+          'The parts of one block below each other: heading, text, actions.',
+          'Buttons, tags or filters next to each other.',
+          'Form fields, groups and the sections of a page.',
         ],
-        whenNot: ['Cards and tiles in columns: use Grid.', 'Buttons that finish a task: use a Button group (`ButtonGroup`). It orders and spaces them.'],
-        do: ['Pick the rule by meaning: how closely do the elements belong together?', 'Nest stacks: sections, then groups, then content.'],
-        dont: ['Add margins to children to change the spacing.', 'Use `section` inside a card or `inline` between sections.'],
+        whenNot: ['Cards and tiles in columns: use a Grid.', 'Buttons that finish a task: use a Button Group.'],
+        do: ['Choose the gap by how closely the elements belong together.', 'Put stacks into each other: sections, then groups, then content.'],
+        dont: ['Add margins to the children to change a distance.', 'Use a wide gap inside a card, or a narrow one between sections.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

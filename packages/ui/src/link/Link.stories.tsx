@@ -27,18 +27,18 @@ const meta = {
         when: ['Go to another page, a place on the page or a file.', 'References inside running text.'],
         whenNot: [
           'Start an action (save, delete, open a dialog): use a Button.',
-          'The main step of a page, such as “Request a quote”: use a Button with `href`.',
+          'The main step of a page, such as “Request a quote”: use a Button.',
           'Navigation menus and side navigation: use the Navigation items.',
         ],
         do: [
           'Name the target: “View all projects”, not “Click here”.',
-          'Use `external` for other sites: it shows the icon. Add `target="_blank"` only when the link must open a new tab; the hidden text for screen readers comes with it.',
-          'Use standalone links on their own line, for example below a list.',
+          'Show the external icon on a link to another website.',
+          'Put a standalone link on its own line, for example below a list.',
         ],
         dont: [
           'Remove the underline from inline links.',
-          'Use a link to start an action.',
-          'Open internal pages in a new tab.',
+          'Repeat “Learn more” on one page. Nobody can tell the links apart.',
+          'Open pages of your own site in a new tab.',
         ],
       },
       a11y: {

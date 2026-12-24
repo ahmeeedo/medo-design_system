@@ -31,14 +31,14 @@ const meta = {
         when: ['An action that is clear from its icon alone: close, more, edit, copy.', 'Toolbars, table rows and headers with little space.'],
         whenNot: ['The icon is not obvious: use a Button with a label.', 'The main action of an area: use a Button.', 'Links in a text or a list: use a Link.'],
         do: [
-          'Always set `aria-label` with a verb: “Close dialog”, “Copy link”. It is shown as the tooltip.',
-          'Use common icons only (Lucide), the same icon for the same action everywhere.',
-          'Use `media` or `media-ghost` on images and video.',
+          'Name the action with a verb: “Close dialog”, “Copy link”. The name shows as the tooltip.',
+          'Use icons people know, and the same icon for the same action everywhere.',
+          'Use one of the two media variants on images and video.',
         ],
         dont: [
           'Rely on the tooltip for important information.',
           'Put two different actions behind similar icons side by side.',
-          'Use `tooltip={false}` unless a visible text already names the button.',
+          'Turn the tooltip off, unless a visible text already names the button.',
         ],
       },
       a11y: {
@@ -52,7 +52,7 @@ const meta = {
         },
         keyboard: [
           ['Tab', 'Moves the focus to the button and shows the tooltip.'],
-          ['Enter / Space', 'Runs the action.'],
+          ['Enter / Space', 'Runs the action. With `href` only Enter works: it follows the link.'],
           ['Esc', 'Hides the tooltip.'],
         ],
         notes: [
