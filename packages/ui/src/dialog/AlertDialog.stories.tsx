@@ -61,19 +61,19 @@ const meta = {
       figma: '202:340',
       subtitle: 'A decision that needs an answer before the user can go on.',
       usage: {
-        when: ['Confirm a destructive or irreversible action: delete, leave without saving.', 'A warning that needs a decision before the user can go on.'],
+        when: ['Before something that can’t be undone, such as deleting.', 'Before people lose what they typed.'],
         whenNot: [
           'A task with fields: use a Dialog.',
-          'Information without a decision: use an Alert or a Toast.',
-          'An action that can be undone: do it and offer Undo in a Toast.',
+          'Information without a question: use an Alert or a Toast.',
+          'Something people can undo: do it and offer Undo in a Toast.',
         ],
         do: [
-          'Ask a question in the title: “Delete Q3-Report.pdf?”.',
-          'Name the consequence in the description.',
-          'Name the action button with the verb: “Delete”, not “OK”.',
-          'Use `tone="danger"` only for destructive actions.',
+          'Ask a question that names the object: “Delete Q3-Report.pdf?”',
+          'Say what people lose.',
+          'Use the verb of the question on the button: “Delete”, not “OK”.',
+          'Use red only when something gets destroyed.',
         ],
-        dont: ['Use it for routine confirmations; people stop reading them.', 'Add a close button: the user decides with the buttons.'],
+        dont: ['Ask before everyday actions. People stop reading it.', 'Add a close button. The two answers are the way out.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

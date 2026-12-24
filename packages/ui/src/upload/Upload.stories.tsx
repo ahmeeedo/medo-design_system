@@ -125,14 +125,17 @@ const meta = {
       figma: '303:26',
       subtitle: 'Add files by drag and drop or by choosing them, with clear limits, progress and fixable errors.',
       usage: {
-        when: ['Attach documents or images to a form or a record.', 'Upload several files with progress.'],
-        whenNot: ['Choose one image as a profile picture with cropping: use a dedicated flow.', 'Very large or many files: a dedicated upload page.'],
-        do: [
-          'Say which types, size and count are allowed before the user chooses.',
-          'Upload right away in `onAdd` and show the progress per file.',
-          'Keep errors at the file with Retry and Remove.',
+        when: ['Add documents or pictures to a form or a record.', 'Several files at once.'],
+        whenNot: [
+          'A picture for a profile that people crop: use a page of its own.',
+          'Very large or very many files: use a page of its own.',
         ],
-        dont: ['Make drag and drop the only way.', 'Remove a file without a way back when it was uploaded already.'],
+        do: [
+          'Say which types, which size and how many files are possible, before people choose.',
+          'Start right away and show how far each file is.',
+          'Show an error at its file, with a way to try again.',
+        ],
+        dont: ['Offer only drag and drop.', 'Remove a file for good without asking or Undo.'],
       },
       a11y: {
         screenReader: {

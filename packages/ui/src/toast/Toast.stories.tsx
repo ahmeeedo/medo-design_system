@@ -37,14 +37,18 @@ const meta = {
       figma: '209:8367',
       subtitle: 'Short, temporary feedback after an action. It floats above the page and disappears on its own.',
       usage: {
-        when: ['Short feedback after an action: saved, sent, deleted.', 'An Undo for an action that was done right away.'],
-        whenNot: ['Information users must read or keep: use an Alert.', 'Errors of a form: show them at the fields.', 'A decision: use an Alert Dialog.'],
-        do: [
-          'Render `<ToastRegion />` once at the root and call `toast()` from anywhere.',
-          'Write one short sentence; one action at most.',
-          'Use `persistent` for errors that need attention.',
+        when: ['A short message after an action: saved, sent, deleted.', 'Undo for an action that is already done.'],
+        whenNot: [
+          'Something people must read: use an Alert.',
+          'Errors in a form: show them at the fields.',
+          'A question: use an Alert Dialog.',
         ],
-        dont: ['Put the only copy of important information into a toast.', 'Show a toast on page load.', 'Add icons or tones; that is what Alerts are for.'],
+        do: ['Write one short sentence that names the object.', 'Offer one action at most.', 'Let an error stay until people close it.'],
+        dont: [
+          'Say something important only in a Toast.',
+          'Show one when a page opens.',
+          'Add an icon or a color. That is what an Alert is for.',
+        ],
       },
       a11y: {
         keyboard: [

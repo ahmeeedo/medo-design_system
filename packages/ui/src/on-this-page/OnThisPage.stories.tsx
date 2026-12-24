@@ -41,14 +41,14 @@ const meta = {
       figma: '670:1120',
       subtitle: 'Links to the sections of a long page and shows where you are.',
       usage: {
-        when: ['Long pages with 3 or more sections: docs, guides, policies.'],
-        whenNot: ['Short pages that fit on one or two screens.', 'Moving between pages: use the side navigation.'],
+        when: ['Long pages with three or more sections.'],
+        whenNot: ['Pages that fit on one or two screens.', 'Going to another page: use the side navigation.'],
         do: [
-          'Use the same words as the section headings.',
-          'Show the rail next to the content on wide screens and the disclosure below the page header on small ones.',
-          'List one heading level only, usually h2.',
+          'Use the exact words of the headings.',
+          'Show it next to the content on wide screens, and behind a button on small ones.',
+          'List only one level of headings.',
         ],
-        dont: ['Nest a second level.', 'Show the rail and the disclosure at the same time.'],
+        dont: ['Show both forms at the same time.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

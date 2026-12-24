@@ -30,18 +30,14 @@ const meta = {
       figma: '182:26',
       subtitle: 'A short, non-interactive status label. Plus count and dot indicators.',
       usage: {
-        when: [
-          'A short status next to an object: Active, Draft, Overdue.',
-          'A count on a tab or nav item (`BadgeCount`).',
-          'Unread or presence indicators (`BadgeDot`).',
-        ],
-        whenNot: ['Something clickable: use a Button or a Tag.', 'A removable value or a filter: use a Tag.', 'A longer message: use an Alert.'],
+        when: ['A short status next to an object: Active, Draft, Overdue.', 'A number at a tab or a link.', 'A dot for unread or online.'],
+        whenNot: ['Something to press: use a Button or a Tag.', 'A value people can remove: use a Tag.', 'A longer message: use an Alert.'],
         do: [
-          'Use 1–2 words in sentence case.',
-          'Add a dot or an icon, so the status does not rely on color alone.',
-          'Use neutral for everything without a meaning.',
+          'Write one or two words.',
+          'Add a dot or an icon. Color alone does not reach everybody.',
+          'Use the neutral tone for a state that is neither good nor bad.',
         ],
-        dont: ['Make a badge clickable.', 'Put several badges with the same tone side by side.'],
+        dont: ['Make it look like something to press.', 'Put several with the same tone side by side.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

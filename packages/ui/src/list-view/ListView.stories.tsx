@@ -59,10 +59,14 @@ const meta = {
       figma: '264:26',
       subtitle: 'Interactive lists of objects in apps: inbox, people, files, notifications, settings.',
       usage: {
-        when: ['Interactive lists of objects in apps: inbox, people, files, settings.', 'The mobile form of a Table (`variant="cards"`).'],
-        whenNot: ['Content lists in text: use a List.', 'Data to compare in columns: use a Table.'],
-        do: ['Use one trailing type per list.', 'Name each row by its title.', 'Offer the same actions in the “…” menu as in swipe actions.'],
-        dont: ['Put more than 2 buttons in a row.', 'Make swiping the only way to an action.'],
+        when: ['Objects that people open, select or change: messages, people, files.', 'Records of a Table on a phone.'],
+        whenNot: ['Points of a text: use a List.', 'Values to compare: use a Table.'],
+        do: [
+          'Start the title with what tells the rows apart.',
+          'Use one kind of control per list.',
+          'Offer every swipe action in the menu too.',
+        ],
+        dont: ['Put more than two buttons into a row.', 'Open the row when it has buttons of its own.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

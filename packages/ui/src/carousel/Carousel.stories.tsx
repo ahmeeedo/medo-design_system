@@ -57,18 +57,17 @@ const meta = {
       figma: '370:161',
       subtitle: 'Shows a set of slides or cards in one row: browse by swipe, arrows or dots.',
       usage: {
-        when: ['A few equal items to browse: features, photos, highlights.', 'Space for one row, where a grid would push the rest down.'],
+        when: ['A few things of one kind to look at: photos, features.', 'A place where a grid takes too much room.'],
         whenNot: [
-          'Key actions or information: nothing important may hide on slide 2 and later. Use a grid or a list.',
-          'Items users must find again or compare: use a grid, a list or a table.',
+          'Anything important. Most people never see the second item.',
+          'Things people compare or look for again: use a Grid, a List or a Table.',
         ],
         do: [
-          'Give it a title, or an aria-label.',
-          'Keep the items the same kind: all cards or all images.',
-          'Use one style per page: base or aesthetic.',
-          'Autoplay only for marketing heroes, with at least 5 s per slide.',
+          'Give it a title.',
+          'Show only one kind of item, all in one size.',
+          'Let it move by itself only at the top of a marketing page.',
         ],
-        dont: ['Put controls or text on the images.', 'Loop, or use it for infinite content.', 'Use autoplay for content to read or act on.'],
+        dont: ['Put text or buttons on the pictures.', 'Start again at the end.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

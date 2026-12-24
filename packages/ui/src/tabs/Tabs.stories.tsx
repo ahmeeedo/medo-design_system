@@ -66,14 +66,14 @@ const meta = {
       figma: '216:284',
       subtitle: 'Switch between views of the same context: one panel visible at a time.',
       usage: {
-        when: ['2–6 views of the same context: overview, activity, settings.', 'Content that users switch between, not compare.'],
+        when: ['Two to six views of the same thing.', 'Content that people switch between and don’t compare.'],
         whenNot: [
-          'A view mode of the same content (list or grid): use a Toggle Button group.',
+          'Another look of the same content, such as list or grid: use a Toggle Button group.',
           'Other pages: use Navigation.',
-          'Steps of a process: one step per view, with Back and Next.',
+          'Steps of a task: use a Stepper.',
         ],
-        do: ['Use short nouns as labels.', 'Use icons on all tabs or on none.', 'Put the selected tab into the URL (`selectedKey`).'],
-        dont: ['Put tabs inside tabs.', 'Use more than 6 tabs.'],
+        do: ['Use short nouns.', 'Give every tab an icon, or none.', 'Let people come back to the same tab with a link.'],
+        dont: ['Put Tabs into Tabs.', 'Use more than six.'],
       },
       a11y: {
         keyboard: [

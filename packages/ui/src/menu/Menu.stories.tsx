@@ -81,19 +81,19 @@ const meta = {
       figma: '193:97',
       subtitle: 'A list of actions that opens from a trigger. Popover on desktop, bottom sheet on mobile.',
       usage: {
-        when: ['Several actions for one object behind a “…” or a button.', 'Actions that are needed now and then, not all the time.'],
+        when: ['Several actions for one object, behind a button with three dots.', 'Actions that people need now and then.'],
         whenNot: [
-          'Choosing a value: use a Select.',
-          'Switching views: use a Toggle Button group or Tabs.',
-          'Navigation between pages: use Navigation or Links.',
-          'One or two actions: show them as buttons.',
+          'A value: use a Select.',
+          'Another view: use a Toggle Button group or Tabs.',
+          'Other pages: use Navigation.',
+          'One or two actions: show them as Buttons.',
         ],
         do: [
-          'Give every item an icon and a verb label.',
-          'Group related items; put destructive items last in their own group.',
-          'Confirm destructive items or offer Undo.',
+          'Give every item an icon and a verb.',
+          'Put similar items into a group, and a dangerous one last.',
+          'Ask before something gets deleted, or offer Undo.',
         ],
-        dont: ['Use checkmarks for a selected state.', 'Nest more than one submenu level.', 'Hide the only way to do an important task in a menu.'],
+        dont: ['Show with a check what is selected.', 'Use more than one submenu level.', 'Hide an important action that is nowhere else.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

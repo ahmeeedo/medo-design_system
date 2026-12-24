@@ -28,18 +28,18 @@ const meta = {
       figma: '101:26',
       subtitle: 'Select one or several independent options.',
       usage: {
-        when: ['Agree to something, such as the terms.', 'Pick several independent options from a short list (`CheckboxGroup`).'],
+        when: ['Agree to something, such as the terms.', 'Choose any number of options from a short list.'],
         whenNot: [
           'Exactly one of several options: use Radio.',
-          'A setting with immediate effect: use a Switch.',
-          'Many options: use a Select with `selectionMode="multiple"`.',
+          'A setting that works right away: use a Switch.',
+          'Many options: use a Select.',
         ],
         do: [
-          'Write labels as positive statements: “Send me updates”.',
-          'Use the indeterminate state for “select all” when only some items are selected.',
-          'Give a group a label, or `aria-label` where the context names it.',
+          'Write what happens when it is on: “Send me updates”.',
+          'Offer “Select all” above a longer group. A dash shows that only some are selected.',
+          'Give a group a label.',
         ],
-        dont: ['Use a checkbox to start an action.', 'Disable options without saying why.'],
+        dont: ['Start an action with a Checkbox.', 'Disable an option without saying why.'],
       },
       a11y: {
         keyboard: [

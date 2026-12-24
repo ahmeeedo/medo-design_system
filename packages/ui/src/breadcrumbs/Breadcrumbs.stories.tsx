@@ -37,10 +37,14 @@ const meta = {
       figma: '431:30',
       subtitle: 'Shows where a page sits in the hierarchy and links to the levels above.',
       usage: {
-        when: ['Deep hierarchies with 3 or more levels: docs, shops, file trees.', 'Users arrive from search and need to see where they are.'],
-        whenNot: ['On the start page.', 'Flat sites with 1–2 levels.', 'Steps of a process: show the current step on the page, with Back and Next.'],
-        do: ['Put it above the page title.', 'Start with the first level (Home, or its name as text) and end with the current page.', 'Use the page names users see in the navigation.'],
-        dont: ['Link the current page.', 'Use breadcrumbs as the only navigation.'],
+        when: ['Three or more levels: documentation, shops, folders.', 'People who come from a search and don’t know where they are.'],
+        whenNot: ['The start page.', 'Websites with one or two levels.', 'Steps of a task: use a Stepper.'],
+        do: [
+          'Put them above the page title.',
+          'Start with the first level and end with the current page.',
+          'Use the names from the navigation.',
+        ],
+        dont: ['Link the current page.', 'Use them as the only navigation.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

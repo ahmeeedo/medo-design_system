@@ -37,14 +37,18 @@ const meta = {
       figma: '133:27',
       subtitle: 'A modal layer that slides up from the bottom on small screens.',
       usage: {
-        when: ['Short choices or actions on phones: options of a Select, a Menu, filters.', 'A mobile replacement for a Popover or a small Dialog.'],
-        whenNot: ['On desktop: use a Popover, Menu or Dialog.', 'Long forms: use a fullscreen Dialog.', 'Navigation: use the Nav sheet of the Bottom tab bar.'],
-        do: [
-          'One task per sheet with a clear title.',
-          'Put a confirm button in the footer only when changes must be applied.',
-          'Use `full` when the content has a search, so the height does not jump.',
+        when: ['A short choice or a few actions on a phone.', 'A Popover or a small Dialog on a phone.'],
+        whenNot: [
+          'Larger screens: use a Popover, a Menu or a Dialog.',
+          'A long form: use a Dialog that fills the screen.',
+          'The navigation of an app: use the bottom tab bar.',
         ],
-        dont: ['Open a sheet from a sheet.', 'Make swiping the only way to close it.'],
+        do: [
+          'Hold one task per sheet, and name it in the title.',
+          'Add a button at the bottom only when changes have to be confirmed.',
+          'Use the full height when it has a search. The sheet then does not jump.',
+        ],
+        dont: ['Open a sheet from a sheet.', 'Offer only the swipe to close it.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

@@ -78,10 +78,10 @@ const meta = {
       figma: '107:26',
       subtitle: 'Compact pill for a value. Removable in multi-select, selectable as a filter.',
       usage: {
-        when: ['Values that people can remove, such as topics or recipients. A multiple Combobox shows its choices this way.', 'Filters that users turn on and off.'],
-        whenNot: ['A status: use a Badge.', 'An action: use a Button.', 'Navigation: use Links.'],
-        do: ['Use one role per group: removable or selectable.', 'Keep labels short.', 'Name the remove button: “Remove Design”.'],
-        dont: ['Mix removable and selectable tags.', 'Use tags for long text.'],
+        when: ['Values that people can remove, such as topics or people.', 'Filters that people turn on and off.'],
+        whenNot: ['A status: use a Badge.', 'An action: use a Button.', 'Another page: use a Link.'],
+        do: ['Say above the group what the Tags are.', 'Use one kind per group: to remove, or to turn on.', 'Keep the text short.'],
+        dont: ['Write a verb. A Tag then looks like a Button.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

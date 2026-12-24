@@ -54,15 +54,22 @@ const meta = {
       figma: '79:2',
       subtitle: 'Label, input and helper or error text as one unit.',
       usage: {
-        when: ['Short free text: names, emails, search terms.', 'Longer text with `multiline` (Textarea).'],
-        whenNot: ['Choosing from known values: use Select or Combobox.', 'Numbers with steps: use a NumberField.', 'Dates and times: use Date & Time.'],
-        do: [
-          'Always show a label; use the placeholder only for an example.',
-          'Set the right `type` and `autoComplete`, so keyboards and autofill help.',
-          'Validate on blur or submit and say how to fix the error.',
-          'Use size lg on mobile and touch.',
+        when: ['Short text: names, emails, addresses.', 'Longer text, such as a message.'],
+        whenNot: [
+          'A choice from known values: use a Select or a Combobox.',
+          'Numbers that people count up and down: use a number field.',
+          'Dates and times: use Date & Time.',
         ],
-        dont: ['Use the placeholder as the label.', 'Show errors while the user is still typing.', 'Disable copy and paste.'],
+        do: [
+          'Always show a label.',
+          'Say how to fix an error, when people leave the field or send the form.',
+          'Use the large size on screens made for touch.',
+        ],
+        dont: [
+          'Use the placeholder as the label.',
+          'Show an error while people are still typing.',
+          'Stop people from copying and pasting.',
+        ],
       },
       a11y: {
         keyboard: [

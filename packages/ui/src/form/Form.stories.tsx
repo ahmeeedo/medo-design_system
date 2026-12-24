@@ -64,21 +64,15 @@ const meta = {
     medo: {
       subtitle: 'React Aria Form with the error rules: errors at the field, the whole form’s errors above it, the input always kept.',
       usage: {
-        when: ['Every form that is submitted: sign-up, settings, a step of a checkout.'],
-        whenNot: ['Filters and settings that apply at once: no form, no submit button.'],
+        when: ['Everything that people send: a sign-up, settings, a step of an order.'],
+        whenNot: ['Filters and settings that work right away. They need no button.'],
         do: [
-          'Save in `onSave`: it runs only when every field is valid. While it saves, the submit button is pending by itself.',
-          'Reject with `FieldErrors` when the server finds a problem in a field (“already registered”): the message shows at the field.',
-          'Messages from a server action (Next.js, React Router): pass them as `validationErrors`, shown and announced the same way.',
-          'Use `formError` (or `FieldErrors` with a second argument) only for problems that belong to no field: an expired offer, a declined payment.',
-          'Write an `errorMessage` where you can be more exact than the built-in text (“Enter your name.”). Without one the field says which rule it breaks, in the language of the app.',
-          'Say what to do in every message: “Sign in instead”, “Ask for a new one”.',
+          'Show an error at its field, also when the server finds it.',
+          'Show an error above the form only when it belongs to no field.',
+          'Say in every message what to do: “Sign in instead”.',
+          'Keep what people typed when saving fails.',
         ],
-        dont: [
-          'Collect the errors in a summary above the form. Show them at the fields; split long forms into steps instead.',
-          'Clear the input after an error.',
-          'Disable the submit button until the form is valid.',
-        ],
+        dont: ['List all errors above the form.', 'Disable the button until everything is filled in.'],
       },
       a11y: {
         screenReader: {

@@ -2,4 +2,4 @@
 '@med-o/ui': patch
 ---
 
-Improved: The usage rules of `Container`, `Grid`, `Stack`, `IconButton`, `Link` and `ToggleButton` hold design rules only, in plain words and without prop names.
+Improved: The usage rules of all components, such as `Button`, are written in plain words and hold design rules only.

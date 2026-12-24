@@ -74,7 +74,12 @@
   color: var(--medo-color-text-on-action);
 }
 
-/* States come from the date input (data-focus-within, data-invalid, data-disabled). */
+/* States come from the date input (data-focus-within, data-invalid, data-disabled), read-only from the field. */
+.medo-date-field[data-readonly] > .medo-input.medo-date-box {
+  --_border: var(--medo-color-border-default);
+  background-color: var(--medo-color-surface-subtle);
+}
+
 .medo-input.medo-date-box:has(.medo-date-input[data-focus-within]) {
   --_border: var(--medo-color-focus-ring);
   box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-focus-ring);

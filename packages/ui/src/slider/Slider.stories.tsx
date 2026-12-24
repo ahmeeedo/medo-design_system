@@ -49,10 +49,13 @@ const meta = {
       figma: '296:26',
       subtitle: 'Pick an approximate value or range by dragging: volume, radius, price filters.',
       usage: {
-        when: ['An approximate value where the effect is visible: volume, zoom, radius.', 'A range filter: price, size (`SliderField` with inputs).'],
-        whenNot: ['An exact value: use a NumberField or a SliderField.', 'A few named options: use Radio or a Toggle Button group.'],
-        do: ['Show the value with its unit (`formatOptions`).', 'Use `onChangeEnd` for expensive filters.', 'Name both thumbs of a range (`thumbLabels`).'],
-        dont: ['Use ticks for more than 10 steps.', 'Hide the value.'],
+        when: ['A rough value with a visible effect: volume, zoom.', 'A range, such as a price in a filter.'],
+        whenNot: [
+          'An exact value: use a number field, or a Slider with an input.',
+          'A few options with names: use Radio or a Toggle Button group.',
+        ],
+        do: ['Show the value with its unit.', 'Name both ends of a range.', 'Choose steps that people can hit.'],
+        dont: ['Show marks for more than ten steps.', 'Hide the value.'],
       },
       a11y: {
         screenReader: {

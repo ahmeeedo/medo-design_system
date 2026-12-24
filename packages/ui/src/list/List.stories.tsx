@@ -23,10 +23,14 @@ const meta = {
       figma: '249:54',
       subtitle: 'Content lists in running text: bullets, numbers, feature lists, do and don’t lists and term–value pairs.',
       usage: {
-        when: ['Bullets and steps in running text.', 'Feature lists with included and excluded items.', 'Rules as do and don’t (`check` and `cross`).', 'Term–value pairs (`DescriptionList`).'],
-        whenNot: ['Interactive lists of objects: use a List view.', 'Data to compare in columns: use a Table.'],
-        do: ['Use numbers only when the order matters.', 'Keep items parallel in form.', 'Mark excluded features with `excluded`.', 'Put a heading above a `cross` list that says what it is.'],
-        dont: ['Nest more than 2 levels.', 'Use a list for layout.'],
+        when: ['A few points or steps in a text.', 'What a plan includes, and what not.', 'Details in pairs, such as of an invoice.'],
+        whenNot: ['Rows that people open or select: use a List View.', 'Values to compare: use a Table.'],
+        do: [
+          'Use numbers only when the order matters.',
+          'Write all points in the same form.',
+          'Put a heading above a list of crosses that says what it is.',
+        ],
+        dont: ['Use more than two levels.', 'Use a List to arrange a page.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

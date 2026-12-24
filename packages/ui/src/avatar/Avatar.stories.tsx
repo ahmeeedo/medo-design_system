@@ -32,14 +32,14 @@ const meta = {
       figma: '258:26',
       subtitle: 'A picture of a person or an organization, with a reliable fallback.',
       usage: {
-        when: ['Show who did something: comments, assignees, accounts.', 'Show an organization (square).'],
-        whenNot: ['Decorative pictures: use an Image.', 'Status without a person: use a Badge.'],
+        when: ['Show who did something: a comment, a task.', 'Show an organization, as a square.'],
+        whenNot: ['A picture that is content: use an Image.', 'A status without a person: use a Badge.'],
         do: [
-          'Pass `colorKey` (the user id), so the color stays the same.',
-          'Set `decorative` when the name is visible next to it.',
-          'Use an `AvatarGroup` with max 4 and “+N”.',
+          'Show the name next to it wherever there is room.',
+          'Give a person the same color everywhere.',
+          'Show four people of a group and count the rest.',
         ],
-        dont: ['Rely on the color to tell people apart.', 'Use the status dot alone without a text for important states.'],
+        dont: ['Tell people apart only by color.', 'Show an important status only as a dot.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

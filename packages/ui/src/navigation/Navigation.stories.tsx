@@ -161,14 +161,13 @@ const meta = {
       subtitle: 'How people move between pages: header for websites and apps, side navigation for apps, tab bar and menus on mobile.',
       usage: {
         when: [
-          'SiteHeader: websites with up to 5 main links.',
-          'SideNav: apps with many sections.',
-          'AppHeader: page title, search and actions of an app.',
-          'BottomTabBar: apps below 640 px with 3–5 main sections.',
+          'Site header: a website with up to five main pages.',
+          'Side navigation and app header: an app with many pages.',
+          'Bottom tab bar: three to five main pages on a phone.',
         ],
-        whenNot: ['Actions like “New project”: use a Button.', 'Views of one page: use Tabs.', 'A list of links in content: use Links or a List.'],
-        do: ['Put `SkipLink` first on the page.', 'Mark the current page (`aria-current="page"`).', 'Group links with `NavSection` or `NavGroup`: two levels in the sidebar and the sheet, one in the header.'],
-        dont: ['Use a Menu for navigation; groups are disclosures.', 'Show more than 5 links in a header or tab bar.', 'Hide the current location.'],
+        whenNot: ['An action such as “New project”: use a Button.', 'Views of one page: use Tabs.', 'Links in a text: use Link or List.'],
+        do: ['Mark the current page.', 'Put a skip link first on every page.', 'Use the same name for a page everywhere.'],
+        dont: ['Use a Menu for pages. A group in the navigation does this.', 'Show more than five links in a header or a tab bar.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
