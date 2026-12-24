@@ -71,14 +71,18 @@ const meta = {
       figma: '125:2936',
       subtitle: 'A Select you can type into. Typing filters the list. For long lists, people, places or tags.',
       usage: {
-        when: ['More than about 10 options: countries, people, places.', 'Users know what to type.', 'Tags with “Add …” for new values.'],
-        whenNot: ['Fewer than about 10 options: use a Select.', 'Free text without suggestions: use a Text Field.', 'A site search: use Search.'],
-        do: [
-          'Show a label and, if helpful, a description of what can be searched.',
-          'Use `isLoading` while results load from the server.',
-          'Keep the list short; show the best matches first.',
+        when: [
+          'More than about ten options: countries, people, places.',
+          'People know what to type.',
+          'New values that people invent, such as tags.',
         ],
-        dont: ['Open the list on focus.', 'Allow values that are not in the list unless “Add …” is wanted.'],
+        whenNot: ['Fewer than ten options: use a Select.', 'Any text: use a Text Field.', 'A search on a website: use Search.'],
+        do: [
+          'Say in the description what people can type.',
+          'Show that results are loading.',
+          'Show the best matches first, and only a few.',
+        ],
+        dont: ['Open the list before people type or press.', 'Take a value that is not in the list, unless people may add new ones.'],
       },
       a11y: {
         keyboard: [

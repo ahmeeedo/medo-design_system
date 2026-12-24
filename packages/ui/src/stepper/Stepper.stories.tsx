@@ -44,15 +44,19 @@ const meta = {
       figma: '557:30',
       subtitle: 'Shows where someone is in a task of several steps and leads back to the steps already done.',
       usage: {
-        when: ['A task in 3–5 steps that build on each other: checkout, sign-up, an application.', 'People should see how much is left.'],
-        whenNot: ['Independent pages or views: use Tabs.', 'More than about 5 steps: shorten or split the task.', 'Two steps: a heading “Step 1 of 2” is enough.'],
-        do: [
-          'Name each step like the heading of that step, in one or two words.',
-          'Check a step when Next is pressed; show errors at the fields and keep the person in that step.',
-          'Let people go back to done steps without losing what they entered.',
-          'End with a step to check the answers before the binding submit.',
+        when: ['A task with three to five steps that build on each other, such as an order.', 'People should see how much is left.'],
+        whenNot: [
+          'Views in any order: use Tabs.',
+          'More than five steps: make the task shorter.',
+          'Two steps: a heading “Step 1 of 2” is enough.',
         ],
-        dont: ['Let people skip ahead to steps they have not reached.', 'Use the Stepper as the only way forward: every step needs Back and Next buttons.'],
+        do: [
+          'Name each step like its heading.',
+          'Show errors at the fields, and stay in the step until they are fixed.',
+          'Keep everything people typed when they go back.',
+          'End with a step to check everything.',
+        ],
+        dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Next”.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

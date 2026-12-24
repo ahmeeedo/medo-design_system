@@ -72,14 +72,18 @@ const meta = {
       figma: '112:324',
       subtitle: 'Choose one or several values from a list.',
       usage: {
-        when: ['Choose one value from about 5–10 options.', 'Choose several values in a compact field (`selectionMode="multiple"`).'],
-        whenNot: ['2–4 options: use Radio, so all choices are visible at once.', 'More than 10 options or a search: use a Combobox.', 'A list of actions: use a Menu.'],
-        do: [
-          'Always show a label. Use `aria-label` only in filter bars where the context names the field.',
-          'Order the options in a way users expect: alphabetical, by size or by frequency.',
-          'Use `clearable` when a single value is optional.',
+        when: ['One value from about five to ten options.', 'Several values in little space.'],
+        whenNot: [
+          'Two to four options: use Radio, so people see all of them.',
+          'More than ten options: use a Combobox.',
+          'A list of actions: use a Menu.',
         ],
-        dont: ['Put information into the placeholder that users still need after choosing.', 'Use a Select to navigate between pages.'],
+        do: [
+          'Always show a label. Only a filter bar can do without.',
+          'Order the options so that people can follow: by name, by size or by how often they are used.',
+          'Let people empty a value that is optional.',
+        ],
+        dont: ['Write something into the placeholder that people still need later.', 'Lead to another page with a Select.'],
       },
       a11y: {
         keyboard: [

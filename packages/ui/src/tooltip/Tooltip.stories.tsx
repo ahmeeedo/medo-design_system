@@ -21,14 +21,14 @@ const meta = {
       figma: '154:29',
       subtitle: 'A short text label on hover or keyboard focus. Mainly names icon-only buttons.',
       usage: {
-        when: ['Name an icon-only button (automatic for Icon Buttons).', 'Show a keyboard shortcut.', 'Show the full text of a truncated label.'],
-        whenNot: ['Information users need: put it on the page.', 'Interactive content: use a Popover. For a short explanation behind an info button, use its `Toggletip`.', 'On touch devices: there is no hover.'],
-        do: [
-          'Keep it to a few words.',
-          'Use it on focusable elements only.',
-          "Write a shortcut with `formatShortcut('Mod+C')`: “⌘ C” on Apple devices, “Ctrl C” elsewhere. Icon Buttons do it themselves.",
+        when: [
+          'Name a button that has only an icon. An Icon Button does this by itself.',
+          'Show the keys that do the same.',
+          'Show the whole text of a cut label.',
         ],
-        dont: ['Put links or buttons inside.', 'Repeat the visible label in a tooltip.'],
+        whenNot: ['Something people need: put it on the page.', 'Links and buttons: use a Popover.', 'Touch, which has no hover.'],
+        do: ['Write a few words.', 'Use it only on something that takes the keyboard focus.'],
+        dont: ['Put a link or a button into it.', 'Repeat a label that people can already see.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

@@ -22,17 +22,13 @@ const meta = {
       subtitle: 'Show that something is happening, and, when possible, how long it will take.',
       usage: {
         when: [
-          'Spinner: a short wait inside a button or a small area.',
-          'Skeleton: while content loads, in its final shape.',
-          'Progress bar: long or measurable work like uploads and exports.',
+          'Spinner: a short wait in a small place.',
+          'Skeleton: content that is still loading.',
+          'Progress bar: work that takes longer, such as an upload.',
         ],
-        whenNot: ['Waits under 300 ms: show nothing.', 'A whole page that blocks: show the Skeleton of the page instead of a full-screen spinner.'],
-        do: [
-          'Name what is loading: `aria-label="Loading invoices"`.',
-          'Show the percentage when it is known.',
-          'Set `aria-busy="true"` on the region that loads.',
-        ],
-        dont: ['Show several spinners at once.', 'Animate a progress bar that never moves.'],
+        whenNot: ['Less than 300 ms: show nothing.', 'A whole page: show its Skeleton, not a large Spinner.'],
+        do: ['Say what is loading.', 'Show how much is done as soon as you know it.', 'Give a Skeleton the shape of the content.'],
+        dont: ['Show several Spinners at once.', 'Show a bar that never moves.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

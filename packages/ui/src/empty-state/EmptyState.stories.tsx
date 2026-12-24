@@ -94,10 +94,14 @@ const meta = {
       figma: '339:26',
       subtitle: 'What users see when there is nothing to show, and what they can do next.',
       usage: {
-        when: ['A list, table or view without content: first use, no results, error, no access, all done.'],
-        whenNot: ['While content loads: use a Skeleton (part of Progress).', 'An error of a single field: use the field’s error text.'],
-        do: ['Say what is missing and what users can do next.', 'Use the primary action only for first use.', 'Match the size to the place: page, section or inline.'],
-        dont: ['Write “No data”.', 'Show an empty state while content is still loading.', 'Offer more than one primary action.'],
+        when: ['A list, a table or a page without content.'],
+        whenNot: ['Content that is still loading: use a Skeleton.', 'An error of one field: show it at the field.'],
+        do: [
+          'Say what is missing and what people can do now.',
+          'Use a primary button only when people start for the first time.',
+          'Choose the size by the place: page, section or list.',
+        ],
+        dont: ['Write only “No data”.', 'Show it while content is still loading.', 'Offer two main actions.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

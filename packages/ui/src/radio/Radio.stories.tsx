@@ -34,14 +34,18 @@ const meta = {
       figma: '142:26',
       subtitle: 'Pick exactly one of 2–4 visible options. From 5 options use Select.',
       usage: {
-        when: ['Pick exactly one of 2–4 options that should all be visible.', 'The difference between the options needs a short description.'],
-        whenNot: ['5 or more options: use a Select.', 'A single on / off option: use a Checkbox or a Switch.', 'Switching views: use a Toggle Button group.'],
-        do: [
-          'Preselect a sensible default when there is one.',
-          'Order the options logically: by size, frequency or time.',
-          'Use horizontal layout only for 2–3 short options.',
+        when: ['Choose exactly one of two to four options, all visible.', 'Options that need a short explanation.'],
+        whenNot: [
+          'Five or more options: use a Select.',
+          'One thing on or off: use a Checkbox or a Switch.',
+          'Another view: use a Toggle Button group.',
         ],
-        dont: ['Use radios for actions.', 'Leave a group without a label.'],
+        do: [
+          'Select the option most people need.',
+          'Order the options so that people can follow: by size, time or how often they are used.',
+          'Put options side by side only when there are two or three short ones.',
+        ],
+        dont: ['Start an action with a Radio.', 'Leave a group without a label.'],
       },
       a11y: {
         screenReader: {

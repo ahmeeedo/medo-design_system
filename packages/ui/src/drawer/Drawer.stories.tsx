@@ -125,18 +125,18 @@ const meta = {
       figma: '239:26',
       subtitle: 'A modal panel that slides in from the side, for account settings, filters, details or navigation.',
       usage: {
-        when: ['Account settings, filters or details next to a list.', 'Navigation on tablets (left).'],
+        when: ['Filters, details or settings next to a page.', 'The navigation on a tablet.'],
         whenNot: [
-          'A short focused task: use a Dialog.',
+          'A short task: use a Dialog.',
           'A decision: use an Alert Dialog.',
-          'Content that should stay open while working: use a side panel in the layout.',
+          'Something people need while they work: put it on the page.',
         ],
         do: [
-          'Open from the right for account, filters and details; left only for navigation.',
-          'Add a footer only for decisions like Apply or Save.',
-          'Set `isDirty` when the user changed something.',
+          'Open it at the end of the page, and only a navigation at the start.',
+          'Add buttons at the bottom only for a decision, such as “Apply”.',
+          'Ask before people lose what they typed.',
         ],
-        dont: ['Open two drawers at once.', 'Put a long multi-step flow into a drawer.'],
+        dont: ['Open two at once.', 'Put a task with many steps into a Drawer.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

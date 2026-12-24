@@ -34,10 +34,10 @@ const meta = {
       figma: '169:40',
       subtitle: 'Limits the content width and adds the page margin, in the middle of the page or at its start.',
       usage: {
-        when: ['The content area of every page (`xl`, the default).', 'Running text: articles, help pages, legal texts (`prose`, about 70 characters per line).'],
+        when: ['The content area of every page.', 'Running text that should not get too wide: articles, help pages, legal texts.'],
         whenNot: ['Inside cards, dialogs or sidebars. They have their own padding.'],
-        do: ['Use one container per page area and put sections inside it.', 'Let full-width bands (hero, footer) use `full` or sit outside, with a container inside.'],
-        dont: ['Nest containers.', 'Add your own side padding: the margin comes from the layout mode (16, 24, 32 px).'],
+        do: ['Use one container per page area and put sections inside it.', 'Give a band with its own background, such as a hero or a footer, the full width and put a container inside.'],
+        dont: ['Put a container into a container. The page margin would be there twice.', 'Add your own space at the sides. The page margin is built in.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

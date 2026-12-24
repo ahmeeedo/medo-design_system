@@ -5,6 +5,7 @@ import { isWeekend, parseDate, parseDateTime, parseTime, Time } from '@internati
 import { Calendar, RangeCalendar } from './Calendar';
 import { DateField, TimeField } from './DateField';
 import { DatePicker, DateRangePicker } from './DatePicker';
+import { TextField } from '../text-field/TextField';
 import { interactionTest, Examples, semantic } from '../story-helpers';
 
 const stack: React.CSSProperties = { display: 'grid', gap: 'var(--medo-layout-gap-fields)', alignContent: 'start' };
@@ -64,18 +65,18 @@ const meta = {
       subtitle: 'Type a date or pick it: date, range, time and date + time, formatted by locale.',
       usage: {
         when: [
-          'A known date like a birthday: DateField (typing only).',
-          'An appointment or deadline: DatePicker.',
-          'A period for reports or filters: DateRangePicker.',
-          'A time or date + time.',
+          'A date people know, such as a birthday: a field to type.',
+          'An appointment or a deadline: a field with a calendar.',
+          'A period, such as in a report.',
+          'A time, or a date with a time.',
         ],
-        whenNot: ['A relative period (“last 7 days”) only: use a Select.', 'Very far dates without context: a DateField is faster than a calendar.'],
+        whenNot: ['Only “Last 7 days” and the like: use a Select.', 'A date many years ago: leave out the calendar.'],
         do: [
-          'Use `@internationalized/date` values; send `toString()` to the API.',
-          'Set `minValue`, `maxValue` and unavailable days; the message names the rule.',
-          'Offer `presets` for ranges in dashboards and filters.',
+          'Say which dates are possible, before people choose.',
+          'Name the rule in the error: “Choose a date from 10/12/2026 on.”',
+          'Offer common periods in dashboards and filters.',
         ],
-        dont: ['Format dates yourself; the locale decides order and separators.', 'Use a clock face for times.'],
+        dont: ['Format dates yourself. The language of the app does it.', 'Show a clock face to choose a time.'],
       },
       a11y: {
         screenReader: {
@@ -366,5 +367,24 @@ export const LiteralsTest: Story = {
       for (const el of field.querySelectorAll('[data-type="literal"]')) await expect(el).toHaveAttribute('aria-hidden', 'true');
       await expect(field.querySelector('[data-type="dayPeriod"]')).toHaveTextContent('PM');
     }
+  },
+};
+
+export const ReadOnlyTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: a read-only date has the surface of a read-only text field',
+  render: () => (
+    <div style={stack}>
+      <TextField label="Text field" defaultValue="Read-only" isReadOnly />
+      <DateField label="Date field" defaultValue={parseDate('2026-10-12')} isReadOnly />
+      <TimeField label="Time field" defaultValue={new Time(15, 30)} isReadOnly />
+      <DatePicker label="Date picker" defaultValue={parseDate('2026-10-12')} isReadOnly />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [text, ...dates] = [...canvasElement.querySelectorAll('.medo-input')].map((field) => getComputedStyle(field).backgroundColor);
+    await expect(dates).toEqual([text, text, text]);
   },
 };

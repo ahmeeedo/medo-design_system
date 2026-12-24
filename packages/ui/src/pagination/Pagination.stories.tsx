@@ -38,14 +38,14 @@ const meta = {
       figma: '338:26',
       subtitle: 'Move through long lists page by page, or load more with a simple button.',
       usage: {
-        when: ['Long lists and tables where users need a place to come back to.', 'Search results on websites (real links with `getPageHref`).'],
-        whenNot: ['Feeds and short lists: use a “Load more” button below the list.', 'Fewer than one page: nothing is shown.'],
+        when: ['Long lists and tables where people come back to a place.', 'Search results on a website.'],
+        whenNot: ['Feeds and short lists: use a button “Load more”.'],
         do: [
-          'Show the summary (“81–100 of 380”).',
-          'After a change scroll to the top of the list and focus its heading.',
-          'Use real links on websites so every page has a URL.',
+          'Show where people are: “81–100 of 380”.',
+          'Go to the start of the list after a new page.',
+          'Give every page its own address on a website.',
         ],
-        dont: ['Use infinite scroll for lists with a footer or actions below.', 'Hide the first and last page.'],
+        dont: ['Load rows without end when there is something below the list.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

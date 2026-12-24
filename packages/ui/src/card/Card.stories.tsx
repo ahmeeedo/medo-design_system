@@ -66,15 +66,14 @@ const meta = {
       figma: '177:26',
       subtitle: 'A container for one topic: title, optional media, content and actions.',
       usage: {
-        when: ['One topic with a title, optional media, content and actions.', 'Teasers that link to a detail page.'],
-        whenNot: ['Lists of similar objects: use a List view or a Table.', 'Grouping fields of a form: use a section with a heading.'],
+        when: ['One topic with a title, and if needed a picture and buttons.', 'A link to a page about the topic.'],
+        whenNot: ['Many objects of one kind: use a List View or a Table.', 'Fields of a form that belong together: use a heading.'],
         do: [
-          'Give every card a title.',
-          'Link the whole card (`href`) when it leads to one page. Buttons in its footer are only for a second action.',
-          'Use the same variant for cards side by side.',
-          'Place several cards in a Grid: they are always `items` apart (16 px on phones, 24 px from tablet).',
+          'Give every Card a title.',
+          'Make the whole Card a link when it leads to one page.',
+          'Use one variant for Cards side by side.',
         ],
-        dont: ['Put a link card inside a link card.', 'Mix many variants on one page.'],
+        dont: ['Put a link Card into a link Card.', 'Mix many variants on one page.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

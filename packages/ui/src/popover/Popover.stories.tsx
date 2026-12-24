@@ -65,17 +65,18 @@ const meta = {
       figma: '223:26',
       subtitle: 'A small floating panel with interactive content, anchored to its trigger. The page stays usable.',
       usage: {
-        when: [
-          'Extra content or a few controls next to a trigger: a filter, a share panel, details.',
-          'A Toggletip: an info button with a short explanation and a link.',
+        when: ['A few controls or details next to a button, such as a filter.', 'A short explanation behind an info button.'],
+        whenNot: [
+          'Only the name of a button: use a Tooltip.',
+          'A list of actions: use a Menu.',
+          'Many fields or long content: use a Dialog.',
         ],
-        whenNot: ['Only a label on hover: use a Tooltip.', 'A list of actions: use a Menu.', 'Content that needs scrolling or many fields: use a Dialog.'],
         do: [
-          'One topic per popover.',
-          'Apply changes live; add a footer (`primaryAction`) only when they must be confirmed.',
-          'Use `title` for titled content and forms.',
+          'Hold one topic.',
+          'Let changes work right away. Add buttons only when people have to confirm them.',
+          'Give a form a title, so it has a close button.',
         ],
-        dont: ['Open a popover on hover.', 'Put a popover inside a popover.', 'Show more than one at a time.'],
+        dont: ['Open it on hover.', 'Open a Popover from a Popover.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

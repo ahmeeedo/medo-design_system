@@ -58,10 +58,14 @@ const meta = {
       figma: '279:29',
       subtitle: 'Images, figures and third-party embeds, with reserved space, calm loading states and consent before anything loads.',
       usage: {
-        when: ['Images in content and cards (`Image`).', 'An image with caption and credit (`Figure`).', 'Videos and maps from other providers (`EmbedConsent`).'],
-        whenNot: ['Icons: use Lucide icons.', 'People: use an Avatar.'],
-        do: ['Always set `alt`; `alt=""` only for decorative images.', 'Set a ratio, so nothing jumps while loading.', 'Use `priority` only for the hero image.'],
-        dont: ['Put text into images.', 'Load embeds before the user agrees.'],
+        when: ['Pictures on a page or in a Card.', 'A picture with a caption and its source.', 'Videos and maps from other companies.'],
+        whenNot: ['Icons: use the icons of the design system.', 'People: use an Avatar.'],
+        do: [
+          'Describe every picture that says something.',
+          'Set a ratio, so the page does not jump.',
+          'Show logos and screenshots as a whole.',
+        ],
+        dont: ['Put words into the file of a picture.', 'Load a video or a map before people agree.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -282,6 +286,18 @@ export const InteractionTest: Story = {
     // The iframe replaces the placeholder in place and takes the focus.
     const frame = await canvas.findByTitle('Video: Product tour');
     await waitFor(() => expect(frame).toHaveFocus());
+  },
+};
+
+export const ErrorTest: Story = {
+  ...interactionTest,
+  // Literal, so the story index (and the tag filters of the test projects) see it too.
+  tags: ['!autodocs'],
+  name: 'Interaction test: a file that fails shows the icon only',
+  render: () => <Image src="data:image/png;base64,AAAA" alt="Trail map" ratio="4:3" loading="eager" />,
+  play: async ({ canvas, canvasElement }) => {
+    await waitFor(() => expect(canvas.getByRole('img', { name: 'Trail map' })).toHaveClass('medo-image__error'));
+    await expect(canvasElement.querySelector('.medo-image__img')).not.toBeVisible();
   },
 };
 

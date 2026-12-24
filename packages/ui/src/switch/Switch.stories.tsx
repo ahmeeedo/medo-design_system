@@ -22,14 +22,18 @@ const meta = {
       figma: '146:26',
       subtitle: 'Turns a single setting on or off. The change takes effect immediately.',
       usage: {
-        when: ['A single setting that takes effect immediately: notifications, dark mode, auto-save.', 'Settings lists.'],
-        whenNot: ['A choice that is saved with a form: use a Checkbox.', 'Several related options: use a CheckboxGroup.', 'An action like “Delete”: use a Button.'],
-        do: [
-          'Name the setting in the label: “Notifications”, not “On”.',
-          'Use `isLoading` while the change is saved.',
-          'Settings lists: label first (`labelPosition="start"`), switch at the end.',
+        when: ['A setting that works right away, such as notifications.', 'A list of settings.'],
+        whenNot: [
+          'A choice that is saved with a form: use a Checkbox.',
+          'Several options that belong together: use a group of Checkboxes.',
+          'An action such as “Delete”: use a Button.',
         ],
-        dont: ['Change the label with the state.', 'Ask for confirmation after switching. If it needs confirmation, it is not a switch.'],
+        do: [
+          'Name the setting: “Notifications”, not “On”.',
+          'Show that the change is being saved.',
+          'Put the label first in a list of settings, and the Switch at the end.',
+        ],
+        dont: ['Change the label when it is on.', 'Ask “Are you sure?” after a press. Then it is not a Switch.'],
       },
       a11y: {
         screenReader: {

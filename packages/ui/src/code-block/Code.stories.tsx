@@ -18,10 +18,10 @@ const meta = {
       figma: '673:596',
       subtitle: 'Marks a short piece of code inside running text.',
       usage: {
-        when: ['Props, values, tokens, file names and commands inside a sentence.'],
-        whenNot: ['Code with more than one line, or code to copy: use a CodeBlock.', 'Emphasis: use bold text.', 'Keyboard keys.'],
-        do: ['Write the code exactly as it is typed.', 'Keep it short: a word or a value.'],
-        dont: ['Put a whole sentence in code.', 'Link inline code. Put the link on the words around it.'],
+        when: ['File names, settings and commands inside a sentence.'],
+        whenNot: ['Several lines, or code to copy: use a Code Block.', 'Words that matter: use bold text.', 'Keys on the keyboard.'],
+        do: ['Write it exactly as people type it.', 'Keep it short: a word or a value.'],
+        dont: ['Put a whole sentence into it.', 'Link it. Link the words around it.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

@@ -44,14 +44,10 @@ const meta = {
       figma: '350:890',
       subtitle: 'Actions for the selected rows of a Table or List view.',
       usage: {
-        when: ['Actions for several selected rows of a Table or List view: export, archive, delete.'],
-        whenNot: ['Actions for one row: put them into the row.', 'Actions for the whole page: put them into the page header.'],
-        do: [
-          'Order actions by importance: desktop shows 3 and puts the rest into the “…” menu. Mobile shows 2; with more than 2, only the first stays.',
-          'Confirm destructive actions or offer Undo.',
-          'Render it right after the list, so Tab reaches it next.',
-        ],
-        dont: ['Show it without a selection.', 'Hide the count.'],
+        when: ['Actions for several selected rows of a table or a list.'],
+        whenNot: ['Actions for one row: put them into the row.', 'Actions for the whole page: put them into its header.'],
+        do: ['Put the most important action first. Only three fit, on a phone two.', 'Ask before something gets deleted, or offer Undo.'],
+        dont: ['Show it when nothing is selected.', 'Hide how many rows are selected.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

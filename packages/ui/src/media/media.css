@@ -43,6 +43,11 @@
   object-fit: cover;
 }
 
+/* The file failed: the icon takes its place. display: block above would win over the attribute. */
+.medo-image__img[hidden] {
+  display: none;
+}
+
 .medo-image--contain .medo-image__img {
   object-fit: contain;
 }

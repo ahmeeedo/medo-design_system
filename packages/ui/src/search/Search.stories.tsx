@@ -129,10 +129,18 @@ const meta = {
       figma: '422:30',
       subtitle: 'Find content fast: search field, results, search page and quick search.',
       usage: {
-        when: ['Find content on a site or in an app.', 'A search page with results, filters and sort.', 'Quick search (Cmd / Ctrl + K) for pages and objects.'],
-        whenNot: ['Filter a short visible list: use a Text Field or filters.', 'Pick a value from a long list: use a Combobox.'],
-        do: ['Put the search area in a `<search>` element.', 'Show every match in bold and the number of results.', 'Keep query and filters in the URL.'],
-        dont: ['Show “No results” without a way forward.', 'Highlight matches by color only.'],
+        when: [
+          'Find something on a website or in an app.',
+          'A page with results, filters and sorting.',
+          'A quick search from anywhere, with Cmd / Ctrl + K.',
+        ],
+        whenNot: ['A value from a long list: use a Combobox.'],
+        do: [
+          'Say what is searched: “Search invoices”.',
+          'Show how many results there are, and the matching words in bold.',
+          'Keep the term in the field after the search.',
+        ],
+        dont: ['Say “No results” and nothing else. Offer a way forward.', 'Mark matching words only with a color.'],
       },
       a11y: {
         screenReader: {

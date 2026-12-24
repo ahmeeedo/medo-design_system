@@ -117,14 +117,18 @@ const meta = {
       figma: '347:26',
       subtitle: 'Shows records in rows and columns to compare, sort and act on them.',
       usage: {
-        when: ['Records to compare, sort and act on.', 'Simple data in content (`StaticTable`).', 'Tables in documentation and running text (`StaticTable variant="content"`).'],
-        whenNot: ['Lists of objects with one main line: use a List view.', 'Layout: use the grid.', 'On phones: show records as List view cards.'],
-        do: [
-          'Align text left and numbers right.',
-          'Put search, columns and actions into the `toolbar`, Pagination into the `footer`.',
-          'Use the Bulk action bar for selected rows.',
+        when: ['Records that people compare, sort or change.', 'Simple values in a text, such as prices.'],
+        whenNot: [
+          'Objects with one main line: use a List View.',
+          'Arranging a page: use a Grid.',
+          'Records on a phone: use the cards of a List View.',
         ],
-        dont: ['Put many actions in each row; use a menu.', 'Hide important columns on small screens without an alternative.'],
+        do: [
+          'Put text at the start of a column and numbers at the end.',
+          'Put the search above the table and the pages below it.',
+          'Show actions for selected rows in a Bulk Action Bar.',
+        ],
+        dont: ['Put many buttons into each row. Use a Menu.', 'Leave out important columns on a small screen.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

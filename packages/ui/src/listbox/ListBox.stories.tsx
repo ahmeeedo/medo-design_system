@@ -31,15 +31,17 @@ const meta = {
       figma: '113:426',
       subtitle: 'The list behind Select, Combobox and the Bottom Sheet. Option is one row, Listbox the container.',
       usage: {
-        when: ['A list of options inside Select, Combobox or a Bottom Sheet.', 'A visible list to pick from, for example in a side panel.'],
-        whenNot: ['Actions: use a Menu.', 'Objects with controls in each row: use a List view.'],
-        do: [
-          'Use groups with a header for more than about 8 options.',
-          'Add a short description when options are similar.',
-          'Let labels wrap.',
-          'Give each `ListBoxSection` and `Option` a `key` equal to its `id`. Sections that replace each other (suggestions and results) need different ids: React Aria cannot change the id of an item it already knows.',
+        when: [
+          'The options inside a Select, a Combobox or a Bottom Sheet.',
+          'A list to choose from that is always visible, such as in a side panel.',
         ],
-        dont: ['Truncate labels.', 'Put buttons or links inside an option.'],
+        whenNot: ['Actions: use a Menu.', 'Objects with controls in each row: use a List View.'],
+        do: [
+          'Put more than about eight options into groups with a heading.',
+          'Add a second line when options are similar.',
+          'Let long labels wrap.',
+        ],
+        dont: ['Cut off a label.', 'Put a button or a link into an option.'],
       },
       a11y: {
         screenReader: {

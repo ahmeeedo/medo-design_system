@@ -64,17 +64,18 @@ const meta = {
       figma: '209:46',
       subtitle: 'A persistent message inside the page. Stays until the cause is gone or it is dismissed.',
       usage: {
-        when: [
-          'A message that stays on the page until its cause is gone: missing data, a failed sync, a trial ending.',
-          'A banner for the whole app: maintenance, an outage.',
+        when: ['A message that stays until its cause is gone, such as a failed payment.', 'A state of the whole app, such as maintenance.'],
+        whenNot: [
+          'A short message after an action: use a Toast.',
+          'An error of one field: show it at the field.',
+          'A question: use an Alert Dialog.',
         ],
-        whenNot: ['Short feedback after an action: use a Toast.', 'An error of one field: use the field’s error text.', 'A decision: use an Alert Dialog.'],
-        do: [
-          'Always give it a title and a tone that matches the message.',
-          'Offer a way forward with an action.',
-          'Set `announce` when it appears after the page has loaded.',
+        do: ['Say in the title what happened.', 'Offer a way out: a button or a sentence.', 'Choose the tone that fits the message.'],
+        dont: [
+          'Show several at once. Put them into one.',
+          'Use red for information.',
+          'Show a message that nobody can change and that never goes away.',
         ],
-        dont: ['Stack several alerts; combine them.', 'Use danger for information.', 'Show an alert that cannot be acted on and never goes away.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

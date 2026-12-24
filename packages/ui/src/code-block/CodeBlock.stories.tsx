@@ -83,22 +83,15 @@ const meta = {
       figma: '644:432',
       subtitle: 'Code to read and copy: plain, with a file name or with tabs for variants.',
       usage: {
-        when: ['Examples and commands people copy: install, setup, usage of a component.', 'Short code that the text around it explains.'],
-        whenNot: [
-          'A name or value inside a sentence (`gap-items`): use inline code.',
-          'Logs, long files or code people edit: use an editor or a download.',
-        ],
+        when: ['Commands and examples that people copy.', 'Short code that the text explains.'],
+        whenNot: ['A name or a value in a sentence: use Inline Code.', 'Long files, or code that people edit.'],
         do: [
-          'Keep examples short and complete. They must work when copied.',
-          'Name the file with `title` when the file matters.',
-          'Use `CodeBlockTabs` for the same code in variants: npm / pnpm / yarn, Vite / Next.js.',
-          'Mark one or two lines the text talks about with `highlightLines`.',
+          'Show everything the code needs, so it works after copying.',
+          'Name the file when it matters.',
+          'Use tabs for the same code in several versions.',
+          'Mark the one or two lines the text talks about.',
         ],
-        dont: [
-          'Put real keys, tokens or personal data in examples. Use example.com and placeholders.',
-          'Highlight in the browser in production: call `highlight()` at build time or in a server component.',
-          'Use tabs for unrelated examples.',
-        ],
+        dont: ['Show real keys or personal data.', 'Use tabs for examples that have nothing in common.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
