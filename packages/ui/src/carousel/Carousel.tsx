@@ -28,9 +28,13 @@ export interface CarouselProps {
   'aria-label'?: string;
   /** single: one slide at a time, full width (media); row: items side by side, the next one peeks in (cards). */
   layout?: 'single' | 'row';
-  /** base: clean and compact; aesthetic: larger title, radius and controls, centered indicator. One style per page. */
+  /**
+   * base: clean and compact, for apps. aesthetic: for websites. A single slide stands in the middle between its smaller
+   * neighbors, with the controls in a bar below; a row shows tall pictures with the text on them and a line for the
+   * progress. It sets the format of its pictures. One style per page.
+   */
   variant?: 'base' | 'aesthetic';
-  /** Width of the items in a row: sm 280, md 320, lg 400 px (below 640 px: 240, 280, 300). Default: md, lg for aesthetic. */
+  /** Width of the items in a row: sm 280, md 320, lg 400 px (below 640 px: 240, 280, 300). Default: md. */
   itemSize?: 'sm' | 'md' | 'lg';
   /** A “View all” link next to the title, e.g. to the full list. */
   viewAll?: { href: string; label?: string };
@@ -70,10 +74,14 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
-/** The index of the item whose start is nearest to a scroll position. */
+/** The scroll position that shows an item: at the start of the row, or in the middle where the style centers it. */
+const positionOf = (el: HTMLElement, kid: HTMLElement) =>
+  getComputedStyle(kid).scrollSnapAlign === 'center' ? kid.offsetLeft - (el.clientWidth - kid.offsetWidth) / 2 : kid.offsetLeft;
+
+/** The index of the item whose position is nearest to a scroll position. */
 const nearestTo = (el: HTMLElement, left: number) => {
-  const kids = Array.from(el.children) as HTMLElement[];
-  return kids.reduce((best, kid, i) => (Math.abs(kid.offsetLeft - left) < Math.abs(kids[best].offsetLeft - left) ? i : best), 0);
+  const away = Array.from(el.children, (kid) => Math.abs(positionOf(el, kid as HTMLElement) - left));
+  return away.indexOf(Math.min(...away));
 };
 
 /**
@@ -99,6 +107,7 @@ export function Carousel({
   const m = useMessages();
   const titleId = useId();
   const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const items = Children.toArray(children);
   const total = items.length;
   const [index, setIndex] = useState(0);
@@ -113,7 +122,8 @@ export function Carousel({
   const [requested, setRequested] = useState(false);
   const Heading = `h${headingLevel}` as const;
   const single = layout === 'single';
-  const size = itemSize ?? (variant === 'aesthetic' ? 'lg' : 'md');
+  const size = itemSize ?? 'md';
+  const stage = variant === 'aesthetic' && single;
   const interval = typeof autoplay === 'number' ? Math.max(autoplay, MIN_INTERVAL) : 6000;
 
   // Position, ends and the items fully in view – read from the scroll position.
@@ -126,7 +136,12 @@ export function Carousel({
     setIndex(nearestTo(el, left));
     setVisible(kids.map((kid) => kid.offsetLeft >= left - 1 && kid.offsetLeft + kid.offsetWidth <= right + 1));
     setEdges({ start: left <= 1, end: right >= el.scrollWidth - 1 });
-  }, []);
+    // Straight to the elements, without a render: how far a slide is from the middle, and how far the row has moved.
+    if (stage) kids.forEach((kid) => kid.style.setProperty('--_far', String(clamp(Math.abs(positionOf(el, kid) - left) / kid.offsetWidth, 0, 1))));
+    const shown = el.clientWidth / el.scrollWidth;
+    track.current?.style.setProperty('--_shown', String(shown));
+    track.current?.style.setProperty('--_moved', String(shown < 1 ? left / (el.scrollWidth - el.clientWidth) : 0));
+  }, [stage]);
 
   useLayoutEffect(() => {
     const el = viewport.current;
@@ -190,7 +205,7 @@ export function Carousel({
       const el = viewport.current;
       const kid = el?.children[clamp(target, 0, total - 1)] as HTMLElement | undefined;
       if (!el || !kid) return;
-      animateTo(kid.offsetLeft);
+      animateTo(positionOf(el, kid));
       // Changes the user makes are announced; slides that move on by themselves are not.
       if (byUser) setAnnounce(m.carousel.slideLabel(clamp(target, 0, total - 1) + 1, total));
     },
@@ -287,7 +302,14 @@ export function Carousel({
     if (drag.current) e.preventDefault();
   };
   const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!swallowClick.current) return;
+    if (!swallowClick.current) {
+      // On the stage a press on a neighbor brings it to the middle. It is inert, so the press lands on the viewport.
+      if (stage && e.target === e.currentTarget) {
+        const { left, width } = e.currentTarget.getBoundingClientRect();
+        goTo(index + (e.clientX < left + width / 2 ? -1 : 1));
+      }
+      return;
+    }
     swallowClick.current = false;
     e.preventDefault();
     e.stopPropagation();
@@ -296,12 +318,11 @@ export function Carousel({
   const scrolls = !(edges.start && edges.end);
   const dots = single && total > 1 && total <= MAX_DOTS;
   const counter = single && total > MAX_DOTS;
-  const control = variant === 'aesthetic' ? 'md' : 'sm';
+  const control = variant === 'aesthetic' ? ({ size: 'md', variant: 'ghost' } as const) : ({ size: 'sm', variant: 'secondary' } as const);
 
   const previous = (
     <IconButton
-      variant="secondary"
-      size={control}
+      {...control}
       icon={<ChevronLeft />}
       aria-label={m.carousel.previous}
       isDisabled={edges.start}
@@ -311,8 +332,7 @@ export function Carousel({
   );
   const next = (
     <IconButton
-      variant="secondary"
-      size={control}
+      {...control}
       icon={<ChevronRight />}
       aria-label={m.carousel.next}
       isDisabled={edges.end}
@@ -322,8 +342,7 @@ export function Carousel({
   );
   const pause = autoplay ? (
     <IconButton
-      variant="secondary"
-      size={control}
+      {...control}
       icon={playing ? <Pause /> : <Play />}
       aria-label={playing ? m.carousel.pause : m.carousel.play}
       tooltip={false}
@@ -363,7 +382,7 @@ export function Carousel({
       </div>
     ) : null;
 
-  // Base: arrows next to the title of a row, below a single slide. Aesthetic: everything below, centered for single.
+  // Base: arrows next to the title of a row, below a single slide. Aesthetic: everything below, in a bar for single.
   const headerArrows = variant === 'base' && !single && scrolls;
   const showHeader = title || viewAll || headerArrows;
   const footer = scrolls && !headerArrows;
@@ -373,7 +392,7 @@ export function Carousel({
       aria-roledescription={m.carousel.carousel}
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : ariaLabel}
-      className={cx('medo-carousel', `medo-carousel--${variant}`, `medo-carousel--${layout}`, `medo-carousel--${size}`, bleed && 'medo-carousel--bleed', className)}
+      className={cx('medo-carousel', `medo-carousel--${variant}`, `medo-carousel--${layout}`, `medo-carousel--${size}`, stage && 'medo-carousel--stage', bleed && 'medo-carousel--bleed', className)}
       style={style}
       onPointerEnter={() => setSuspended(true)}
       onPointerLeave={() => setSuspended(false)}
@@ -433,7 +452,7 @@ export function Carousel({
         ))}
       </div>
       {footer &&
-        (variant === 'aesthetic' && single ? (
+        (stage ? (
           <div className="medo-carousel__footer medo-carousel__footer--center">
             {previous}
             {indicator}
@@ -442,7 +461,7 @@ export function Carousel({
           </div>
         ) : (
           <div className="medo-carousel__footer">
-            {indicator}
+            {variant === 'aesthetic' ? <div ref={track} className="medo-carousel__track" aria-hidden="true" /> : indicator}
             <div className="medo-carousel__controls">
               {previous}
               {next}

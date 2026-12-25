@@ -11,10 +11,15 @@
  * </section>
  *
  * Sizes (Figma Carousel): row items sm 280 · md 320 · lg 400, below 640 px 240 · 280 · 300; single slides full
- * width, the next one peeks in 32 px below 640 px. Gap base space/4, aesthetic space/5 (mobile space/2 single,
- * space/3 / space/4 row). Content → controls base space/4, aesthetic space/6. Radius: single base radius/lg,
- * aesthetic radius/xl (cards too). Controls: Icon Button secondary, base sm, aesthetic md; none on touch screens.
+ * width, the next one peeks in 32 px below 640 px. Gap space/4 (mobile space/2 single, space/3 row), content →
+ * controls space/4, radius/lg. Controls: Icon Button secondary sm; none on touch screens.
  * Dot: visual 8 × 8, active 24 × 8, hit area 24 × 24 (active 32 × 24).
+ *
+ * Aesthetic, for websites. The style sets the format of its pictures.
+ *   single  a stage (medo-carousel--stage): the slide in the middle, 16:9 (mobile 4:5); its neighbors are smaller and dimmed (--_far, 0 to 1,
+ *           from the component). Arrows and dots in one floating bar.
+ *   row     a gallery: pictures 3:4 with the text on them, a large title, round arrows and a line for the progress
+ *           (--_shown, --_moved from the component).
  */
 
 .medo-carousel {
@@ -29,7 +34,7 @@
 
 .medo-carousel--aesthetic {
   --_gap: var(--medo-space-5);
-  --_radius: var(--medo-radius-xl);
+  --_radius: calc(var(--medo-radius-xl) + var(--medo-space-2)); /* 24 */
 
   gap: var(--medo-space-6);
 }
@@ -59,7 +64,7 @@
 }
 
 .medo-carousel--aesthetic .medo-carousel__title {
-  font: var(--medo-typography-heading-xl);
+  font: var(--medo-typography-display-md);
 }
 
 /* ---------- Viewport and items ---------- */
@@ -137,6 +142,58 @@
   border-radius: var(--_radius);
 }
 
+/* ---------- Aesthetic: pictures ---------- */
+
+/* The format belongs to the style, so it wins over the ratio of the Image (an inline style). */
+.medo-carousel--aesthetic .medo-carousel__item > .medo-image {
+  aspect-ratio: 3 / 4 !important;
+}
+
+.medo-carousel--stage .medo-carousel__item > .medo-image {
+  aspect-ratio: 16 / 9 !important;
+}
+
+.medo-carousel--aesthetic .medo-image__overlay {
+  gap: var(--medo-space-1);
+  padding: var(--medo-space-6);
+}
+
+.medo-carousel--aesthetic .medo-image__title {
+  font: var(--medo-typography-heading-lg);
+}
+
+.medo-carousel--stage .medo-image__title {
+  font: var(--medo-typography-heading-xl);
+}
+
+.medo-carousel--aesthetic .medo-image__meta {
+  font: var(--medo-typography-body-md);
+}
+
+/* ---------- Aesthetic, single: the stage ---------- */
+
+.medo-carousel--stage {
+  gap: var(--medo-space-4);
+}
+
+.medo-carousel--stage .medo-carousel__viewport {
+  --_gap: var(--medo-space-0);
+
+  padding-inline: 14%;
+}
+
+/* Before the first measurement the first slide stands in the middle. */
+.medo-carousel--stage .medo-carousel__item {
+  inline-size: 100%;
+  scroll-snap-align: center;
+  scale: calc(1 - 0.12 * var(--_far, 0));
+  opacity: calc(1 - 0.55 * var(--_far, 0));
+}
+
+.medo-carousel--stage .medo-carousel__item:not(:first-child) {
+  --_far: 1;
+}
+
 /*
  * Bleed: in a full-width area padded by the page margin, the row takes the margin back on the end side and runs to
  * the screen edge; the last item still stops one margin before it. Header and footer keep the page container width.
@@ -151,6 +208,12 @@
   max-inline-size: var(--medo-container-xl);
 }
 
+/* The stage runs to both edges, with its bar in the middle of the screen. */
+.medo-carousel--bleed.medo-carousel--stage .medo-carousel__viewport {
+  margin-inline: calc(-1 * var(--medo-layout-margin));
+  padding-inline: 14%;
+}
+
 /* ---------- Footer, controls and indicator ---------- */
 
 .medo-carousel__footer {
@@ -160,13 +223,48 @@
   gap: var(--medo-space-3);
 }
 
-.medo-carousel--aesthetic .medo-carousel__footer {
-  justify-content: flex-end;
+/* The bar of the stage: a floating surface like the bottom tab bar. */
+.medo-carousel__footer--center {
+  justify-self: center;
+  gap: var(--medo-space-1);
+  max-inline-size: 100%;
+  padding: var(--medo-space-1);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-full);
+  background-color: var(--medo-color-surface-raised);
+  box-shadow: var(--medo-shadow-elevation-2);
 }
 
-.medo-carousel__footer--center,
-.medo-carousel--aesthetic .medo-carousel__footer--center {
-  justify-content: center;
+.medo-carousel--aesthetic .medo-carousel__footer:not(.medo-carousel__footer--center) {
+  gap: var(--medo-space-6);
+}
+
+/* Round buttons; on the page (not in the bar) with a border. */
+.medo-carousel--aesthetic :is(.medo-carousel__footer, .medo-carousel__controls) > .medo-button {
+  border-radius: var(--medo-radius-full);
+}
+
+.medo-carousel--aesthetic .medo-carousel__controls > .medo-button {
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+/* How much of the row is in view, and where. */
+.medo-carousel__track {
+  flex: 1;
+  block-size: var(--medo-space-1);
+  border-radius: var(--medo-radius-full);
+  background-color: var(--medo-color-border-default);
+  overflow: hidden;
+}
+
+.medo-carousel__track::before {
+  content: '';
+  display: block;
+  inline-size: calc(100% * var(--_shown, 0.3));
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--medo-color-action-primary);
+  translate: calc(100% * var(--_moved, 0) * (1 / var(--_shown, 0.3) - 1));
 }
 
 .medo-carousel__controls {
@@ -187,9 +285,7 @@
 
 .medo-carousel--aesthetic .medo-carousel__indicator {
   block-size: var(--medo-size-control-md);
-  padding-inline: var(--medo-space-2);
-  border-radius: var(--medo-radius-full);
-  background-color: var(--medo-color-surface-subtle);
+  padding-inline: var(--medo-space-1);
 }
 
 .medo-carousel__dots {
@@ -241,6 +337,15 @@
   background-color: var(--medo-color-text-primary);
 }
 
+.medo-carousel--aesthetic .medo-carousel__dot[aria-current='true'] {
+  inline-size: var(--medo-space-10);
+}
+
+.medo-carousel--aesthetic .medo-carousel__dot[aria-current='true']::before {
+  inline-size: var(--medo-space-8);
+  background-color: var(--medo-color-action-primary);
+}
+
 .medo-carousel__dot:focus-visible {
   box-shadow: var(--medo-shadow-focus-ring-inset);
 }
@@ -282,8 +387,21 @@
     --_gap: var(--medo-space-2);
   }
 
-  .medo-carousel--single .medo-carousel__item {
+  .medo-carousel--single:not(.medo-carousel--stage) .medo-carousel__item {
     inline-size: calc(100% - var(--medo-space-8) - var(--_gap));
+  }
+
+  .medo-carousel--aesthetic .medo-carousel__title {
+    font: var(--medo-typography-heading-xl);
+  }
+
+  .medo-carousel--stage .medo-carousel__viewport,
+  .medo-carousel--bleed.medo-carousel--stage .medo-carousel__viewport {
+    padding-inline: 9%;
+  }
+
+  .medo-carousel--stage .medo-carousel__item > .medo-image {
+    aspect-ratio: 4 / 5 !important;
   }
 }
 
@@ -303,9 +421,22 @@
   .medo-carousel__dot::before {
     transition: none;
   }
+
+  /* Nothing grows while the slides change: the neighbors are only dimmed. */
+  .medo-carousel--stage .medo-carousel__item {
+    scale: none;
+  }
 }
 
 @media (forced-colors: active) {
+  .medo-carousel__track {
+    outline: var(--medo-border-width-thin) solid ButtonText;
+  }
+
+  .medo-carousel__track::before {
+    background-color: Highlight;
+  }
+
   .medo-carousel__dot::before {
     background-color: ButtonText;
   }

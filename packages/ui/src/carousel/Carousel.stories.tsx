@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { renderToString } from 'react-dom/server';
-import { expect, spyOn, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, spyOn, waitFor, within } from 'storybook/test';
 import { Carousel } from './Carousel';
 import { Card } from '../card/Card';
 import { Container } from '../layout/Layout';
@@ -36,6 +36,10 @@ const featureCards = (variant: 'outlined' | 'filled' = 'outlined') =>
 const slides = (count: number) =>
   Array.from({ length: count }, (_, i) => <Image key={i} src={samplePhoto(i)} alt={`Landscape ${i + 1}`} ratio="16:9" />);
 
+/** The same with the text on the picture, for the aesthetic style. */
+const pictures = (count = PHOTOS.length) =>
+  PHOTOS.slice(0, count).map(([title, meta], i) => <Image key={title} src={samplePhoto(i, { width: 1200, height: 1200 })} alt="" ratio="16:9" overlay={{ title, meta }} />);
+
 const meta = {
   title: 'Components/Data display/Carousel',
   component: Carousel,
@@ -67,7 +71,7 @@ const meta = {
           'Show only one kind of item, all in one size.',
           'Let it move by itself only at the top of a marketing page.',
         ],
-        dont: ['Put text or buttons on the pictures.', 'Start again at the end.'],
+        dont: ['Put buttons on the pictures.', 'Start again at the end.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -96,11 +100,12 @@ const meta = {
       },
       styling: {
         classes: [
-          ['medo-carousel', 'The region; `--base` or `--aesthetic`, `--single` or `--row`, `--sm`, `--md`, `--lg` (item width), `--bleed`.'],
+          ['medo-carousel', 'The region; `--base` or `--aesthetic`, `--single` or `--row`, `--stage` for both `--aesthetic` and `--single`, `--sm`, `--md`, `--lg` (item width), `--bleed`.'],
           ['medo-carousel__header, __title', 'Title, View all and, for base rows, the arrows.'],
           ['medo-carousel__viewport', 'The scrolling row with scroll snapping.'],
           ['medo-carousel__item', 'One slide or card.'],
-          ['medo-carousel__footer, __controls', 'Indicator and arrows below the items; `__footer--center` for aesthetic single slides.'],
+          ['medo-carousel__footer, __controls', 'Indicator and arrows below the items; `__footer--center` is the bar of aesthetic single slides.'],
+          ['medo-carousel__track', 'The line of an aesthetic row: how much of it is in view, and where.'],
           ['medo-carousel__dots, __dot, __counter', 'The indicator: dots up to 7, a counter “3 / 12” above.'],
         ],
         states: ['aria-current (active dot)', 'inert (items out of view)', 'data-draggable, data-dragging (the viewport under a mouse)', 'data-animating (the viewport on its way to an item)'],
@@ -135,9 +140,9 @@ export const Media: Story = {
 export const MediaAesthetic: Story = {
   name: 'Media aesthetic',
   parameters: {
-    docs: { description: { story: '`variant="aesthetic"`: larger radius, the indicator as a centered pill between md controls.' } },
+    docs: { description: { story: '`variant="aesthetic"`, a stage: the slide in the middle between its smaller neighbors, arrows and dots in one bar. The pictures are 16:9, on a phone 4:5.' } },
   },
-  args: { title: undefined, 'aria-label': 'Landscapes', layout: 'single', variant: 'aesthetic', children: slides(5) },
+  args: { title: undefined, 'aria-label': 'Landscapes', layout: 'single', variant: 'aesthetic', children: pictures(5) },
 };
 
 export const Counter: Story = {
@@ -159,7 +164,7 @@ export const Cards: Story = {
 export const CardsAesthetic: Story = {
   name: 'Cards aesthetic',
   parameters: {
-    docs: { description: { story: 'Large title, Filled cards with radius/xl, the arrows below on the right.' } },
+    docs: { description: { story: 'Large title, Filled cards, a line for the progress and round arrows below.' } },
   },
   args: { variant: 'aesthetic', children: featureCards('filled') },
 };
@@ -184,17 +189,14 @@ export const Portrait: Story = {
     docs: {
       description: {
         story:
-          'Image 3:4 with the text on a gradient (`overlay`), at the bottom or at the top. For navigation, wrap each tile in one link: no extra buttons inside.',
+          '`variant="aesthetic"` for a row, a gallery: pictures 3:4 with the text on a gradient (`overlay`), a large title, a line for the progress and round arrows. For navigation, wrap each tile in one link: no extra buttons inside.',
       },
     },
   },
   args: {
     title: 'Collections',
     variant: 'aesthetic',
-    itemSize: 'sm',
-    children: PHOTOS.map(([title, meta], i) => (
-      <Image key={title} src={samplePhoto(i, { width: 900, height: 1200 })} alt="" ratio="3:4" overlay={{ title, meta, position: i % 2 ? 'top' : 'bottom' }} />
-    )),
+    children: pictures(),
   },
 };
 
@@ -227,7 +229,7 @@ export const Autoplay: Story = {
       },
     },
   },
-  args: { title: undefined, 'aria-label': 'Highlights', layout: 'single', variant: 'aesthetic', autoplay: true, children: slides(4) },
+  args: { title: undefined, 'aria-label': 'Highlights', layout: 'single', variant: 'aesthetic', autoplay: true, children: pictures(4) },
 };
 
 export const InteractionTest: Story = {
@@ -263,6 +265,36 @@ export const InteractionTest: Story = {
     viewport.dispatchEvent(new PointerEvent('pointerup', at(100 + box.width * 0.6)));
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 3 of 4' })).toHaveAttribute('aria-current', 'true'));
     await expect(viewport).not.toHaveAttribute('data-dragging');
+  },
+};
+
+/** The stage: the slide stands in the middle, its neighbors are smaller and out of reach, and the arrows move by one. */
+export const StageTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: stage',
+  tags: ['!autodocs'],
+  args: { title: undefined, 'aria-label': 'Photos', layout: 'single', variant: 'aesthetic', children: pictures(4) },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const viewport = canvasElement.querySelector('.medo-carousel__viewport')!;
+    const items = [...viewport.children] as HTMLElement[];
+    const offCenter = (el: Element) => {
+      const [a, b] = [el.getBoundingClientRect(), viewport.getBoundingClientRect()];
+      return Math.abs(a.left + a.width / 2 - b.left - b.width / 2);
+    };
+    const width = (el: Element) => el.getBoundingClientRect().width;
+    await waitFor(() => expect(offCenter(items[0])).toBeLessThan(2));
+    await expect(canvas.getByRole('button', { name: 'Previous slide' })).toBeDisabled();
+    await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }));
+    await waitFor(() => expect(offCenter(items[1])).toBeLessThan(2));
+    await waitFor(() => expect(width(items[1])).toBeGreaterThan(width(items[0]) * 1.1));
+    await expect(items.map((item) => item.inert)).toEqual([true, false, true, true]);
+    // A press on the neighbor on the right brings it to the middle.
+    const box = viewport.getBoundingClientRect();
+    await fireEvent.click(viewport, { clientX: box.right - 10, clientY: box.top + box.height / 2 });
+    await waitFor(() => expect(offCenter(items[2])).toBeLessThan(2));
+    await userEvent.click(canvas.getByRole('button', { name: 'Slide 4 of 4' }));
+    await waitFor(() => expect(offCenter(items[3])).toBeLessThan(2));
+    await expect(canvas.getByRole('button', { name: 'Next slide' })).toBeDisabled();
   },
 };
 
