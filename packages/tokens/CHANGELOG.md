@@ -1,5 +1,13 @@
 # @med-o/design-tokens
 
+## 0.35.0
+
+_Released 2026-12-25_
+
+### Patch Changes
+
+- d0ae252: Fixed: A phone no longer enlarges the text of a `CodeBlock` and of other wide blocks.
+
 ## 0.34.2
 
 _Released 2026-12-24_
