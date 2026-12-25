@@ -287,14 +287,15 @@ export const StageTest: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }));
     await waitFor(() => expect(offCenter(items[1])).toBeLessThan(2));
     await waitFor(() => expect(width(items[1])).toBeGreaterThan(width(items[0]) * 1.1));
-    await expect(items.map((item) => item.inert)).toEqual([true, false, true, true]);
+    await waitFor(() => expect(items.map((item) => item.inert)).toEqual([true, false, true, true]));
     // A press on the neighbor on the right brings it to the middle.
     const box = viewport.getBoundingClientRect();
     await fireEvent.click(viewport, { clientX: box.right - 10, clientY: box.top + box.height / 2 });
     await waitFor(() => expect(offCenter(items[2])).toBeLessThan(2));
     await userEvent.click(canvas.getByRole('button', { name: 'Slide 4 of 4' }));
     await waitFor(() => expect(offCenter(items[3])).toBeLessThan(2));
-    await expect(canvas.getByRole('button', { name: 'Next slide' })).toBeDisabled();
+    // The arrow follows one frame after the move has landed.
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Next slide' })).toBeDisabled());
   },
 };
 
