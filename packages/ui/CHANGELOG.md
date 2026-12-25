@@ -1,5 +1,32 @@
 # @med-o/ui
 
+## 0.35.0
+
+_Released 2026-12-25_
+
+### Minor Changes
+
+- d0ae252: Improved: `Carousel` with `variant="aesthetic"` has a design of its own. A single slide stands in the middle between smaller neighbors, and a row is a gallery of tall pictures with a line for the progress.
+
+  **Breaking:** The style sets the format of its pictures, 16:9 for a single slide (4:5 on a phone) and 3:4 in a row, and the default `itemSize` is `md`.
+  Update: put the text on the pictures with `overlay` of `Image`, and pass `itemSize="lg"` for the width it had before.
+
+- d0ae252: Improved: `Form` reports a failed save as a Toast with Retry. It stays until people close it or try again.
+
+  **Breaking:** Without field errors, a rejected `onSave` no longer shows an Alert above the fields when the app has a `ToastRegion`.
+  Update: remove your own Toast for this case. In a Dialog, and without a `ToastRegion`, the Alert stays.
+
+- d0ae252: Improved: `UploadField` with `layout="auto"` or `"grid"` shows only the button in a place narrower than 320 px, such as a sidebar.
+
+### Patch Changes
+
+- d0ae252: Fixed: A press on a `Button` counts when an error appears above it and moves it away from under the pointer.
+- d0ae252: Fixed: The groups of a `NavList` in a sidebar go in by 12 px per level instead of 28 px, so long names keep one line.
+- d0ae252: Fixed: A phone no longer enlarges the text of a `CodeBlock` and of other wide blocks.
+- d0ae252: Improved: The texts of all components, such as `Search` and `Slider`, use the same words: people, press, 64% and ⌘ K.
+- Updated dependencies [d0ae252]
+  - @med-o/design-tokens@0.35.0
+
 ## 0.34.2
 
 _Released 2026-12-24_
