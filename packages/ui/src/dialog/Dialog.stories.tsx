@@ -137,7 +137,7 @@ const meta = {
           ['medo-dialog--{size}', '`sm`, `lg` or `fullscreen`. Without it: md.'],
           ['medo-dialog__header, __title, __description', 'Header with title and description.'],
           ['medo-dialog__body', 'Content; the only part that scrolls.'],
-          ['medo-dialog__footer', 'Actions (a Button group).'],
+          ['medo-dialog__footer', 'Actions (a Button Group).'],
         ],
         states: ['data-entering', 'data-exiting', 'data-scrolled'],
       },
@@ -230,7 +230,7 @@ export const UnsavedChanges: Story = {
       description: {
         story:
           'Type an email, then press Cancel, X or Esc: “Discard changes?” asks first. Keep editing returns to the form, Discard closes. ' +
-          'While the form has input, a click on the scrim does nothing.',
+          'While the form has input, a press on the scrim does nothing.',
       },
     },
   },

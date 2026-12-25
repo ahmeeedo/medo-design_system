@@ -414,7 +414,7 @@
       "path": "dist/index.js",
       "import": "{ Form, TextField, Select, Checkbox, Button }",
       "gzip": true,
-      "limit": "76 kB"
+      "limit": "79 kB"
     },
     {
       "name": "Form screen by paths",
@@ -427,7 +427,7 @@
         "./dist/button/Button.js": "{ Button }"
       },
       "gzip": true,
-      "limit": "76 kB"
+      "limit": "79 kB"
     },
     {
       "name": "QuickSearch",
@@ -454,7 +454,7 @@
       "name": "Styles",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "26 kB",
+      "limit": "27 kB",
       "rolldown": false
     }
   ]

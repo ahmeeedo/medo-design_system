@@ -45,7 +45,7 @@ const meta = {
   args: { 'aria-label': 'Inbox', variant: 'plain', selectionMode: 'none', isLoading: false, onAction: fn(), onSelectionChange: fn(), children: null },
   argTypes: {
     variant: { control: 'inline-radio', options: ['plain', 'card'], description: 'plain: full-page lists; card: inside settings or dashboards.' },
-    selectionMode: { control: 'inline-radio', options: ['none', 'multiple'], description: 'multiple: a checkbox per row; a click toggles the row.' },
+    selectionMode: { control: 'inline-radio', options: ['none', 'multiple'], description: 'multiple: a checkbox per row; a press toggles the row.' },
     isLoading: { control: 'boolean' },
     'aria-label': semantic,
     emptyState: { control: false },
@@ -112,7 +112,7 @@ const meta = {
   },
   render: (args) => (
     <div style={box}>
-      {/* In selection mode a click toggles the row – no row action then. */}
+      {/* In selection mode a press toggles the row – no row action then. */}
       <ListView {...args} onAction={args.selectionMode === 'multiple' ? undefined : args.onAction} items={inbox}>
         {(item) => (
           <ListRow

@@ -45,7 +45,7 @@ const meta = {
         ],
         notes: [
           'Opens after 500 ms on hover and instantly on keyboard focus.',
-          'Icon Buttons show their `aria-label` as the tooltip, so sighted users see the same name.',
+          'Icon Buttons show their `aria-label` as the tooltip, so everybody gets the same name.',
           'Esc hides it without moving the focus (WCAG 1.4.13).',
         ],
       },

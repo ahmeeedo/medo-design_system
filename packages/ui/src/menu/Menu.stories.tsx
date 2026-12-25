@@ -84,7 +84,7 @@ const meta = {
         when: ['Several actions for one object, behind a button with three dots.', 'Actions that people need now and then.'],
         whenNot: [
           'A value: use a Select.',
-          'Another view: use a Toggle Button group or Tabs.',
+          'Another view: use a Toggle Button Group or Tabs.',
           'Other pages: use Navigation.',
           'One or two actions: show them as Buttons.',
         ],

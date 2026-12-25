@@ -101,6 +101,8 @@ toast.close = (key: string) => queue.close(key);
 toast.clear = () => queue.clear();
 
 let regionMounted = false;
+/** Whether the app shows toasts at all. Internal: Form falls back to an Alert without a ToastRegion. */
+export const hasToastRegion = () => regionMounted;
 
 /** Esc closes the focused toast (React Aria's Toast has no key handling of its own). React 19 ref cleanup removes the listener. */
 function closeOnEscape(el: HTMLElement | null, key: string) {

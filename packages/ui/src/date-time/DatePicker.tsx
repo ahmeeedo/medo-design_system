@@ -62,7 +62,7 @@ export const defaultDatePickerTexts: Omit<DatePickerTexts, keyof CalendarTexts> 
 interface PickerBase {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
-  /** Help text under the field, e.g. the expected format or range. */
+  /** Text under the field, e.g. the expected format or range. */
   description?: ReactNode;
   /** Own message or a function of the validation details. Default: the built-in messages (min, max, unavailable, reversed). */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);

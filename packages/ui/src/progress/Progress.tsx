@@ -56,7 +56,7 @@ export interface ProgressBarProps extends Omit<AriaProgressBarProps, 'children' 
   size?: 'sm' | 'md';
   /** success when done, error when it failed. Announced politely. */
   status?: 'default' | 'success' | 'error';
-  /** Show the value (“64 %”) next to the label. Hidden when indeterminate. */
+  /** Show the value (“64%”) next to the label. Hidden when indeterminate. */
   showValue?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -64,7 +64,7 @@ export interface ProgressBarProps extends Omit<AriaProgressBarProps, 'children' 
 
 /**
  * Progress bar – measurable or long work. Built on React Aria ProgressBar:
- * role progressbar with value and value text. Use `valueLabel` for words (“64 %, 2 of 3 files”).
+ * role progressbar with value and value text. Use `valueLabel` for words (“64%, 2 of 3 files”).
  */
 export function ProgressBar({
   label,

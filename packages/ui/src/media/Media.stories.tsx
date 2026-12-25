@@ -81,7 +81,7 @@ const meta = {
         ],
         notes: [
           '`alt` is required; decorative images use `alt=""` on purpose.',
-          'Nothing loads from the provider before the click (GDPR).',
+          'Nothing loads from the provider before the press (GDPR).',
           'After consent the iframe takes the focus.',
           'Reduced motion: a shorter fade-in.',
         ],
@@ -100,7 +100,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use `Image` for images with reserved space and calm loading states, `Figure` for a caption and credit, and `EmbedConsent` for third-party embeds that load only after a click. `alt` is required.',
+          'Use `Image` for images with reserved space and calm loading states, `Figure` for a caption and credit, and `EmbedConsent` for third-party embeds that load only after a press. `alt` is required.',
       },
     },
   },

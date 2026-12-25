@@ -64,9 +64,9 @@ const meta = {
       figma: '209:46',
       subtitle: 'A persistent message inside the page. Stays until the cause is gone or it is dismissed.',
       usage: {
-        when: ['A message that stays until its cause is gone, such as a failed payment.', 'A state of the whole app, such as maintenance.'],
+        when: ['A message that stays until its cause is gone, such as an expired card.', 'A state of the whole app, such as maintenance.'],
         whenNot: [
-          'A short message after an action: use a Toast.',
+          'The result of an action, also when it failed: use a Toast.',
           'An error of one field: show it at the field.',
           'A question: use an Alert Dialog.',
         ],

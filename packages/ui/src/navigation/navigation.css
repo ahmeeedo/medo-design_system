@@ -206,14 +206,14 @@
     visibility 0s;
 }
 
+/* Sidebar: one step per level is enough, and the labels keep their room. */
 .medo-nav-item--sidebar + .medo-nav-group__fold > .medo-nav-group__list {
-  /* Child labels line up with the parent label (icon + gap). */
-  padding-inline-start: calc(var(--medo-size-icon-sm) + var(--medo-space-3));
+  padding-inline-start: var(--medo-space-3);
 }
 
-/* Second level (sidebar and sheet only): one more step in. */
-.medo-nav-group__list .medo-nav-group__list {
-  padding-inline-start: var(--medo-space-4);
+/* Below an item with an icon the child labels line up with its label (icon + gap). */
+.medo-nav-item--sidebar:has(> .medo-nav-item__icon) + .medo-nav-group__fold > .medo-nav-group__list {
+  padding-inline-start: calc(var(--medo-size-icon-sm) + var(--medo-space-3));
 }
 
 /* Header: dropdown panel on the popover surface, 280 wide, 8 below the item. */

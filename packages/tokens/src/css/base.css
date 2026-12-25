@@ -20,6 +20,15 @@
     margin: 0;
   }
 
+  /*
+   * An iPhone keeps the sizes of the tokens. Without this it enlarges the text of blocks wider than its screen, such
+   * as code. Only the -webkit- name: Safari knows no other, Chrome knows it too, and next to the standard name the
+   * default build of Next.js would remove it.
+   */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   /* The page follows Light and Dark through the tokens. */
   body {
     background: var(--medo-color-surface-canvas);

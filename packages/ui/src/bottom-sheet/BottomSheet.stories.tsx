@@ -74,7 +74,7 @@ const meta = {
       styling: {
         classes: [
           ['medo-sheet-overlay', 'Scrim behind the sheet.'],
-          ['medo-sheet', 'The sheet; `--full` for a fixed 90 % height.'],
+          ['medo-sheet', 'The sheet; `--full` for a fixed 90% height.'],
           ['medo-sheet__grab, __handle, __header, __title', 'Handle and header with close button.'],
           ['medo-sheet__content', 'Content; the part that scrolls.'],
           ['medo-sheet__footer', 'Sticky footer.'],

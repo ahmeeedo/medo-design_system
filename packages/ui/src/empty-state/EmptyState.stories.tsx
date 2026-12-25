@@ -92,7 +92,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '339:26',
-      subtitle: 'What users see when there is nothing to show, and what they can do next.',
+      subtitle: 'What people see when there is nothing to show, and what they can do next.',
       usage: {
         when: ['A list, a table or a page without content.'],
         whenNot: ['Content that is still loading: use a Skeleton.', 'An error of one field: show it at the field.'],

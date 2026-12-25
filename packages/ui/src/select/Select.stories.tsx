@@ -115,7 +115,7 @@ const meta = {
       },
       styling: {
         classes: [
-          ['medo-select', 'Wrapper with label, field and help text.'],
+          ['medo-select', 'Wrapper with label, field and description.'],
           ['medo-input medo-select__field', 'The field. Same look and sizes as a Text Field.'],
           ['medo-select__value', 'Selected value or placeholder.'],
           ['medo-select__tags', 'Tags of a multiple Select.'],

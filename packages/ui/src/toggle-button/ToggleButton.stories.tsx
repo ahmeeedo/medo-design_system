@@ -52,7 +52,7 @@ const meta = {
     children: { control: 'text', description: 'Visible label. Empty = icon only (then aria-label and tooltip).' },
     icon: slot({ none: undefined, heart: <Heart />, bold: <Bold /> }),
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    isSelected: { control: 'boolean', description: 'On / off. Click the button or use this control.' },
+    isSelected: { control: 'boolean', description: 'On / off. Press the button or use this control.' },
     onChange: { control: false },
     /* Tooltip and shortcut only exist for icon-only toggles (visible on hover or focus). */
     tooltip: { control: 'text', if: { arg: 'children', truthy: false } },

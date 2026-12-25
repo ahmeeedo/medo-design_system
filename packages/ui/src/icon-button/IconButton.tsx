@@ -21,7 +21,7 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'cla
   /** sm 32, md 40, lg 48 px with 16 / 20 / 24 px icons. Media variants: sm 28 with a 44 px hit area. */
   size?: 'sm' | 'md' | 'lg';
   /**
-   * Tooltip text. Default: the aria-label, so sighted users see the same name.
+   * Tooltip text. Default: the aria-label, so everybody gets the same name.
    * Pass false to turn it off (e.g. when a visible label is next to the button).
    */
   tooltip?: ReactNode | false;

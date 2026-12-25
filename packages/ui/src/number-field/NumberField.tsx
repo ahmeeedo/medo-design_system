@@ -9,7 +9,7 @@ import { cx } from '../utils/cx';
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className' | 'style'> {
   /** Visible label. Without it set `aria-label`, only where the context names the field (e.g. next to a Slider). */
   label?: ReactNode;
-  /** Help text under the field, linked to it for screen readers. */
+  /** Text under the field, linked to it for screen readers. */
   description?: ReactNode;
   /** Says what is wrong and how to fix it. Replaces the description while the field is invalid. */
   errorMessage?: ReactNode;

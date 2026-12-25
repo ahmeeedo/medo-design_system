@@ -59,7 +59,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '202:340',
-      subtitle: 'A decision that needs an answer before the user can go on.',
+      subtitle: 'A decision that needs an answer before people can go on.',
       usage: {
         when: ['Before something that can’t be undone, such as deleting.', 'Before people lose what they typed.'],
         whenNot: [
@@ -93,7 +93,7 @@ const meta = {
         notes: [
           'Role `alertdialog`: title and description are read when it opens.',
           'Focus starts on Cancel, so an accidental Enter never deletes, and returns to the trigger.',
-          'A click on the scrim never closes it.',
+          'A press on the scrim never closes it.',
           'The icon shows the tone and is hidden from screen readers.',
           'When the action fails, the dialog stays open and the error is announced at once (`role="alert"`). The focus stays on the action, so Enter tries again.',
         ],
@@ -113,7 +113,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use an alert dialog for a decision that needs an answer before the user can go on, like confirming a deletion. Built on React Aria Modal and Dialog with role `alertdialog`.',
+          'Use an alert dialog for a decision that needs an answer before people can go on, like confirming a deletion. Built on React Aria Modal and Dialog with role `alertdialog`.',
       },
     },
   },

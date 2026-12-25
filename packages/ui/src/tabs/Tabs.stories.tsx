@@ -68,7 +68,7 @@ const meta = {
       usage: {
         when: ['Two to six views of the same thing.', 'Content that people switch between and don’t compare.'],
         whenNot: [
-          'Another look of the same content, such as list or grid: use a Toggle Button group.',
+          'Another look of the same content, such as list or grid: use a Toggle Button Group.',
           'Other pages: use Navigation.',
           'Steps of a task: use a Stepper.',
         ],

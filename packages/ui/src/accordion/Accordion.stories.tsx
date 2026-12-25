@@ -89,7 +89,7 @@ const meta = {
         when: ['Settings groups and long forms in apps.', 'FAQs and details on websites that not everyone needs.'],
         whenNot: ['Content everyone needs: show it.', 'Switching between views: use Tabs.', 'A single “show more”: use a disclosure button.'],
         do: ['Write titles that say what is inside.', 'Open the most important sections by default.', 'Use “Expand all” from 7 sections.'],
-        dont: ['Close sections the user opened.', 'Put an accordion inside an accordion.'],
+        dont: ['Close sections people opened.', 'Put an accordion inside an accordion.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

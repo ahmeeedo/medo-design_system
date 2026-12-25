@@ -19,7 +19,7 @@ export interface QuickSearchProps<T extends object> {
   defaultOpen?: boolean;
   /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
-  /** Opens with Cmd / Ctrl + K (ignored while the user types in another field). */
+  /** Opens with ⌘ K or Ctrl K (ignored while people type in another field). */
   shortcut?: boolean;
   /** The search term (controlled), e.g. to load suggestions from the server. */
   inputValue?: string;
@@ -31,7 +31,7 @@ export interface QuickSearchProps<T extends object> {
   children: ReactNode | ((item: T) => ReactNode);
   /** Hits for a dynamic list; `children` then renders one of them. */
   items?: Iterable<T>;
-  /** Opens the highlighted hit (Enter or click). */
+  /** Opens the highlighted hit (Enter or a press). */
   onAction?: (key: React.Key) => void;
   /** “All results”: the search page with the same term. */
   allResultsHref?: (query: string) => string;
@@ -113,7 +113,7 @@ export function QuickSearch<T extends object>({
   };
   const { contains } = useFilter({ sensitivity: 'base' });
 
-  // Cmd / Ctrl + K – not while typing in another field.
+  // ⌘ K or Ctrl K – not while typing in another field.
   useEffect(() => {
     if (!shortcut) return;
     const onKey = (e: KeyboardEvent) => {
