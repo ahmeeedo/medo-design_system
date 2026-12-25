@@ -23,9 +23,8 @@
 .medo-code-block {
   --_pad: var(--medo-space-4);
 
-  /* A phone enlarges the text of blocks wider than the screen, also in apps without base.css. */
+  /* An iPhone enlarges the text of blocks wider than its screen. Also for apps without base.css; see there. */
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
   display: grid;
   min-inline-size: 0;
   margin: 0;
