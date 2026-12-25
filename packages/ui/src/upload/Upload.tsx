@@ -514,9 +514,9 @@ export interface UploadFieldProps extends ItemActions {
   /** Files that passed type, size and count. Start the upload right away. */
   onAdd: (files: File[]) => void;
   /**
-   * auto: Dropzone and list, below 640 px the File trigger (default). list: always the Dropzone. compact: File
-   * trigger and list, for forms. grid: tiles, images only;
-   * below 640 px with the File trigger.
+   * auto: Dropzone and list; on a phone and in a place narrower than 320 px, such as a sidebar, the File trigger
+   * (default). list: always the Dropzone. compact: File trigger and list, for forms. grid: tiles, images only, with
+   * the File trigger in the same places as auto.
    */
   layout?: 'auto' | 'list' | 'compact' | 'grid';
   acceptedFileTypes?: string[];
@@ -568,13 +568,25 @@ export function UploadField({
   const t = useMemo(() => ({ ...m.upload, ...own }), [m, own]);
   const { locale } = useLocale();
   const mobile = useMediaQuery(MOBILE_QUERY);
+  const [narrow, setNarrow] = useState(false);
   const labelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [rejected, setRejected] = useState<UploadFile[]>([]);
   const [pickerError, setPickerError] = useState<string>();
   const [announcement, setAnnouncement] = useState('');
 
-  const compact = layout === 'compact' || (layout !== 'list' && mobile);
+  const compact = layout === 'compact' || (layout !== 'list' && (mobile || narrow));
+
+  // The room the field has decides, not only the screen: a Dropzone needs 20 rem (320 px).
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const measure = () => setNarrow(root.clientWidth < 20 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
   const grid = layout === 'grid';
   const allowsMultiple = maxFiles !== 1;
   const maxLabel = maxSize ? formatBytes(maxSize, locale) : undefined;

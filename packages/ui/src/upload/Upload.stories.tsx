@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor } from 'storybook/test';
 import { Dropzone, FileItem, FileTile, FileTrigger, UploadField, type UploadFile } from './Upload';
-import { interactionTest, Examples, samplePhoto, semantic } from '../story-helpers';
+import { interactionTest, Examples, resizeViewport, samplePhoto, semantic } from '../story-helpers';
 
 /* Sample thumbnails (shared story images, inline SVG, no network). */
 const photo = samplePhoto(0, { width: 400, height: 400 });
@@ -101,7 +101,7 @@ const meta = {
     layout: {
       control: 'inline-radio',
       options: ['auto', 'list', 'compact', 'grid'],
-      description: 'auto: Dropzone + list, File trigger below 640 px. grid: images only.',
+      description: 'auto: Dropzone and list, on a phone and in a narrow place the File trigger. grid: images only.',
     },
     maxFiles: { control: { type: 'number', min: 1, max: 10 }, description: '1: single file picker (“Choose file”).' },
     maxSize: { control: false },
@@ -403,6 +403,29 @@ export const InteractionTest: Story = {
     pick(canvasElement, [new File([new Uint8Array(400_000)], 'Offer.pdf', { type: 'application/pdf' })]);
     await expect(await canvas.findByRole('progressbar', { name: 'Uploading Offer.pdf' })).toBeInTheDocument();
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Offer.pdf uploaded'), { timeout: 4000 });
+  },
+};
+
+/** The room decides: a sidebar gets the button, a form next to it the drop zone. */
+export const NarrowTest: Story = {
+  ...interactionTest,
+  name: 'Narrow test',
+  tags: ['!autodocs', '!locale-de'],
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--medo-layout-gap-group)' }}>
+      <div data-testid="sidebar" style={{ inlineSize: 'var(--medo-size-width-lg)', flex: 'none' }}>
+        <Demo label="Attachments" />
+      </div>
+      <div data-testid="form" style={{ inlineSize: 'var(--medo-size-width-2xl)', flex: 'none' }}>
+        <Demo label="Documents" />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    if (!(await resizeViewport(1280, 720))) return;
+    await waitFor(() => expect(canvas.getByTestId('sidebar').querySelector('.medo-dropzone')).toBeNull());
+    await expect(canvas.getByTestId('sidebar').querySelector('.medo-upload__choose')).toBeInTheDocument();
+    await expect(canvas.getByTestId('form').querySelector('.medo-dropzone')).toBeInTheDocument();
   },
 };
 

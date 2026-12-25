@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, waitFor } from 'storybook/test';
+import { expect, fireEvent, waitFor, within } from 'storybook/test';
 import { FieldErrors, Form, type FormProps } from './Form';
 import { Alert } from '../alert/Alert';
 import { Button } from '../button/Button';
@@ -9,6 +9,7 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { NumberField } from '../number-field/NumberField';
 import { Option, Select } from '../select/Select';
 import { TextField } from '../text-field/TextField';
+import { ToastRegion, toast } from '../toast/Toast';
 import { interactionTest } from '../story-helpers';
 
 /**
@@ -69,6 +70,7 @@ const meta = {
         do: [
           'Show an error at its field, also when the server finds it.',
           'Show an error above the form only when it belongs to no field.',
+          'Say in a Toast that saving failed, and offer Retry.',
           'Say in every message what to do: “Sign in instead”.',
           'Keep what people typed when saving fails.',
         ],
@@ -88,6 +90,7 @@ const meta = {
           'On submit with errors the focus goes to the first invalid field; its message is read with it.',
           'Screen readers also hear how many fields need attention (“2 fields need attention”): a polite announcement, nothing visible.',
           'An error of the whole form takes the focus, so it is read first.',
+          'When saving fails, the Toast is read and the focus stays on the button. F6 leads to Retry.',
           'A server message disappears once its field was changed and left.',
         ],
       },
@@ -221,6 +224,46 @@ export const MovedButtonTest: Story = {
   },
 };
 
+/** Saving fails: a Toast with Retry, the input stays, and the next try closes the Toast. */
+export const SaveFailedTest: Story = {
+  ...interactionTest,
+  name: 'Save failed test',
+  tags: ['!autodocs', '!locale-de'],
+  render: function Render() {
+    const [tries, setTries] = useState(0);
+    return (
+      <>
+        <Form
+          className="medo-stack medo-gap-fields"
+          onSave={async () => {
+            setTries(tries + 1);
+            if (tries === 0) throw new Error('Network');
+          }}
+        >
+          <TextField label="Workspace name" name="workspace" defaultValue="Design" />
+          <div>
+            <Button type="submit">Save changes</Button>
+          </div>
+        </Form>
+        <p>Tries: {tries}</p>
+        <ToastRegion />
+      </>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }));
+    const message = 'Could not save. Your input is kept. Try again.';
+    await waitFor(() => expect(body.getByText(message).closest('.medo-toast')).toBeInTheDocument());
+    await expect(document.querySelector('.medo-form__error')).toBeNull();
+    await expect(canvas.getByRole('textbox', { name: 'Workspace name' })).toHaveValue('Design');
+    await userEvent.click(body.getByRole('button', { name: 'Retry' }));
+    await expect(await canvas.findByText('Tries: 2')).toBeInTheDocument();
+    await waitFor(() => expect(body.queryByText(message)).toBeNull());
+    toast.clear();
+  },
+};
+
 export const InteractionTest: Story = {
   ...interactionTest,
   // Checks the English messages word for word – the German run covers the other story.
@@ -264,7 +307,7 @@ export const InteractionTest: Story = {
     const expired = await canvas.findByText('This invite has expired. Ask the person who invited you for a new one.');
     await waitFor(() => expect(expired.closest('.medo-form__error')).toHaveFocus());
 
-    // 4. Saving fails (network): “could not save” above the fields, the input stays.
+    // 4. Saving fails (network) in an app without a ToastRegion: “could not save” above the fields, the input stays.
     await userEvent.clear(canvas.getByRole('textbox', { name: /Invite code/ }));
     await userEvent.clear(name);
     await userEvent.type(name, 'Offline');

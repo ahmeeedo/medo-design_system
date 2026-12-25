@@ -20,6 +20,12 @@
     margin: 0;
   }
 
+  /* A phone keeps the sizes of the tokens. Without this it enlarges the text of wide blocks, such as code. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   /* The page follows Light and Dark through the tokens. */
   body {
     background: var(--medo-color-surface-canvas);

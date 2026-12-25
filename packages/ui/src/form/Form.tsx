@@ -51,7 +51,8 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
   /**
    * Saves the input (gets the FormData). Runs only when every field is valid. Return a promise: while it runs the form
    * is pending; reject with FieldErrors to show the server's messages at the fields; any other rejection shows
-   * “could not save” above the fields. The input always stays.
+   * “could not save” as a Toast with Retry. The input always stays. Without a ToastRegion, and in a Dialog, the message
+   * is an Alert above the fields.
    */
   onSave?: (data: FormData) => Promise<unknown> | void;
   /** A problem of the whole form that belongs to no field (“The offer has expired”). Shown above the fields, focused. */
@@ -66,6 +67,7 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
  * - Errors appear at the field (client checks and server messages alike); on submit the focus goes to the first one.
  * - Screen readers also hear how many fields need attention (“2 fields need attention”), the overview a glance gives.
  * - An error of the whole form (no field) is an Alert above the fields and takes the focus.
+ * - Saving failed: an error Toast that stays and offers Retry.
  * - While it saves, its submit button is pending: the Button in it, or one outside that names it with `form`.
  * - What was typed always stays. A server message disappears once its field was changed and left (React Aria).
  */
@@ -78,6 +80,7 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
   const [ownFormError, setOwnFormError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const invalid = useRef(0);
+  const failedToast = useRef<() => void>(undefined);
   useReportPending(props.id, pending);
   const formError = formErrorProp ?? ownFormError;
   // A stable object: React Aria shows server messages again whenever it gets a new one, also after the field changed.
@@ -123,6 +126,22 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     if (formError) alertRef.current?.focus();
   }, [formError]);
 
+  // A failed action is a Toast. The module loads only now, so a form does not bring it along; when even that fails
+  // (offline), when the app shows no toasts or when the form stands in a dialog, the message is above the fields.
+  const reportFailure = async () => {
+    const message = saveErrorMessage ?? m.form.saveFailed;
+    const form = ref.current;
+    if (!form?.closest('[role="dialog"], [role="alertdialog"]')) {
+      const module = await import('../toast/Toast').catch(() => undefined);
+      if (module?.hasToastRegion()) {
+        const key = module.toast(message, { persistent: true, action: { label: m.upload.retryShort, onAction: () => form?.requestSubmit() } });
+        failedToast.current = () => module.toast.close(key);
+        return;
+      }
+    }
+    setOwnFormError(message);
+  };
+
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     onSubmit?.(e);
     // Every field is valid now: the count of the last try must not be found and read again.
@@ -132,6 +151,8 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     if (pending) return;
     setOwnFormError(null);
     setServerErrors({});
+    failedToast.current?.();
+    failedToast.current = undefined;
     setPending(true);
     try {
       await onSave(new FormData(e.currentTarget));
@@ -145,7 +166,7 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
         }
         if (error.formError) setOwnFormError(error.formError);
       } else {
-        setOwnFormError(saveErrorMessage ?? m.form.saveFailed);
+        await reportFailure();
       }
     } finally {
       setPending(false);

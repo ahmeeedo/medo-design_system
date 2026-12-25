@@ -37,9 +37,9 @@ const meta = {
       figma: '209:8367',
       subtitle: 'Short, temporary feedback after an action. It floats above the page and disappears on its own.',
       usage: {
-        when: ['A short message after an action: saved, sent, deleted.', 'Undo for an action that is already done.'],
+        when: ['A short message after an action: saved, sent, deleted.', 'Undo for an action that is already done.', 'An action that failed, such as saving, with Retry.'],
         whenNot: [
-          'Something people must read: use an Alert.',
+          'A state that lasts, or something people must read: use an Alert.',
           'Errors in a form: show them at the fields.',
           'A question: use an Alert Dialog.',
         ],

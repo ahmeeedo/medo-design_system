@@ -572,6 +572,10 @@ export const NestedGroups: Story = {
     await userEvent.click(actions);
     // The groups open with motion: the link shows once there is room for it.
     await waitFor(() => expect(canvas.getByRole('link', { name: 'Button' })).toBeVisible());
+    // Without icons each level goes in by one step of 12 px, so a long name keeps its room.
+    const start = (el: Element) => el.querySelector('.medo-nav-item__label')!.getBoundingClientRect().left;
+    await expect(start(actions) - start(components)).toBe(12);
+    await expect(start(canvas.getByRole('link', { name: 'Button' })) - start(actions)).toBe(12);
   },
 };
 
