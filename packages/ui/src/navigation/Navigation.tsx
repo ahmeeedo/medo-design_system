@@ -504,7 +504,7 @@ export interface SiteHeaderProps {
   closeLabel?: string;
   /** auto: menu button below 768 px (CSS, so static pages do not jump). desktop and mobile force one of the two, e.g. for previews. */
   layout?: 'auto' | 'desktop' | 'mobile';
-  /** No background at the top of the page, so a backdrop (`gradient/aurora`) or a hero image runs through the header; once the page scrolls, the surface at 80 % with a blur. */
+  /** No background at the top of the page, so a backdrop (`gradient/aurora`) or a hero image runs through the header; once the page scrolls, the surface at 80% with a blur. */
   translucent?: boolean;
 }
 

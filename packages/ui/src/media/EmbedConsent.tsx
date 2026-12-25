@@ -59,7 +59,7 @@ export interface EmbedConsentProps {
   privacyHref: string;
   /** Stored consent from the consent manager: the embed loads at once. */
   isConsented?: boolean;
-  /** The user clicked “Load”. `remember` is true when “Always load …” was checked: store it per provider in the consent manager. */
+  /** “Load” was pressed. `remember` is true when “Always load …” was checked: store it per provider in the consent manager. */
   onConsent?: (remember: boolean) => void;
   /** iframe permissions, e.g. “autoplay; encrypted-media; picture-in-picture; fullscreen”. */
   allow?: string;

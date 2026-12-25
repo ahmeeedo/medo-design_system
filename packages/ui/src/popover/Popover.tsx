@@ -19,7 +19,7 @@ import { cx } from '../utils/cx';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
-/** Opens a Popover from a trigger on click (React Aria DialogTrigger). The trigger is pressed and aria-expanded while open. */
+/** Opens a Popover from a trigger on a press (React Aria DialogTrigger). The trigger is pressed and aria-expanded while open. */
 export const PopoverTrigger = DialogTrigger;
 
 export interface PopoverProps {

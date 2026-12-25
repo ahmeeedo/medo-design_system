@@ -15,7 +15,7 @@ export interface BottomSheetProps extends Omit<ModalOverlayProps, 'children' | '
   children: ReactNode;
   /** Sticky footer, e.g. a full-width primary action. A function gets `close`. */
   footer?: ReactNode | ((close: () => void) => ReactNode);
-  /** content: height of the content, max 90 %; full: fixed 90 % (with search, so it does not jump). */
+  /** content: height of the content, max 90%; full: fixed 90% (with search, so it does not jump). */
   height?: 'content' | 'full';
   /** Accessible name of the close button. */
   closeLabel?: string;

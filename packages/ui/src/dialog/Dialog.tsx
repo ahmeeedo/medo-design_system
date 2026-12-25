@@ -43,7 +43,7 @@ export interface DialogProps extends OpenProps {
   /** Shows the X in the header. */
   showClose?: boolean;
   /**
-   * Unsaved input. While true, a click on the scrim no longer closes, and X, Esc and Cancel
+   * Unsaved input. While true, a press on the scrim no longer closes, and X, Esc and Cancel
    * first ask “Discard changes?” (Alert dialog).
    */
   isDirty?: boolean;

@@ -17,7 +17,7 @@ export type ChoiceSize = 'md' | 'lg';
 export const ChoiceSizeContext = createContext<ChoiceSize>('md');
 
 export interface CheckboxProps extends Omit<CheckboxFieldProps, 'children' | 'className' | 'style'> {
-  /** Label. Clicking it toggles the checkbox. */
+  /** Label. A press on it toggles the checkbox. */
   children?: ReactNode;
   /** Second line below the label. */
   description?: ReactNode;
@@ -58,7 +58,7 @@ export function Checkbox({ children, description, errorMessage, size, className,
 export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'children' | 'className' | 'style'> {
   /** Group label (rendered like a legend). Without it set `aria-label`, only where the context names the group (e.g. an Accordion title). */
   label?: ReactNode;
-  /** Help text below the label, e.g. “Select all that apply.” */
+  /** Text below the label, e.g. “Select all that apply.” */
   description?: ReactNode;
   /** Shown when the group is invalid, e.g. “Select at least one topic.” */
   errorMessage?: ReactNode;

@@ -96,7 +96,7 @@ const meta = {
         notes: [
           'Screen readers hear how many options are available while typing.',
           'Leaving without a selection restores the last valid value.',
-          'Matches are bold for sighted users only; the option name is read as usual.',
+          'The bold match is for the eye only; the option name is read as usual.',
           'While `isLoading`, the list is marked busy (`aria-busy`) and the loading row is announced as a status.',
           'Below 640 px the list opens in a Bottom Sheet with its own search field.',
         ],
@@ -127,7 +127,7 @@ const meta = {
     },
     docs: {
       description: {
-        component: 'Use a combobox when users choose from a long list by typing. Built on React Aria ComboBox; typing filters the list, the match is bold.',
+        component: 'Use a combobox when people choose from a long list by typing. Built on React Aria ComboBox; typing filters the list, the match is bold.',
       },
     },
   },
@@ -319,7 +319,7 @@ export const Mobile: Story = {
     docs: {
       description: {
         story:
-          'Below 640 px (`overlay="auto"`) the field opens a Bottom Sheet: search on top, fixed 90 % height so it does not jump with the keyboard, options lg. ' +
+          'Below 640 px (`overlay="auto"`) the field opens a Bottom Sheet: search on top, fixed 90% height so it does not jump with the keyboard, options lg. ' +
           'Single closes on tap; multi has “Done” (or a result button with `commit="onClose"`). Forced here with `overlay="sheet"`.',
       },
     },

@@ -45,7 +45,7 @@ export interface AlertDialogProps extends OpenProps {
 }
 
 /**
- * Alert dialog – a decision that needs an answer before the user can go on.
+ * Alert dialog – a decision that needs an answer before people can go on.
  * role alertdialog, no X, a click on the scrim never closes, Esc = Cancel. Focus starts on Cancel,
  * so an accidental Enter never deletes. Below 640 px: icon on top, buttons stacked (lg).
  */

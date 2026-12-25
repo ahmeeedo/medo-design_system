@@ -132,7 +132,7 @@ const meta = {
         when: [
           'Find something on a website or in an app.',
           'A page with results, filters and sorting.',
-          'A quick search from anywhere, with Cmd / Ctrl + K.',
+          'A quick search from anywhere, with ⌘ K or Ctrl K.',
         ],
         whenNot: ['A value from a long list: use a Combobox.'],
         do: [
@@ -154,7 +154,7 @@ const meta = {
         keyboard: [
           ['Enter, in the search field', 'Submits the search.'],
           ['Esc', 'Search field: clears it. Quick search: closes it, also with text in the field.'],
-          ['Cmd / Ctrl + K', 'Opens the quick search.'],
+          ['⌘ K or Ctrl K', 'Opens the quick search.'],
           ['Up arrow / Down arrow', 'Quick search: moves through the hits while the focus stays in the field.'],
           ['Enter, in Quick search', 'Opens the highlighted hit.'],
         ],
@@ -183,7 +183,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Components for search: `SearchField` for the query, `SearchResult` for one hit, `QuickSearch` (Cmd / Ctrl + K) to find and open anything. Built on React Aria SearchField and Autocomplete.',
+          'Components for search: `SearchField` for the query, `SearchResult` for one hit, `QuickSearch` (⌘ K or Ctrl K) to find and open anything. Built on React Aria SearchField and Autocomplete.',
       },
     },
   },
@@ -718,7 +718,7 @@ export const Quick: Story = {
     docs: {
       description: {
         story:
-          'Press Cmd / Ctrl + K or the button. Empty: recent searches and suggestions. Type “inv”: hits grouped by type (max 5 each), the match in bold. The Up and Down arrow keys move while focus stays in the field, Enter opens, Esc closes (also with text; × clears). “All results” opens the search page with the same term. Below 640 px it opens full screen with “Cancel”. Suggestions and results replace each other: give their sections different ids and a `key` equal to the `id`.',
+          'Press ⌘ K or Ctrl K or the button. Empty: recent searches and suggestions. Type “inv”: hits grouped by type (max 5 each), the match in bold. The Up and Down arrow keys move while focus stays in the field, Enter opens, Esc closes (also with text; × clears). “All results” opens the search page with the same term. Below 640 px it opens full screen with “Cancel”. Suggestions and results replace each other: give their sections different ids and a `key` equal to the `id`.',
       },
     },
   },

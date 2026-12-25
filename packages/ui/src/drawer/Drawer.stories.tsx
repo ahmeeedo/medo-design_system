@@ -260,7 +260,7 @@ export const UnsavedChanges: Story = {
     docs: {
       description: {
         story:
-          'Type a name, then press Cancel, X or Esc: “Discard changes?” asks first. While there is input, a click on the scrim does nothing. Save closes without asking (`close` from the render function).',
+          'Type a name, then press Cancel, X or Esc: “Discard changes?” asks first. While there is input, a press on the scrim does nothing. Save closes without asking (`close` from the render function).',
       },
     },
   },

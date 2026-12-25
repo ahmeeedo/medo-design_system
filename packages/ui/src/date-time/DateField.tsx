@@ -54,7 +54,7 @@ export function DateSegments({ size = 'md', children }: { size?: 'md' | 'lg'; ch
 interface FieldBase {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
-  /** Help text under the field, linked to it for screen readers. */
+  /** Text under the field, linked to it for screen readers. */
   description?: ReactNode;
   /** A function gets the validation details (rangeUnderflow, rangeOverflow, badInput), so the message can name the rule. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);

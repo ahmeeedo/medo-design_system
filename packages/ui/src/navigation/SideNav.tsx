@@ -39,7 +39,7 @@ export interface SideNavProps {
   isCollapsed?: boolean;
   /** Collapsed on first render, uncontrolled. */
   defaultCollapsed?: boolean;
-  /** Called when the user collapses or expands it. */
+  /** Called when people collapse or expand it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Name of the navigation region. */
   'aria-label'?: string;

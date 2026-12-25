@@ -38,7 +38,7 @@ const meta = {
         whenNot: [
           'Five or more options: use a Select.',
           'One thing on or off: use a Checkbox or a Switch.',
-          'Another view: use a Toggle Button group.',
+          'Another view: use a Toggle Button Group.',
         ],
         do: [
           'Select the option most people need.',

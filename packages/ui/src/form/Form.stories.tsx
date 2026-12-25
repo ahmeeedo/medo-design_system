@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, fireEvent, waitFor } from 'storybook/test';
 import { FieldErrors, Form, type FormProps } from './Form';
 import { Alert } from '../alert/Alert';
 import { Button } from '../button/Button';
@@ -178,6 +178,47 @@ export const BuiltInMessagesStory: Story = {
     },
   },
   render: () => <BuiltInMessages />,
+};
+
+/** The error of the field before it moves the button away from under the pointer: the press counts all the same. */
+export const MovedButtonTest: Story = {
+  ...interactionTest,
+  name: 'Moved button test',
+  tags: ['!autodocs', '!locale-de'],
+  play: async ({ canvas, userEvent }) => {
+    const email = canvas.getByRole('textbox', { name: /Email/ });
+    const button = canvas.getByRole('button', { name: 'Create account' });
+    /** Presses in the middle of the button and releases at the same place, or `away` from it. */
+    const press = async (away = 0) => {
+      const box = button.getBoundingClientRect();
+      const at = { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2, button: 0, pointerType: 'mouse', pointerId: 1, detail: 1 };
+      await fireEvent.pointerDown(button, at);
+      await fireEvent.mouseDown(button, at);
+      button.focus();
+      await waitFor(() => expect(button.getBoundingClientRect().top).toBeGreaterThan(at.clientY));
+      const end = { ...at, clientY: at.clientY + away };
+      const under = document.elementFromPoint(end.clientX, end.clientY) ?? document.body;
+      await fireEvent.pointerUp(under, end);
+      await fireEvent.mouseUp(under, end);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    };
+    let tries = 0;
+    canvas.getByRole('textbox', { name: /Name/ }).addEventListener('invalid', () => tries++);
+
+    await userEvent.type(email, 'anna');
+    await press(-200);
+    await expect(tries).toBe(0); // dragged off: no press
+
+    await userEvent.clear(email);
+    await userEvent.type(email, 'anna@example.com');
+    await userEvent.tab();
+    await waitFor(() => expect(canvas.queryByText(/Enter a valid email address/)).toBeNull());
+    await userEvent.clear(email);
+    await userEvent.type(email, 'anna');
+    await press();
+    await expect(tries).toBe(1);
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: /Name/ })).toHaveFocus());
+  },
 };
 
 export const InteractionTest: Story = {

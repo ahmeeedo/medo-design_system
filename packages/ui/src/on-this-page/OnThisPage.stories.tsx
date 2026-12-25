@@ -69,7 +69,7 @@ const meta = {
           'The rail marks the section in view with `aria-current="location"`.',
           'Links are plain `#id` anchors, so they work without JavaScript and open in a new tab.',
           'After a jump, focus moves to the target, so the next Tab continues in that section.',
-          'The jump is smooth unless the user prefers reduced motion.',
+          'The jump is smooth unless reduced motion is on.',
         ],
       },
       styling: {

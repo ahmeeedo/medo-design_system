@@ -52,7 +52,7 @@ const meta = {
         when: ['A rough value with a visible effect: volume, zoom.', 'A range, such as a price in a filter.'],
         whenNot: [
           'An exact value: use a number field, or a Slider with an input.',
-          'A few options with names: use Radio or a Toggle Button group.',
+          'A few options with names: use Radio or a Toggle Button Group.',
         ],
         do: ['Show the value with its unit.', 'Name both ends of a range.', 'Choose steps that people can hit.'],
         dont: ['Show marks for more than ten steps.', 'Hide the value.'],
@@ -60,16 +60,16 @@ const meta = {
       a11y: {
         screenReader: {
           steps: [
-            ['Go to the heading “Playground”, then to the slider.', '“Volume, slider, 40 %”.'],
-            ['Increase it (NVDA: arrow right; VoiceOver: swipe up; TalkBack: volume up).', '“41 %”. One step per press.'],
-            ['Turn on Show ticks (`showTicks`), then go back to the slider and increase it.', '“60 %”. With ticks the slider moves in steps of 20 %.'],
+            ['Go to the heading “Playground”, then to the slider.', '“Volume, slider, 40%”.'],
+            ['Increase it (NVDA: arrow right; VoiceOver: swipe up; TalkBack: volume up).', '“41%”. One step per press.'],
+            ['Turn on Show ticks (`showTicks`), then go back to the slider and increase it.', '“60%”. With ticks the slider moves in steps of 20%.'],
             ['Turn off Show value (`showValue`), then go back to the slider.', 'Still “Volume, slider” with its value. It is read even when it is not shown.'],
             ['Turn on Show value and Disabled (`isDisabled`). Go to the slider with the next element (not Tab).', '“Volume, slider” with “unavailable”, “dimmed” or “disabled”. Tab skips it.'],
           ],
         },
         keyboard: [
           ['Left arrow / Right arrow or Up arrow / Down arrow', 'One step.'],
-          ['Page Up / Page Down', '10 % of the range.'],
+          ['Page Up / Page Down', '10% of the range.'],
           ['Home / End', 'Minimum or maximum.'],
         ],
         notes: [

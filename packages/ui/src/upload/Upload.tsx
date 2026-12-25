@@ -314,7 +314,7 @@ interface PickerProps {
   /** Mobile: open the camera first (“environment” = back camera). */
   defaultCamera?: 'user' | 'environment';
   isDisabled?: boolean;
-  /** Types, size and count, shown before the user picks a file. */
+  /** Types, size and count, shown before people pick a file. */
   hint?: ReactNode;
   /** Validation or required message. Never only by color. */
   errorMessage?: ReactNode;

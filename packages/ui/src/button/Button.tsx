@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Button as AriaButton, Link as AriaLink, type ButtonProps as AriaButtonProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Spinner } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { keepPress } from '../utils/keepPress';
 import { useMessages } from '../i18n/I18n';
 import { useFormPending } from '../form/pending';
 
@@ -80,7 +81,16 @@ export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, c
     );
   }
   return (
-    <AriaButton {...props} isPending={isPending} className={classes}>
+    <AriaButton
+      {...props}
+      isPending={isPending}
+      onPressStart={(e) => {
+        props.onPressStart?.(e);
+        // An error that appears above moves the button from under the pointer: the press still counts.
+        if (e.pointerType === 'mouse' || e.pointerType === 'touch' || e.pointerType === 'pen') keepPress(e.target);
+      }}
+      className={classes}
+    >
       {content}
     </AriaButton>
   );
@@ -99,7 +109,7 @@ export interface ButtonGroupProps {
   className?: string;
 }
 
-/** Button group – spacing, alignment and mobile stacking for related buttons. */
+/** Button Group – spacing, alignment and mobile stacking for related buttons. */
 export function ButtonGroup({ context = 'footer', children, destructive, className, ...props }: ButtonGroupProps) {
   return (
     <div

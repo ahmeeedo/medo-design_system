@@ -470,7 +470,7 @@ interface ComboboxSheetProps<T> {
 }
 
 /**
- * Below 640 px the field becomes a button that opens a Bottom Sheet: search on top (fixed 90 % height,
+ * Below 640 px the field becomes a button that opens a Bottom Sheet: search on top (fixed 90% height,
  * so it does not jump with the keyboard), options lg, single closes on tap, multi with Done or result button.
  */
 function ComboboxSheet<T extends object>({

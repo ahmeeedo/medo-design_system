@@ -51,7 +51,7 @@ const defaults: Record<EmptyStateType, { icon: ReactNode; tone: IconTileTone }> 
 const tileSize = { page: 'lg', section: 'md', inline: 'sm' } as const;
 
 /**
- * Empty state – what users see when there is nothing to show, and what they can do next.
+ * Empty state – what people see when there is nothing to show, and what they can do next.
  * Page and section render a `<section>` named by its heading; inline renders a plain block, so it does not add
  * a landmark inside a list or table. “No results” puts its text in a polite status region; focus stays where it was.
  */

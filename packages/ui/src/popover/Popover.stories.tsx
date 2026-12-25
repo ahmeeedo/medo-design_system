@@ -96,7 +96,7 @@ const meta = {
         notes: [
           'The trigger is announced as expanded or collapsed.',
           'Focus moves into the popover when it opens: to the first field, else to the first button. Below 640 px, as a Bottom Sheet, it starts on the sheet itself.',
-          'A click outside closes it; the page stays usable.',
+          'A press outside closes it; the page stays usable.',
           'Below 640 px it opens as a Bottom Sheet.',
         ],
       },
