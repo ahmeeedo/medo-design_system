@@ -1,5 +1,19 @@
 # @med-o/ui
 
+## 0.36.0
+
+_Released 2026-12-26_
+
+### Minor Changes
+
+- a60fff3: Improved: `Carousel` fades out the item that an edge cuts, so the row looks meant at every width. Items in full view stay as they are.
+- a60fff3: New: `Divider` draws a thin line between two areas, or between items in a row. It has no margin: the gap around it sets the distance.
+
+### Patch Changes
+
+- a60fff3: Improved: `NumberField` has a page of its own in Storybook and in the manifest, with formats, states and steps for screen reader tests.
+- @med-o/design-tokens@0.36.0
+
 ## 0.35.0
 
 _Released 2026-12-25_
