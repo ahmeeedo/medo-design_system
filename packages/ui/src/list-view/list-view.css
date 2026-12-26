@@ -29,6 +29,7 @@
 
 .medo-list-view__empty {
   padding-inline: var(--medo-space-4);
+  outline: none; /* takes the focus after the last row is gone, but is nothing to press */
 }
 
 /* ---------- Row ---------- */

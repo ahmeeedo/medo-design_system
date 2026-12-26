@@ -451,3 +451,40 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(more).toHaveFocus());
   },
 };
+
+/** A list with one row, which its menu or the button above removes. */
+function LastRow() {
+  const [items, setItems] = useState(inbox.slice(0, 1));
+  const list = (label: string) => (
+    <ListView aria-label={label} items={items} emptyState={<EmptyState size="inline" title={`${label} is empty`} description="New messages appear here." />}>
+      {(item) => <ListRow id={item.id} title={item.name} trailing={<RowMenu name={`${item.name} in ${label}`} onAction={() => setItems([])} />} />}
+    </ListView>
+  );
+  return (
+    <div style={box}>
+      {list('First list')}
+      {list('Second list')}
+    </div>
+  );
+}
+
+export const LastRowTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: last row',
+  render: () => <LastRow />,
+  play: async ({ canvas, userEvent }) => {
+    const more = await canvas.findByRole('button', { name: 'More actions for Lea M. in First list' });
+    more.focus();
+    await userEvent.keyboard('{Enter}');
+    await within(document.body).findByRole('menu');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    // The row and its button are gone: the focus goes to what stands in their place, not to the start of the page.
+    const empty = (await canvas.findByText('First list is empty')).closest('.medo-list-view__empty');
+    await waitFor(() => expect(empty).toHaveFocus());
+    // The second list was emptied too, but nobody was in it: it leaves the focus alone.
+    await expect(canvas.getByText('Second list is empty')).toBeVisible();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await expect(empty).toHaveFocus();
+  },
+};

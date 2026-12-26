@@ -35,7 +35,14 @@ if (JSON.stringify(pkg.exports) !== JSON.stringify(expected)) {
   process.exit(1);
 }
 
-for (const { module, values, types } of subpaths) {
+/** What a module passes on from another one, such as `Option` from the Select: the main entry has it once, the path has it too. */
+const passedOn = (source) =>
+  [...source.matchAll(/^export \{([^}]+)\} from '\.\.\/[^']+';/gm)].flatMap(([, names]) => names.split(',').map((name) => name.trim()).filter(Boolean));
+
+for (const subpath of subpaths) {
+  const { module, types } = subpath;
+  const source = readFileSync(new URL(exportEntry(subpath)['@med-o/source'], import.meta.url), 'utf8');
+  const values = [...new Set([...subpath.values, ...passedOn(source)])];
   const lines = [
     values.length && `export { ${values.map(exportedName).join(', ')} } from '../index.js';`,
     types.length && `export type { ${types.map(exportedName).join(', ')} } from '../index.js';`,
