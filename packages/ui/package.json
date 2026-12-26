@@ -17,6 +17,11 @@
       "types": "./dist/layout/Layout.d.ts",
       "default": "./dist/layout/Layout.js"
     },
+    "./divider": {
+      "@med-o/source": "./src/divider/Divider.tsx",
+      "types": "./dist/divider/Divider.d.ts",
+      "default": "./dist/divider/Divider.js"
+    },
     "./button": {
       "@med-o/source": "./src/button/Button.tsx",
       "types": "./dist/button/Button.d.ts",

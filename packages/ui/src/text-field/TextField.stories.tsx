@@ -57,7 +57,7 @@ const meta = {
         when: ['Short text: names, emails, addresses.', 'Longer text, such as a message.'],
         whenNot: [
           'A choice from known values: use a Select or a Combobox.',
-          'Numbers that people count up and down: use a number field.',
+          'An amount with a format or limits: use a Number Field.',
           'Dates and times: use Date & Time.',
         ],
         do: [

@@ -1,0 +1,32 @@
+/**
+ * Divider – med.o Design System
+ *
+ *   <hr class="medo-divider medo-divider--horizontal">                                 between blocks
+ *   <hr class="medo-divider medo-divider--vertical" aria-orientation="vertical">       between items in a row
+ *   aria-hidden="true"  when the line is only decoration
+ *
+ * No margin: the gap of the Stack or Grid around it is the distance. A border, not a background, so the line stays
+ * visible in forced colors and in print.
+ */
+
+.medo-divider {
+  flex: none;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0 solid var(--medo-color-border-default);
+}
+
+.medo-divider--horizontal {
+  inline-size: 100%;
+  block-size: 0;
+  border-block-start-width: var(--medo-border-width-thin);
+}
+
+/* As high as the row; in a row without a height of its own at least as high as an icon. */
+.medo-divider--vertical {
+  inline-size: 0;
+  block-size: auto;
+  min-block-size: var(--medo-size-icon-md);
+  border-inline-start-width: var(--medo-border-width-thin);
+}

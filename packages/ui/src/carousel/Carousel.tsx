@@ -126,7 +126,7 @@ export function Carousel({
   const stage = variant === 'aesthetic' && single;
   const interval = typeof autoplay === 'number' ? Math.max(autoplay, MIN_INTERVAL) : 6000;
 
-  // Position, ends and the items fully in view – read from the scroll position.
+  // Position, ends and the items fully in view, read from the scroll position.
   const measure = useCallback(() => {
     const el = viewport.current;
     if (!el) return;
@@ -136,6 +136,17 @@ export function Carousel({
     setIndex(nearestTo(el, left));
     setVisible(kids.map((kid) => kid.offsetLeft >= left - 1 && kid.offsetLeft + kid.offsetWidth <= right + 1));
     setEdges({ start: left <= 1, end: right >= el.scrollWidth - 1 });
+    // The item an edge cuts fades out there, over its visible part at most, so an item in full view stays as it is.
+    // Close to its end the fade shrinks with what is still hidden, so nothing jumps while the row moves.
+    const cut = (edge: number, inside: 'left' | 'right') => {
+      const kid = kids.find((k) => k.offsetLeft < edge && k.offsetLeft + k.offsetWidth > edge);
+      if (!kid) return 0;
+      const [before, after] = [edge - kid.offsetLeft, kid.offsetLeft + kid.offsetWidth - edge];
+      const [shown, hidden] = inside === 'left' ? [before, after] : [after, before];
+      return hidden > 1 ? Math.min(shown, hidden * 4) : 0;
+    };
+    el.style.setProperty('--_cut-start', `${cut(left, 'right')}px`);
+    el.style.setProperty('--_cut-end', `${cut(right, 'left')}px`);
     // Straight to the elements, without a render: how far a slide is from the middle, and how far the row has moved.
     if (stage) kids.forEach((kid) => kid.style.setProperty('--_far', String(clamp(Math.abs(positionOf(el, kid) - left) / kid.offsetWidth, 0, 1))));
     const shown = el.clientWidth / el.scrollWidth;

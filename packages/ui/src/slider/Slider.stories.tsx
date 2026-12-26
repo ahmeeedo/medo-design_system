@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Slider, SliderField } from './Slider';
-import { NumberField } from '../number-field/NumberField';
 import { interactionTest, Examples, semantic } from '../story-helpers';
 
 const box: React.CSSProperties = {};
@@ -51,7 +50,7 @@ const meta = {
       usage: {
         when: ['A rough value with a visible effect: volume, zoom.', 'A range, such as a price in a filter.'],
         whenNot: [
-          'An exact value: use a number field, or a Slider with an input.',
+          'An exact value: use a Number Field, or a Slider with an input.',
           'A few options with names: use Radio or a Toggle Button Group.',
         ],
         do: ['Show the value with its unit.', 'Name both ends of a range.', 'Choose steps that people can hit.'],
@@ -94,7 +93,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use a slider to pick an approximate value or range by dragging. Built on React Aria Slider. `SliderField` adds number inputs for exact values, `NumberField` is the number input on its own.',
+          'Use a slider to pick an approximate value or range by dragging. Built on React Aria Slider. `SliderField` adds number inputs for exact values.',
       },
     },
   },
@@ -166,25 +165,6 @@ export const Field: Story = {
   render: () => <Fields />,
 };
 
-export const Number: Story = {
-  name: 'Number field',
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The number input on its own: the Input look, formatted with Intl, clamps to min/max and rounds to the step on blur; the Up and Down arrow keys change it by one step. Tabular figures.',
-      },
-    },
-  },
-  render: () => (
-    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-fields)' }}>
-      <NumberField label="Quantity" defaultValue={2} minValue={1} maxValue={99} description="1 to 99" />
-      <NumberField label="Budget" defaultValue={2400} minValue={0} step={100} formatOptions={euro} />
-      <NumberField label="Discount" defaultValue={0.15} minValue={0} maxValue={1} step={0.05} formatOptions={percent} />
-    </div>
-  ),
-};
-
 export const InteractionTest: Story = {
   ...interactionTest,
   // Literal, so the story index (and the tag filters of the test projects) see it too.
@@ -204,25 +184,5 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{End}');
     await expect(thumb).toHaveAttribute('aria-valuetext', '100%');
     await expect(args.onChange).toHaveBeenLastCalledWith(1);
-  },
-};
-
-export const NumberFieldTest: Story = {
-  ...interactionTest,
-  // Literal, so the story index (and the tag filters of the test projects) see it too.
-  tags: ['!autodocs'],
-  name: 'Interaction test: number field',
-  render: () => <NumberField label="Quantity" defaultValue={2} minValue={1} maxValue={99} />,
-  play: async ({ canvas, userEvent }) => {
-    const input = canvas.getByRole('textbox', { name: 'Quantity' });
-    // Clamped to the maximum when the field is left.
-    await userEvent.clear(input);
-    await userEvent.type(input, '150');
-    await userEvent.tab();
-    await expect(input).toHaveValue('99');
-    // ↓ changes it by one step.
-    input.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await expect(input).toHaveValue('98');
   },
 };
