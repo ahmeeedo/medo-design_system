@@ -268,6 +268,42 @@ export const InteractionTest: Story = {
   },
 };
 
+/** The item an edge cuts fades out there, never the one in full view beside it, and only where something is cut. */
+export const EdgeTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: soft edges',
+  tags: ['!autodocs'],
+  args: { title: 'Cards', itemSize: 'md', children: featureCards() },
+  decorators: [(Story) => <div style={{ inlineSize: 'var(--medo-size-width-4xl)' }}><Story /></div>],
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const viewport = canvasElement.querySelector<HTMLElement>('.medo-carousel__viewport')!;
+    const items = [...viewport.children] as HTMLElement[];
+    const cut = (side: 'start' | 'end') => parseFloat(viewport.style.getPropertyValue(`--_cut-${side}`));
+    /** How much of the item stands inside the row. */
+    const inside = (el: Element) => {
+      const [a, b] = [el.getBoundingClientRect(), viewport.getBoundingClientRect()];
+      return Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    };
+    // At the start: nothing is cut on the left, the second card is on the right.
+    const last = items.find((item) => item.getBoundingClientRect().right > viewport.getBoundingClientRect().right + 1)!;
+    await waitFor(() => expect(cut('end')).toBeGreaterThan(0));
+    await expect(cut('end')).toBeLessThanOrEqual(inside(last) + 1);
+    await expect(cut('start')).toBe(0);
+    await expect(getComputedStyle(viewport).maskImage).toContain('linear-gradient');
+    // At the end the other way around.
+    const next = canvas.getByRole('button', { name: 'Next slide' });
+    for (let i = 0; i < items.length && !next.hasAttribute('disabled'); i += 1) {
+      const before = viewport.scrollLeft;
+      await userEvent.click(next);
+      await waitFor(() => expect(viewport.scrollLeft).toBeGreaterThan(before));
+      await waitFor(() => expect(viewport).not.toHaveAttribute('data-animating'));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    await waitFor(() => expect(cut('end')).toBe(0));
+    await expect(cut('start')).toBeGreaterThan(0);
+  },
+};
+
 /** The stage: the slide stands in the middle, its neighbors are smaller and out of reach, and the arrows move by one. */
 export const StageTest: Story = {
   ...interactionTest,

@@ -38,8 +38,6 @@ const FIGMA_FILE = 'https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-De
 const EXCLUDED = new Set(['className', 'style']);
 /** argTypes in this category are Playground helpers, not props (e.g. "icon" for startIcon / endIcon). */
 const PLAYGROUND = 'Playground';
-/** A module in a folder of its own without a page: the subpath of the page that documents it. */
-const WITH = { 'number-field': 'text-field' };
 /** What the docs do not write in running text: a middle dot, a dash as a pause, arrows. Code and quoted texts are left alone. */
 const MARKS = /·|—|(?<!\d) – | – (?!\d)|[←-⇿➔-➿›»✓✔✗✘]/u;
 const reads = (text) => !MARKS.test(text.replace(/`[^`]*`/g, '').replace(/“[^”]*”/g, ''));
@@ -152,7 +150,7 @@ function summaryOf(text) {
  * (Table: StaticTable, ColumnsMenu; Date & Time: Calendar, DateField).
  */
 function modulesOf(main, folder, taken) {
-  const next = subpaths.filter((s) => s !== main && !taken.has(s) && (s.module.startsWith(`${folder}/`) || WITH[s.subpath] === main.subpath));
+  const next = subpaths.filter((s) => s !== main && !taken.has(s) && s.module.startsWith(`${folder}/`));
   return [main, ...next];
 }
 

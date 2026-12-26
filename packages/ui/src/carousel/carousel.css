@@ -103,6 +103,16 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   outline: none;
+
+  /*
+   * The item an edge cuts fades out there, so the end looks meant at every width. The component measures how much of
+   * it is in view (--_cut-start, --_cut-end); the fade is never wider than that and never touches the item beside it.
+   */
+  --_start: min(var(--_cut-start, var(--medo-space-0)), var(--medo-space-16));
+  --_end: min(var(--_cut-end, var(--medo-space-0)), var(--medo-space-16));
+
+  /* stylelint-disable-next-line color-no-hex -- a mask only reads the alpha: #000 means “fully visible”, not a color. */
+  mask-image: linear-gradient(to right, transparent, #000 var(--_start), #000 calc(100% - var(--_end)), transparent);
 }
 
 .medo-carousel--single .medo-carousel__viewport {
@@ -113,7 +123,9 @@
   display: none;
 }
 
+/* The ring lies outside the box, where a mask hides it. */
 .medo-carousel__viewport:focus-visible {
+  mask-image: none;
   box-shadow: var(--medo-shadow-focus-ring);
 }
 
@@ -202,6 +214,9 @@
   margin-inline-end: calc(-1 * var(--medo-layout-margin));
   padding-inline-end: var(--medo-layout-margin);
   scroll-padding-inline-end: var(--medo-layout-margin);
+
+  /* The edge of the screen cuts the row: nothing to soften. */
+  --_end: var(--medo-space-0);
 }
 
 .medo-carousel--bleed :is(.medo-carousel__header, .medo-carousel__footer) {
@@ -212,6 +227,8 @@
 .medo-carousel--bleed.medo-carousel--stage .medo-carousel__viewport {
   margin-inline: calc(-1 * var(--medo-layout-margin));
   padding-inline: 14%;
+
+  --_start: var(--medo-space-0);
 }
 
 /* ---------- Footer, controls and indicator ---------- */
@@ -429,6 +446,10 @@
 }
 
 @media (forced-colors: active) {
+  .medo-carousel__viewport {
+    mask-image: none;
+  }
+
   .medo-carousel__track {
     outline: var(--medo-border-width-thin) solid ButtonText;
   }
