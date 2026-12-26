@@ -20,6 +20,7 @@ const meta = {
     minValue: 1,
     maxValue: 99,
     step: 1,
+    showButtons: false,
     isRequired: false,
     isDisabled: false,
     isReadOnly: false,
@@ -38,7 +39,7 @@ const meta = {
     minValue: { control: 'number' },
     maxValue: { control: 'number' },
     step: { control: 'number' },
-    onChange: { control: false, description: 'Called with the number when people leave the field or change it with the arrow keys.' },
+    onChange: { control: false, description: 'Called with the number when people leave the field or change it with the arrow keys or the buttons.' },
   },
   parameters: {
     medo: {
@@ -54,8 +55,9 @@ const meta = {
           'Say the limits below the field before people type.',
           'Show the unit in the field, such as € or kg.',
           'Start with a value most people keep.',
+          'Show minus and plus for small amounts, such as guests or items in a cart.',
         ],
-        dont: ['Ask for more digits than you need.', 'Change a number without saying so.'],
+        dont: ['Ask for more digits than you need.', 'Change a number without saying so.', 'Show minus and plus for a price or a year: typing is faster there.'],
       },
       a11y: {
         keyboard: [
@@ -69,6 +71,7 @@ const meta = {
           'Label, description and error text are linked to the field.',
           'Screen readers say the new value after every step.',
           'Phones open the number keyboard.',
+          'Minus and plus name the field, such as “Increase Guests”. The Tab key skips them, because the arrow keys do the same.',
           'The value is read and written in the number format of the language.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -84,7 +87,8 @@ const meta = {
       styling: {
         classes: [
           ['medo-number-field', 'On the wrapper, beside `medo-field`. The field itself uses the classes of the Text Field.'],
-          ['medo-number-field__control', 'The input: tabular figures.'],
+          ['medo-number-field__row', 'Minus, field and plus in one row, with `showButtons`. The buttons use the classes of the Icon Button.'],
+          ['medo-number-field__control', 'The input: tabular figures, centered between the buttons.'],
         ],
         states: ['data-hovered', 'data-focused', 'data-invalid', 'data-disabled'],
       },
@@ -135,6 +139,27 @@ export const Formats: Story = {
   ),
 };
 
+export const WithButtons: Story = {
+  name: 'With buttons',
+  decorators: narrow,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Set `showButtons` for small amounts people change by one or two, such as guests or items in a cart. At the lowest and the highest value the button is disabled.',
+      },
+    },
+  },
+  render: () => (
+    <div style={stack}>
+      <NumberField showButtons size="sm" label="Rooms" defaultValue={1} minValue={1} maxValue={5} />
+      <NumberField showButtons label="Guests" description="1 to 8" defaultValue={2} minValue={1} maxValue={8} />
+      <NumberField showButtons size="lg" label="Items" defaultValue={10} minValue={0} maxValue={10} />
+      <NumberField showButtons label="Guests" defaultValue={12} isInvalid errorMessage="Book at most 8 guests." />
+      <NumberField showButtons label="Guests" defaultValue={2} isDisabled />
+    </div>
+  ),
+};
+
 export const States: Story = {
   decorators: narrow,
   render: () => (
@@ -168,5 +193,38 @@ export const InteractionTest: Story = {
     await expect(input).toHaveValue('98');
     await userEvent.keyboard('{Home}');
     await waitFor(() => expect(input).toHaveValue('1'));
+  },
+};
+
+export const ButtonsTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  decorators: narrow,
+  render: ({ onChange }) => <NumberField showButtons label="Guests" defaultValue={2} minValue={1} maxValue={3} onChange={onChange} />,
+  play: async ({ canvas, userEvent, args }) => {
+    const input = canvas.getByRole('textbox', { name: 'Guests' });
+    // The buttons say what they change.
+    const less = canvas.getByRole('button', { name: /Decrease\s+Guests/ });
+    const more = canvas.getByRole('button', { name: /Increase\s+Guests/ });
+    await userEvent.click(more);
+    await expect(input).toHaveValue('3');
+    await expect(args.onChange).toHaveBeenLastCalledWith(3);
+    // At a limit only the way back is open.
+    await expect(more).toBeDisabled();
+    await expect(less).toBeEnabled();
+    await userEvent.click(less);
+    await userEvent.click(less);
+    await expect(input).toHaveValue('1');
+    await expect(less).toBeDisabled();
+    // The keyboard has the arrow keys, so Tab goes to the field alone.
+    input.blur();
+    await userEvent.tab();
+    await expect(input).toHaveFocus();
+    await userEvent.tab();
+    await expect(more).not.toHaveFocus();
+    // Buttons and field are equally high, and the row stays as wide as it needs to be.
+    const [a, b, c] = [less, input.closest('.medo-input')!, more].map((part) => part.getBoundingClientRect());
+    await expect(a.height).toBe(b.height);
+    await expect(c.right - a.left).toBeLessThan(input.closest('.medo-field')!.getBoundingClientRect().width);
   },
 };

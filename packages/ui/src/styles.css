@@ -13,6 +13,7 @@
 @import './button/button.css' layer(components);
 @import './field/field.css' layer(components);
 @import './text-field/input.css' layer(components);
+@import './number-field/number-field.css' layer(components);
 @import './checkbox/choice.css' layer(components);
 @import './switch/switch.css' layer(components);
 @import './badge/badge.css' layer(components);
