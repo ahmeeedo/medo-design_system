@@ -1,5 +1,19 @@
 # @med-o/ui
 
+## 0.37.0
+
+_Released 2026-12-27_
+
+### Minor Changes
+
+- a97d183: New: `NumberField` shows minus and plus beside the field with `showButtons`, for small amounts such as guests or items in a cart.
+
+### Patch Changes
+
+- a97d183: Fixed: `ListView` keeps the focus when people remove the last row. It goes to the empty state instead of the start of the page.
+- a97d183: Fixed: `Option` and `ListBoxSection` have their types when you import them from `@med-o/ui/select` or `@med-o/ui/combobox`.
+- @med-o/design-tokens@0.37.0
+
 ## 0.36.0
 
 _Released 2026-12-26_
