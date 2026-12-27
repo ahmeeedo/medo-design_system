@@ -24,7 +24,7 @@ const meta = {
         whenNot: ['A short form: one page (pattern Form).', 'Independent settings: one page with sections, saved on their own.'],
         do: [
           'One topic per step, 2–5 steps; name each step like its heading.',
-          'Check the step on Continue and keep people there with the errors at the fields – never collect errors for the end.',
+          'Check the step on Continue and keep people there with the errors at the fields. Never collect errors for the end.',
           'Keep every answer when people go back, forward or change something.',
           'End with “Check your answers”: the answers per step, each with Change. After a change, Continue leads back to the check.',
           'Name the final button with the result (“Create account”) and confirm what happens next.',
@@ -32,14 +32,14 @@ const meta = {
         ],
         dont: [
           'Disable Continue until the step is valid.',
-          'Put all fields on one page with an error summary on top – split the form into steps instead.',
+          'Put all fields on one page with an error summary on top. Split the form into steps instead.',
           'Lose the answers of a step when people use the Stepper or Back.',
         ],
       },
       a11y: {
         keyboard: [
           ['Enter', 'In a field: Continue (submits the step).'],
-          ['Tab', 'Reaches the done steps in the Stepper – they lead back.'],
+          ['Tab', 'Reaches the done steps in the Stepper, because they lead back.'],
         ],
         notes: [
           'After Continue, Back or Change the focus moves to the heading of the new step, so screen readers start there; the heading names the step and its number.',
@@ -52,7 +52,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Try it: Continue with empty fields; go back through the Stepper; change an answer on the check page. “taken@example.com” is already registered – the server sends you back to the first step.',
+          'Try it: Continue with empty fields; go back through the Stepper; change an answer on the check page. “taken@example.com” is already registered, so the server sends you back to the first step.',
       },
     },
   },

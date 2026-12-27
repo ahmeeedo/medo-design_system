@@ -9,11 +9,11 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
 <DocHeader
   kind="Foundations"
   title="Typography"
-  meta="DM Sans · DM Mono"
+  meta="DM Sans, DM Mono"
   subtitle={`DM Sans and DM Mono, ${fontSizeCount} sizes, ${fontWeightCount} weights.`}
   description={<>
-    <p>DM Sans for all text – headings, body, labels, metadata. DM Mono only for code: code samples, token and class names, prop types (<Tok>code/*</Tok> styles).</p>
-    <p>Sizes are designed in px and shipped in rem (16 px = 1 rem), so text follows the user’s browser font size. Every size has a paired line height on the 4 px grid.</p>
+    <p>DM Sans for all text: headings, body, labels, metadata. DM Mono only for code: code samples, token and class names, prop types (<Tok>code/*</Tok> styles).</p>
+    <p>Sizes are designed in px and shipped in rem (16 px = 1 rem), so text follows the font size people set in the browser. Every size has a paired line height on the 4 px grid.</p>
   </>}
   nav={['Text styles', 'Usage', 'Text colors', 'Font tokens']}
 />
@@ -30,13 +30,13 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
 ```
 
 <Notes>
-  <p>CSS shorthand: <Tok>font: var(--medo-typography-body-md)</Tok>. The shorthand has no letter spacing – prefer the class.</p>
-  <p>Small styles – 11 px (<Tok>label/xs</Tok>) and 12 px (<Tok>label/sm</Tok>, <Tok>caption</Tok>, <Tok>overline</Tok>, <Tok>code/sm</Tok>) – are for short metadata only: counters, timestamps, badges, table meta. Never for running text, descriptions or anything people must read to act; use <Tok>body/sm</Tok> (14 px) or larger there.</p>
+  <p>CSS shorthand: <Tok>font: var(--medo-typography-body-md)</Tok>. The shorthand has no letter spacing, so prefer the class.</p>
+  <p>Small styles, 11 px (<Tok>label/xs</Tok>) and 12 px (<Tok>label/sm</Tok>, <Tok>caption</Tok>, <Tok>overline</Tok>, <Tok>code/sm</Tok>), are for short metadata only: counters, timestamps, badges, table meta. Never for running text, descriptions or anything people must read to act; use <Tok>body/sm</Tok> (14 px) or larger there.</p>
 </Notes>
 
 </DocSection>
 
-<DocSection n={3} title="Text colors" description="Text outside components – a caption, a category line, secondary text – takes its color from a class.">
+<DocSection n={3} title="Text colors" description="Text outside components (a caption, a category line, secondary text) takes its color from a class.">
 
 ```html
 <p class="medo-text-body-sm medo-text-secondary">Updated Nov 9, 2026</p>
@@ -60,7 +60,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
 
 
 <DocFooter>
-  {'Foundations: Typography · @med-o/design-tokens'}
+  {'Foundations: Typography, @med-o/design-tokens'}
   <SourceLink path="packages/tokens" />
 </DocFooter>
 

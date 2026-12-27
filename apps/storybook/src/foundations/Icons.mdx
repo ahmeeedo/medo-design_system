@@ -9,7 +9,7 @@ import { IconSizes, IconMeanings } from './components/IconDocs';
 <DocHeader
   kind="Foundations"
   title="Icons"
-  meta="Lucide · 16 · 20 · 24"
+  meta="Lucide, 16, 20, 24"
   subtitle="One icon set, three sizes, one meaning per icon."
   description={<p>med.o uses <a href="https://lucide.dev" target="_blank" rel="noreferrer">Lucide</a> (ISC license): outlined, 2 px stroke on a 24 px grid. The components set size and color; icons inherit the text color (<Tok>currentColor</Tok>).</p>}
   nav={['Sizes', 'Meanings', 'Accessibility', 'Use']}
@@ -25,11 +25,11 @@ import { IconSizes, IconMeanings } from './components/IconDocs';
 
 <DocSection n={3} title="Accessibility">
 
-<Notes title="Icons are decorative – the name comes from the text">
+<Notes title="Icons are decorative, the name comes from the text">
   <ul>
     <li>Next to a label: <Tok>aria-hidden="true"</Tok>. The components do this for their icon slots.</li>
     <li>Icon only: an Icon Button with <Tok>aria-label</Tok> (“Close dialog”). The label is shown as a tooltip.</li>
-    <li>Status: never the icon alone – a text or a hidden text says what it means (“Error:”, “Unread”).</li>
+    <li>Status: never the icon alone. A text or a hidden text says what it means (“Error:”, “Unread”).</li>
     <li>Contrast: an icon that carries meaning needs 3 : 1 against its background.</li>
   </ul>
 </Notes>
@@ -51,7 +51,7 @@ Without React: the same icons as SVG from `lucide-static`, sized with `width/hei
 </DocSection>
 
 <DocFooter>
-  {'Foundations: Icons · lucide-react'}
+  {'Foundations: Icons, lucide-react'}
   <SourceLink path="apps/storybook/src/foundations/components/IconDocs.tsx" />
 </DocFooter>
 

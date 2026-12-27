@@ -357,7 +357,7 @@ function OrderDetails({ order, onClose }: { order: Order | null; onClose: () => 
             </Badge>
           </DescriptionItem>
           <DescriptionItem term="Date">{day.format(new Date(order.date))}</DescriptionItem>
-          <DescriptionItem term="Product">{`${order.product} · ${order.items} ${order.items === 1 ? 'item' : 'items'}`}</DescriptionItem>
+          <DescriptionItem term="Product">{`${order.product}, ${order.items} ${order.items === 1 ? 'item' : 'items'}`}</DescriptionItem>
           <DescriptionItem term="Total">{money.format(order.total)}</DescriptionItem>
           <DescriptionItem term="Delivery to">Alex Weber, Musterstraße 1, 12345 Musterstadt</DescriptionItem>
         </DescriptionList>
@@ -510,7 +510,7 @@ export function OrdersPage({ level = 1, mobile = false, state }: { level?: Level
               id={o.id}
               title={o.id}
               amount={money.format(o.total)}
-              description={`${o.product} · ${o.items} ${o.items === 1 ? 'item' : 'items'}`}
+              description={`${o.product}, ${o.items} ${o.items === 1 ? 'item' : 'items'}`}
               meta={day.format(new Date(o.date))}
               status={
                 <Badge tone={ORDER_TONE[o.status]} size="sm" dot>
@@ -593,7 +593,7 @@ export function OrdersPage({ level = 1, mobile = false, state }: { level?: Level
               <Row id={o.id}>
                 <Cell wrap={false}>{o.id}</Cell>
                 <Cell wrap={false}>{day.format(new Date(o.date))}</Cell>
-                <Cell>{`${o.product} · ${o.items} ${o.items === 1 ? 'item' : 'items'}`}</Cell>
+                <Cell>{`${o.product}, ${o.items} ${o.items === 1 ? 'item' : 'items'}`}</Cell>
                 <Cell>
                   <Badge tone={ORDER_TONE[o.status]} size="sm" dot>
                     {o.status}
@@ -760,7 +760,7 @@ export function InvoicesPage({ level = 1, mobile = false, state }: { level?: Lev
         }
         onDismiss={archive.dismiss}
       >
-        {`${archive.failed.join(', ')}: the server did not answer in time. They are still selected – try again, nothing else is lost.`}
+        {`${archive.failed.join(', ')}: the server did not answer in time. They are still selected. Try again, nothing else is lost.`}
       </Alert>
     ) : null;
   const bar = (

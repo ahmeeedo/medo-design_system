@@ -11,8 +11,8 @@ export const hc = contrast.higherContrast;
 <DocHeader
   kind="Guides"
   title="Theming"
-  meta="Light · Dark · Contrast · Overrides"
-  subtitle="Light and Dark, higher contrast and your own styles – without touching the components."
+  meta="Light, Dark, Contrast, Overrides"
+  subtitle="Light and Dark, higher contrast and your own styles, without touching the components."
   description={<p>Themes are token values only. Components read semantic tokens, so a theme, a contrast setting or your own override changes every component at once.</p>}
   nav={['Light and Dark', 'Theme islands', 'Higher contrast', 'Override styles', 'Change tokens']}
 />
@@ -42,12 +42,12 @@ Shadows and the color scheme of form controls (`color-scheme`) switch with the i
 
 </DocSection>
 
-<DocSection n={3} title="Higher contrast" description="“Increase contrast” in the system settings strengthens secondary text and borders – automatically.">
+<DocSection n={3} title="Higher contrast" description="“Increase contrast” in the system settings strengthens secondary text and borders by itself.">
 
 <SpecTable
   head={['Token', 'With higher contrast']}
   rows={[
-    [<Tok>color/text/secondary</Tok>, `neutral 700 (Light) · neutral 300 (Dark): at least ${hc.light.textSecondary.toFixed(1)} : 1 (Light) and ${hc.dark.textSecondary.toFixed(1)} : 1 (Dark) on content surfaces`],
+    [<Tok>color/text/secondary</Tok>, `neutral 700 (Light), neutral 300 (Dark): at least ${hc.light.textSecondary.toFixed(1)} : 1 (Light) and ${hc.dark.textSecondary.toFixed(1)} : 1 (Dark) on content surfaces`],
     [<Tok>color/border/default</Tok>, `same as border/strong: at least ${hc.light.borderDefault.toFixed(1)} : 1 (Light) and ${hc.dark.borderDefault.toFixed(1)} : 1 (Dark) on content surfaces`],
   ]}
 />
@@ -56,10 +56,10 @@ The high contrast mode of the operating system (`forced-colors`) is handled in t
 
 </DocSection>
 
-<DocSection n={4} title="Override styles" description="Component styles sit in the cascade layer components. Your CSS without a layer always wins – whatever its specificity.">
+<DocSection n={4} title="Override styles" description="Component styles sit in the cascade layer components. Your CSS without a layer always wins, whatever its specificity.">
 
 ```css
-/* Your app – no !important, no long selectors */
+/* Your app: no !important, no long selectors */
 .medo-button { border-radius: 0; }
 .medo-card--outlined { border-color: var(--medo-color-border-strong); }
 ```
@@ -70,7 +70,7 @@ With Tailwind v4 the utilities win too: `<Button className="mt-4 w-full">`. The 
   <ul>
     <li>Change a token when the change belongs to the brand (all buttons, all cards).</li>
     <li>Override a class only for a local exception.</li>
-    <li>Never style the inner parts (<Tok>__icon</Tok>, <Tok>__label</Tok> …) – they can change in a minor release. Classes on the root and modifiers are stable.</li>
+    <li>Never style the inner parts (<Tok>__icon</Tok>, <Tok>__label</Tok> …): they can change in a minor release. Classes on the root and modifiers are stable.</li>
   </ul>
 </Notes>
 
@@ -90,12 +90,12 @@ With Tailwind v4 the utilities win too: `<Button className="mt-4 w-full">`. The 
 }
 ```
 
-Keep the contrast: text on <Tok>action/primary</Tok> must reach 4.5 : 1. The token values of the design system come from the design library – for a lasting change of med.o itself, please open an issue.
+Keep the contrast: text on <Tok>action/primary</Tok> must reach 4.5 : 1. The token values of the design system come from the design library. For a lasting change of med.o itself, open an issue.
 
 </DocSection>
 
 <DocFooter>
-  {'Guide: Theming · @med-o/design-tokens · @med-o/ui'}
+  {'Guide: Theming, @med-o/design-tokens, @med-o/ui'}
   <SourceLink path="packages/tokens/src" />
 </DocFooter>
 

@@ -15,7 +15,7 @@ import * as TailwindStories from './Tailwind.stories';
   nav={['Set up', 'What exists', 'What is gone', 'Light and Dark', 'With components', 'Rules', 'Examples']}
 />
 
-<DocSection n={1} title="Set up" description="Tailwind CSS v4 only – the theme uses @theme, which v3 does not know.">
+<DocSection n={1} title="Set up" description="Tailwind CSS v4 only: the theme uses @theme, which v3 does not know.">
 
 ```css
 /* main.css */
@@ -36,10 +36,10 @@ The text style classes (<Tok>medo-text-*</Tok>) from <Tok>typography.css</Tok> a
 <SpecTable
   head={['Area', 'Classes']}
   rows={[
-    ['Colors', <><Tok>bg-surface-*</Tok>, <Tok>text-text-*</Tok>, <Tok>border-border-*</Tok>, <Tok>bg-action-*</Tok>, <Tok>bg-feedback-*</Tok>, <Tok>bg-state-hover</Tok> – the semantic tokens of Foundations / Colors. No palette.</>],
+    ['Colors', <><Tok>bg-surface-*</Tok>, <Tok>text-text-*</Tok>, <Tok>border-border-*</Tok>, <Tok>bg-action-*</Tok>, <Tok>bg-feedback-*</Tok>, <Tok>bg-state-hover</Tok>: the semantic tokens of Foundations / Colors. No palette.</>],
     ['Text styles', <><Tok>text-display-xl</Tok> … <Tok>text-body-md</Tok>, <Tok>text-label-sm</Tok>, <Tok>text-caption</Tok>, <Tok>text-overline</Tok>, <Tok>text-code-sm</Tok>. One class sets size, line height, weight and letter spacing.</>],
     ['Spacing scale', <>One step is 4 px: <Tok>p-4</Tok> = <Tok>space/4</Tok> = 16 px, <Tok>p-0.5</Tok> = 2 px. For padding inside an element.</>],
-    ['Spacing rules', <><Tok>gap-inline</Tok>, <Tok>gap-content</Tok>, <Tok>space-y-fields</Tok>, <Tok>gap-items</Tok>, <Tok>gap-group</Tok>, <Tok>py-section</Tok> – for the space between elements (Foundations / Spacing).</>],
+    ['Spacing rules', <><Tok>gap-inline</Tok>, <Tok>gap-content</Tok>, <Tok>space-y-fields</Tok>, <Tok>gap-items</Tok>, <Tok>gap-group</Tok>, <Tok>py-section</Tok>, for the space between elements (Foundations / Spacing).</>],
     ['Radius', <><Tok>rounded-sm</Tok>, <Tok>rounded-md</Tok>, <Tok>rounded-lg</Tok>, <Tok>rounded-xl</Tok>, <Tok>rounded-full</Tok>, <Tok>rounded-none</Tok>.</>],
     ['Shadows', <><Tok>shadow-elevation-1</Tok> … <Tok>shadow-elevation-4</Tok>, <Tok>shadow-focus-ring</Tok>.</>],
     ['Fonts', <><Tok>font-sans</Tok> (DM Sans), <Tok>font-mono</Tok> (DM Mono, code only), <Tok>font-regular</Tok> … <Tok>font-bold</Tok>, <Tok>tracking-tight</Tok> … <Tok>tracking-wide</Tok>.</>],
@@ -51,15 +51,15 @@ The text style classes (<Tok>medo-text-*</Tok>) from <Tok>typography.css</Tok> a
 
 </DocSection>
 
-<DocSection n={3} title="What is gone" description="Tailwind's own colors, text sizes, shadows, radii and widths are removed. A removed class creates no CSS – without a warning.">
+<DocSection n={3} title="What is gone" description="Tailwind's own colors, text sizes, shadows, radii and widths are removed. A removed class creates no CSS, and there is no warning.">
 
 <SpecTable
   head={['Instead of', 'Use']}
   rows={[
-    [<Tok>bg-white</Tok>, <><Tok>bg-surface-default</Tok> – white in Light, dark in Dark.</>],
+    [<Tok>bg-white</Tok>, <><Tok>bg-surface-default</Tok>, white in Light, dark in Dark.</>],
     [<Tok>text-gray-600</Tok>, <Tok>text-text-secondary</Tok>],
     [<Tok>bg-blue-600</Tok>, <><Tok>bg-action-primary</Tok>, with <Tok>text-text-on-action</Tok>.</>],
-    [<Tok>text-sm font-medium</Tok>, <><Tok>text-label-md</Tok> – one text style instead of size and weight.</>],
+    [<Tok>text-sm font-medium</Tok>, <><Tok>text-label-md</Tok>, one text style instead of size and weight.</>],
     [<Tok>shadow-lg</Tok>, <Tok>shadow-elevation-2</Tok>],
     [<Tok>max-w-3xl</Tok>, <><Tok>max-w-prose</Tok> or <Tok>max-w-(--medo-size-width-2xl)</Tok>.</>],
   ]}
@@ -81,14 +81,14 @@ The text style classes (<Tok>medo-text-*</Tok>) from <Tok>typography.css</Tok> a
 
 </DocSection>
 
-<DocSection n={5} title="With components" description="Utilities on a component win over its own styles – cascade layers, not specificity.">
+<DocSection n={5} title="With components" description="Utilities on a component win over its own styles. Cascade layers decide that, not specificity.">
 
 ```tsx
 <Button className="mt-4 w-full">Save</Button>
 <Card className="max-w-(--medo-size-width-xl)">…</Card>
 ```
 
-Use it for layout around the component: margin, width, position in a grid. Do not restyle colors or inner parts with utilities – change a token instead (Guides / Theming).
+Use it for layout around the component: margin, width, position in a grid. Do not restyle colors or inner parts with utilities. Change a token instead (Guides / Theming).
 
 </DocSection>
 
@@ -102,23 +102,23 @@ Use it for layout around the component: margin, width, position in a grid. Do no
         'Use a text style class instead of size and weight.',
       ],
       dont: [
-        'Build class names from variables: `bg-feedback-${tone}-surface` – Tailwind does not find them, nothing is generated.',
+        'Build class names from variables: `bg-feedback-${tone}-surface`. Tailwind does not find them, so nothing is generated.',
         // lint-tokens-ignore: the raw values are the wrong example of this rule
         'Use raw values: `p-[13px]`, `bg-[#0b5cad]`. A token variable is fine: `max-w-(--medo-size-width-xl)`.',
-        'Add `dark:` for colors – the tokens switch already.',
+        'Add `dark:` for colors: the tokens switch already.',
         'Restyle the inner parts of a component with utilities.',
       ],
     }}
   />
 </DocSection>
 
-<DocSection n={7} title="Examples" description="Only theme classes. Switch the theme in the toolbar – nothing in the markup changes.">
+<DocSection n={7} title="Examples" description="Only theme classes. Switch the theme in the toolbar: nothing in the markup changes.">
   <Canvas of={TailwindStories.Card} />
   <Canvas of={TailwindStories.Feedback} />
 </DocSection>
 
 <DocFooter>
-  {'Guide: Tailwind · @med-o/design-tokens'}
+  {'Guide: Tailwind, @med-o/design-tokens'}
   <SourceLink path="packages/tokens/build.mjs" />
 </DocFooter>
 

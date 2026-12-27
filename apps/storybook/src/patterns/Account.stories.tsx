@@ -17,11 +17,11 @@ const meta = {
       usage: {
         when: [
           'An area of an app with several related pages: account, administration, a customer portal.',
-          'Records people look up again: orders, invoices, tickets – with search, filters and details.',
+          'Records people look up again: orders, invoices, tickets, with search, filters and details.',
         ],
         whenNot: ['A one-off flow (checkout, sign-up): use a focused page without side navigation.', 'Marketing pages: use the site header.'],
         do: [
-          'Give every task its own page in the navigation – Orders and Invoices, not tabs on one page – so it can be linked and the back button works.',
+          'Give every task its own page in the navigation (Orders and Invoices, not tabs on one page), so it can be linked and the back button works.',
           'Use the AppHeader for the page title (the h1) and page actions; the same name as the navigation item.',
           'Put the content in a Container; sections are `section` apart, fields `fields`, cards `items`.',
           'Keep search, filters, sort and page in the URL. Show active filters as tags with “Clear all” and announce the number of results.',
@@ -36,7 +36,7 @@ const meta = {
       },
       a11y: {
         keyboard: [
-          ['Tab', 'Skip link → navigation → header → content in reading order.'],
+          ['Tab', 'Skip link, navigation, header and content, in reading order.'],
           ['Enter', 'Opens a page from the navigation or a record from the table.'],
           ['Esc', 'Closes the Drawer or the filter sheet; the focus returns.'],
         ],

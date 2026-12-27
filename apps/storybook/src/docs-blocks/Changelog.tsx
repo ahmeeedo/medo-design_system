@@ -181,7 +181,7 @@ function counts(entries: Entry[]) {
     .filter(([n]) => n)
     .map(([n, word]) => `${n} ${word}`);
   const breaking = entries.filter((e) => e.breaking).length;
-  return [...parts, ...(breaking ? [`${breaking} breaking`] : [])].join(' · ');
+  return [...parts, ...(breaking ? [`${breaking} breaking`] : [])].join(', ');
 }
 
 /* ---------- Rendering ---------- */
@@ -224,7 +224,7 @@ function Change({ e, pages }: { e: Entry; pages: Map<string, DocPage> }) {
           <>
             {' '}
             <Badge tone="danger" size="sm">
-              {e.breaking.note ? `Breaking · ${e.breaking.note}` : 'Breaking'}
+              {e.breaking.note ? `Breaking, ${e.breaking.note}` : 'Breaking'}
             </Badge>
           </>
         )}
@@ -304,7 +304,7 @@ function ReleaseBody({ r, entries, level, pages }: { r: Release; entries: Entry[
   );
 }
 
-const releaseMeta = (r: Release, entries: Entry[]) => [r.date && formatDate(r.date), `${r.kind} release`, counts(entries)].filter(Boolean).join(' · ');
+const releaseMeta = (r: Release, entries: Entry[]) => [r.date && formatDate(r.date), `${r.kind} release`, counts(entries)].filter(Boolean).join(', ');
 
 /* ---------- Series: 0.4.1 and 0.4.0 belong to 0.4.x ---------- */
 
@@ -399,12 +399,12 @@ export function Changelog() {
                     id={s.name}
                     title={s.name}
                     description={[
-                      dates.length && formatDate(dates.at(-1)!) + (dates.at(-1) !== dates[0] ? ` – ${formatDate(dates[0])}` : ''),
+                      dates.length && formatDate(dates.at(-1)!) + (dates.at(-1) !== dates[0] ? ` to ${formatDate(dates[0])}` : ''),
                       plural(s.releases.length, 'release'),
                       plural(entries.length, 'change'),
                     ]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(', ')}
                     badge={
                       breaking ? (
                         <Badge tone="danger" size="sm">

@@ -9,7 +9,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
 <DocHeader
   kind="Foundations"
   title="Elevation & motion"
-  meta="Elevation · Blur · Backdrop · Motion · Opacity"
+  meta="Elevation, Blur, Backdrop, Motion, Opacity"
   subtitle="How elements float, stack, fade and move."
   description={<p>Shadows reference theme colors, so they adapt to Dark. Focus rings are shadows too (<Tok>focus/ring</Tok>, <Tok>focus/ring-inset</Tok>).</p>}
   nav={['Elevation', 'Blur', 'Backdrop', 'Motion', 'Opacity']}
@@ -23,7 +23,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
   <SimpleTable path={['blur']} />
 </DocSection>
 
-<DocSection n={3} title="Backdrop" description="A decorative wash behind a hero or a page head – never behind running text or inside components.">
+<DocSection n={3} title="Backdrop" description="A decorative wash behind a hero or a page head, never behind running text or inside components.">
   <Backdrop />
   <Notes>
     <p><Tok>gradient/aurora</Tok>: four soft radial washes from the palette (primary, sky, violet, pink), as a tint on Light and a glow on Dark. Lay it over a surface: <Tok>background: var(--medo-gradient-aurora), var(--medo-color-surface-default)</Tok>; in Tailwind <Tok>bg-aurora</Tok>. It is built from the palette steps and follows a brand override; the strength is fixed per theme, so text on top keeps its contrast.</p>
@@ -36,7 +36,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
     <p><strong>Feedback</strong> (hover, pressed, focus): color and opacity with <Tok>motion/duration/fast</Tok> + <Tok>motion/easing/standard</Tok>. Pressed shows at once and fades out on release, so a tap feels immediate.</p>
     <p><strong>Movement</strong> (sheets, drawers, dialogs, toasts, accordion, swipe): <Tok>motion/spring/smooth</Tok>. <strong>Small controls</strong> (switch, tab and segment indicator, checkbox and radio marks, slider thumb, chevrons): <Tok>motion/spring/snappy</Tok>. A spring uses its curve with its settle time: <Tok>transition: transform var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth)</Tok>.</p>
     <p><strong>Overlays</strong> grow from their trigger (<Tok>transform-origin: var(--trigger-anchor-point)</Tok>) and fade in; out: <Tok>motion/duration/fast</Tok> + <Tok>motion/easing/exit</Tok>. Use transitions (with <Tok>[data-entering]</Tok> or <Tok>@starting-style</Tok>) instead of keyframes, so an interrupted open or close reverses smoothly.</p>
-    <p><strong>Reduced motion</strong> (<Tok>prefers-reduced-motion: reduce</Tok>): no sliding and no scaling – a short cross-fade with <Tok>motion/duration/fast</Tok>, so states never jump. Color fades stay.</p>
+    <p><strong>Reduced motion</strong> (<Tok>prefers-reduced-motion: reduce</Tok>): no sliding and no scaling, but a short cross-fade with <Tok>motion/duration/fast</Tok>, so states never jump. Color fades stay.</p>
   </Notes>
 </DocSection>
 
@@ -46,7 +46,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Notes, Tok, SourceLink } fro
 
 
 <DocFooter>
-  {'Foundations: Elevation & motion · @med-o/design-tokens'}
+  {'Foundations: Elevation & motion, @med-o/design-tokens'}
   <SourceLink path="packages/tokens" />
 </DocFooter>
 
