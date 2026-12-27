@@ -31,7 +31,7 @@ const write = (dir, files) => {
 
 /* ---------- the documented example ---------- */
 const intro = readFileSync(join(root, 'apps/storybook/src/Introduction.mdx'), 'utf8');
-const blocks = [...intro.matchAll(/```tsx\n(\/\/ (\S+)[^\n]*\n[\s\S]*?)```/g)].map(([, code, path]) => ({ path, code }));
+const blocks = [...intro.matchAll(/```tsx\n(\/\/ ([^\s:]+)[^\n]*\n[\s\S]*?)```/g)].map(([, code, path]) => ({ path, code }));
 const code = (path) => {
   const block = blocks.find((b) => b.path === path);
   if (!block) throw new Error(`Introduction.mdx: no code block that starts with "// ${path}"`);
