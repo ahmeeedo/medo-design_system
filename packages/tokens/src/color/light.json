@@ -85,12 +85,12 @@
       "primary": {
         "$type": "color",
         "$value": "{color.neutral.900}",
-        "$description": "Main text and headings on content surfaces (canvas, default, raised, subtle, brand-subtle, brand-muted): ≥ 13.9:1. Not on brand-bold or inverse – use text/on-brand or text/inverse there."
+        "$description": "Main text and headings on content surfaces (canvas, default, raised, subtle, brand-subtle, brand-muted): ≥ 13.9:1. Not on brand-bold or inverse, use text/on-brand or text/inverse there."
       },
       "secondary": {
         "$type": "color",
         "$value": "{color.neutral.600}",
-        "$description": "Supporting text, descriptions, placeholders on content surfaces (canvas, default, raised, subtle, brand-subtle, brand-muted): ≥ 5.5:1. Not on brand-bold or inverse – use text/on-brand-secondary or text/inverse-secondary there."
+        "$description": "Supporting text, descriptions, placeholders on content surfaces (canvas, default, raised, subtle, brand-subtle, brand-muted): ≥ 5.5:1. Not on brand-bold or inverse, use text/on-brand-secondary or text/inverse-secondary there."
       },
       "disabled": {
         "$type": "color",
@@ -157,7 +157,7 @@
       "keyword": {
         "$type": "color",
         "$value": "{color.violet.700}",
-        "$description": "Syntax highlighting in Code block on surface/subtle and surface/default: Keywords and tags (import, const, return, <div>). ≥ 4.5:1 in both modes. Plain code uses text/primary."
+        "$description": "Syntax highlighting in Code block on surface/subtle and surface/default: Keywords and tags (import, const, return, div). ≥ 4.5:1 in both modes. Plain code uses text/primary."
       },
       "string": {
         "$type": "color",
@@ -298,12 +298,12 @@
       "hover": {
         "$type": "color",
         "$value": "{color.slate-alpha.8}",
-        "$description": "State layer for hover on transparent interactive elements: 8 % of the text color in Light, 6 % white in Dark (keeps text/secondary ≥ 4.5:1 on hovered rows)."
+        "$description": "State layer for hover on transparent interactive elements: 8% of the text color in Light, 6% white in Dark (keeps text/secondary ≥ 4.5:1 on hovered rows)."
       },
       "pressed": {
         "$type": "color",
         "$value": "{color.slate-alpha.12}",
-        "$description": "State layer for pressed on transparent interactive elements: 12 % of the text color."
+        "$description": "State layer for pressed on transparent interactive elements: 12% of the text color."
       },
       "hover-inverse": {
         "$type": "color",
@@ -343,22 +343,22 @@
         "surface": {
           "$type": "color",
           "$value": "{color.success.50}",
-          "$description": "Success – subtle surface (badge, alert)."
+          "$description": "Success: subtle surface (badge, alert)."
         },
         "text": {
           "$type": "color",
           "$value": "{color.success.700}",
-          "$description": "Success – text and icons on feedback/success/surface."
+          "$description": "Success: text and icons on feedback/success/surface."
         },
         "border": {
           "$type": "color",
           "$value": "{color.success.200}",
-          "$description": "Success – border (alert), decorative."
+          "$description": "Success: border (alert), decorative."
         },
         "solid": {
           "$type": "color",
           "$value": "{color.success.700}",
-          "$description": "Success – strong fill (count, toast) with on-solid text."
+          "$description": "Success: strong fill (count, toast) with on-solid text."
         },
         "on-solid": {
           "$type": "color",
@@ -370,22 +370,22 @@
         "surface": {
           "$type": "color",
           "$value": "{color.warning.50}",
-          "$description": "Warning – subtle surface (badge, alert)."
+          "$description": "Warning: subtle surface (badge, alert)."
         },
         "text": {
           "$type": "color",
           "$value": "{color.warning.700}",
-          "$description": "Warning – text and icons on feedback/warning/surface."
+          "$description": "Warning: text and icons on feedback/warning/surface."
         },
         "border": {
           "$type": "color",
           "$value": "{color.warning.200}",
-          "$description": "Warning – border (alert), decorative."
+          "$description": "Warning: border (alert), decorative."
         },
         "solid": {
           "$type": "color",
           "$value": "{color.warning.400}",
-          "$description": "Warning – strong fill; use with feedback/warning/on-solid (dark text)."
+          "$description": "Warning: strong fill; use with feedback/warning/on-solid (dark text)."
         },
         "on-solid": {
           "$type": "color",
@@ -397,22 +397,22 @@
         "surface": {
           "$type": "color",
           "$value": "{color.danger.50}",
-          "$description": "Danger – subtle surface (badge, alert)."
+          "$description": "Danger: subtle surface (badge, alert)."
         },
         "text": {
           "$type": "color",
           "$value": "{color.danger.700}",
-          "$description": "Danger – text and icons on feedback/danger/surface."
+          "$description": "Danger: text and icons on feedback/danger/surface."
         },
         "border": {
           "$type": "color",
           "$value": "{color.danger.200}",
-          "$description": "Danger – border (alert), decorative."
+          "$description": "Danger: border (alert), decorative."
         },
         "solid": {
           "$type": "color",
           "$value": "{color.danger.700}",
-          "$description": "Danger – strong fill (count, toast) with on-solid text."
+          "$description": "Danger: strong fill (count, toast) with on-solid text."
         },
         "on-solid": {
           "$type": "color",
@@ -424,22 +424,22 @@
         "surface": {
           "$type": "color",
           "$value": "{color.info.50}",
-          "$description": "Info – subtle surface (badge, alert)."
+          "$description": "Info: subtle surface (badge, alert)."
         },
         "text": {
           "$type": "color",
           "$value": "{color.info.700}",
-          "$description": "Info – text and icons on feedback/info/surface."
+          "$description": "Info: text and icons on feedback/info/surface."
         },
         "border": {
           "$type": "color",
           "$value": "{color.info.200}",
-          "$description": "Info – border (alert), decorative."
+          "$description": "Info: border (alert), decorative."
         },
         "solid": {
           "$type": "color",
           "$value": "{color.info.700}",
-          "$description": "Info – strong fill (count, toast) with on-solid text."
+          "$description": "Info: strong fill (count, toast) with on-solid text."
         },
         "on-solid": {
           "$type": "color",

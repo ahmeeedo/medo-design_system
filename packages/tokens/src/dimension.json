@@ -6,7 +6,7 @@
         "value": 0,
         "unit": "px"
       },
-      "$description": "No space – resets a padding or gap."
+      "$description": "No space: resets a padding or a gap."
     },
     "1": {
       "$type": "dimension",
@@ -14,7 +14,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "4 px: the base step – the gap between a field label and its control."
+      "$description": "4 px: the base step, such as the gap between a field label and its control."
     },
     "2": {
       "$type": "dimension",
@@ -22,7 +22,7 @@
         "value": 8,
         "unit": "px"
       },
-      "$description": "8 px: gap inside controls and between close items – icon and label, chips in a row."
+      "$description": "8 px: gap inside controls and between close items, such as icon and label or chips in a row."
     },
     "3": {
       "$type": "dimension",
@@ -30,7 +30,7 @@
         "value": 12,
         "unit": "px"
       },
-      "$description": "12 px: padding of compact containers – list rows, compact table cells, toolbars."
+      "$description": "12 px: padding of compact containers (list rows, compact table cells, toolbars)."
     },
     "4": {
       "$type": "dimension",
@@ -38,7 +38,7 @@
         "value": 16,
         "unit": "px"
       },
-      "$description": "16 px: default padding inside components – table cells, compact cards, panels."
+      "$description": "16 px: default padding inside components (table cells, compact cards, panels)."
     },
     "5": {
       "$type": "dimension",
@@ -62,7 +62,7 @@
         "value": 32,
         "unit": "px"
       },
-      "$description": "32 px: padding of large surfaces – drop zones, empty states, hero blocks."
+      "$description": "32 px: padding of large surfaces (drop zones, empty states, hero blocks)."
     },
     "10": {
       "$type": "dimension",
@@ -110,7 +110,7 @@
         "value": 2,
         "unit": "px"
       },
-      "$description": "2 px: hairline offsets – focus ring offset, a nudge inside small controls."
+      "$description": "2 px: hairline offsets, such as the focus ring offset or a nudge inside small controls."
     },
     "1-5": {
       "$type": "dimension",
@@ -128,7 +128,7 @@
         "value": 0,
         "unit": "px"
       },
-      "$description": "No rounding – edge-to-edge media and full-bleed surfaces."
+      "$description": "No rounding: edge-to-edge media and full-bleed surfaces."
     },
     "sm": {
       "$type": "dimension",
@@ -136,7 +136,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "4 px: small elements – checkboxes, tooltips, inline code, small buttons."
+      "$description": "4 px: small elements (checkboxes, tooltips, inline code, small buttons)."
     },
     "md": {
       "$type": "dimension",
@@ -144,7 +144,7 @@
         "value": 8,
         "unit": "px"
       },
-      "$description": "8 px: controls – buttons, inputs, menus, list items, images."
+      "$description": "8 px: controls (buttons, inputs, menus, list items, images)."
     },
     "lg": {
       "$type": "dimension",
@@ -152,7 +152,7 @@
         "value": 12,
         "unit": "px"
       },
-      "$description": "12 px: containers – cards, tables, dialogs, accordions, code blocks."
+      "$description": "12 px: containers (cards, tables, dialogs, accordions, code blocks)."
     },
     "xl": {
       "$type": "dimension",
@@ -160,7 +160,7 @@
         "value": 16,
         "unit": "px"
       },
-      "$description": "16 px: large surfaces – bottom sheets and carousels."
+      "$description": "16 px: large surfaces (bottom sheets and carousels)."
     },
     "full": {
       "$type": "dimension",
@@ -168,7 +168,7 @@
         "value": 9999,
         "unit": "px"
       },
-      "$description": "Pills and circles – avatars, switches, tags, slider thumbs."
+      "$description": "Pills and circles: avatars, switches, tags, slider thumbs."
     }
   },
   "size": {

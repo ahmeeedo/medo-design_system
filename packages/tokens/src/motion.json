@@ -7,7 +7,7 @@
           "value": 100,
           "unit": "ms"
         },
-        "$description": "100 ms: feedback – hover, pressed, focus, color and opacity. Pressed starts at once and fades out, so a tap feels immediate."
+        "$description": "100 ms: feedback on hover, press and focus, for color and opacity. A press starts at once and fades out, so it feels immediate."
       },
       "normal": {
         "$type": "duration",
@@ -15,7 +15,7 @@
           "value": 250,
           "unit": "ms"
         },
-        "$description": "250 ms: small changes in place – fades, overlays in (popover, menu, tooltip), content swaps."
+        "$description": "250 ms: small changes in place, such as fades, small overlays that open (popover, menu, tooltip) and content that is swapped."
       },
       "slow": {
         "$type": "duration",
@@ -51,7 +51,7 @@
           0,
           1
         ],
-        "$description": "cubic-bezier(0.32, 0.72, 0, 1): a strong ease-out (fast start, long soft landing) – state changes and movement within the view where no spring is used."
+        "$description": "cubic-bezier(0.32, 0.72, 0, 1): a strong ease-out with a fast start and a long soft landing. For state changes and movement within the view where no spring is used."
       },
       "enter": {
         "$type": "cubicBezier",
@@ -61,7 +61,7 @@
           0.3,
           1
         ],
-        "$description": "cubic-bezier(0.16, 1, 0.3, 1): elements appearing – fast start, long soft landing."
+        "$description": "cubic-bezier(0.16, 1, 0.3, 1): elements that appear, with a fast start and a long soft landing."
       },
       "exit": {
         "$type": "cubicBezier",
@@ -71,7 +71,7 @@
           0.67,
           0
         ],
-        "$description": "cubic-bezier(0.32, 0, 0.67, 0): elements leaving – accelerate out; exits are always shorter than entries."
+        "$description": "cubic-bezier(0.32, 0, 0.67, 0): elements that leave. They speed up on the way out, and exits are always shorter than entries."
       }
     },
     "spring": {
@@ -86,7 +86,7 @@
             }
           }
         },
-        "$description": "Spring like SwiftUI .smooth (bounce 0, with duration/smooth): no overshoot. Everything that moves – sheets, drawers, dialogs, toasts, accordion, swipe."
+        "$description": "Spring like SwiftUI .smooth (bounce 0, with duration/smooth): no overshoot. For everything that moves: sheets, drawers, dialogs, toasts, accordion, swipe."
       },
       "smooth-duration": {
         "$type": "duration",
@@ -94,7 +94,7 @@
           "value": 680,
           "unit": "ms"
         },
-        "$description": "Settle time of spring/smooth – use it as transition-duration with the curve."
+        "$description": "Settle time of spring/smooth. Use it as transition-duration with the curve."
       },
       "snappy": {
         "$type": "string",
@@ -107,7 +107,7 @@
             }
           }
         },
-        "$description": "Spring like SwiftUI .snappy (bounce 0.15, with duration/snappy): a hint of overshoot. Small controls – switch thumb, tab and segment indicator, checkbox and radio marks, slider thumb."
+        "$description": "Spring like SwiftUI .snappy (bounce 0.15, with duration/snappy): a hint of overshoot. For small controls: switch thumb, tab and segment indicator, checkbox and radio marks, slider thumb."
       },
       "snappy-duration": {
         "$type": "duration",
@@ -115,7 +115,7 @@
           "value": 520,
           "unit": "ms"
         },
-        "$description": "Settle time of spring/snappy – use it as transition-duration with the curve."
+        "$description": "Settle time of spring/snappy. Use it as transition-duration with the curve."
       }
     }
   }
