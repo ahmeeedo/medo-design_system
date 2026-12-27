@@ -147,10 +147,12 @@ export const InteractionTest: Story = {
 
     // One bar for the rail sits on the current link, so it slides there instead of jumping; the disclosure has none.
     const list = rail.querySelector('ol') as HTMLElement;
-    const currentLink = rail.querySelector('[aria-current="location"]') as HTMLElement;
     await waitFor(() => expect(list).toHaveAttribute('data-bar'));
-    const offset = currentLink.getBoundingClientRect().top - list.getBoundingClientRect().top;
-    await waitFor(() => expect(Math.abs(parseFloat(list.style.getPropertyValue('--_bar-y')) - offset)).toBeLessThan(1));
+    // The disclosure is still closing, which makes the page shorter and can move the mark: look it up on every try.
+    const current = () => rail.querySelector('[aria-current="location"]') as HTMLElement;
+    const offset = () => current().getBoundingClientRect().top - list.getBoundingClientRect().top;
+    await waitFor(() => expect(Math.abs(parseFloat(list.style.getPropertyValue('--_bar-y')) - offset())).toBeLessThan(1));
+    const currentLink = current();
     await expect(parseFloat(list.style.getPropertyValue('--_bar-size'))).toBe(currentLink.offsetHeight);
     // The link's own bar steps back: its border no longer has the color of the current link.
     await expect(getComputedStyle(currentLink).borderInlineStartColor).not.toBe(getComputedStyle(currentLink).color);

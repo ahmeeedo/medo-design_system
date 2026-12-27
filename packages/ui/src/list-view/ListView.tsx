@@ -32,6 +32,8 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
  */
 function useReturnToControl(isLoading: boolean) {
   const ref = useRef<HTMLDivElement>(null);
+  /** The row or control in the list that had the focus last. */
+  const last = useRef<HTMLElement>(null);
   useEffect(() => {
     const list = ref.current;
     if (!list) return;
@@ -42,6 +44,7 @@ function useReturnToControl(isLoading: boolean) {
       left = list.contains(e.relatedTarget as Node | null) || control.matches('[role="row"]') ? null : control;
     };
     const onFocusIn = (e: FocusEvent) => {
+      last.current = e.target as HTMLElement;
       const control = left;
       left = null;
       // From nowhere: the focused element was removed. Someone who tabs back or clicks comes from another element.
@@ -55,7 +58,37 @@ function useReturnToControl(isLoading: boolean) {
       list.removeEventListener('focusin', onFocusIn);
     };
   }, [isLoading]); // the list is another element once it has loaded
-  return ref;
+  return [ref, last] as const;
+}
+
+/** How long the menu or the dialog that removed the last row may take to close. */
+const LEAVING = 1000;
+
+/**
+ * What stands in place of the rows. When the last row goes and the focus was in it, the focus would fall to the start of
+ * the page: it comes here instead, once the menu or the dialog that removed the row has closed.
+ */
+function EmptyPlace({ lastControl, children }: { lastControl: () => HTMLElement | null; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const control = lastControl();
+    if (!control || control.isConnected) return;
+    const start = performance.now();
+    let frame = 0;
+    const check = () => {
+      if (document.activeElement === document.body) return ref.current?.focus({ preventScroll: true });
+      if (performance.now() - start < LEAVING) frame = requestAnimationFrame(check);
+    };
+    // One frame later: a menu that closes gives the focus back first.
+    frame = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(frame);
+    // Only when it appears: rows that come back take it away again.
+  }, []);
+  return (
+    <div ref={ref} tabIndex={-1} className="medo-list-view__empty">
+      {children}
+    </div>
+  );
 }
 
 /**
@@ -64,9 +97,10 @@ function useReturnToControl(isLoading: boolean) {
  * the controls inside a row (menu, switch, buttons). `selectionMode="multiple"` shows a checkbox per row and a click
  * toggles the row – use it without `onAction` (React Aria would run the action on click instead).
  * Rows can have swipe actions on touch (`swipeActions`) – the same actions always sit in the row's “…” menu.
+ * When people remove the last row, the focus goes to the `emptyState`.
  */
 export function ListView<T extends object>({ variant = 'plain', isLoading = false, emptyState, className, children, items, ...props }: ListViewProps<T>) {
-  const ref = useReturnToControl(isLoading);
+  const [ref, last] = useReturnToControl(isLoading);
   if (isLoading) {
     return (
       <div role="list" aria-busy="true" aria-label={props['aria-label']} className={cx('medo-list-view', `medo-list-view--${variant}`, className)}>
@@ -103,7 +137,7 @@ export function ListView<T extends object>({ variant = 'plain', isLoading = fals
       items={items}
       // Tab reaches the controls inside a row.
       keyboardNavigationBehavior="tab"
-      renderEmptyState={emptyState ? () => <div className="medo-list-view__empty">{emptyState}</div> : undefined}
+      renderEmptyState={emptyState ? () => <EmptyPlace lastControl={() => last.current}>{emptyState}</EmptyPlace> : undefined}
       className={cx('medo-list-view', `medo-list-view--${variant}`, className)}
     >
       {children}

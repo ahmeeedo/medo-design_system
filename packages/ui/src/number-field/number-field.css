@@ -1,0 +1,31 @@
+/**
+ * Number field – med.o Design System
+ *
+ * <div class="medo-field medo-number-field">
+ *   <div class="medo-number-field__row">                      only with minus and plus
+ *     <button class="medo-button medo-button--icon-only medo-button--secondary medo-button--md">…</button>
+ *     <div class="medo-input medo-input--md"><input class="medo-input__control medo-number-field__control"></div>
+ *     <button class="medo-button medo-button--icon-only medo-button--secondary medo-button--md">…</button>
+ *   </div>
+ * </div>
+ */
+
+/* Tabular figures, so digits do not jump while the value changes. */
+.medo-number-field__control {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The field between the buttons stays narrow, so minus and plus are close to each other in a wide form too. */
+.medo-number-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+}
+
+.medo-number-field__row > .medo-input {
+  max-inline-size: var(--medo-size-width-3xs);
+}
+
+.medo-number-field__row .medo-number-field__control {
+  text-align: center;
+}

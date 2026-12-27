@@ -192,11 +192,6 @@
   color: var(--medo-color-text-secondary);
 }
 
-/* Tabular figures, so digits do not jump while the value changes. */
-.medo-number-field__control {
-  font-variant-numeric: tabular-nums;
-}
-
 /* A click on the track or a key moves thumb and fill with a snappy spring; while dragging they follow 1:1. */
 .medo-slider__fill {
   transition:
