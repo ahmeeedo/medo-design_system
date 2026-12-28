@@ -8,11 +8,11 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <DocHeader
   kind="Foundations"
   title="Long content"
-  meta="Wrap · Cut · Tables · Forms"
-  subtitle="Real names are long, German words are longer – the layout makes room, and nothing important is cut."
+  meta="Wrap, Cut, Tables, Forms"
+  subtitle="Real names are long, German words are longer: the layout makes room, and nothing important is cut."
   description={
     <p>
-      How the components handle long text, and what to do in your own layouts. Every rule holds down to 320 px – the width of a phone, and of a desktop window at 400 %
+      How the components handle long text, and what to do in your own layouts. Every rule holds down to 320 px: the width of a phone, and of a desktop window at 400 %
       zoom.
     </p>
   }
@@ -31,13 +31,13 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
     ],
     [
       'Cut only in one-line places',
-      'Breadcrumbs, tags, list titles, the value of a Select, file names, the app header title – where a second line would break the layout.',
+      'Breadcrumbs, tags, list titles, the value of a Select, file names, the app header title: where a second line would break the layout.',
     ],
     [
       'The whole text stays reachable',
       <>
         Where text is cut, people reach the rest with the mouse, the keyboard and touch: a tooltip on hover and focus, or the next view (the list opens the record). A{' '}
-        <Tok>title</Tok> attribute alone does not count – it needs a mouse.
+        <Tok>title</Tok> attribute alone does not count, because it needs a mouse.
       </>,
     ],
     ['Screen readers always get all of it', 'Cutting is visual only: the accessible name is the full text.'],
@@ -49,15 +49,15 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <DocSection n={2} title="Where components cut">
 
 <SpecTable
-  head={['Component · part', 'Full text']}
+  head={['Component, part', 'Full text']}
   rows={[
-    ['Breadcrumbs · label over 200 px', 'Tooltip on hover and focus.'],
-    ['Side navigation · collapsed (rail)', 'Tooltip on hover and focus.'],
-    ['List view · title and description', 'In the record the row opens. Keep the key value (amount, count) in its own column – it is never cut.'],
-    ['Select · chosen value', 'In the list when it opens; options wrap.'],
-    ['Upload · file name', 'Cut in the middle, the end and the extension stay visible (“Quarterly-rep…-2026-Q3.pdf”).'],
-    ['Tag · label over 200 px', 'Tooltip on hover and focus; a tap focuses the tag.'],
-    ['App header title', 'Cut on narrow screens; screen readers get all of it. Keep it short (one or two words) – the page content names the rest.'],
+    ['Breadcrumbs, label over 200 px', 'Tooltip on hover and focus.'],
+    ['Side navigation, collapsed (rail)', 'Tooltip on hover and focus.'],
+    ['List view, title and description', 'In the record the row opens. Keep the key value (amount, count) in its own column. It is never cut.'],
+    ['Select, chosen value', 'In the list when it opens; options wrap.'],
+    ['Upload, file name', 'Cut in the middle, the end and the extension stay visible (“Quarterly-rep…-2026-Q3.pdf”).'],
+    ['Tag, label over 200 px', 'Tooltip on hover and focus; a tap focuses the tag.'],
+    ['App header title', 'Cut on narrow screens; screen readers get all of it. Keep it short (one or two words): the page content names the rest.'],
     ['Side navigation, Menu, Toast', 'Never cut: labels and messages wrap. Still keep them short.'],
   ]}
 />
@@ -69,7 +69,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <Notes title="Words that do not fit">
   <ul>
     <li>
-      Components break a word that is wider than its place – a German compound, an email address, a URL – instead of widening the page (<Tok>overflow-wrap: anywhere</Tok>
+      Components break a word that is wider than its place (a German compound, an email address, a URL) instead of widening the page (<Tok>overflow-wrap: anywhere</Tok>
       ). Do the same in your own text containers.
     </li>
     <li>
@@ -77,10 +77,10 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
       <Tok>hyphens: auto</Tok> where you opt in.
     </li>
     <li>
-      In fixed texts – labels, headings, buttons – put soft hyphens into long compounds, so they break at the right place:{' '}
+      In fixed texts (labels, headings, buttons) put soft hyphens into long compounds, so they break at the right place:{' '}
       <Tok>{'Versicherten­nummer'.replace('­', '&shy;')}</Tok>.
     </li>
-    <li>Better still: a shorter word. “Versichertennummer” – not “Krankenversicherungsnummer des Hauptversicherten”.</li>
+    <li>Better still: a shorter word. “Versichertennummer”, not “Krankenversicherungsnummer des Hauptversicherten”.</li>
   </ul>
 </Notes>
 
@@ -91,7 +91,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <SpecTable
   head={['Content', 'Rule']}
   rows={[
-    ['Long text', 'Wraps in its cell. A wide table scrolls in its own frame (keyboard: the frame takes the focus) – the page never.'],
+    ['Long text', 'Wraps in its cell. A wide table scrolls in its own frame (keyboard: the frame takes the focus), never the page.'],
     [
       'Numbers and amounts',
       <>
@@ -101,7 +101,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
     [
       'IDs, dates and codes',
       <>
-        On one line, like numbers – “INV-2026-0980” broken over three lines cannot be read. <Tok>{'<Cell wrap={false}>'}</Tok> or the class{' '}
+        On one line, like numbers: “INV-2026-0980” broken over three lines cannot be read. <Tok>{'<Cell wrap={false}>'}</Tok> or the class{' '}
         <Tok>medo-table__cell--nowrap</Tok>.
       </>,
     ],
@@ -109,7 +109,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
       'Big numbers',
       'Formatted by the locale (Intl.NumberFormat), with the unit. Shorten only where the exact value is elsewhere: “1,2 Mio. €”, full value in the record.',
     ],
-    ['Missing values', 'An en dash for the eye, words for screen readers – never an empty cell, never “0” or “N/A” for unknown.'],
+    ['Missing values', 'An en dash for the eye, words for screen readers. Never an empty cell, never “0” or “N/A” for unknown.'],
   ]}
 />
 
@@ -127,7 +127,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <Notes title="Split long forms into steps">
   <ul>
     <li>
-      More than about 8 fields, or parts that build on each other: split the form into steps (Patterns / Multi-step form) – not one long page with an error summary on
+      More than about 8 fields, or parts that build on each other: split the form into steps (Patterns / Multi-step form), not one long page with an error summary on
       top.
     </li>
     <li>Each step checks its fields on Continue; the errors appear at the fields, the focus on the first. Errors are never collected for the end.</li>
@@ -163,9 +163,9 @@ import { DocPage, DocHeader, DocSection, DocFooter, SpecTable, Notes, Tok, Sourc
 <SpecTable
   head={['Element', 'Look']}
   rows={[
-    ['h2 · h3 · h4', <><Tok>heading/xl</Tok> · <Tok>heading/md</Tok> · <Tok>label/lg-strong</Tok>; below 640 px <Tok>heading/lg</Tok> · <Tok>heading/sm</Tok></>],
+    ['h2, h3, h4', <><Tok>heading/xl</Tok>, <Tok>heading/md</Tok>, <Tok>label/lg-strong</Tok>; below 640 px <Tok>heading/lg</Tok>, <Tok>heading/sm</Tok></>],
     ['p, lists', <><Tok>body/md</Tok>, <Tok>text/primary</Tok></>],
-    ['ul · ol', 'Like List: bullets, numbers, a ring and “a.” on level 2'],
+    ['ul, ol', 'Like List: bullets, numbers, a ring and “a.” on level 2'],
     ['a', 'Like an inline Link'],
     ['code', 'Like Code (inline code)'],
     ['Spacing', <>Rule <Tok>content</Tok> between elements. 64 px above a section (h2), 48 px below 640 px. 32 px above a subsection (h3), 24 px above an h4, 8 px below both. A heading right after a heading keeps the rule <Tok>content</Tok></>],
@@ -197,7 +197,7 @@ The test story in `apps/storybook/src/tests/LongContent.stories.tsx` renders thi
 </DocSection>
 
 <DocFooter>
-  {'Foundations: Long content · Wrap · Cut · Tables · Forms'}
+  {'Foundations: Long content, Wrap, Cut, Tables, Forms'}
   <SourceLink path="apps/storybook/src/tests/LongContent.stories.tsx" />
 </DocFooter>
 

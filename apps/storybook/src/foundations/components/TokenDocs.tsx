@@ -72,7 +72,7 @@ export function SemanticColors({ groups }: { groups: string[] }) {
           <th>Light</th>
           <th>Dark</th>
           <th>Token</th>
-          <th>Light → Dark</th>
+          <th>Light, Dark</th>
           <th>Usage</th>
         </tr>
       </thead>
@@ -159,7 +159,7 @@ export function ContrastPairs() {
             <td>
               <strong>{g.name}</strong>
               <div className="doc-cell-muted">{g.use}</div>
-              <div className="doc-cell-muted">{uniq(g.pairs.map((p) => p.surface)).join(' · ')}</div>
+              <div className="doc-cell-muted">{uniq(g.pairs.map((p) => p.surface)).join(', ')}</div>
             </td>
             <td>
               {uniq(g.pairs.map((p) => p.text)).map((t) => (
@@ -409,11 +409,11 @@ export function LayoutTable() {
 
 const rules: [string, string, string][] = [
   ['inline', 'Side by side in one group', 'Buttons, tags, filters, icon + label groups'],
-  ['content', 'Inside one block', 'Heading → text → actions, paragraphs, a card’s content'],
+  ['content', 'Inside one block', 'Heading, text and actions, paragraphs, a card’s content'],
   ['fields', 'Form fields below each other', 'Text fields, selects, checkbox groups in a form'],
-  ['items', 'Cards and tiles in a grid or list', 'Card grids, tile lists – equals the layout gutter'],
+  ['items', 'Cards and tiles in a grid or list', 'Card grids, tile lists. Equals the layout gutter'],
   ['group', 'Groups inside a section', 'Sub-sections, fieldsets, a block of cards under its heading'],
-  ['section', 'Sections of a page', 'Hero, features, FAQ … – equals layout/section'],
+  ['section', 'Sections of a page', 'Hero, features, FAQ … Equals layout/section'],
 ];
 
 /** The six spacing rules with their values per layout mode and a bar at the current width. */
@@ -524,7 +524,7 @@ export function Backdrop() {
 }
 
 /** Springs: the linear() curve is long – show its size, the CSS variable holds the full curve. */
-const springValue = (t: Token) => (String(t.value).startsWith('linear(') ? `linear() · ${String(t.value).split(',').length} points` : String(t.value));
+const springValue = (t: Token) => (String(t.value).startsWith('linear(') ? `linear(), ${String(t.value).split(',').length} points` : String(t.value));
 
 const curves = [
   { name: 'easing/standard', timing: 'var(--medo-motion-duration-slow) var(--medo-motion-easing-standard)' },

@@ -3,7 +3,7 @@
     "columns": {
       "$type": "number",
       "$value": 8,
-      "$description": "Columns of the layout grid: 4 · 8 · 12 (mobile · tablet · desktop)."
+      "$description": "Columns of the layout grid: 4 on mobile, 8 on tablet, 12 on desktop."
     },
     "gutter": {
       "$type": "dimension",
@@ -11,7 +11,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "Space between the columns of the layout grid: 16 · 24 · 24 px."
+      "$description": "Space between the columns of the layout grid: 16, 24, 24 px."
     },
     "margin": {
       "$type": "dimension",
@@ -19,7 +19,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "Page margin left and right of the content: 16 · 24 · 32 px."
+      "$description": "Page margin at the start and end of the content: 16, 24, 32 px."
     },
     "section": {
       "$type": "dimension",
@@ -27,38 +27,38 @@
         "value": 64,
         "unit": "px"
       },
-      "$description": "Space between page sections: 48 · 64 · 96 px; layout/gap/section uses it."
+      "$description": "Space between page sections: 48, 64, 96 px; layout/gap/section uses it."
     },
     "gap": {
       "inline": {
         "$type": "dimension",
         "$value": "{space.2}",
-        "$description": "Rule: elements side by side in one group – buttons, tags, filters. 8 px."
+        "$description": "Rule: elements side by side in one group (buttons, tags, filters). 8 px."
       },
       "content": {
         "$type": "dimension",
         "$value": "{space.4}",
-        "$description": "Rule: inside one block – heading, text, actions. 16 px."
+        "$description": "Rule: inside one block (heading, text, actions). 16 px."
       },
       "fields": {
         "$type": "dimension",
         "$value": "{space.6}",
-        "$description": "Rule: form fields below each other. 16 · 24 · 24 px."
+        "$description": "Rule: form fields below each other. 16, 24, 24 px."
       },
       "items": {
         "$type": "dimension",
         "$value": "{layout.gutter}",
-        "$description": "Rule: cards and tiles in a grid or list. Equals layout/gutter (16 · 24 · 24 px)."
+        "$description": "Rule: cards and tiles in a grid or list. Equals layout/gutter (16, 24, 24 px)."
       },
       "group": {
         "$type": "dimension",
         "$value": "{space.10}",
-        "$description": "Rule: groups inside a section – sub-sections, fieldsets. 32 · 40 · 48 px."
+        "$description": "Rule: groups inside a section (sub-sections, fieldsets). 32, 40, 48 px."
       },
       "section": {
         "$type": "dimension",
         "$value": "{layout.section}",
-        "$description": "Rule: sections of a page. Equals layout/section (48 · 64 · 96 px)."
+        "$description": "Rule: sections of a page. Equals layout/section (48, 64, 96 px)."
       }
     }
   }

@@ -351,10 +351,10 @@ export const SCREEN_READER_GUIDE_ID = 'guides-screen-reader-testing--docs';
 const reportUrl = (component: string, reader: (typeof SCREEN_READERS)[number], steps: [string, string][]) => {
   const query = new URLSearchParams({
     template: 'screen-reader-test.yml',
-    title: `Screen reader test: ${component} · ${reader.name}`,
+    title: `Screen reader test: ${component} with ${reader.name}`,
     component,
     reader: `${reader.name} (${reader.setup})`,
-    steps: steps.map(([action, hear], i) => `- [ ] ${i + 1}. ${action} → ${hear}`).join('\n'),
+    steps: steps.map(([action, hear], i) => `- [ ] ${i + 1}. ${action} You hear: ${hear}`).join('\n'),
   });
   return `${repoUrl}/issues/new?${query}`;
 };
@@ -368,7 +368,7 @@ function ScreenReaderTestBlock({ component, test }: { component: string; test: S
     <div className="doc-sr-test">
       <h3 className="medo-text-heading-md">Screen reader test</h3>
       <p className="doc-muted">
-        The same steps with NVDA, VoiceOver and TalkBack: what to do and what you must hear – the words may differ, the meaning not. Keys and gestures:{' '}
+        The same steps with NVDA, VoiceOver and TalkBack: what to do and what you must hear. The words may differ, the meaning not. Keys and gestures:{' '}
         <Link href={docsHref(SCREEN_READER_GUIDE_ID)}>Screen reader testing</Link>.
       </p>
       <SpecTable table head={['Do', 'You hear']} rows={steps.map(([action, hear]) => [<Rich>{action}</Rich>, <Rich>{hear}</Rich>])} />
@@ -391,7 +391,7 @@ function ScreenReaderTestBlock({ component, test }: { component: string; test: S
                   {`Tested with ${last.versions} on ${dateText(last.date)}`}
                   {last.issue ? (
                     <>
-                      {' · '}
+                      {', '}
                       <Link href={`${repoUrl}/issues/${last.issue}`} target="_blank">{`#${last.issue}`}</Link>
                     </>
                   ) : null}
@@ -575,7 +575,7 @@ export function ComponentDocsPage() {
       ) : null}
 
       <DocFooter>
-        {`${kind === 'Components' ? 'Component' : kind}: ${name} · @med-o/ui`}
+        {`${kind === 'Components' ? 'Component' : kind}: ${name}, @med-o/ui`}
         <SourceLink path="packages/ui/src" />
         {medo.figma ? <FigmaLink node={medo.figma} /> : null}
       </DocFooter>

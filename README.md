@@ -89,7 +89,7 @@ import { Button, TextField } from '@med-o/ui';
 
 #### Language
 
-The built-in texts (close buttons, screen-reader names, announcements, validation messages) are English and German. The language comes from React Aria – the same source as date and number formats: `I18nProvider`, else the browser. Pin it once at the root:
+The built-in texts (close buttons, screen-reader names, announcements, validation messages) are English and German. The language comes from React Aria, the same source as date and number formats: `I18nProvider`, else the browser. Pin it once at the root:
 
 ```tsx
 import { I18nProvider } from 'react-aria-components';
@@ -97,7 +97,7 @@ import { I18nProvider } from 'react-aria-components';
 <I18nProvider locale="de-DE">{app}</I18nProvider>
 ```
 
-Regional variants use their language (`de-AT`, `de-CH` → German); other languages fall back to English. A prop of a single component (`closeLabel`, `texts` …) always wins. For another language or a different tone, pass your own texts – TypeScript checks that none is missing:
+Regional variants use their language (`de-AT` and `de-CH` are German); other languages fall back to English. A prop of a single component (`closeLabel`, `texts` …) always wins. For another language or a different tone, pass your own texts. TypeScript checks that none is missing:
 
 ```tsx
 import { MessagesProvider, enMessages, type Messages } from '@med-o/ui';
@@ -108,7 +108,7 @@ const fr: Messages = { ...enMessages, common: { ...enMessages.common, close: 'Fe
 
 #### Overriding styles
 
-All component styles sit in the cascade layer `components`. Your own CSS without a layer always wins over it – whatever the specificity, no `!important`:
+All component styles sit in the cascade layer `components`. Your own CSS without a layer always wins over it, whatever the specificity, with no `!important`:
 
 ```css
 .medo-button { border-radius: 0; } /* wins, even though it comes from a single class */
@@ -139,14 +139,14 @@ Mobile (default), Tablet (≥ 640 px), Desktop (≥ 1024 px).
 
 The space between elements always comes from one of six rules, never from a free number. The values follow the layout mode:
 
-| Rule | Use for | Mobile · Tablet · Desktop |
+| Rule | Use for | Mobile, tablet, desktop |
 | --- | --- | --- |
 | `inline` | side by side in one group: buttons, tags, filters | 8 |
 | `content` | inside one block: heading, text, actions | 16 |
-| `fields` | form fields below each other | 16 · 24 · 24 |
-| `items` | cards and tiles in a grid or list (= gutter) | 16 · 24 · 24 |
-| `group` | groups inside a section: sub-sections, fieldsets | 32 · 40 · 48 |
-| `section` | sections of a page | 48 · 64 · 96 |
+| `fields` | form fields below each other | 16, 24, 24 |
+| `items` | cards and tiles in a grid or list (= gutter) | 16, 24, 24 |
+| `group` | groups inside a section: sub-sections, fieldsets | 32, 40, 48 |
+| `section` | sections of a page | 48, 64, 96 |
 
 Use them through the layout components (`<Stack gap="fields">`, `<Grid>` uses `items`), as CSS variables (`--medo-layout-gap-items`),
 as classes (`medo-gap-items`) or in Tailwind (`gap-items`, `space-y-fields`, `py-section`).
@@ -167,55 +167,55 @@ Buttons also work as plain HTML (`:hover`, `:active`, `:focus-visible`, `:disabl
 
 Live examples and all props: [design.med-o.de](https://design.med-o.de).
 
-Status: **Experimental** – the API may still change · **Beta** – complete and tested automatically, the manual checks are open · **Stable** – passes the whole checklist, including real screen readers · **Deprecated** – will be removed. Levels and checklist: [Guides / Component status](https://design.med-o.de/?path=/docs/guides-component-status--docs).
+Status: **Experimental** means that the API may still change. **Beta** is complete and tested automatically, the manual checks are open. **Stable** passes the whole checklist, including real screen readers. **Deprecated** will be removed. Levels and checklist: [Guides / Component status](https://design.med-o.de/?path=/docs/guides-component-status--docs).
 
 | Component | Status | Notes |
 | --- | --- | --- |
-| `Stack`, `Grid`, `GridItem`, `Container` | Beta | layout with the spacing rules · Stack: vertical (`content`) or horizontal (`inline`), wrap, align · Grid: as many columns as fit (`minItemSize`), fixed columns or the 4 · 8 · 12 layout grid, gap `items` · Container: prose / md / lg / xl / full plus the page margin · `as` for the right element (`ul`, `section`, `main`, `form`) |
-| `Divider` | Beta | a line between areas or in a row · no margin, the gap around it is the distance · `isDecorative` hides it from screen readers |
-| `Button`, `ButtonGroup` | Stable | primary, secondary, ghost, danger, text, ghost-danger · sm/md/lg · `isPending` · group: footer/header/content, stacks on mobile |
-| `IconButton` | Beta | `aria-label` required, shown as tooltip · `shortcut` · `media` / `media-ghost` on images and video (Media icon button, sm 28 with 44 hit area) |
+| `Stack`, `Grid`, `GridItem`, `Container` | Beta | layout with the spacing rules; Stack: vertical (`content`) or horizontal (`inline`), wrap, align; Grid: as many columns as fit (`minItemSize`), fixed columns or the layout grid with 4, 8 and 12 columns, gap `items`; Container: prose / md / lg / xl / full plus the page margin; `as` for the right element (`ul`, `section`, `main`, `form`) |
+| `Divider` | Beta | a line between areas or in a row; no margin, the gap around it is the distance; `isDecorative` hides it from screen readers |
+| `Button`, `ButtonGroup` | Stable | primary, secondary, ghost, danger, text, ghost-danger; sm/md/lg; `isPending`; group: footer/header/content, stacks on mobile |
+| `IconButton` | Beta | `aria-label` required, shown as tooltip; `shortcut`; `media` / `media-ghost` on images and video (Media icon button, sm 28 with 44 hit area) |
 | `TextField` (+ `InputAction`) | Beta | label, helper, error, icons, character counter, `multiline` = Textarea |
-| `Form`, `FieldErrors` | Experimental | React Aria Form · `onSave` runs when valid, pending while it saves · server messages at the field (reject with `FieldErrors`) or above it (`formError`) · focus on the first error, error count announced · input always kept |
-| `Checkbox`, `CheckboxGroup` | Beta | indeterminate, description · group without visible label via `aria-label` |
-| `Radio`, `RadioGroup` | Beta | 2–4 options, horizontal or vertical · group without visible label via `aria-label` |
+| `Form`, `FieldErrors` | Experimental | React Aria Form; `onSave` runs when valid, pending while it saves; server messages at the field (reject with `FieldErrors`) or above it (`formError`); focus on the first error, error count announced; input always kept |
+| `Checkbox`, `CheckboxGroup` | Beta | indeterminate, description; group without visible label via `aria-label` |
+| `Radio`, `RadioGroup` | Beta | 2–4 options, horizontal or vertical; group without visible label via `aria-label` |
 | `Switch` | Beta | label start/end, loading state |
-| `Tag`, `TagGroup` | Beta | removable values or selectable filters · sm/md · labels over 200 px in full as a tooltip on hover and focus |
+| `Tag`, `TagGroup` | Beta | removable values or selectable filters; sm/md; labels over 200 px in full as a tooltip on hover and focus |
 | `Tooltip`, `TooltipTrigger` | Beta | 500 ms delay, instant on focus, shortcut |
-| `ToggleButton`, `ToggleButtonGroup`, `Toolbar` | Beta | stays pressed (`aria-pressed`) · segmented (single, `fullWidth`) or toolbar (multiple) · groups with divider |
-| `ListBox`, `Option`, `ListBoxSection` | Beta | list behind Select / Combobox · check (single) or checkbox (multi) · groups, descriptions, wrapping |
-| `Select` | Beta | hidden native select (forms, autofill) · single or multiple (tags + “+N”) · clearable, read-only · sm/md/lg · mobile: system picker (single) or Bottom Sheet (multi) · without visible label via `aria-label` (filter bars) |
-| `Combobox` | Beta | type to filter (contains, case and accent insensitive, match bold) · single or multiple (removable tags + “+N”) · “Add …” for tags · server search (`isLoading`) |
-| `BottomSheet` | Beta | modal sheet from the bottom · swipe, scrim, Esc, close button · max 90 % · Select / Combobox use it below 640 px (commit live or on close) |
-| `MenuTrigger`, `Menu`, `MenuItem`, `MenuSection`, `Submenu`, `MenuButton` | Beta | actions from a trigger · icon required · shortcuts (`Mod`) · danger last · one submenu level · mobile: Bottom Sheet with second view |
-| `DialogTrigger`, `Dialog`, `AlertDialog` | Beta | sm/md/lg · only the body scrolls · `primaryAction` (form submit, promise = pending) · `isDirty` asks “Discard changes?” · background saving with `backgroundToast` (Retry, “Open again” for `FieldErrors`) · `blocking` · Alert dialog: danger/warning/info, focus on Cancel · mobile: fullscreen (forms) or Bottom Sheet |
-| `Drawer` | Beta | modal panel from the side · right (account, filters, details) or left (navigation) · sm/md/lg · free footer (`close`, `cancel`) · `isDirty` · mobile viewport − 56, swipe to close · SideNav uses it on tablets |
-| `Badge`, `BadgeCount`, `BadgeDot` | Beta | 6 tones · dot or icon · counts “99+” |
+| `ToggleButton`, `ToggleButtonGroup`, `Toolbar` | Beta | stays pressed (`aria-pressed`); segmented (single, `fullWidth`) or toolbar (multiple); groups with divider |
+| `ListBox`, `Option`, `ListBoxSection` | Beta | list behind Select / Combobox; check (single) or checkbox (multi); groups, descriptions, wrapping |
+| `Select` | Beta | hidden native select (forms, autofill); single or multiple (tags + “+N”); clearable, read-only; sm/md/lg; mobile: system picker (single) or Bottom Sheet (multi); without visible label via `aria-label` (filter bars) |
+| `Combobox` | Beta | type to filter (contains, case and accent insensitive, match bold); single or multiple (removable tags + “+N”); “Add …” for tags; server search (`isLoading`) |
+| `BottomSheet` | Beta | modal sheet from the bottom; swipe, scrim, Esc, close button; max 90%; Select / Combobox use it below 640 px (commit live or on close) |
+| `MenuTrigger`, `Menu`, `MenuItem`, `MenuSection`, `Submenu`, `MenuButton` | Beta | actions from a trigger; icon required; shortcuts (`Mod`); danger last; one submenu level; mobile: Bottom Sheet with second view |
+| `DialogTrigger`, `Dialog`, `AlertDialog` | Beta | sm/md/lg; only the body scrolls; `primaryAction` (form submit, promise = pending); `isDirty` asks “Discard changes?”; background saving with `backgroundToast` (Retry, “Open again” for `FieldErrors`); `blocking`; Alert dialog: danger/warning/info, focus on Cancel; mobile: fullscreen (forms) or Bottom Sheet |
+| `Drawer` | Beta | modal panel from the side; right (account, filters, details) or left (navigation); sm/md/lg; free footer (`close`, `cancel`); `isDirty`; mobile viewport − 56, swipe to close; SideNav uses it on tablets |
+| `Badge`, `BadgeCount`, `BadgeDot` | Beta | 6 tones; dot or icon; counts “99+” |
 | `Spinner`, `ProgressBar`, `Skeleton` | Beta | reduced motion: slower / static |
-| `List`, `ListItem`, `DescriptionList`, `DescriptionItem` | Beta | real ul/ol/dl · bullet, number (tabular, `start`), check with `excluded` · level 2 · follows the text size · DL stacks below 360 px (container query) |
-| `Avatar`, `AvatarGroup` | Beta | image → initials → icon · color from id · status · max 4 + “+N” |
-| `ListView`, `ListRow`, `ListRowIcon`, `ListCard` | Beta | React Aria GridList: ↑ ↓ rows, Tab into row controls · 1–3 lines · leading (avatar auto-sized) · meta, menu, chevron, switch or buttons · `unread` · selection with checkboxes · plain / card · `isLoading` skeleton rows · `variant="cards"` with ListCard (Table cards on mobile, checkbox lg) · `swipeActions` on touch: left Delete, right Archive, snaps open from 88 px, full swipe ≥ 50 % or flick, Toast “Undo” – same actions in the “…” menu |
-| `EmptyState` | Beta | 5 types (first use, no results, error, no access, all done) with icon and tone · page / section / inline · structured `action` (primary only for first use) and `secondaryAction` (text button or Link) · illustration slot · `section` named by its heading · “no results” in `role="status"` · used by List view and Table |
-| `Pagination` | Beta | navigation region · full: summary (live region), rows per page (Select sm), ‹ 1 … 4 5 6 … 19 › (max 7, first and last always) · compact below 640 px: ‹ Page 5 of 19 › 48 px · buttons (`onChange`) or real links (`getPageHref`) · current page `aria-current`, action/selected · one page: hidden · “Load more” is a Button pattern |
-| `SearchField`, `SearchResult`, `QuickSearch`, `Highlight` | Beta | search field (Esc clears, Enter submits, label or `aria-label`) · result: page, document, person, media · base / aesthetic · every match bold · Quick search Cmd/Ctrl+K: React Aria Autocomplete, recent and suggested, groups, “All results”, full screen on mobile · search page pattern (tabs, filters, tags, sort, list/grid) |
-| `Breadcrumbs` | Beta | React Aria Breadcrumbs: nav “Breadcrumb”, ordered list, current page last (`aria-current`) · home icon · sm / md · from 5 levels “…” with a Menu · labels over 200 px with Tooltip · mobile: back link to the parent page |
-| `Accordion`, `AccordionItem` | Beta | React Aria DisclosureGroup · contained group md / lg · header button in a real heading · icon, description, badge · several open by default (or one at a time) · closed panels findable (`until-found`) · “Expand all” from 7 sections · deep link via `#id` · Search: sidebar filters and mobile filter sheet |
-| `NumberField` | Beta | Input look, Intl format (currency, percent, unit) · clamps to min and max and rounds to the step on blur · ↑ ↓ change by one step · minus and plus with `showButtons` |
-| `Slider`, `SliderField` | Beta | React Aria Slider: single or range, thumbs never cross · value always shown and read in the same format (Intl) · halo, value tooltip while dragging · ticks (≤ 10 steps), min/max · Slider field with number inputs (sync, clamp on blur) |
-| `UploadField`, `Dropzone`, `FileTrigger`, `FileItem`, `FileTile` | Beta | React Aria DropZone + FileTrigger: button always there, drag and drop a shortcut, paste on focus · controlled list (app uploads, `loaded`, `error`, `previewUrl`) · type, size and count checked before upload, messages that fix · progress per file, Retry and Remove at the file · names truncate in the middle · List · Grid · Compact (auto below 640 px) · polite announcements, focus kept on remove |
-| `DatePicker`, `DateRangePicker`, `DateField`, `TimeField`, `Calendar`, `RangeCalendar` | Beta | React Aria + `@internationalized/date` (helpers re-exported) · typing first: segments, digits only, auto-advance, locale order, 24 × 24 targets · calendar as helper: month and year grids, ISO week numbers · range: two months, presets (default list or own) · date + time with a time field in the panel · time slots behind a clock button, booked ones with reason · Bottom Sheet lg below 640 px · messages that name the rule |
-| `Image`, `Figure`, `MediaPlayButton`, `EmbedConsent` | Beta | Image: ratios reserve the space (1:1 · 3:4 · 4:3 · 3:2 · 16:9 · 21:9 · original), `alt` required, blur-up or Skeleton, fade-in, error keeps the space · cover / contain · lazy by default, `priority` for the hero · overlays: text on gradient, one badge, play (states from the surrounding link) · Figure with caption and credit · Embed consent: two-click (GDPR), nothing loads before the click, Compact below 480 px, iframe takes the focus |
-| `Card` | Beta | outlined, elevated, filled, brand, plain · compact · horizontal · whole card as link (`href`) |
-| `Alert` | Beta | info, success, warning, danger · inline or banner · actions, dismiss, `announce` |
-| `ToastRegion`, `toast()` | Beta | region once at the root, `toast(message, { action, persistent })` from anywhere · 5 s / 8 s with action / errors until closed · pauses on hover, focus, hidden tab · max 3 · F6, Esc |
-| `Tabs`, `TabList`, `Tab`, `TabPanel` | Beta | track with sliding thumb · md/lg, `fullWidth` · icon, count · panels stay mounted (`keepMounted`) · mobile: lg, up to 3 fill, more scroll with fade · URL via `selectedKey` |
-| `PopoverTrigger`, `Popover`, `Toggletip` | Beta | click only, bottom start, 8 px · sm/md/lg/auto · `title` (header + close), `primaryAction` (footer) · mobile: Bottom Sheet · Toggletip: info button + text + link |
-| `NavItem`, `NavGroup`, `NavSection`, `NavList`, `SkipLink`, `SiteHeader`, `AppHeader`, `SideNav`, `BottomTabBar`, `TabBarItem`, `TabBarMore` | Beta | links with `aria-current`, any router via `RouterProvider` · website header with dropdown (disclosure) and fullscreen menu < 768 px · side navigation 256 / rail 64 (tooltips), overlay 640–1023 px · bottom tab bar + Nav sheet < 640 px |
-| `StaticTable`, `Table` (+ `TableHeader`, `Column`, `TableBody`, `Row`, `Cell`) | Beta | native table or interactive grid · sorting, selection, compact · numbers right · IDs and dates on one line (`Cell wrap={false}`) · `toolbar` and `footer` in one frame · `ColumnsMenu` (show/hide, locked columns) |
-| `BulkActionBar` | Beta | appears with ≥ 1 selected · desktop: floating inverse bar with Toast buttons · mobile: full-width bar, ghost lg, safe area · max 3 actions + “…” menu · count announced · Esc / × clears, focus returns · Table and List view |
-| `Link` | Beta | inline (always underlined) or standalone · external icon · new-tab hint |
-| `CodeBlock`, `CodeBlockTabs` | Experimental | code to read and copy · title (`figcaption`) or tabs for variants · copy button with label, “Copied” announced · line numbers and highlighted lines (CSS, not copied) · long lines scroll as a focusable region · syntax colors from `highlight()` in `@med-o/ui/highlight` (Shiki, at build time) with the code/* tokens |
-| `Stepper`, `Step` | Experimental | 3–5 steps of one task · done steps are links back, current `aria-current="step"`, no skipping ahead · optional description · below 640 px “Step 2 of 4” with one bar segment per step |
+| `List`, `ListItem`, `DescriptionList`, `DescriptionItem` | Beta | real ul/ol/dl; bullet, number (tabular, `start`), check with `excluded`; level 2; follows the text size; DL stacks below 360 px (container query) |
+| `Avatar`, `AvatarGroup` | Beta | image, then initials, then icon; color from id; status; max 4 + “+N” |
+| `ListView`, `ListRow`, `ListRowIcon`, `ListCard` | Beta | React Aria GridList: up and down arrow keys move between rows, Tab into row controls; 1–3 lines; leading (avatar auto-sized); meta, menu, chevron, switch or buttons; `unread`; selection with checkboxes; plain / card; `isLoading` skeleton rows; `variant="cards"` with ListCard (Table cards on mobile, checkbox lg); `swipeActions` on touch: left Delete, right Archive, snaps open from 88 px, full swipe ≥ 50 % or flick, Toast “Undo”, same actions in the “…” menu |
+| `EmptyState` | Beta | 5 types (first use, no results, error, no access, all done) with icon and tone; page / section / inline; structured `action` (primary only for first use) and `secondaryAction` (text button or Link); illustration slot; `section` named by its heading; “no results” in `role="status"`; used by List view and Table |
+| `Pagination` | Beta | navigation region; full: summary (live region), rows per page (Select sm), ‹ 1 … 4 5 6 … 19 › (max 7, first and last always); compact below 640 px: ‹ Page 5 of 19 › 48 px; buttons (`onChange`) or real links (`getPageHref`); current page `aria-current`, action/selected; one page: hidden; “Load more” is a Button pattern |
+| `SearchField`, `SearchResult`, `QuickSearch`, `Highlight` | Beta | search field (Esc clears, Enter submits, label or `aria-label`); result: page, document, person, media; base / aesthetic; every match bold; Quick search Cmd/Ctrl+K: React Aria Autocomplete, recent and suggested, groups, “All results”, full screen on mobile; search page pattern (tabs, filters, tags, sort, list/grid) |
+| `Breadcrumbs` | Beta | React Aria Breadcrumbs: nav “Breadcrumb”, ordered list, current page last (`aria-current`); home icon; sm / md; from 5 levels “…” with a Menu; labels over 200 px with Tooltip; mobile: back link to the parent page |
+| `Accordion`, `AccordionItem` | Beta | React Aria DisclosureGroup; contained group md / lg; header button in a real heading; icon, description, badge; several open by default (or one at a time); closed panels findable (`until-found`); “Expand all” from 7 sections; deep link via `#id`; Search: sidebar filters and mobile filter sheet |
+| `NumberField` | Beta | Input look, Intl format (currency, percent, unit); clamps to min and max and rounds to the step on blur; the arrow keys change by one step; minus and plus with `showButtons` |
+| `Slider`, `SliderField` | Beta | React Aria Slider: single or range, thumbs never cross; value always shown and read in the same format (Intl); halo, value tooltip while dragging; ticks (≤ 10 steps), min/max; Slider field with number inputs (sync, clamp on blur) |
+| `UploadField`, `Dropzone`, `FileTrigger`, `FileItem`, `FileTile` | Beta | React Aria DropZone + FileTrigger: button always there, drag and drop a shortcut, paste on focus; controlled list (app uploads, `loaded`, `error`, `previewUrl`); type, size and count checked before upload, messages that fix; progress per file, Retry and Remove at the file; names truncate in the middle; List; Grid; Compact (auto below 640 px); polite announcements, focus kept on remove |
+| `DatePicker`, `DateRangePicker`, `DateField`, `TimeField`, `Calendar`, `RangeCalendar` | Beta | React Aria + `@internationalized/date` (helpers re-exported); typing first: segments, digits only, auto-advance, locale order, 24 × 24 targets; calendar as helper: month and year grids, ISO week numbers; range: two months, presets (default list or own); date + time with a time field in the panel; time slots behind a clock button, booked ones with reason; Bottom Sheet lg below 640 px; messages that name the rule |
+| `Image`, `Figure`, `MediaPlayButton`, `EmbedConsent` | Beta | Image: ratios reserve the space (1:1, 3:4, 4:3, 3:2, 16:9, 21:9, original), `alt` required, blur-up or Skeleton, fade-in, error keeps the space; cover / contain; lazy by default, `priority` for the hero; overlays: text on gradient, one badge, play (states from the surrounding link); Figure with caption and credit; Embed consent: two-click (GDPR), nothing loads before the click, Compact below 480 px, iframe takes the focus |
+| `Card` | Beta | outlined, elevated, filled, brand, plain; compact; horizontal; whole card as link (`href`) |
+| `Alert` | Beta | info, success, warning, danger; inline or banner; actions, dismiss, `announce` |
+| `ToastRegion`, `toast()` | Beta | region once at the root, `toast(message, { action, persistent })` from anywhere; 5 s / 8 s with action / errors until closed; pauses on hover, focus, hidden tab; max 3; F6, Esc |
+| `Tabs`, `TabList`, `Tab`, `TabPanel` | Beta | track with sliding thumb; md/lg, `fullWidth`; icon, count; panels stay mounted (`keepMounted`); mobile: lg, up to 3 fill, more scroll with fade; URL via `selectedKey` |
+| `PopoverTrigger`, `Popover`, `Toggletip` | Beta | click only, bottom start, 8 px; sm/md/lg/auto; `title` (header + close), `primaryAction` (footer); mobile: Bottom Sheet; Toggletip: info button + text + link |
+| `NavItem`, `NavGroup`, `NavSection`, `NavList`, `SkipLink`, `SiteHeader`, `AppHeader`, `SideNav`, `BottomTabBar`, `TabBarItem`, `TabBarMore` | Beta | links with `aria-current`, any router via `RouterProvider`; website header with dropdown (disclosure) and fullscreen menu < 768 px; side navigation 256 / rail 64 (tooltips), overlay 640–1023 px; bottom tab bar + Nav sheet < 640 px |
+| `StaticTable`, `Table` (+ `TableHeader`, `Column`, `TableBody`, `Row`, `Cell`) | Beta | native table or interactive grid; sorting, selection, compact; numbers right; IDs and dates on one line (`Cell wrap={false}`); `toolbar` and `footer` in one frame; `ColumnsMenu` (show/hide, locked columns) |
+| `BulkActionBar` | Beta | appears with ≥ 1 selected; desktop: floating inverse bar with Toast buttons; mobile: full-width bar, ghost lg, safe area; max 3 actions + “…” menu; count announced; Esc / × clears, focus returns; Table and List view |
+| `Link` | Beta | inline (always underlined) or standalone; external icon; new-tab hint |
+| `CodeBlock`, `CodeBlockTabs` | Experimental | code to read and copy; title (`figcaption`) or tabs for variants; copy button with label, “Copied” announced; line numbers and highlighted lines (CSS, not copied); long lines scroll as a focusable region; syntax colors from `highlight()` in `@med-o/ui/highlight` (Shiki, at build time) with the code/* tokens |
+| `Stepper`, `Step` | Experimental | 3–5 steps of one task; done steps are links back, current `aria-current="step"`, no skipping ahead; optional description; below 640 px “Step 2 of 4” with one bar segment per step |
 
 Marketing components (carousel, video player, hero sections) are not part of the library.
 
@@ -247,9 +247,9 @@ Older versions are not supported, but the components still work there, without a
 
 **Versions.** While the packages are 0.x, a patch only fixes bugs and a minor may contain breaking changes. Every breaking change is marked **Breaking:** in the changelog, with how to update. From 1.0 on strict [semantic versioning](https://semver.org) applies: breaking changes only in a major version. Fixes go into the latest version only.
 
-**Deprecations.** A deprecated prop, component or token is marked `@deprecated` with its replacement – your editor strikes it through – and listed in the changelog. It stays for at least one more minor version (before 1.0) or until the next major version (from 1.0). A renamed token keeps its old name as an alias for that time.
+**Deprecations.** A deprecated prop, component or token is marked `@deprecated` with its replacement (your editor strikes it through) and listed in the changelog. It stays for at least one more minor version (before 1.0) or until the next major version (from 1.0). A renamed token keeps its old name as an alias for that time.
 
-**Requirements.** React 19, ESM only. Accessibility target WCAG 2.2 AA in Light and Dark – please report a violation as an issue; it is treated as a bug.
+**Requirements.** React 19, ESM only. Accessibility target WCAG 2.2 AA in Light and Dark. Report a violation as an issue, it is treated as a bug.
 
 ## Develop locally
 
@@ -266,8 +266,8 @@ npm run storybook   # http://localhost:6006
 | --- | --- |
 | `npm run storybook` | Builds the tokens and starts Storybook with hot reload |
 | `npm run check:docs` | Builds the docs and checks the built pages: every prop in a Playground table has a description. Once before: `npx playwright install chromium` |
-| `npm run lint` | Token rules: Stylelint for the CSS, `scripts/lint-tokens.mjs` for TSX, TS and MDX – no fixed colors or sizes, every `var(--medo-…)` exists |
-| `npm test` | Runs every story in a headless browser, in Light and Dark: rendering, axe (WCAG 2.2 AA) and the interaction tests. Form stories (tag `locale-de`) once more in German. Test-only stories – responsive checks, contracts – live in `apps/storybook/src/tests` and are hidden from the sidebar (tag `!dev`). Once before: `npx playwright install chromium` |
+| `npm run lint` | Token rules: Stylelint for the CSS, `scripts/lint-tokens.mjs` for TSX, TS and MDX: no fixed colors or sizes, every `var(--medo-…)` exists |
+| `npm test` | Runs every story in a headless browser, in Light and Dark: rendering, axe (WCAG 2.2 AA) and the interaction tests. Form stories (tag `locale-de`) once more in German. Test-only stories (responsive checks, contracts) live in `apps/storybook/src/tests` and are hidden from the sidebar (tag `!dev`). Once before: `npx playwright install chromium` |
 | `npm run test:webkit` | The same tests in WebKit (Safari's engine), Light, without screenshots. Once before: `npx playwright install webkit` |
 | `npm run test:firefox` | The same tests in Firefox, Light, without screenshots. Once before: `npx playwright install firefox` |
 | `npm run test:visual` | Screenshot of every documented story, Light and Dark, against the references. Meaningful in CI only (fonts render differently on every OS) |
@@ -279,8 +279,8 @@ npm run storybook   # http://localhost:6006
 Project structure:
 
 ```
-packages/tokens     @med-o/design-tokens – DTCG source tokens (src/) and the Style Dictionary build (build.mjs)
-packages/ui         @med-o/ui – one folder per component: React component, CSS and stories
+packages/tokens     @med-o/design-tokens: DTCG source tokens (src/) and the Style Dictionary build (build.mjs)
+packages/ui         @med-o/ui: one folder per component: React component, CSS and stories
 apps/storybook      Documentation site: foundations, guides, patterns, Storybook and test configuration
 ```
 
@@ -290,13 +290,13 @@ Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system
 
 - **Reuse before you build.** Use the existing components and tokens. Add something new only when nothing fits, and explain why.
 - **Proven libraries for behavior.** Interactive behavior and accessibility come from React Aria Components, not from own implementations.
-- **Only tokens.** No hard-coded colors or sizes (px, rem) – in components, stories and docs pages. Components take the width of their container; only floating layers, text limits and app regions have a width, from `size/width/*`. `npm run lint` checks it (also in CI). An exception needs a reason in a comment: `stylelint-disable` in CSS, `lint-tokens-ignore:` in TSX and MDX.
+- **Only tokens.** No hard-coded colors or sizes (px, rem) in components, stories and docs pages. Components take the width of their container; only floating layers, text limits and app regions have a width, from `size/width/*`. `npm run lint` checks it (also in CI). An exception needs a reason in a comment: `stylelint-disable` in CSS, `lint-tokens-ignore:` in TSX and MDX.
 - **State contract.** CSS reads states only from data attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-invalid`, `data-disabled` …), so other frameworks can reuse it.
 - **Accessibility.** WCAG 2.2 AA, visible `:focus-visible`, `forced-colors` fallback, `prefers-reduced-motion`.
 - **Stories.** Every component has stories for its variants, sizes and states, Light and Dark, and an interaction test for interactive behavior. The playground renders from its args, and every control must change what you see.
-- **Docs.** Every component page has Usage, Playground, Accessibility and Styling; every prop has a description – JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the sections and interaction tests, `npm run check:docs` the descriptions.
-- **Tests pass.** Run `npm test` before you open a pull request. CI runs one job per question: `test` (token rules, then the same tests – red means a bug), `visual` (screenshots – red means the look changed), `webkit` and `firefox` (the other engines; one retry, flaky stories are listed in the summary) `build` (packages, size limits, a fresh Vite and Next.js app) and `docs` (the docs build; every prop described). `main` changes only through pull requests with all checks green.
-- **Visual check.** CI compares a screenshot of every documented story, Light and Dark, with its reference in `apps/storybook/__screenshots__/`. On a mismatch the workflow run has the actual and diff images as artifact `screenshot-diffs`. If the change is intended, run the workflow **Update screenshots** on your branch (Actions → Update screenshots → Run workflow); it commits the new references. References are made in CI only, because fonts render differently on every OS. Stories that cannot be stable (live timers) set `tags: ['!visual']`.
+- **Docs.** Every component page has Usage, Playground, Accessibility and Styling; every prop has a description: JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the sections and interaction tests, `npm run check:docs` the descriptions.
+- **Tests pass.** Run `npm test` before you open a pull request. CI runs one job per question: `test` (token rules, then the same tests; red means a bug), `visual` (screenshots; red means the look changed), `webkit` and `firefox` (the other engines; one retry, flaky stories are listed in the summary) `build` (packages, size limits, a fresh Vite and Next.js app) and `docs` (the docs build; every prop described). `main` changes only through pull requests with all checks green.
+- **Visual check.** CI compares a screenshot of every documented story, Light and Dark, with its reference in `apps/storybook/__screenshots__/`. On a mismatch the workflow run has the actual and diff images as artifact `screenshot-diffs`. If the change is intended, run the workflow **Update screenshots** on your branch (Actions, Update screenshots, Run workflow); it commits the new references. References are made in CI only, because fonts render differently on every OS. Stories that cannot be stable (live timers) set `tags: ['!visual']`.
 - **Changesets.** If your change affects a published package, run `npm run changeset` and commit the generated file. It sets the version bump (patch, minor, major) and the changelog entry. One changeset per change, written like this:
 
   ```md
@@ -313,10 +313,10 @@ Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system
   Update: if you pass your own language to `MessagesProvider`, add them.
   ```
 
-  - The first line starts with `New:`, `Improved:` or `Fixed:` and names the component in backticks (`` `Stepper` ``) – What's new groups the entry and links the component's page from it. Keep it to one short sentence.
+  - The first line starts with `New:`, `Improved:` or `Fixed:` and names the component in backticks (`` `Stepper` ``). What's new groups the entry and links the component's page from it. Keep it to one short sentence.
   - Then the details: short paragraphs or a list.
   - A breaking change ends with `**Breaking:**` (what changed) and `Update:` (what to do). A note in brackets is fine: `**Breaking (types only):**`. What's new lists it first, under “Before you update”; `npm test` fails on any other spelling.
-- **Status.** A new component starts as `status:experimental` (tag in the meta of its stories). It becomes Stable only when it passes the checklist in Guides / Component status – the pull request template lists the same points. Change the status in the tag and in the table above; the test “Status” compares them.
+- **Status.** A new component starts as `status:experimental` (tag in the meta of its stories). It becomes Stable only when it passes the checklist in Guides / Component status. The pull request template lists the same points. Change the status in the tag and in the table above; the test “Status” compares them.
 - **Deprecate before you remove.** Mark the old API `@deprecated` with its replacement, keep it working for the time given in [Support and versioning](#support-and-versioning), and remove it in a later release.
 
 Token values come from the design library and are generated (see [Maintaining](#maintaining)). To propose a token change, open an issue.
@@ -334,7 +334,7 @@ figma/variables.json          export of the design library (variables, text and 
 packages/tokens/src/*.json    DTCG format (W3C Design Tokens Community Group)
    │  npm run build:tokens        (Style Dictionary)
    ▼
-CSS variables · Tailwind theme · JS · docs JSON
+CSS variables, Tailwind theme, JS, docs JSON
 ```
 
 `scripts/figma-export.js` runs inside the design tool (Plugin API) and produces `figma/variables.json`.
@@ -345,12 +345,12 @@ Never edit generated files by hand: `figma/variables.json`, `packages/tokens/src
 Versions and changelogs are managed with [Changesets](https://github.com/changesets/changesets). Both packages always share one version.
 
 1. Pull requests add changesets (`npm run changeset`).
-2. When all checks are green on `main`, the Release workflow opens a “Version Packages” pull request with the new versions and changelogs, each version with its release date (`npm run version-packages`). It collects every changeset until you merge it – one release for several changes.
+2. When all checks are green on `main`, the Release workflow opens a “Version Packages” pull request with the new versions and changelogs, each version with its release date (`npm run version-packages`). It collects every changeset until you merge it, so there is one release for several changes.
 3. Merging it publishes both packages to npm with provenance (npm trusted publishing, no token stored in GitHub), then deploys the documentation.
 
 ### Deploy the documentation
 
-design.med-o.de shows the released version. The workflow **Deploy docs** builds the `Dockerfile` into the image `ghcr.io/ahmeeedo/medo-design-system-docs` (tags: version, `sha-<commit>`, `latest`) and starts the deploy on the server through a webhook – after every release, and after pushes without pending changesets (docs and CI changes). While changesets wait for a release, the documentation stays on the released version. Rollback: run an earlier version tag on the server.
+design.med-o.de shows the released version. The workflow **Deploy docs** builds the `Dockerfile` into the image `ghcr.io/ahmeeedo/medo-design-system-docs` (tags: version, `sha-<commit>`, `latest`) and starts the deploy on the server through a webhook, after every release, and after pushes without pending changesets (docs and CI changes). While changesets wait for a release, the documentation stays on the released version. Rollback: run an earlier version tag on the server.
 
 Locally, the `Dockerfile` builds Storybook and serves it with nginx on port 80:
 

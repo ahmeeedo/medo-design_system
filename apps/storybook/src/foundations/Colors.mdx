@@ -9,20 +9,20 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink } from '../d
 <DocHeader
   kind="Foundations"
   title="Colors"
-  meta="Semantic · Light + Dark · AA"
+  meta="Semantic, Light + Dark, AA"
   subtitle="Roles that components use. Each token switches between Light and Dark."
   description={<>
-    <p>Three layers: <strong className="doc-strong">primitives</strong> (raw palette) → <strong className="doc-strong">alias</strong> (primary, neutral, success …) → <strong className="doc-strong">semantic</strong> (what a color is for).</p>
+    <p>Three layers: <strong className="doc-strong">primitives</strong> (raw palette), <strong className="doc-strong">alias</strong> (primary, neutral, success …) and <strong className="doc-strong">semantic</strong> (what a color is for).</p>
     <p>Products use only semantic tokens. Every table shows Light and Dark side by side.</p>
   </>}
   nav={['Surfaces', 'Text', 'Text on backgrounds', 'Borders & focus', 'Actions & states', 'Feedback', 'Avatar', 'Code', 'Shadow colors', 'Palette']}
 />
 
-<DocSection n={1} title="Surfaces" description="Backgrounds from page to overlay. Max three levels: page → container → inset.">
+<DocSection n={1} title="Surfaces" description="Backgrounds from page to overlay. Three levels at most: page, container, inset.">
   <SemanticColors groups={['surface', 'overlay']} />
 </DocSection>
 
-<DocSection n={2} title="Text" description="Each text token is made for certain backgrounds – see “Text on backgrounds”. text/primary and text/secondary are for content surfaces, not for brand-bold or inverse.">
+<DocSection n={2} title="Text" description="Each text token is made for certain backgrounds, see “Text on backgrounds”. text/primary and text/secondary are for content surfaces, not for brand-bold or inverse.">
   <SemanticColors groups={['text']} />
 </DocSection>
 
@@ -60,7 +60,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink } from '../d
 
 
 <DocFooter>
-  {'Foundations: Colors · @med-o/design-tokens'}
+  {'Foundations: Colors, @med-o/design-tokens'}
   <SourceLink path="packages/tokens" />
 </DocFooter>
 

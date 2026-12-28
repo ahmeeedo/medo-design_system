@@ -11,10 +11,10 @@ import { Button, Link, Stack, Tab, TabList, TabPanel, Tabs, TextField } from '@m
   kind="Overview"
   title="med.o Design System"
   meta={`Version ${ui.version}`}
-  subtitle="Tokens, styles and components for accessible digital products – software and websites."
+  subtitle="Tokens, styles and components for accessible digital products: software and websites."
   description={<>
-    <p>Tokens and CSS work with every framework. The interactive components are React 19 on React Aria – Vue, Angular or plain HTML can reuse the CSS classes and bring their own behavior.</p>
-    <p>This site documents the design tokens, the CSS, the Tailwind theme and the React components – with live examples, a playground per component and the rules for using them. For your own brand, override the colors: <Link href={docsHref('guides-theming--docs')}>Guides / Theming</Link>.</p>
+    <p>Tokens and CSS work with every framework. The interactive components are React 19 on React Aria. Vue, Angular or plain HTML can reuse the CSS classes and bring their own behavior.</p>
+    <p>This site documents the design tokens, the CSS, the Tailwind theme and the React components, with live examples, a playground per component and the rules for using them. For your own brand, override the colors: <Link href={docsHref('guides-theming--docs')}>Guides / Theming</Link>.</p>
     <p>Use the theme switch in the toolbar (Light / Dark). Every example follows it. Accessibility target: WCAG 2.2 AA.</p>
   </>}
   nav={['Packages', 'Install', 'Your first page', 'Use the tokens', 'Light and Dark', 'Fonts']}
@@ -47,7 +47,7 @@ import { Button } from '@med-o/ui';
 
 </DocSection>
 
-<DocSection n={3} title="Your first page" description="Everything in one place: packages, styles, fonts, language and a first form. Pick your setup – both are tested in CI with the published packages.">
+<DocSection n={3} title="Your first page" description="Everything in one place: packages, styles, fonts, language and a first form. Pick your setup: both are tested in CI with the published packages.">
 
 ```bash
 npm install @med-o/design-tokens @med-o/ui react-aria-components @fontsource/dm-sans @fontsource/dm-mono
@@ -61,7 +61,7 @@ npm install @med-o/design-tokens @med-o/ui react-aria-components @fontsource/dm-
   <TabPanel id="vite">
 
 ```tsx
-// src/main.tsx – once, at the root of the app
+// src/main.tsx: once, at the root of the app
 import { createRoot } from 'react-dom/client';
 import { I18nProvider } from 'react-aria-components';
 import '@fontsource/dm-sans/400.css';
@@ -109,7 +109,7 @@ export function App() {
   <TabPanel id="next">
 
 ```tsx
-// app/providers.tsx – React context needs a client component
+// app/providers.tsx: React context needs a client component
 'use client';
 import { I18nProvider } from 'react-aria-components';
 
@@ -120,7 +120,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ```
 
 ```tsx
-// app/layout.tsx – global styles and fonts are imported once, here
+// app/layout.tsx: global styles and fonts are imported once, here
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
@@ -144,7 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```
 
 ```tsx
-// app/page.tsx – event handlers such as onSubmit need a client component
+// app/page.tsx: event handlers such as onSubmit need a client component
 'use client';
 import { Button, Container, Stack, TextField } from '@med-o/ui';
 
@@ -171,9 +171,9 @@ Components without event handlers can be used in server components as well: the 
   </TabPanel>
 </Tabs>
 
-`base.css` removes the browser margins and gives the page its background, text color and font. With Tailwind it is optional – the preflight resets the page already.
+`base.css` removes the browser margins and gives the page its background, text color and font. With Tailwind it is optional, because the preflight resets the page already.
 
-The result – live, with the theme of the toolbar:
+The result, live and with the theme of the toolbar:
 
 <div className="doc-stage">
   <Stack as="form" gap="fields" style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }} onSubmit={(e) => e.preventDefault()}>
@@ -211,7 +211,7 @@ The result – live, with the theme of the toolbar:
 
 </DocSection>
 
-<DocSection n={6} title="Fonts" description="Both fonts use the SIL Open Font License. Self-host them – no request to a font service.">
+<DocSection n={6} title="Fonts" description="Both fonts use the SIL Open Font License. Self-host them, so no request goes to a font service.">
 
 <Notes>
   <p>Example: <Tok>@fontsource/dm-sans</Tok> and <Tok>@fontsource/dm-mono</Tok> (weights 400, 500, 600, 700).</p>
@@ -221,7 +221,7 @@ The result – live, with the theme of the toolbar:
 
 
 <DocFooter>
-  {'med.o Design System · design.med-o.de'}
+  {'med.o Design System, design.med-o.de'}
   <SourceLink />
 </DocFooter>
 

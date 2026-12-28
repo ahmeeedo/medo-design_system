@@ -9,25 +9,25 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink, UsageGuide 
 <DocHeader
   kind="Foundations"
   title="Spacing & sizes"
-  meta="4 px grid · Rules · Radius · Widths · Layout"
+  meta="4 px grid, Rules, Radius, Widths, Layout"
   subtitle="Six spacing rules for the space between elements, one 4 px scale, six radius steps, responsive layout values."
   description={<p>The step number times 4 px is the value. In Tailwind one step is exactly <Tok>space/1</Tok>, so <Tok>p-4</Tok> = <Tok>space/4</Tok> = 16 px.</p>}
   nav={['Spacing rules', 'Spacing', 'Radius', 'Control & icon sizes', 'Widths', 'Layout', 'Breakpoints & containers', 'Layers']}
 />
 
-<DocSection n={1} title="Spacing rules" description={<p>The space <em>between</em> elements always comes from one of six rules – never from a free number. The closer things belong together, the smaller the gap: the page shows its structure without lines. The values grow with the layout mode, so spacing needs no breakpoints. <Tok>Stack</Tok> and <Tok>Grid</Tok> use the rules as defaults: a stack gets <Tok>content</Tok> (horizontal: <Tok>inline</Tok>), a grid of cards <Tok>items</Tok>.</p>}>
+<DocSection n={1} title="Spacing rules" description={<p>The space <em>between</em> elements always comes from one of six rules, never from a free number. The closer things belong together, the smaller the gap: the page shows its structure without lines. The values grow with the layout mode, so spacing needs no breakpoints. <Tok>Stack</Tok> and <Tok>Grid</Tok> use the rules as defaults: a stack gets <Tok>content</Tok> (horizontal: <Tok>inline</Tok>), a grid of cards <Tok>items</Tok>.</p>}>
   <SpacingRules />
   <UsageGuide
     usage={{
       do: [
         'Pick the rule by meaning: how closely do the elements belong together?',
-        'Nest them: page sections → groups → content of a block.',
+        'Nest them: page sections hold groups, and groups hold the content of a block.',
         'Use Stack and Grid, or in Tailwind gap-items, space-y-fields, py-section …',
       ],
       dont: [
         'Choose a value from the 4 px scale for the space between elements.',
         'Use different gaps for the same thing, e.g. cards 16 px apart on one page and 24 px on another.',
-        'Add margins to children to fix a gap – change the rule of the parent.',
+        'Add margins to children to fix a gap: change the rule of the parent.',
       ],
     }}
   />
@@ -47,11 +47,11 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink, UsageGuide 
   <SimpleTable path={['size', 'icon']} />
 </DocSection>
 
-<DocSection n={5} title="Widths" description={<p>Components in the page take the width of their container – the layout decides, not the component. Only these have a width of their own: floating layers (Dialog, Drawer, Popover, Menu, Tooltip, Toast, Quick search, Listbox), limits that cut long text (Tag, Breadcrumbs) and app regions (Side navigation). They use this scale, never a free number.</p>}>
+<DocSection n={5} title="Widths" description={<p>Components in the page take the width of their container: the layout decides, not the component. Only these have a width of their own: floating layers (Dialog, Drawer, Popover, Menu, Tooltip, Toast, Quick search, Listbox), limits that cut long text (Tag, Breadcrumbs) and app regions (Side navigation). They use this scale, never a free number.</p>}>
   <SimpleTable path={['size', 'width']} format={(t) => `${parseFloat(String(t.value)) * 16}\u00a0px`} />
 </DocSection>
 
-<DocSection n={6} title="Layout" description="These tokens change with the screen width – one variable, three values.">
+<DocSection n={6} title="Layout" description="These tokens change with the screen width: one variable, three values.">
   <LayoutTable />
 </DocSection>
 
@@ -66,7 +66,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink, UsageGuide 
 
 
 <DocFooter>
-  {'Foundations: Spacing & sizes · @med-o/design-tokens'}
+  {'Foundations: Spacing & sizes, @med-o/design-tokens'}
   <SourceLink path="packages/tokens" />
 </DocFooter>
 

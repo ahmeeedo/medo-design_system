@@ -18,7 +18,7 @@ export const Card: Story = {
       <p className="text-overline text-text-secondary">Project</p>
       <h3 className="mt-1 text-heading-md">Website relaunch</h3>
       <p className="mt-2 text-body-sm text-text-secondary">
-        All classes come from the design tokens. Switch the theme in the toolbar – nothing in this markup changes.
+        All classes come from the design tokens. Switch the theme in the toolbar: nothing in this markup changes.
       </p>
       <div className="mt-content flex gap-inline">
         <Button>Open</Button>
@@ -41,7 +41,7 @@ export const Feedback: Story = {
     <div className="grid w-full max-w-(--medo-size-width-2xl) gap-content">
       {(Object.keys(tones) as (keyof typeof tones)[]).map((tone) => (
         <div key={tone} className={`rounded-md border p-4 text-body-sm ${tones[tone]}`}>
-          <strong className="text-label-md">{tone[0].toUpperCase() + tone.slice(1)}</strong> – feedback tokens via Tailwind.
+          <strong className="text-label-md">{tone[0].toUpperCase() + tone.slice(1)}</strong>, feedback tokens via Tailwind.
         </div>
       ))}
     </div>

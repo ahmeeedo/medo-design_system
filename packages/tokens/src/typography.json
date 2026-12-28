@@ -8,7 +8,7 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "DM Sans for all text – headings, body, labels, metadata."
+        "$description": "DM Sans for all text: headings, body, labels, metadata."
       },
       "mono": {
         "$type": "fontFamily",
@@ -17,7 +17,7 @@
           "ui-monospace",
           "monospace"
         ],
-        "$description": "DM Mono for code only – code samples, token and class names, prop types."
+        "$description": "DM Mono for code only: code samples, token and class names, prop types."
       }
     },
     "size": {
@@ -27,7 +27,7 @@
           "value": 11,
           "unit": "px"
         },
-        "$description": "11 px: label/xs – counters and badges, short metadata only."
+        "$description": "11 px: label/xs. For counters, badges and other short metadata only."
       },
       "xs": {
         "$type": "dimension",
@@ -35,7 +35,7 @@
           "value": 12,
           "unit": "px"
         },
-        "$description": "12 px: label/sm, caption, overline, code/sm – short metadata only, never running text."
+        "$description": "12 px: label/sm, caption, overline and code/sm. For short metadata only, never running text."
       },
       "sm": {
         "$type": "dimension",
@@ -43,7 +43,7 @@
           "value": 14,
           "unit": "px"
         },
-        "$description": "14 px: body/sm, label/md, code/md – dense interfaces, tables, menus, form labels."
+        "$description": "14 px: body/sm, label/md, code/md (dense interfaces, tables, menus, form labels)."
       },
       "base": {
         "$type": "dimension",
@@ -51,7 +51,7 @@
           "value": 16,
           "unit": "px"
         },
-        "$description": "16 px (1 rem): body/md and label/lg – running text and large controls."
+        "$description": "16 px (1 rem): body/md and label/lg (running text and large controls)."
       },
       "lg": {
         "$type": "dimension",
@@ -59,7 +59,7 @@
           "value": 18,
           "unit": "px"
         },
-        "$description": "18 px: body/lg and heading/sm – lead text and small headings."
+        "$description": "18 px: body/lg and heading/sm (lead text and small headings)."
       },
       "xl": {
         "$type": "dimension",
@@ -67,7 +67,7 @@
           "value": 20,
           "unit": "px"
         },
-        "$description": "20 px: heading/md – dialog and section titles."
+        "$description": "20 px: heading/md (dialog and section titles)."
       },
       "2xl": {
         "$type": "dimension",
@@ -75,7 +75,7 @@
           "value": 24,
           "unit": "px"
         },
-        "$description": "24 px: heading/lg – page sections and long-form headings."
+        "$description": "24 px: heading/lg (page sections and long-form headings)."
       },
       "3xl": {
         "$type": "dimension",
@@ -83,7 +83,7 @@
           "value": 30,
           "unit": "px"
         },
-        "$description": "30 px: heading/xl – page titles."
+        "$description": "30 px: heading/xl (page titles)."
       },
       "4xl": {
         "$type": "dimension",
@@ -91,7 +91,7 @@
           "value": 36,
           "unit": "px"
         },
-        "$description": "36 px: display/md – marketing and hero titles."
+        "$description": "36 px: display/md (marketing and hero titles)."
       },
       "5xl": {
         "$type": "dimension",
@@ -99,7 +99,7 @@
           "value": 48,
           "unit": "px"
         },
-        "$description": "48 px: display/lg – hero titles."
+        "$description": "48 px: display/lg (hero titles)."
       },
       "6xl": {
         "$type": "dimension",
@@ -107,7 +107,7 @@
           "value": 64,
           "unit": "px"
         },
-        "$description": "64 px: display/xl – the largest hero title."
+        "$description": "64 px: display/xl (the largest hero title)."
       }
     },
     "line-height": {
@@ -211,7 +211,7 @@
       "bold": {
         "$type": "fontWeight",
         "$value": 700,
-        "$description": "Bold (700): strong labels – selected, sorted or unread."
+        "$description": "Bold (700): strong labels that are selected, sorted or unread."
       }
     },
     "tracking": {
@@ -221,7 +221,7 @@
           "value": -0.02,
           "unit": "em"
         },
-        "$description": "Letter spacing −2 %: display titles, so large type does not look loose."
+        "$description": "Letter spacing −2%: display titles, so large type does not look loose."
       },
       "snug": {
         "$type": "dimension",
@@ -229,7 +229,7 @@
           "value": -0.01,
           "unit": "em"
         },
-        "$description": "Letter spacing −1 %: the large headings (heading/lg, heading/xl)."
+        "$description": "Letter spacing −1%: the large headings (heading/lg, heading/xl)."
       },
       "normal": {
         "$type": "dimension",
@@ -245,7 +245,7 @@
           "value": 0.04,
           "unit": "em"
         },
-        "$description": "Letter spacing +4 % for text set in capitals, so it stays readable; no text style uses it."
+        "$description": "Letter spacing +4% for text set in capitals, so it stays readable; no text style uses it."
       }
     }
   },
@@ -260,7 +260,7 @@
           "lineHeight": 1.0625,
           "letterSpacing": "{font.tracking.tight}"
         },
-        "$description": "Largest hero title (64 px), once per page at most – marketing and landing pages."
+        "$description": "Largest hero title (64 px), once per page at most, for marketing and landing pages."
       },
       "lg": {
         "$type": "typography",
@@ -295,7 +295,7 @@
           "lineHeight": 1.2,
           "letterSpacing": "{font.tracking.snug}"
         },
-        "$description": "Page title (30 px) – one h1 per page in apps and documentation."
+        "$description": "Page title (30 px): one h1 per page in apps and documentation."
       },
       "lg": {
         "$type": "typography",
@@ -306,7 +306,7 @@
           "lineHeight": 1.3333,
           "letterSpacing": "{font.tracking.snug}"
         },
-        "$description": "Section heading (24 px) – h2 in pages and long-form text."
+        "$description": "Section heading (24 px): h2 in pages and long-form text."
       },
       "md": {
         "$type": "typography",
@@ -328,7 +328,7 @@
           "lineHeight": 1.5556,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Small heading (18 px) – card titles, h3, alert dialog titles."
+        "$description": "Small heading (18 px): card titles, h3, alert dialog titles."
       }
     },
     "body": {
@@ -341,7 +341,7 @@
           "lineHeight": 1.5556,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Lead text (18 px) – the intro paragraph below a page title."
+        "$description": "Lead text (18 px): the intro paragraph below a page title."
       },
       "md": {
         "$type": "typography",
@@ -352,7 +352,7 @@
           "lineHeight": 1.5,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Running text (16 px) – the default for paragraphs."
+        "$description": "Running text (16 px): the default for paragraphs."
       },
       "sm": {
         "$type": "typography",
@@ -363,7 +363,7 @@
           "lineHeight": 1.4286,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Dense text (14 px) – descriptions in components, tables, helper text."
+        "$description": "Dense text (14 px): descriptions in components and below fields, tables."
       },
       "sm-strong": {
         "$type": "typography",
@@ -374,7 +374,7 @@
           "lineHeight": 1.4286,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Emphasized dense text (14 px semibold) – unread excerpts, highlighted values."
+        "$description": "Emphasized dense text (14 px semibold): unread excerpts, highlighted values."
       }
     },
     "label": {
@@ -387,7 +387,7 @@
           "lineHeight": 1.5,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Label of large controls (16 px) – lg buttons and inputs."
+        "$description": "Label of large controls (16 px): lg buttons and inputs."
       },
       "lg-strong": {
         "$type": "typography",
@@ -398,7 +398,7 @@
           "lineHeight": 1.5,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Strong label (16 px bold) – emphasized values in large controls."
+        "$description": "Strong label (16 px bold): emphasized values in large controls."
       },
       "md": {
         "$type": "typography",
@@ -409,7 +409,7 @@
           "lineHeight": 1.4286,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Label of controls (14 px) – buttons, field labels, list titles, tabs."
+        "$description": "Label of controls (14 px): buttons, field labels, list titles, tabs."
       },
       "md-strong": {
         "$type": "typography",
@@ -420,7 +420,7 @@
           "lineHeight": 1.4286,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Strong label (14 px bold) – selected items, table headers in content, amounts."
+        "$description": "Strong label (14 px bold): selected items, table headers in content, amounts."
       },
       "sm": {
         "$type": "typography",
@@ -431,7 +431,7 @@
           "lineHeight": 1.3333,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Small label (12 px) – sm controls, table headers, tags; short text only."
+        "$description": "Small label (12 px): sm controls, table headers, tags; short text only."
       },
       "sm-strong": {
         "$type": "typography",
@@ -442,7 +442,7 @@
           "lineHeight": 1.3333,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Strong small label (12 px bold) – sorted columns, emphasized metadata."
+        "$description": "Strong small label (12 px bold): sorted columns, emphasized metadata."
       },
       "xs": {
         "$type": "typography",
@@ -453,7 +453,7 @@
           "lineHeight": 1.4545,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Smallest label (11 px) – counters and badges only."
+        "$description": "Smallest label (11 px): counters and badges only."
       }
     },
     "caption": {
@@ -465,7 +465,7 @@
         "lineHeight": 1.3333,
         "letterSpacing": "{font.tracking.normal}"
       },
-      "$description": "Metadata (12 px) – timestamps, image credits, limits below a slider; never running text."
+      "$description": "Metadata (12 px): timestamps, image credits, limits below a slider; never running text."
     },
     "overline": {
       "$type": "typography",
@@ -476,7 +476,7 @@
         "lineHeight": 1.3333,
         "letterSpacing": "{font.tracking.normal}"
       },
-      "$description": "Group heading (12 px semibold) – sections in navigation and listboxes."
+      "$description": "Group heading (12 px semibold): sections in navigation and listboxes."
     },
     "code": {
       "md": {
@@ -488,7 +488,7 @@
           "lineHeight": 1.4286,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Code (14 px DM Mono) – code blocks and inline code in text."
+        "$description": "Code (14 px DM Mono): code blocks and inline code in text."
       },
       "sm": {
         "$type": "typography",
@@ -499,7 +499,7 @@
           "lineHeight": 1.3333,
           "letterSpacing": "{font.tracking.normal}"
         },
-        "$description": "Small code (12 px DM Mono) – token names, IDs and keys in tables."
+        "$description": "Small code (12 px DM Mono): token names, IDs and keys in tables."
       }
     },
     "avatar": {

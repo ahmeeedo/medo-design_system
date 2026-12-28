@@ -9,7 +9,7 @@ import * as SearchStories from '../../../../packages/ui/src/search/Search.storie
 <DocHeader
   kind="Patterns"
   title="Search"
-  meta="Search field · Results · Filters · Quick search"
+  meta="Search field, Results, Filters, Quick search"
   subtitle="From a query to the right result: search page, filters on desktop and mobile, quick search."
   description={<p>Built from Search field, Search result, Tabs, Tag, Accordion, Checkbox and Radio groups, Select, Bottom Sheet and Pagination. The components are documented one by one; this page shows how they work together.</p>}
   nav={['Search page', 'Filters on desktop', 'Filters on mobile', 'Quick search', 'Rules']}
@@ -27,7 +27,7 @@ import * as SearchStories from '../../../../packages/ui/src/search/Search.storie
   <Canvas of={SearchStories.MobileFilters} />
 </DocSection>
 
-<DocSection n={4} title="Quick search" description="Cmd / Ctrl + K opens a modal for pages and objects: recent and suggested while empty, hits grouped by type while typing, “All results” at the end.">
+<DocSection n={4} title="Quick search" description="⌘ K or Ctrl K opens a modal for pages and objects: recent and suggested while empty, hits grouped by type while typing, “All results” at the end.">
   <Canvas of={SearchStories.Quick} />
 </DocSection>
 
@@ -39,7 +39,7 @@ import * as SearchStories from '../../../../packages/ui/src/search/Search.storie
     ['Landmark', <>Put the search area in a <Tok>{'<search>'}</Tok> element; name the field (label or <Tok>aria-label</Tok>).</>],
     ['Results', 'Announce the count politely. Every match in bold, never color alone. One link per result.'],
     ['Filters', 'Up to 4 above the list, 5 or more in a sidebar (desktop) or a Bottom Sheet (mobile). Apply on mobile with one button.'],
-    ['URL', 'Query, filters, sort and page in the URL – links can be shared and the back button works.'],
+    ['URL', 'Query, filters, sort and page in the URL, so links can be shared and the back button works.'],
     ['No results', 'An Empty state of type “no results”: say what was searched and offer a way out (clear filters, other words).'],
   ]}
 />
@@ -47,7 +47,7 @@ import * as SearchStories from '../../../../packages/ui/src/search/Search.storie
 </DocSection>
 
 <DocFooter>
-  {'Pattern: Search · @med-o/ui'}
+  {'Pattern: Search, @med-o/ui'}
   <SourceLink path="packages/ui/src/search" />
 </DocFooter>
 

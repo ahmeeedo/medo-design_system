@@ -34,7 +34,7 @@ React Aria naming: `onPress` instead of `onClick`, `isDisabled` instead of `disa
 
 The package is ESM only, one module per component. Modules that need the browser are marked `"use client"`; `Stack`, `Grid`, `Container`, `Badge` and `Code` render in React Server Components, so they add no JavaScript there.
 
-Every component module also has its own import path, named after it: `@med-o/ui/button`, `@med-o/ui/date-picker`, `@med-o/ui/quick-search`. A static import from `@med-o/ui` bundles the same, so use the paths where only one module may load – a component loaded on demand:
+Every component module also has its own import path, named after it: `@med-o/ui/button`, `@med-o/ui/date-picker`, `@med-o/ui/quick-search`. A static import from `@med-o/ui` bundles the same, so use the paths where only one module may load, such as a component that loads on demand:
 
 ```tsx
 const DatePicker = lazy(() => import('@med-o/ui/date-picker').then((m) => ({ default: m.DatePicker })));
@@ -44,7 +44,7 @@ const DatePicker = lazy(() => import('@med-o/ui/date-picker').then((m) => ({ def
 
 ## Layout
 
-`Container`, `Stack` and `Grid` apply the spacing rules of `@med-o/design-tokens` – no spacing value is chosen by hand:
+`Container`, `Stack` and `Grid` apply the spacing rules of `@med-o/design-tokens`, so no spacing value is chosen by hand:
 
 ```tsx
 import { Card, Container, Grid, Stack } from '@med-o/ui';
@@ -80,11 +80,11 @@ const button = manifest.components.find((c) => c.name === 'Button');
 | --- | --- | --- | --- |
 | 117 | 17.5 | 129 | 24 |
 
-Supported: the last two major versions; the table shows the minimum versions. Tested automatically in Chromium, WebKit and Firefox. Requires React 19; ESM only. Accessibility target WCAG 2.2 AA – please report a violation as a GitHub issue.
+Supported: the last two major versions; the table shows the minimum versions. Tested automatically in Chromium, WebKit and Firefox. Requires React 19; ESM only. Accessibility target WCAG 2.2 AA. Report a violation as a GitHub issue.
 
-While the package is 0.x, a patch only fixes bugs and a minor may contain breaking changes – each marked **Breaking:** in the changelog, with how to update. `@med-o/ui` and `@med-o/design-tokens` are always released together with the same version.
+While the package is 0.x, a patch only fixes bugs and a minor may contain breaking changes, each marked **Breaking:** in the changelog, with how to update. `@med-o/ui` and `@med-o/design-tokens` are always released together with the same version.
 
-[What's new](https://design.med-o.de/?path=/docs/what-s-new--docs) · [Versioning & support](https://design.med-o.de/?path=/docs/guides-versioning-support--docs)
+[What's new](https://design.med-o.de/?path=/docs/what-s-new--docs), [Versioning & support](https://design.med-o.de/?path=/docs/guides-versioning-support--docs)
 
 ## License
 

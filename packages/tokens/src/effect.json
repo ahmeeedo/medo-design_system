@@ -43,7 +43,7 @@
             }
           }
         ],
-        "$description": "Slightly raised elements on the page – elevated cards, the slider thumb, the selected tab thumb."
+        "$description": "Slightly raised elements on the page: elevated cards, the slider thumb, the selected tab thumb."
       },
       "2": {
         "$type": "shadow",
@@ -87,7 +87,7 @@
             }
           }
         ],
-        "$description": "Dropdowns – menus, popovers, listboxes, tooltips."
+        "$description": "Dropdowns: menus, popovers, listboxes, tooltips."
       },
       "3": {
         "$type": "shadow",
@@ -131,7 +131,7 @@
             }
           }
         ],
-        "$description": "Floating bars above the page – toasts and the Bulk action bar."
+        "$description": "Floating bars above the page: toasts and the Bulk action bar."
       },
       "4": {
         "$type": "shadow",
@@ -175,7 +175,7 @@
             }
           }
         ],
-        "$description": "Modal layers – dialogs, drawers and bottom sheets."
+        "$description": "Modal layers: dialogs, drawers and bottom sheets."
       }
     },
     "focus": {
@@ -267,7 +267,7 @@
             "inset": true
           }
         ],
-        "$description": "Focus ring inside an element that cannot show a ring outside – rows, cells, headers in clipped containers."
+        "$description": "Focus ring inside an element that cannot show a ring outside: rows, cells, headers in clipped containers."
       }
     }
   },

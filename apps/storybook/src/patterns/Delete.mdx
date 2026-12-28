@@ -12,9 +12,9 @@ import * as ListViewStories from '../../../../packages/ui/src/list-view/ListView
 <DocHeader
   kind="Patterns"
   title="Delete"
-  meta="Undo · Confirm · Bulk · Swipe"
+  meta="Undo, Confirm, Bulk, Swipe"
   subtitle="Undo when you can, confirm when you must."
-  description={<p>Asking before every deletion trains people to click “Delete” without reading. Do reversible deletions at once and offer Undo; ask only when the result cannot be taken back or affects other people.</p>}
+  description={<p>Asking before every deletion trains people to press “Delete” without reading. Do reversible deletions at once and offer Undo; ask only when the result cannot be taken back or affects other people.</p>}
   nav={['Decide', 'Undo with a Toast', 'Confirm with an Alert dialog', 'Several items', 'Swipe on touch', 'Texts']}
 />
 
@@ -44,7 +44,7 @@ import * as ListViewStories from '../../../../packages/ui/src/list-view/ListView
   <Canvas of={BulkStories.WithListView} />
 </DocSection>
 
-<DocSection n={5} title="Swipe on touch" description="A shortcut on touch only – mouse and keyboard use the “…” menu with the same actions.">
+<DocSection n={5} title="Swipe on touch" description="A shortcut on touch only. Mouse and keyboard use the “…” menu with the same actions.">
   <Canvas of={ListViewStories.Swipe} />
 </DocSection>
 
@@ -53,7 +53,7 @@ import * as ListViewStories from '../../../../packages/ui/src/list-view/ListView
 <Notes title="Name the object, say the consequence once">
   <ul>
     <li>Name the object: “Delete Q3-Report.pdf?”, then “Q3-Report.pdf deleted”.</li>
-    <li>Say the consequence once: “This cannot be undone.” – not in the title and the body.</li>
+    <li>Say the consequence once: “This cannot be undone.” Not in the title and the body.</li>
     <li>Never “Are you sure?”, “OK” or “Yes”.</li>
   </ul>
 </Notes>
@@ -61,7 +61,7 @@ import * as ListViewStories from '../../../../packages/ui/src/list-view/ListView
 </DocSection>
 
 <DocFooter>
-  {'Pattern: Delete · @med-o/ui'}
+  {'Pattern: Delete, @med-o/ui'}
   <SourceLink path="packages/ui/src" />
 </DocFooter>
 

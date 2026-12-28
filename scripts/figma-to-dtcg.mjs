@@ -158,7 +158,7 @@ for (const [name, value] of Object.entries(motionVars)) {
     const { curve, ms } = springToCss(value.spring.bounce, perceptual);
     // Not a DTCG type: the curve is a CSS easing string; the spring parameters stay in $extensions.
     set(motion, path, { $type: 'string', $value: curve, $extensions: { 'com.medo': { spring: { bounce: value.spring.bounce, duration: perceptual } } }, ...description });
-    set(motion, `${path}-duration`, { $type: 'duration', $value: { value: ms, unit: 'ms' }, $description: `Settle time of ${name.replace('motion/', '')} – use it as transition-duration with the curve.` });
+    set(motion, `${path}-duration`, { $type: 'duration', $value: { value: ms, unit: 'ms' }, $description: `Settle time of ${name.replace('motion/', '')}. Use it as transition-duration with the curve.` });
   } else set(motion, path, { $type: 'duration', $value: { value: Math.round(value * 1000), unit: 'ms' }, ...description });
 }
 const layer = {};
