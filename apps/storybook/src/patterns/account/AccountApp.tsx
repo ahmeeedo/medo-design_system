@@ -534,7 +534,7 @@ export function OrdersPage({ level = 1, mobile = false, state }: { level?: Level
       <ActiveFilters filters={active} onRemove={(id) => (id === 'status' ? setStatus(null) : setPeriod(null))} onClear={reset} />
       <Table
         aria-label="Orders"
-        aria-busy={state === 'loading' || undefined}
+        isLoading={state === 'loading'}
         sortDescriptor={sort}
         onSortChange={setSort}
         onRowAction={(key) => setOpen(orders.find((o) => o.id === key) ?? null)}

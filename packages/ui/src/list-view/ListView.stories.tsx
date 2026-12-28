@@ -8,6 +8,7 @@ import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
 import { Menu, MenuButton, MenuItem, MenuTrigger } from '../menu/Menu';
 import { Switch } from '../switch/Switch';
+import { Tag, TagGroup } from '../tag/Tag';
 import { EmptyState } from '../empty-state/EmptyState';
 import { ToastRegion, toast } from '../toast/Toast';
 import { interactionTest, row, semantic } from '../story-helpers';
@@ -486,5 +487,43 @@ export const LastRowTest: Story = {
     await expect(canvas.getByText('Second list is empty')).toBeVisible();
     await new Promise((resolve) => setTimeout(resolve, 300));
     await expect(empty).toHaveFocus();
+  },
+};
+
+/** A stored address can be anything: one that would run code does nothing, the others work. */
+export const UnsafeAddressTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: unsafe address',
+  render: () => {
+    const run = 'javascript:window.dispatchEvent(new Event("medo-unsafe"))';
+    return (
+      <>
+        <ListView aria-label="Links">
+          <ListRow id="row" title="Website" href={run} />
+          <ListRow id="spaced" title="Shop" href={` java\nscript:${run.slice(11)}`} />
+          <ListRow id="safe" title="Billing" href="#billing" />
+        </ListView>
+        <ListView aria-label="Cards" variant="cards">
+          <ListCard id="card" title="Portfolio" href={run} />
+        </ListView>
+        <TagGroup aria-label="Tags">
+          <Tag id="tag" href={run}>
+            Blog
+          </Tag>
+        </TagGroup>
+      </>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const ran = fn();
+    window.addEventListener('medo-unsafe', ran);
+    try {
+      for (const name of ['Website', 'Shop', 'Portfolio', 'Blog']) await userEvent.click(canvas.getByText(name));
+      await expect(canvas.getByRole('row', { name: 'Billing' })).toHaveAttribute('data-href', '#billing');
+      await expect(ran).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener('medo-unsafe', ran);
+    }
   },
 };

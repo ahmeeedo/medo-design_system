@@ -37,7 +37,7 @@ export function QuickSearchTrigger({ children, shortcut = 'Mod+K', className, st
       <span className="medo-quick-search-trigger__label">{children ?? m.quickSearch.trigger}</span>
       {shortcut && (
         <span className="medo-quick-search-trigger__shortcut" aria-hidden="true">
-          <Badge size="sm">{formatShortcut(shortcut, m.keys.control)}</Badge>
+          <Badge size="sm">{formatShortcut(shortcut, m.keys)}</Badge>
         </span>
       )}
     </AriaButton>

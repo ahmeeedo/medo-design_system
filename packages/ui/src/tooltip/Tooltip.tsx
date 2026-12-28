@@ -36,7 +36,16 @@ export interface TooltipProps extends Omit<AriaTooltipProps, 'children' | 'class
   className?: string;
 }
 
-const KEY_LABELS: Record<string, string> = { Meta: '⌘', Shift: '⇧', Alt: 'Alt' };
+const KEY_LABELS: Record<string, string> = {
+  Meta: '⌘',
+  Shift: '⇧',
+  Escape: 'Esc',
+  Backspace: '⌫',
+  ArrowUp: '↑',
+  ArrowDown: '↓',
+  ArrowLeft: '←',
+  ArrowRight: '→',
+};
 
 /** True on macOS and iOS: “Mod” means ⌘ there, Ctrl everywhere else. */
 const isApple = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -48,13 +57,16 @@ export const resolveShortcut = (keys: string) => keys.replace(/\bMod\b/g, isAppl
  * Visible form of an aria-keyshortcuts value: “Ctrl C” for “Control+C”, “⌘ C” for “Meta+C”, “Mod+C” by the platform.
  *
  * @param keys The shortcut in aria-keyshortcuts syntax (“Mod+C”).
- * @param control The name of the Control key in the current language (“Strg” in German: `useMessages().keys.control`).
+ * @param names The key names of the current language (`useMessages().keys`): “Strg” and “Entf” in German. A text is the
+ * name of the Control key only.
  */
-export const formatShortcut = (keys: string, control = 'Ctrl') =>
-  resolveShortcut(keys)
+export const formatShortcut = (keys: string, names: string | { control: string; delete?: string } = 'Ctrl') => {
+  const { control, delete: del = 'Del' } = typeof names === 'string' ? { control: names } : names;
+  return resolveShortcut(keys)
     .split('+')
-    .map((k) => (k === 'Control' ? control : (KEY_LABELS[k] ?? k)))
+    .map((k) => (k === 'Control' ? control : k === 'Delete' ? del : (KEY_LABELS[k] ?? k)))
     .join(' ');
+};
 
 /** Tooltip – short label on hover or focus. Top, 8 px offset, flips if needed. */
 export function Tooltip({ children, shortcut, placement = 'top', offset = 8, className, ...props }: TooltipProps) {

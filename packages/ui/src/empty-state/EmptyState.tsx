@@ -69,7 +69,7 @@ export function EmptyState({
   ...props
 }: EmptyStateProps) {
   const titleId = useId();
-  const { icon: defaultIcon, tone } = defaults[type];
+  const { icon: defaultIcon, tone } = defaults[type] ?? defaults['first-use'];
   const isInline = size === 'inline';
   const Tag: ElementType = isInline ? 'div' : 'section';
   const Title: ElementType = isInline ? 'p' : `h${headingLevel ?? (size === 'page' ? 2 : 3)}`;

@@ -7,6 +7,7 @@ import { AvatarSizeContext } from '../avatar/Avatar';
 import { Checkbox } from '../checkbox/Checkbox';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { safeHref, safeRel } from '../utils/href';
 import { useMessages } from '../i18n/I18n';
 
 export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'style' | 'layout' | 'keyboardNavigationBehavior'> {
@@ -191,6 +192,8 @@ export function ListRow({ title, description, lines, leading, meta, trailing, ch
   return (
     <GridListItem
       {...props}
+      href={safeHref(props.href)}
+      rel={safeRel(props.target, props.rel)}
       textValue={title}
       className={cx('medo-list-row', `medo-list-row--lines-${rowLines}`, unread && 'medo-list-row--unread', swipe && 'medo-list-row--swipe')}
     >
@@ -433,7 +436,7 @@ export interface ListCardProps extends Omit<GridListItemProps, 'children' | 'cla
  */
 export function ListCard({ title, amount, description, meta, status, ...props }: ListCardProps) {
   return (
-    <GridListItem {...props} textValue={title} className="medo-list-card">
+    <GridListItem {...props} href={safeHref(props.href)} rel={safeRel(props.target, props.rel)} textValue={title} className="medo-list-card">
       {({ selectionMode }) => (
         <>
           {selectionMode !== 'none' && (

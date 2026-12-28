@@ -5,7 +5,7 @@ import { Form as AriaForm, FormValidationContext, type FormProps as AriaFormProp
 import { Alert } from '../alert/Alert';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
-import { FormPendingContext, useReportPending } from './pending';
+import { ActionRunContext, FormPendingContext, isNavigation, useReportPending } from './pending';
 
 /**
  * Errors the server found in the input. Reject `onSave` (or a Dialog's `onAction`) with it.
@@ -52,7 +52,9 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
    * Saves the input (gets the FormData). Runs only when every field is valid. Return a promise: while it runs the form
    * is pending; reject with FieldErrors to show the server's messages at the fields; any other rejection shows
    * “could not save” as a Toast with Retry. The input always stays. Without a ToastRegion, and in a Dialog, the message
-   * is an Alert above the fields.
+   * is an Alert above the fields. When people leave the form while it saves (they close the Dialog, open another page),
+   * the result comes as a Toast, and Retry sends the same input again. `redirect()` in a server action of Next.js is a
+   * success, not a failure.
    */
   onSave?: (data: FormData) => Promise<unknown> | void;
   /** A problem of the whole form that belongs to no field (“The offer has expired”). Shown above the fields, focused. */
@@ -70,6 +72,7 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
  * - Saving failed: an error Toast that stays and offers Retry.
  * - While it saves, its submit button is pending: the Button in it, or one outside that names it with `form`.
  * - What was typed always stays. A server message disappears once its field was changed and left (React Aria).
+ * - The form can be gone when the save ends (a closed Dialog, another page): the result is a Toast then.
  */
 export function Form({ children, onSave, onSubmit, formError: formErrorProp, saveErrorMessage, validationErrors, className, ...props }: FormProps) {
   const m = useMessages();
@@ -81,6 +84,14 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
   const [announcement, setAnnouncement] = useState('');
   const invalid = useRef(0);
   const failedToast = useRef<() => void>(undefined);
+  const dialog = useContext(ActionRunContext);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   useReportPending(props.id, pending);
   const formError = formErrorProp ?? ownFormError;
   // A stable object: React Aria shows server messages again whenever it gets a new one, also after the field changed.
@@ -126,20 +137,45 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     if (formError) alertRef.current?.focus();
   }, [formError]);
 
-  // A failed action is a Toast. The module loads only now, so a form does not bring it along; when even that fails
-  // (offline), when the app shows no toasts or when the form stands in a dialog, the message is above the fields.
-  const reportFailure = async () => {
+  // The module loads only when a toast is needed, so a form does not bring it along. undefined: it cannot load
+  // (offline) or the app shows no toasts.
+  const loadToast = async () => {
+    const module = await import('../toast/Toast').catch(() => undefined);
+    return module?.hasToastRegion() ? module.toast : undefined;
+  };
+
+  // A failed action is a Toast. In a dialog, and without toasts, the message is above the fields.
+  const reportFailure = async (retry: () => void) => {
     const message = saveErrorMessage ?? m.form.saveFailed;
-    const form = ref.current;
-    if (!form?.closest('[role="dialog"], [role="alertdialog"]')) {
-      const module = await import('../toast/Toast').catch(() => undefined);
-      if (module?.hasToastRegion()) {
-        const key = module.toast(message, { persistent: true, action: { label: m.upload.retryShort, onAction: () => form?.requestSubmit() } });
-        failedToast.current = () => module.toast.close(key);
+    if (!ref.current?.closest('[role="dialog"], [role="alertdialog"]')) {
+      const toast = await loadToast();
+      if (toast) {
+        const key = toast(message, { persistent: true, action: { label: m.upload.retryShort, onAction: retry } });
+        failedToast.current = () => toast.close(key);
         return;
       }
     }
     setOwnFormError(message);
+  };
+
+  // The form is gone (its dialog was closed, people went on to another page): there are no fields to show a message
+  // at, and what was typed is only in `data`. So the result is a Toast, and Retry sends the same data again.
+  const settleInBackground = async (data: FormData, saving: Promise<unknown>) => {
+    const texts = dialog?.backgroundToast;
+    try {
+      await saving;
+      if (texts) (await loadToast())?.(texts.success);
+    } catch (error) {
+      if (isNavigation(error)) throw error;
+      const fields = error instanceof FieldErrors;
+      const reopen = dialog?.reopen;
+      const again = () => settleInBackground(data, Promise.resolve(onSave?.(data)));
+      (await loadToast())?.(texts?.error ?? (fields && error.message ? error.message : (saveErrorMessage ?? m.form.saveFailed)), {
+        persistent: true,
+        // The same input would only be refused again: back to the fields instead.
+        action: !fields ? { label: m.upload.retryShort, onAction: again } : reopen && { label: m.dialog.reopen, onAction: () => reopen(error) },
+      });
+    }
   };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -154,10 +190,20 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     failedToast.current?.();
     failedToast.current = undefined;
     setPending(true);
+    const form = e.currentTarget;
+    // With the button that was pressed, so “Save draft” and “Publish” can be told apart by its name and value.
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    const data = new FormData(form, submitter instanceof HTMLElement && submitter.matches('button, input') ? submitter : null);
+    const opening = dialog?.opening.current;
+    const isHere = () => mounted.current && dialog?.opening.current === opening;
+    const saving = (async () => onSave(data))();
     try {
-      await onSave(new FormData(e.currentTarget));
+      await saving;
+      if (!isHere()) await settleInBackground(data, saving);
     } catch (error) {
-      if (error instanceof FieldErrors) {
+      if (isNavigation(error)) throw error;
+      if (!isHere()) await settleInBackground(data, saving);
+      else if (error instanceof FieldErrors) {
         setServerErrors(error.fields);
         const names = Object.keys(error.fields);
         if (names.length) {
@@ -166,7 +212,8 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
         }
         if (error.formError) setOwnFormError(error.formError);
       } else {
-        await reportFailure();
+        // Retry sends the form as it is then. When it is gone by that time, it sends what was typed.
+        await reportFailure(() => (mounted.current ? form.requestSubmit(submitter) : void settleInBackground(data, Promise.resolve(onSave(data)))));
       }
     } finally {
       setPending(false);

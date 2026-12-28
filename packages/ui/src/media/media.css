@@ -5,7 +5,7 @@
  *     preview (blur-up) | Skeleton · <img class="medo-image__img"> · error (image-off) · overlay · badge · play
  *   </div>
  * Surface surface/subtle · radius/md · optional 1 px border/media inside · fade-in 250 ms (100 ms with reduced motion)
- * Overlay: gradient transparent → overlay/media, 55 % (min 96), padding 16, title heading/sm + meta caption, text/on-media
+ * Overlay: overlay/media behind the text, 64 of gradient beyond it, padding 16, title heading/sm + meta caption, text/on-media
  * Badge inset 12 · Play md 48 / lg 64, overlay/media, icon 20 / 28, hover/pressed/focus from the surrounding link
  * Figure gap space/2 · caption body/sm · credit caption · text/secondary
  * Embed consent surface/subtle + border/default · radius/md · Default padding space/8 · Compact (< 480) padding space/4
@@ -111,7 +111,10 @@
   pointer-events: none;
 }
 
-/* Text overlay on a gradient – white text keeps ≥ 4.5 : 1 even on white images. */
+/*
+ * Text overlay: the text stands on the full overlay/media (5.7 : 1 on a white image, checked in the token build), and
+ * the gradient runs out beyond it. So the contrast does not depend on how long the text is.
+ */
 .medo-image__overlay {
   position: absolute;
   inset-inline: 0;
@@ -120,8 +123,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--medo-space-0-5);
-  block-size: 55%;
-  min-block-size: var(--medo-space-24);
   padding: var(--medo-space-4);
   color: var(--medo-color-text-on-media);
 }
@@ -129,13 +130,15 @@
 .medo-image__overlay--bottom {
   inset-block-end: 0;
   justify-content: flex-end;
-  background-image: linear-gradient(to bottom, transparent, var(--medo-color-overlay-media));
+  padding-block-start: var(--medo-space-16);
+  background-image: linear-gradient(to bottom, transparent, var(--medo-color-overlay-media) var(--medo-space-16));
 }
 
 .medo-image__overlay--top {
   inset-block-start: 0;
   justify-content: flex-start;
-  background-image: linear-gradient(to top, transparent, var(--medo-color-overlay-media));
+  padding-block-end: var(--medo-space-16);
+  background-image: linear-gradient(to top, transparent, var(--medo-color-overlay-media) var(--medo-space-16));
 }
 
 .medo-image__title {

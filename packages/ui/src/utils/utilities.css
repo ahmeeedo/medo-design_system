@@ -48,3 +48,118 @@
 .medo-upload__item[data-leaving='fade'] {
   overflow: visible;
 }
+
+/*
+ * A layer that closes is still there while it fades. A second click of a double click would run its action again, so
+ * the content takes no press then. The layer itself still catches it: the click must not reach the page below.
+ */
+:is(.medo-dialog-overlay, .medo-sheet-overlay, .medo-drawer-overlay, .medo-popover, .medo-menu-popover, .medo-listbox-popover)[data-exiting] > * {
+  pointer-events: none;
+}
+
+/*
+ * Long words without spaces (file names, addresses, German compounds) break where they would widen the page or run
+ * under a button. Rows that stay on one line cut them with an ellipsis instead.
+ */
+:is(
+  .medo-drawer,
+  .medo-sheet,
+  .medo-popover,
+  .medo-card,
+  .medo-link,
+  .medo-choice__label,
+  .medo-switch__label,
+  .medo-accordion__text,
+  .medo-progress__label,
+  .medo-slider__label,
+  .medo-figure__caption,
+  .medo-empty-state__title,
+  .medo-search-result,
+  .medo-carousel__title,
+  .medo-list__item,
+  .medo-list-card,
+  .medo-embed__content,
+  .medo-progress__header,
+  .medo-on-this-page__title,
+  .medo-dropzone__hint,
+  .medo-field__description,
+  .medo-upload,
+  .medo-field__label
+) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.medo-button, .medo-badge) {
+  max-inline-size: 100%;
+}
+
+.medo-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* `hidden` works on every component, also on those that set their own display (plain HTML and scripts use it). */
+:is([class^='medo-'], [class*=' medo-'])[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}
+
+/*
+ * Focus without React Aria: plain HTML has no [data-focus-visible], so the browser's own state shows the ring.
+ * Fields show it on their frame, choices on their box.
+ */
+:is([class^='medo-'], [class*=' medo-']):not([data-rac], .medo-button, .medo-link, input, textarea, select, [tabindex='-1']):focus-visible {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: calc(-1 * var(--medo-focus-ring-width));
+}
+
+/*
+ * High contrast mode of the system removes shadows, and with them the focus rings. Everything that shows its focus gets
+ * a real outline instead, inside its box, so no frame cuts it. On a selected element Highlight is the background
+ * already. Fields and choices show their focus on their own frame.
+ */
+@media (forced-colors: active) {
+  :is([class^='medo-'], [class*=' medo-'])[data-focus-visible]:not(input, textarea, .medo-input, .medo-date-input, .medo-date-segment, .medo-choice__button, .medo-button, .medo-tab) {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--medo-focus-ring-width));
+  }
+  :is([class^='medo-'], [class*=' medo-'])[data-focus-visible]:is([data-selected], [aria-current], [data-current]) {
+    outline-color: CanvasText;
+  }
+}
+
+/*
+ * Room for what stays in view: a control that gets the focus, and the target of a link, stop below a sticky header and
+ * above a bar at the bottom, never behind them (WCAG 2.4.11). A bar at the bottom also lifts the toasts. An app with a
+ * header of its own sets `scroll-padding` on the element that scrolls.
+ */
+html:has(.medo-site-header, .medo-app-header) {
+  scroll-padding-block-start: var(--medo-space-20);
+}
+
+html:has(.medo-tab-bar--always) {
+  --medo-toast-offset: var(--medo-space-16);
+
+  scroll-padding-block-end: var(--medo-space-20);
+}
+
+@media (max-width: 39.99875em) {
+  html:has(.medo-tab-bar) {
+    --medo-toast-offset: var(--medo-space-16);
+
+    scroll-padding-block-end: var(--medo-space-20);
+  }
+}
+
+/* Paper: fills print as they look, and what floats over the page stays away. */
+@media print {
+  :is([class^='medo-'], [class*=' medo-']) {
+    print-color-adjust: exact;
+  }
+  :is(.medo-site-header, .medo-app-header) {
+    position: static;
+  }
+  :is(.medo-toast-region, .medo-tab-bar, .medo-bulk-bar, .medo-skip-link) {
+    display: none;
+  }
+}

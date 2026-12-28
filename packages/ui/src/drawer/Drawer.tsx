@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { useDirtyGuard, type DirtyGuardProps } from '../dialog/AlertDialog';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { letGo } from '../utils/letGo';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
@@ -147,7 +148,7 @@ function SwipeToClose({ target, side, onClose }: { target: React.RefObject<HTMLE
         el.setPointerCapture(e.pointerId);
         drawer.setAttribute('data-dragging', '');
       }
-      drawer.style.transform = `translateX(${Math.max(0, dx) * dir}px)`;
+      drawer.style.setProperty('--_drag', `${Math.max(0, dx) * dir}px`);
     };
     const up = (e: PointerEvent) => {
       if (!start || e.pointerId !== start.id) return;
@@ -157,9 +158,8 @@ function SwipeToClose({ target, side, onClose }: { target: React.RefObject<HTMLE
       start = null;
       dragging = false;
       if (!wasDragging) return;
-      drawer.removeAttribute('data-dragging');
-      drawer.style.transform = '';
-      if (dx > drawer.offsetWidth * CLOSE_DISTANCE || (velocity > CLOSE_VELOCITY && dx > 24)) onClose();
+      if (dx > drawer.offsetWidth * CLOSE_DISTANCE || (velocity > CLOSE_VELOCITY && dx > 24)) letGo(drawer, onClose);
+      else letGo(drawer);
     };
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);

@@ -16,6 +16,7 @@ import { BadgeCount, BadgeDot } from '../badge/Badge';
 import { IconButton } from '../icon-button/IconButton';
 import { Tooltip, TooltipLink, TooltipTrigger } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { plain } from '../utils/highlight';
 import { SearchField } from '../search/SearchField';
 import { useMessages } from '../i18n/I18n';
 
@@ -42,7 +43,7 @@ const NavCloseContext = createContext<(() => void) | null>(null);
 export const NavFilterContext = createContext<{ query: string; showAll: boolean }>({ query: '', showAll: false });
 
 /** Case and accents do not count: “Über” matches “uber”. */
-const normalise = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const normalise = plain;
 
 /** True when an item, a group or a section in `children` – or its label – matches the normalized query. */
 function containsMatch(children: ReactNode, query: string): boolean {
@@ -98,7 +99,7 @@ export function useNavFilter(filter: boolean | NavFilterOptions | undefined, chi
   const openFirst = () => {
     if (query) fieldRef.current?.parentElement?.querySelector<HTMLElement>('.medo-nav__list a[href]')?.click();
   };
-  const options = typeof filter === 'object' ? filter : {};
+  const options = typeof filter === 'object' && filter ? filter : {};
   const label = options.label ?? m.navigation.filter;
   const field = filter ? (
     <div ref={fieldRef} className="medo-nav-filter">
@@ -502,6 +503,11 @@ export interface SiteHeaderProps {
   menuLabel?: string;
   /** Close button of the fullscreen menu. Default: built-in text. */
   closeLabel?: string;
+  /**
+   * Lines logo and actions up with a Container of this size, for pages with centered content. Default: the logo sits at
+   * the edge of the window.
+   */
+  contentSize?: 'md' | 'lg' | 'xl';
   /** auto: menu button below 768 px (CSS, so static pages do not jump). desktop and mobile force one of the two, e.g. for previews. */
   layout?: 'auto' | 'desktop' | 'mobile';
   /** No background at the top of the page, so a backdrop (`gradient/aurora`) or a hero image runs through the header; once the page scrolls, the surface at 80% with a blur. */
@@ -526,6 +532,7 @@ export function SiteHeader({
   'aria-label': labelProp,
   menuLabel: menuLabelProp,
   closeLabel: closeLabelProp,
+  contentSize,
   layout = 'auto',
   translucent = false,
 }: SiteHeaderProps) {
@@ -551,6 +558,7 @@ export function SiteHeader({
         `medo-site-header--${align}`,
         layout !== 'auto' && `medo-site-header--${layout === 'mobile' ? 'compact' : 'wide'}`,
         translucent && 'medo-site-header--translucent',
+        contentSize && `medo-site-header--content medo-site-header--content-${contentSize}`,
       )}
       data-scrolled={scrolled || undefined}
     >

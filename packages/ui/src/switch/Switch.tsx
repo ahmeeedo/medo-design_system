@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { SwitchButton, SwitchField, Text, type SwitchFieldProps } from 'react-aria-components';
 import { Check, LoaderCircle, X } from 'lucide-react';
+import { FieldErrorText } from '../field/Field';
 import { cx } from '../utils/cx';
 
 export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'className' | 'style'> {
@@ -10,6 +11,8 @@ export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'classN
   children: ReactNode;
   /** Text under the label: what changes when it is on. */
   description?: ReactNode;
+  /** Error text shown when the switch is invalid, such as a required one that is off. Default: built-in text. */
+  errorMessage?: ReactNode;
   /** md (36 × 20), lg (44 × 24, mobile). */
   size?: 'md' | 'lg';
   /** start: label first, switch at the end (settings lists). end: switch first (forms). */
@@ -23,6 +26,7 @@ export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'classN
 export function Switch({
   children,
   description,
+  errorMessage,
   size = 'md',
   labelPosition = 'end',
   isLoading,
@@ -58,6 +62,7 @@ export function Switch({
           {description}
         </Text>
       )}
+      <FieldErrorText errorMessage={errorMessage} rules={{ kind: 'switch' }} />
     </SwitchField>
   );
 }

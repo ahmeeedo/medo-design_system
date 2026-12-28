@@ -12,7 +12,6 @@ import {
   Input,
   Popover,
   TextField as AriaTextField,
-  useFilter,
   type ComboBoxProps as AriaComboBoxProps,
   type Key,
   type Selection,
@@ -20,12 +19,13 @@ import {
 import { ChevronDown, CircleAlert, Plus, Search, X } from 'lucide-react';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button } from '../button/Button';
-import { FieldFooter, FieldLabel } from '../field/Field';
+import { FieldFooter, FieldLabel, useClearError } from '../field/Field';
 import { ListBox, ListBoxMessage, ListBoxSection, OptionHighlightContext, Option } from '../listbox/ListBox';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { Tag, TagGroup } from '../tag/Tag';
 import { InputAction, type InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import { containsText } from '../utils/highlight';
 import { useFitCount } from '../utils/useFitCount';
 import { ValueTags } from '../utils/ValueTags';
 import { useMessages } from '../i18n/I18n';
@@ -181,9 +181,13 @@ export function Combobox<T extends object, M extends ComboMode = 'single'>({
 
   return (
     <AriaComboBox<T, M>
+      defaultFilter={containsText}
       {...(props as AriaComboBoxProps<T, M>)}
       selectionMode={selectionMode}
       value={value as never}
+      defaultValue={defaultValue as never}
+      // A disabled field is not part of the form, like every other field.
+      name={props.isDisabled ? undefined : props.name}
       onChange={handleChange as never}
       onInputChange={(text) => {
         textRef.current = text;
@@ -195,6 +199,8 @@ export function Combobox<T extends object, M extends ComboMode = 'single'>({
       className={cx('medo-field', 'medo-combobox', className)}
     >
       <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>
+      <ClearError root={groupRef} />
+      {!multiple && props.inputValue !== undefined && !props.allowsCustomValue && <KeepChosenText onInputChange={onInputChange} />}
       <Group ref={groupRef} className={cx('medo-input', `medo-input--${size}`, 'medo-combobox__field')} onMouseDown={focusInput}>
         {leadingIcon && (
           <span className="medo-input__icon" aria-hidden="true">
@@ -239,6 +245,38 @@ export function Combobox<T extends object, M extends ComboMode = 'single'>({
   );
 }
 
+/** The message goes as soon as an option is chosen. */
+function ClearError({ root }: { root: React.RefObject<HTMLElement | null> }) {
+  const state = useContext(ComboBoxStateContext);
+  useClearError(root, state, state?.value);
+  return null;
+}
+
+/**
+ * Search on the server: the app owns the text, so React Aria does not write the chosen option into the field. This
+ * asks the app for it: after a choice, and when people leave a search without one.
+ */
+function KeepChosenText({ onInputChange }: { onInputChange?: (value: string) => void }) {
+  const state = useContext(ComboBoxStateContext);
+  const value = (state?.value ?? null) as Key | null;
+  const isFocused = !!state?.isFocused;
+  // The results of a new search no longer hold the chosen option, so its text is remembered.
+  const chosen = useRef<{ key: Key | null; text: string }>({ key: null, text: '' });
+  const item = value === null ? null : state?.collection.getItem(value);
+  if (value === null) chosen.current = { key: null, text: '' };
+  else if (item) chosen.current = { key: value, text: item.textValue };
+  const before = useRef({ value, isFocused });
+  useEffect(() => {
+    const last = before.current;
+    before.current = { value, isFocused };
+    const picked = value !== last.value && value !== null;
+    const left = last.isFocused && !isFocused;
+    if (!state || (!picked && !left) || (value !== null && chosen.current.key !== value)) return;
+    if (state.inputValue !== chosen.current.text) onInputChange?.(chosen.current.text);
+  });
+  return null;
+}
+
 /** Text input. Multi: Backspace in the empty input removes the last value. */
 function ComboInput({
   ref,
@@ -255,6 +293,12 @@ function ComboInput({
   const state = useContext(ComboBoxStateContext);
   const values = Array.isArray(state?.value) ? state.value : [];
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // Alt and arrow down opens all options, whatever the text (ARIA combobox pattern).
+    if (state && e.key === 'ArrowDown' && e.altKey && !state.isOpen) {
+      e.preventDefault();
+      state.open(null, 'manual');
+      return;
+    }
     if (!multiple || !state || e.key !== 'Backspace' || state.inputValue !== '' || values.length === 0) return;
     const last = state.selectedItems.at(-1);
     state.setValue(values.slice(0, -1));
@@ -513,7 +557,6 @@ function ComboboxSheet<T extends object>({
     if (inputValue === undefined) setOwnSearch(text);
     onInputChange?.(text);
   };
-  const { contains } = useFilter({ sensitivity: 'base' });
   const list = items ?? defaultItems;
   const keys = Array.isArray(value) ? value : value == null ? [] : [value];
   const opened = useRef<string | null>(null);
@@ -523,6 +566,8 @@ function ComboboxSheet<T extends object>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [missing, setMissing] = useState(false);
   const invalid = isInvalid || missing;
+  // Search on the server: the results of another search do not hold the chosen option, so its label is remembered.
+  const labels = useRef(new Map<Key, string>());
   const reset = useRef(() => {});
   reset.current = () => {
     setMissing(false);
@@ -547,7 +592,11 @@ function ComboboxSheet<T extends object>({
     } else if (commit === 'onClose' && multiple && opened.current !== null && opened.current !== JSON.stringify(keys)) {
       onApply?.(keys);
     }
-    if (!next) opened.current = null;
+    if (!next) {
+      opened.current = null;
+      // The next opening starts with all options, and a search on the server asks for them now.
+      if (search) setSearch('');
+    }
     setOpen(next);
   };
 
@@ -572,7 +621,8 @@ function ComboboxSheet<T extends object>({
     <CollectionBuilder content={content}>
       {(collection) => {
         const nodes = [...collection.getKeys()].map((key) => collection.getItem(key)).filter((node) => node?.type === 'item');
-        const text = keys.map((key) => collection.getItem(key)?.textValue ?? String(key));
+        for (const node of nodes) labels.current.set(node!.key, node!.textValue);
+        const text = keys.map((key) => labels.current.get(key) ?? String(key));
         const exact = nodes.some((node) => node!.textValue.toLocaleLowerCase() === query.toLocaleLowerCase());
         return (
           <div
@@ -608,6 +658,7 @@ function ComboboxSheet<T extends object>({
                 )}
                 <span className="medo-select__value" id={`${id}-value`} data-placeholder={keys.length === 0 || undefined}>
                   {keys.length === 0 ? placeholder : multiple ? <DisplayTags labels={text} size={size} /> : text[0]}
+                  {isRequired && <span className="medo-visually-hidden">, {m.common.required}</span>}
                   {isReadOnly && <span className="medo-visually-hidden">, {m.common.readOnly}</span>}
                 </span>
                 {!isReadOnly && (
@@ -631,7 +682,7 @@ function ComboboxSheet<T extends object>({
                 )
               )}
             </div>
-            {name && keys.map((key) => <input key={String(key)} type="hidden" name={name} value={String(key)} />)}
+            {name && !isDisabled && keys.map((key) => <input key={String(key)} type="hidden" name={name} value={String(key)} />)}
             {/* Native required check (hidden inputs are never validated): empty → the form is not sent, the message
                 shows and – as the first invalid field – the trigger takes the focus, like the popover input. */}
             {isRequired && !isDisabled && (
@@ -681,7 +732,7 @@ function ComboboxSheet<T extends object>({
                   : undefined
               }
             >
-              <Autocomplete inputValue={search} onInputChange={setSearch} filter={items ? undefined : contains}>
+              <Autocomplete inputValue={search} onInputChange={setSearch} filter={items ? undefined : containsText}>
                 <div className="medo-sheet__search">
                   <AriaTextField aria-label={m.common.search} autoFocus className="medo-input medo-input--lg">
                     <span className="medo-input__icon" aria-hidden="true">

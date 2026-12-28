@@ -101,6 +101,9 @@ export function sampleScreenshot() {
  */
 export const interactionTest: { name: string; tags: string[] } = { name: 'Interaction test', tags: ['!autodocs'] };
 
+/** React Aria's announcer of a pending state stays in the page for a few seconds after its button is gone, without a name. */
+export const afterPending = { a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } } };
+
 /**
  * Changes the size of the browser window during a test (Vitest only; in Storybook nothing happens – resize the
  * window by hand there). Resolves after the browser has laid out the new size.
@@ -125,6 +128,16 @@ export function openScreenKeyboard(height: number) {
     Reflect.deleteProperty(viewport, 'height');
     viewport.dispatchEvent(new Event('resize'));
   };
+}
+
+/**
+ * True when a press in the middle of the element reaches it. The clicks of a play function go straight to the element,
+ * so they also work on one that lies under something else, where a real click is lost.
+ */
+export function isOnTop(el: Element) {
+  const { left, top, width, height } = el.getBoundingClientRect();
+  const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+  return !!hit && (el === hit || el.contains(hit) || hit.contains(el));
 }
 
 /** True when the page scrolls sideways – content wider than the window. */

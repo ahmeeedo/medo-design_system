@@ -82,7 +82,7 @@ export function IconButton({ icon, variant = 'ghost', size = 'md', tooltip, shor
   return (
     <TooltipTrigger>
       {button}
-      <Tooltip shortcut={shortcutLabel ?? (shortcut && formatShortcut(shortcut, m.keys.control))}>{tooltip ?? props['aria-label']}</Tooltip>
+      <Tooltip shortcut={shortcutLabel ?? (shortcut && formatShortcut(shortcut, m.keys))}>{tooltip ?? props['aria-label']}</Tooltip>
     </TooltipTrigger>
   );
 }

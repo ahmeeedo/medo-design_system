@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useMemo, type ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import {
   DateInput,
   DatePicker as AriaDatePicker,
@@ -10,13 +10,12 @@ import {
   Dialog as AriaDialog,
   Group,
   Popover as AriaPopover,
-  useLocale,
   type DatePickerProps as AriaDatePickerProps,
   type DateRangePickerProps as AriaDateRangePickerProps,
   type DateValue,
   type ValidationResult,
 } from 'react-aria-components';
-import { DateFormatter, endOfMonth, getLocalTimeZone, startOfMonth, today, type CalendarDate } from '@internationalized/date';
+import { endOfMonth, getLocalTimeZone, startOfMonth, today, type CalendarDate } from '@internationalized/date';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button } from '../button/Button';
@@ -27,7 +26,7 @@ import { cx } from '../utils/cx';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { Calendar, RangeCalendar, type CalendarTexts } from './Calendar';
 import { en, useMessages, type Messages } from '../i18n/I18n';
-import { Segment, TimeField } from './DateField';
+import { Segment, TimeField, useLimitMessages } from './DateField';
 
 export interface DatePickerTexts extends CalendarTexts {
   openCalendar: string;
@@ -77,18 +76,11 @@ interface PickerBase {
   className?: string;
 }
 
-/** Messages that name the rule. Unavailable days: pass `texts.unavailable` with the reason (“We don’t deliver on weekends.”). */
-function useValidationMessages(t: DatePickerTexts, minValue?: DateValue | null, maxValue?: DateValue | null) {
-  const { locale } = useLocale();
-  const format = useMemo(() => new DateFormatter(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: getLocalTimeZone() }), [locale]);
-  const show = (d: DateValue) => format.format(d.toDate(getLocalTimeZone()));
-  return ({ validationDetails: v }: ValidationResult) => {
-    if (v.rangeUnderflow && v.rangeOverflow) return t.reversed;
-    if (v.rangeUnderflow && minValue) return t.beforeMin(show(minValue));
-    if (v.rangeOverflow && maxValue) return t.afterMax(show(maxValue));
-    if (v.badInput) return t.unavailable;
-    return undefined; // the built-in message of the field
-  };
+/** A range can break both limits, or end before it starts: React Aria reports the same for the two. */
+function RangeMessage({ t, limits, validation }: { t: DatePickerTexts; limits: (validation: ValidationResult) => ReactNode; validation: ValidationResult }) {
+  const value = useContext(DateRangePickerStateContext)?.value;
+  const reversed = value?.start && value.end && value.end.compare(value.start) < 0;
+  return reversed ? t.reversed : limits(validation);
 }
 
 /** Popover on desktop (Popover Size Auto), Bottom Sheet with “Done” on mobile. */
@@ -154,7 +146,7 @@ export function DatePicker<T extends DateValue>({
   const t: DatePickerTexts = { ...m.calendar, ...pickerTexts(m), ...texts };
   const mobile = useMediaQuery(MOBILE_QUERY);
   const sheet = overlay === 'sheet' || (overlay === 'auto' && mobile);
-  const messages = useValidationMessages(t, props.minValue, props.maxValue);
+  const messages = useLimitMessages(t, props.minValue, props.maxValue);
   const hasTime = !!props.granularity && props.granularity !== 'day';
 
   return (
@@ -261,7 +253,13 @@ export function DateRangePicker<T extends DateValue>({
   const t: DatePickerTexts = { ...m.calendar, ...pickerTexts(m), ...texts };
   const mobile = useMediaQuery(MOBILE_QUERY);
   const sheet = overlay === 'sheet' || (overlay === 'auto' && mobile);
-  const messages = useValidationMessages(t, props.minValue, props.maxValue);
+  const limits = useLimitMessages(t, props.minValue, props.maxValue);
+  const messages = (validation: ValidationResult) =>
+    validation.validationDetails.rangeUnderflow && validation.validationDetails.rangeOverflow ? (
+      <RangeMessage t={t} limits={limits} validation={validation} />
+    ) : (
+      limits(validation)
+    );
   const list = presets === true ? defaultDatePresets({}, m) : presets || undefined;
 
   return (

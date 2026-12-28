@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Button as AriaButton,
   Input as AriaInput,
@@ -9,7 +9,7 @@ import {
   type ButtonProps as AriaButtonProps,
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
-import { FieldFooter, FieldLabel } from '../field/Field';
+import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
 
@@ -62,11 +62,14 @@ export function TextField({
   ...props
 }: TextFieldProps) {
   const [length, setLength] = useState((props.value ?? props.defaultValue ?? '').length);
-  const count = props.value !== undefined ? props.value.length : length;
+  // An empty field of a database arrives as null: treated as empty, like a native input does.
+  const value = props.value === null ? '' : props.value;
+  const count = value?.length ?? length;
 
   return (
     <AriaTextField
       {...props}
+      value={value}
       className={cx('medo-field', className)}
       onChange={(value) => {
         setLength(value.length);
@@ -92,20 +95,6 @@ export function TextField({
       </FieldFooter>
     </AriaTextField>
   );
-}
-
-/**
- * “Reward early, punish late”: an error disappears as soon as the input is valid while typing –
- * new errors still only appear on blur or submit. React Aria commits validation on the native
- * change event (blur), so a valid input dispatches it early. Without this the error text vanished
- * on the next mousedown, the layout shifted and the click on e.g. “Save” missed its target.
- * Checked after the render, when React Aria has updated custom validity (validate functions).
- */
-function clearErrorWhenValid(e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) {
-  const el = e.currentTarget;
-  requestAnimationFrame(() => {
-    if (el.validity.valid && el.closest('[data-invalid]')) el.dispatchEvent(new Event('change'));
-  });
 }
 
 /** Visible counter plus a calm announcement for screen readers, one second after typing stops (not on every key). */

@@ -46,7 +46,7 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
   placeholder?: string;
   /** Hero / largest image at the top: loads first (eager, fetchpriority high). Everything else loads lazily. */
   priority?: boolean;
-  /** Text on a gradient: translatable, searchable, read by screen readers. Never bake text into images. */
+  /** Text on a dark layer: translatable, searchable, read by screen readers. Never bake text into images. */
   overlay?: { title: ReactNode; meta?: ReactNode; position?: 'bottom' | 'top' };
   /** One Badge (sm), top left. */
   badge?: ReactNode;
@@ -59,14 +59,15 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
 /**
  * Image – an image with reserved space and calm loading states. Loading: blur-up preview or
  * Skeleton; the image fades in (250 ms; 100 ms with reduced motion). Error keeps the space and shows image-off;
- * the alt text stays available. Overlays (text, badge, play) only on the loaded image.
+ * the alt text stays available. Text and badge are content: they are there from the server HTML on, and when the file is
+ * missing. The play button comes with the loaded image.
  * Server HTML: the image is visible, above its preview, so a file that arrives before hydration paints at once (no
  * late LCP); only an image the client finds still loading is hidden until it fades in.
  */
 export function Image({
   src,
   alt,
-  ratio = 'original',
+  ratio: ratioProp,
   fit = 'cover',
   radius = 'md',
   bordered,
@@ -94,6 +95,7 @@ export function Image({
     else setState('loading');
   }, [src]);
 
+  const ratio = ratioProp ?? 'original';
   const original = ratio === 'original';
   const { width, height } = props;
   const aspect = original ? (width && height ? `${width} / ${height}` : state === 'loaded' ? undefined : '3 / 2') : ratio.replace(':', ' / ');
@@ -130,13 +132,13 @@ export function Image({
           onError?.(e);
         }}
       />
-      {state === 'loaded' && overlay && (
+      {overlay && (
         <div className={cx('medo-image__overlay', `medo-image__overlay--${overlay.position ?? 'bottom'}`)}>
           <span className="medo-image__title">{overlay.title}</span>
           {overlay.meta && <span className="medo-image__meta">{overlay.meta}</span>}
         </div>
       )}
-      {state === 'loaded' && badge && <span className="medo-image__badge">{badge}</span>}
+      {badge && <span className="medo-image__badge">{badge}</span>}
       {state === 'loaded' && play && <MediaPlayButton size={play} className="medo-image__play" />}
     </div>
   );

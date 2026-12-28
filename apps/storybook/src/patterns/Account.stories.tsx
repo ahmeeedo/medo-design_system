@@ -45,7 +45,7 @@ const meta = {
           'After a page change the focus moves to the content, so keyboard and screen reader users start there.',
           'Exactly one h1: the page title in the AppHeader. Sections use h2.',
           'The number of results is a polite live region; removing a filter tag is announced.',
-          'Loading tables set `aria-busy` and keep their header; skeleton cells have a hidden “Loading”.',
+          'Loading tables are marked busy (`isLoading`) and keep their header; skeleton cells have a hidden “Loading”.',
         ],
       },
     },

@@ -1,10 +1,18 @@
 import type { ReactNode } from 'react';
 
-const plain = (text: string) =>
+/** Lower case, without accents. */
+export const plain = (text: string) =>
   text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
-    .toLocaleLowerCase();
+    .toLowerCase()
+    .replace(/ß/g, 'ss');
+
+/**
+ * Contains match of the lists that filter while typing: case and accents do not matter, in any language. (The
+ * collation of a language can tell “u” and “ü” apart, so “muller” would not find “Müller” in German.)
+ */
+export const containsText = (text: string, query: string) => plain(text).includes(plain(query));
 
 /**
  * Splits a text into parts that match the query and parts that don't – contains match, case and

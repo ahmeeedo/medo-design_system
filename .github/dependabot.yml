@@ -1,0 +1,23 @@
+# Dependabot: weekly updates for npm packages and GitHub Actions.
+# Minor and patch updates come in one pull request per ecosystem. Major updates stay separate: each may need code changes
+# and its own decision.
+# The ranges of the published packages stay as wide as they are: a new range only comes when the old one does not cover
+# the new version, so an update here does not force one in the apps.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    versioning-strategy: increase-if-necessary
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]

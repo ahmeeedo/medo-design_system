@@ -278,3 +278,14 @@ export const ScreenReaderTest: Story = {
     await expect(await spokenPhrases(canvasElement)).toEqual(TEXT_FIELD_PHRASES);
   },
 };
+
+/** An empty field of a database is null, whatever the type says: an empty field, not an error. */
+export const NullValueTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: value null',
+  render: () => <TextField label="Company" value={null as unknown as string} characterLimit={80} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Company' })).toHaveValue('');
+  },
+};

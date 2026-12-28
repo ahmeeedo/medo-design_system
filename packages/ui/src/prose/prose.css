@@ -95,3 +95,87 @@
 .medo-prose :is(th, td) {
   overflow-wrap: break-word;
 }
+
+/*
+ * Content from a CMS or Markdown: pictures, videos, tables, code and quotes without a class. Everything stays inside
+ * the column; what is wider scrolls in its own box.
+ */
+.medo-prose :is(img, video, iframe, svg):not([class]) {
+  max-inline-size: 100%;
+}
+
+.medo-prose :is(img, video):not([class]) {
+  block-size: auto;
+  border-radius: var(--medo-radius-lg);
+}
+
+.medo-prose iframe:not([class]) {
+  border: 0;
+  border-radius: var(--medo-radius-lg);
+}
+
+.medo-prose figure:not([class]) {
+  display: grid;
+  gap: var(--medo-space-2);
+  margin-inline: 0;
+}
+
+.medo-prose figcaption:not([class]) {
+  color: var(--medo-color-text-secondary);
+  font: var(--medo-typography-body-sm);
+}
+
+.medo-prose blockquote:not([class]) {
+  display: grid;
+  gap: var(--medo-space-3);
+  margin-inline: 0;
+  padding-inline-start: var(--medo-space-4);
+  border-inline-start: var(--medo-border-width-thick) solid var(--medo-color-border-strong);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-prose blockquote:not([class]) > * {
+  margin-block: 0;
+}
+
+.medo-prose hr:not([class]) {
+  inline-size: 100%;
+  margin-inline: 0;
+  border: 0;
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.medo-prose pre:not([class]) {
+  overflow-x: auto;
+  padding: var(--medo-space-4);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background-color: var(--medo-color-surface-subtle);
+  font: var(--medo-typography-code-md);
+  overflow-wrap: normal;
+}
+
+.medo-prose pre:not([class]) > code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+.medo-prose table:not([class]) {
+  display: block;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border-collapse: collapse;
+  font: var(--medo-typography-body-sm);
+}
+
+.medo-prose table:not([class]) :is(th, td) {
+  padding: var(--medo-space-3) var(--medo-space-4);
+  border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.medo-prose table:not([class]) th {
+  font: var(--medo-typography-label-md);
+}

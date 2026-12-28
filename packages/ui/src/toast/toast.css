@@ -51,7 +51,17 @@
   box-shadow: var(--medo-shadow-elevation-3);
   color: var(--medo-color-text-inverse);
   outline: none;
-  view-transition-class: medo-toast;
+  animation: medo-toast-in var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
+}
+
+/* The copy that fades out after a toast was removed (Toast.tsx): on its own, outside the region. */
+.medo-toast--leaving {
+  position: fixed;
+  z-index: var(--medo-layer-toast);
+  min-inline-size: 0;
+  max-inline-size: none;
+  pointer-events: none;
+  animation: medo-toast-out var(--medo-motion-duration-fast) var(--medo-motion-easing-exit) forwards;
 }
 
 .medo-toast[data-focus-visible] {
@@ -130,19 +140,8 @@
   }
 }
 
-/* ---------- Motion (View Transitions): in slides up with a smooth spring, out fades and shrinks a little;
- * the other toasts glide to their new place with the same spring. ---------- */
-
-::view-transition-group(.medo-toast) {
-  animation-duration: var(--medo-motion-spring-smooth-duration);
-  animation-timing-function: var(--medo-motion-spring-smooth);
-}
-::view-transition-new(.medo-toast):only-child {
-  animation: medo-toast-in var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
-}
-::view-transition-old(.medo-toast):only-child {
-  animation: medo-toast-out var(--medo-motion-duration-fast) var(--medo-motion-easing-exit) forwards;
-}
+/* ---------- Motion: in slides up with a smooth spring, out fades and shrinks a little; the other toasts glide to
+ * their new place with the same spring (Toast.tsx). ---------- */
 
 @keyframes medo-toast-in {
   from {
@@ -163,14 +162,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Reduced motion: toasts cross-fade, nothing slides. */
-  ::view-transition-group(.medo-toast) {
-    animation-duration: var(--medo-motion-duration-fast);
-  }
-  ::view-transition-new(.medo-toast):only-child {
+  /* Reduced motion: toasts fade, nothing slides. */
+  .medo-toast {
     animation: medo-toast-fade var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
-  ::view-transition-old(.medo-toast):only-child {
+  .medo-toast--leaving {
     animation: medo-toast-fade var(--medo-motion-duration-fast) var(--medo-motion-easing-standard) reverse forwards;
   }
 }

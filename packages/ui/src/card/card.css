@@ -165,7 +165,7 @@
 }
 
 /* Buttons and other controls stay clickable above the link. */
-.medo-card :is(.medo-card__header-actions, .medo-card__footer, .medo-card__body) :is(a, button, input, select, textarea, [tabindex]) {
+.medo-card :is(.medo-card__header-actions, .medo-card__footer, .medo-card__body) :is(a, button, input, select:not(.medo-select__native), textarea, [tabindex]) {
   position: relative;
   z-index: 1;
 }

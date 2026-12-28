@@ -22,7 +22,12 @@
   gap: var(--medo-space-2);
 }
 
+.medo-number-field__row > .medo-button {
+  flex: none;
+}
+
 .medo-number-field__row > .medo-input {
+  min-inline-size: 0;
   max-inline-size: var(--medo-size-width-3xs);
 }
 

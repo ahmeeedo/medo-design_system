@@ -6,6 +6,7 @@ import { Button } from '../button/Button';
 import { Tab, TabList, TabPanel, Tabs } from '../tabs/Tabs';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 
 /** Role of a piece of code. Each role has its color token: code/keyword, code/string … Plain code has no role. */
 export type CodeTokenRole = 'keyword' | 'string' | 'function' | 'constant' | 'comment' | 'punctuation';
@@ -232,9 +233,7 @@ function useScrolls(ref: React.RefObject<HTMLPreElement | null>) {
     if (!pre) return;
     const update = () => setScrolls(pre.scrollWidth > pre.clientWidth + 1);
     update();
-    const observer = new ResizeObserver(update);
-    observer.observe(pre);
-    return () => observer.disconnect();
+    return observeSize(pre, update);
   }, [ref]);
   return scrolls;
 }

@@ -1,11 +1,13 @@
 'use client';
 
-import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import {
   DateField as AriaDateField,
+  DateFieldStateContext,
   DateInput,
   DateSegment,
   TimeField as AriaTimeField,
+  TimeFieldStateContext,
   type DateFieldProps as AriaDateFieldProps,
   type DateValue,
   type TimeFieldProps as AriaTimeFieldProps,
@@ -13,14 +15,14 @@ import {
   type ValidationResult,
   useLocale,
 } from 'react-aria-components';
-import { DateFormatter } from '@internationalized/date';
+import { DateFormatter, getLocalTimeZone } from '@internationalized/date';
 import { Clock } from 'lucide-react';
-import { FieldFooter, FieldLabel } from '../field/Field';
+import { FieldFooter, FieldLabel, useClearError } from '../field/Field';
 import { ListBox, Option } from '../listbox/ListBox';
 import { Popover, PopoverTrigger } from '../popover/Popover';
 import { InputAction } from '../text-field/TextField';
 import { cx } from '../utils/cx';
-import { useMessages } from '../i18n/I18n';
+import { useMessages, type Messages } from '../i18n/I18n';
 
 /**
  * U+202F (narrow no-break space, before AM/PM in en-US) becomes a plain space. ICU versions differ here – Node and
@@ -29,10 +31,75 @@ import { useMessages } from '../i18n/I18n';
  */
 const literalText = (text: string) => text.replace(/\u202f/g, ' ');
 
+/** Texts that name the limit of a date or a time. */
+export type LimitTexts = Pick<Messages['datePicker'], 'beforeMin' | 'afterMax' | 'unavailable'>;
+
+const hasTime = (value: DateValue) => 'hour' in value;
+
+/**
+ * Messages that name the rule a date breaks, in the language of the app: React Aria's own come in the one of the
+ * browser. A limit with a time says the time too. `reversed` is asked only when both limits are broken.
+ */
+export function useLimitMessages(t: LimitTexts, minValue?: DateValue | null, maxValue?: DateValue | null) {
+  const { locale } = useLocale();
+  const show = (limit: DateValue) =>
+    new DateFormatter(locale, {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      ...(hasTime(limit) && { hour: '2-digit', minute: '2-digit' }),
+      timeZone: getLocalTimeZone(),
+    }).format(limit.toDate(getLocalTimeZone()));
+  return ({ validationDetails: v }: ValidationResult) => {
+    if (v.rangeUnderflow && minValue) return t.beforeMin(show(minValue));
+    if (v.rangeOverflow && maxValue) return t.afterMax(show(maxValue));
+    if (v.badInput) return t.unavailable;
+    return undefined; // the built-in message of the field
+  };
+}
+
+/**
+ * A date with an empty part: React Aria keeps the last complete date, and a form would send it although the field
+ * shows something else. The form asks for the rest instead. Also clears the message when the date is complete.
+ */
+function useCompleteDate(ref: RefObject<HTMLElement | null>, first: boolean) {
+  const m = useMessages().validation;
+  const date = useContext(DateFieldStateContext);
+  const time = useContext(TimeFieldStateContext);
+  const state = date ?? time;
+  const parts = state?.segments.filter((segment) => segment.isEditable) ?? [];
+  const empty = parts.filter((segment) => segment.isPlaceholder).length;
+  const incomplete = first && empty > 0 && empty < parts.length;
+  const was = useRef(false);
+  // After every render: React Aria writes the validity of the field into its inputs each time.
+  useEffect(() => {
+    if (!first || !state || (!incomplete && !was.current)) return;
+    const field = ref.current?.closest('.medo-field');
+    const inputs = field?.querySelectorAll<HTMLInputElement>('input') ?? [];
+    was.current = incomplete;
+    if (!incomplete) return;
+    for (const input of inputs) input.setCustomValidity(m.incompleteDate);
+    state.updateValidation({
+      isInvalid: true,
+      validationErrors: [m.incompleteDate],
+      validationDetails: { ...state.realtimeValidation.validationDetails, customError: true, valid: false },
+    });
+    // The field already shows another message (“Fill in this field.”): this one says what is missing now.
+    const shown = state.displayValidation;
+    if (shown.isInvalid && !shown.validationErrors.includes(m.incompleteDate)) state.commitValidation();
+  });
+  useClearError(ref, first ? state : null, state?.value);
+}
+
 /** One segment: a spinbutton, or a literal (separator) in the same character on server and browser. */
 export function Segment({ segment }: { segment: ComponentProps<typeof DateSegment>['segment'] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const date = useContext(DateFieldStateContext);
+  const time = useContext(TimeFieldStateContext);
+  const segments = (date ?? time)?.segments;
+  useCompleteDate(ref, segment.isEditable && segment.type === segments?.find((s) => s.isEditable)?.type);
   return (
-    <DateSegment segment={segment} className="medo-date-segment">
+    <DateSegment ref={ref} segment={segment} className="medo-date-segment">
       {segment.type === 'literal' ? literalText(segment.text) : undefined}
     </DateSegment>
   );
@@ -73,11 +140,12 @@ export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldP
  * `granularity="minute"` adds the time. For a calendar use DatePicker.
  */
 export function DateField<T extends DateValue>({ label, description, errorMessage, size = 'md', className, ...props }: DateFieldProps<T>) {
+  const messages = useLimitMessages(useMessages().datePicker, props.minValue, props.maxValue);
   return (
     <AriaDateField<T> shouldForceLeadingZeros {...props} className={cx('medo-field', 'medo-date-field', className)}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <DateSegments size={size} />
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage ?? messages} />
     </AriaDateField>
   );
 }
@@ -132,6 +200,11 @@ export function TimeField({
   );
   const key = (v?: TimeValue | null) => (v ? `${v.hour}:${v.minute}` : '');
   const text = (v: TimeValue) => format.format(new Date(2000, 0, 1, v.hour, v.minute));
+  const messages = ({ validationDetails: v }: ValidationResult) => {
+    if (v.rangeUnderflow && props.minValue) return m.datePicker.timeBeforeMin(text(props.minValue));
+    if (v.rangeOverflow && props.maxValue) return m.datePicker.timeAfterMax(text(props.maxValue));
+    return undefined;
+  };
   return (
     <AriaTimeField shouldForceLeadingZeros {...props} value={value} onChange={change} className={cx('medo-field', 'medo-date-field', 'medo-time-field', className)}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
@@ -165,7 +238,7 @@ export function TimeField({
           </PopoverTrigger>
         )}
       </DateSegments>
-      <FieldFooter description={description} errorMessage={errorMessage} />
+      <FieldFooter description={description} errorMessage={errorMessage ?? messages} />
     </AriaTimeField>
   );
 }

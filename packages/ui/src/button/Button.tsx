@@ -89,6 +89,10 @@ export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, c
         // An error that appears above moves the button from under the pointer: the press still counts.
         if (e.pointerType === 'mouse' || e.pointerType === 'touch' || e.pointerType === 'pen') keepPress(e.target);
       }}
+      onPress={(e) => {
+        // A dialog, sheet or popover that closes is still there while it fades: a second click must not run its action again.
+        if (!e.target.closest('[data-exiting]')) props.onPress?.(e);
+      }}
       className={classes}
     >
       {content}

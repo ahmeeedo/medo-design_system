@@ -5,7 +5,7 @@ import { expect, fn, waitFor, within, type UserEventObject } from 'storybook/tes
 import { Search, User } from 'lucide-react';
 import { Combobox } from './Combobox';
 import { ListBoxSection, Option } from '../listbox/ListBox';
-import { interactionTest, slot, stack, tokenColor, transitionsEnded } from '../story-helpers';
+import { interactionTest, overlaysSettled, resizeViewport, slot, stack, tokenColor, transitionsEnded } from '../story-helpers';
 
 type Person = { id: string; name: string; role: string };
 
@@ -537,5 +537,83 @@ export const MultipleStatesTest: Story = {
     await transitionsEnded(reviewers);
     await expect(getComputedStyle(reviewers).borderColor).toBe(tokenColor('--medo-color-focus-ring', canvasElement));
     await expect(getComputedStyle(reviewers).boxShadow).not.toBe('none');
+  },
+};
+
+const CITIES = ['Berlin', 'Bern', 'Hamburg', 'Hamm', 'Munich'].map((name) => ({ id: `city_${name.toLowerCase()}`, name }));
+
+/** Search on the server, as in the docs: the app owns the text and gets new options for each search. */
+function CitySearch() {
+  const [text, setText] = useState('');
+  const [value, setCity] = useState<Key | null>(null);
+  const items = CITIES.filter((city) => city.name.toLowerCase().includes(text.toLowerCase()));
+  return (
+    <Combobox label="City" items={items} inputValue={text} onInputChange={setText} value={value} onChange={setCity}>
+      {(city: (typeof CITIES)[number]) => <Option id={city.id}>{city.name}</Option>}
+    </Combobox>
+  );
+}
+
+/** The field shows the chosen option, not the search that led to it or its id. */
+export const ServerTextTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: text of a server search',
+  render: () => <CitySearch />,
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    const input = canvas.getByRole('combobox', { name: 'City' });
+    await userEvent.type(input, 'ham');
+    await userEvent.click(await body.findByRole('option', { name: 'Hamburg' }));
+    await waitFor(() => expect(input).toHaveValue('Hamburg'));
+    // A search without a choice: the chosen option comes back.
+    await userEvent.clear(input);
+    await userEvent.type(input, 'ber');
+    await userEvent.tab();
+    await waitFor(() => expect(input).not.toHaveValue('ber'));
+    // On a phone, after a search whose results do not hold the chosen option.
+    if (!(await resizeViewport(390))) return;
+    try {
+      const open = () => canvas.getByRole('button', { name: /City/ });
+      await userEvent.click(open());
+      await userEvent.type(within(await body.findByRole('dialog')).getByRole('textbox'), 'ham');
+      await userEvent.click(await body.findByRole('option', { name: 'Hamburg' }));
+      await waitFor(() => expect(open()).toHaveAccessibleName('City Hamburg'));
+      await userEvent.click(open());
+      await userEvent.type(within(await body.findByRole('dialog')).getByRole('textbox'), 'mun');
+      await overlaysSettled();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+      await expect(open()).toHaveAccessibleName('City Hamburg');
+    } finally {
+      await resizeViewport(1200);
+    }
+  },
+};
+
+export const UmlautTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Search without umlauts, Alt and arrow down',
+  render: () => (
+    <Combobox label="Customer">
+      <Option id="mueller">Müller</Option>
+      <Option id="gross">Groß</Option>
+      <Option id="schmidt">Schmidt</Option>
+    </Combobox>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    const input = canvas.getByRole('combobox', { name: 'Customer' });
+    await userEvent.type(input, 'muller');
+    await expect(await body.findByRole('option', { name: 'Müller' })).toBeInTheDocument();
+    await userEvent.clear(input);
+    await userEvent.type(input, 'gross');
+    await expect(await body.findByRole('option', { name: 'Groß' })).toBeInTheDocument();
+    await userEvent.clear(input);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('listbox')).toBeNull());
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await waitFor(() => expect(body.getAllByRole('option')).toHaveLength(3));
   },
 };

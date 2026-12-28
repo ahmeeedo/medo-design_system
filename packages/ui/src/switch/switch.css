@@ -100,7 +100,15 @@
   color: var(--medo-color-text-secondary);
 }
 
-.medo-switch--label-end .medo-switch__description {
+/* Error of a required switch: below the label, like the description. */
+.medo-switch > .medo-field__error {
+  font: var(--medo-typography-body-sm);
+}
+.medo-switch[data-invalid] > .medo-switch__description:has(~ .medo-field__error:not(:empty)) {
+  display: none;
+}
+
+.medo-switch--label-end :is(.medo-switch__description, .medo-field__error) {
   margin-inline-start: calc(var(--_track-w) + var(--_gap));
 }
 

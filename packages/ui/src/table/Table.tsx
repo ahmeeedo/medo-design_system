@@ -20,6 +20,7 @@ import {
 } from 'react-aria-components';
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, Minus } from 'lucide-react';
 import { cx } from '../utils/cx';
+import { safeHref, safeRel } from '../utils/href';
 
 type Density = 'standard' | 'compact';
 
@@ -36,6 +37,8 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> 
   striped?: boolean;
   /** Without the border and radius, e.g. inside a card. */
   plain?: boolean;
+  /** While rows load or refresh: the table is marked busy for screen readers. Show Skeleton rows on the first load, keep the old rows on a refresh. */
+  isLoading?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -47,18 +50,18 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> 
  * It does not stack on narrow screens (a grid keeps its rows and columns for the arrow keys): below 640 px show the
  * records as List view cards instead.
  */
-export function Table({ density = 'standard', striped, plain, toolbar, footer, className, style, ...props }: TableProps) {
+export function Table({ density = 'standard', striped, plain, toolbar, footer, isLoading, className, style, ...props }: TableProps) {
   const table = <AriaTable {...props} className={cx('medo-table', density === 'compact' && 'medo-table--compact', striped && 'medo-table--striped')} />;
   if (!toolbar && !footer) {
     return (
-      <div className={cx('medo-table-container', plain && 'medo-table-container--plain', className)} style={style}>
+      <div className={cx('medo-table-container', plain && 'medo-table-container--plain', className)} style={style} aria-busy={isLoading || undefined}>
         {table}
       </div>
     );
   }
   // Toolbar – rows – footer in one bordered surface; only the table scrolls.
   return (
-    <div className={cx('medo-table-frame', plain && 'medo-table-frame--plain', className)} style={style}>
+    <div className={cx('medo-table-frame', plain && 'medo-table-frame--plain', className)} style={style} aria-busy={isLoading || undefined}>
       {toolbar && <div className="medo-table__toolbar">{toolbar}</div>}
       <div className="medo-table-container medo-table-container--plain">{table}</div>
       {footer && <div className="medo-table__footer">{footer}</div>}
@@ -103,7 +106,8 @@ export interface ColumnProps extends Omit<AriaColumnProps, 'className' | 'childr
 /** Header cell. With allowsSorting it is a button: ascending → descending → ascending. */
 export function Column({ children, align = 'start', ...props }: ColumnProps) {
   return (
-    <AriaColumn {...props} data-align={align} className="medo-table__column">
+    // The announcement of a sorting names the column, so it needs the title as text.
+    <AriaColumn textValue={typeof children === 'string' ? children : undefined} {...props} data-align={align} className="medo-table__column">
       {({ allowsSorting, sortDirection }) => (
         <span className="medo-table__column-inner">
           {children}
@@ -130,7 +134,7 @@ export function TableBody<T extends object>(props: Omit<AriaTableBodyProps<T>, '
 export function Row<T extends object>({ id, columns, children, ...props }: Omit<AriaRowProps<T>, 'className'>) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
-    <AriaRow id={id} {...props} className="medo-table__row">
+    <AriaRow id={id} {...props} href={safeHref(props.href)} rel={safeRel(props.target, props.rel)} className="medo-table__row">
       {allowsDragging && <AriaCell className="medo-table__cell medo-table__cell--utility" />}
       {selectionBehavior === 'toggle' && selectionMode !== 'none' && (
         <AriaCell className="medo-table__cell medo-table__cell--utility">

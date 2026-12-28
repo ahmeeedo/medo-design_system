@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, waitFor, within } from 'storybook/test';
 import { User } from 'lucide-react';
 import { Tag, TagGroup } from './Tag';
 import { Button } from '../button/Button';
@@ -218,5 +218,32 @@ export const LongLabelTest: Story = {
     // A label that fits: no tooltip.
     await userEvent.keyboard('{ArrowRight}');
     await waitFor(() => expect(body.queryByRole('tooltip', { hidden: true })).toBeNull());
+  },
+};
+
+function PlainRemove() {
+  const [tags, setTags] = useState(topics);
+  return (
+    <TagGroup label="Topics" items={tags} onRemove={(keys) => setTags(tags.filter((tag) => !keys.has(tag.id)))}>
+      {(tag) => <Tag>{tag.name}</Tag>}
+    </TagGroup>
+  );
+}
+
+/** Two tags removed one right after the other: both are gone, also with a handler that filters the list it knows. */
+export const RemoveTwoTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: two tags removed quickly',
+  args: { children: [] },
+  render: () => <PlainRemove />,
+  play: async ({ canvas }) => {
+    const remove = (name: string) => canvas.getByRole('row', { name }).querySelector<HTMLElement>('.medo-tag__remove')!;
+    fireEvent.click(remove('Design'));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    fireEvent.click(remove('Research'));
+    await waitFor(() => expect(canvas.getAllByRole('row').map((el) => el.textContent)).toEqual(['Code', 'Marketing']));
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await expect(canvas.getAllByRole('row')).toHaveLength(2);
   },
 };

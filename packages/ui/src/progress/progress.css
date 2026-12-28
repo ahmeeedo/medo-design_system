@@ -130,15 +130,22 @@
   position: absolute;
   inset-block: 0;
   inline-size: 30%;
+  /* translate and not the position: it keeps moving while the page is busy, which is when people look at it. */
+  inset-inline-start: 0;
   animation: medo-progress-slide 1.5s ease-in-out infinite;
 }
 
+.medo-progress--indeterminate .medo-progress__fill:dir(rtl) {
+  animation-direction: reverse;
+}
+
+/* In widths of the segment (30 %): from just before the track to its end. */
 @keyframes medo-progress-slide {
   from {
-    inset-inline-start: -30%;
+    translate: -100% 0;
   }
   to {
-    inset-inline-start: 100%;
+    translate: 334% 0;
   }
 }
 

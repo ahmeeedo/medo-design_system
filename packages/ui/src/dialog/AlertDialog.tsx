@@ -91,7 +91,7 @@ export function AlertDialog({
       : (errorMessage ?? (failure.error instanceof Error && failure.error.message ? failure.error.message : m.alertDialog.actionFailed)));
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const descriptionId = useId();
-  const Icon = TONE_ICONS[tone];
+  const Icon = TONE_ICONS[tone] ?? TONE_ICONS.danger;
   const size: ButtonSize = isMobile ? 'lg' : 'md';
   return (
     <ModalOverlay isOpen={open} onOpenChange={setOpen} isDismissable={false} className="medo-dialog-overlay">

@@ -191,7 +191,12 @@
 }
 
 @media (forced-colors: active) {
-  .medo-option:is([data-focused], [data-hovered]) {
+  /* Keyboard: the tint alone has 1.2 : 1. */
+.medo-option[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring-inset);
+}
+
+.medo-option:is([data-focused], [data-hovered]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;

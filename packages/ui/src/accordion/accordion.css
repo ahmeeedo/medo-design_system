@@ -140,8 +140,9 @@
   rotate: 180deg;
 }
 
-/* Disabled: the header in text/disabled – colors, not opacity, so the contrast stays known. A badge keeps its tone. */
-.medo-accordion__item[data-disabled] :is(.medo-accordion__icon, .medo-accordion__title, .medo-accordion__description, .medo-accordion__chevron) {
+/* Disabled: the header in text/disabled – colors, not opacity, so the contrast stays known. The description says why, so
+   it stays readable. A badge keeps its tone. */
+.medo-accordion__item[data-disabled] :is(.medo-accordion__icon, .medo-accordion__title, .medo-accordion__chevron) {
   color: var(--medo-color-text-disabled);
 }
 

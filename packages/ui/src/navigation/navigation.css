@@ -518,8 +518,9 @@
 }
 
 .medo-sidenav--collapsed .medo-sidenav__top {
-  justify-content: center;
-  padding-inline: 0;
+  /* At the start and not centered: while the width still shrinks, the icons already stand where they stay. */
+  justify-content: flex-start;
+  padding-inline: var(--medo-space-3);
 }
 
 .medo-sidenav__nav {
@@ -531,7 +532,7 @@
 }
 
 .medo-sidenav--collapsed .medo-nav__list {
-  align-items: center;
+  align-items: flex-start;
 }
 
 .medo-sidenav__bottom {
@@ -557,7 +558,7 @@
 }
 
 .medo-sidenav--collapsed .medo-sidenav__user {
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .medo-sidenav__user-text {
@@ -755,6 +756,23 @@
 @media (min-width: 48em) {
   .medo-site-header:not(.medo-site-header--compact) .medo-site-header__narrow {
     display: none;
+  }
+}
+
+/* contentSize: logo and actions stand where a Container of the same size starts and ends. */
+.medo-site-header--content-md {
+  --_content: var(--medo-container-md);
+}
+.medo-site-header--content-lg {
+  --_content: var(--medo-container-lg);
+}
+.medo-site-header--content-xl {
+  --_content: var(--medo-container-xl);
+}
+
+@media (min-width: 48em) {
+  .medo-site-header--content:not(.medo-site-header--compact) {
+    padding-inline: max(var(--medo-layout-margin), (100% - var(--_content)) / 2);
   }
 }
 

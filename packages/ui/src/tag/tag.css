@@ -203,7 +203,7 @@
 
 /* New tags pop in with a snappy spring (filters, multi-select). */
 @starting-style {
-  .medo-tag {
+  .medo-tag[data-appears] {
     opacity: 0;
     scale: 0.9;
   }
@@ -218,7 +218,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   @starting-style {
-    .medo-tag {
+    .medo-tag[data-appears] {
       scale: none;
     }
   }

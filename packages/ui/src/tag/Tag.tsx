@@ -18,11 +18,15 @@ import { Check, X } from 'lucide-react';
 import { FieldLabel } from '../field/Field';
 import { Tooltip } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { safeHref, safeRel } from '../utils/href';
 import { leave } from '../utils/leave';
+import { useHasShown } from '../utils/useHasShown';
 import { useMessages } from '../i18n/I18n';
 
 type TagSize = 'sm' | 'md';
 const TagSizeContext = createContext<TagSize>('md');
+/** Whether the group is on screen already: a tag added to it comes in with motion. */
+const TagAppearsContext = createContext(false);
 
 export interface TagGroupProps<T> extends Omit<AriaTagGroupProps, 'children' | 'className' | 'style'> {
   /** Visible label. Without it, set aria-label. */
@@ -65,6 +69,10 @@ export function TagGroup<T extends object>({
   const removedMessage = removedMessageProp ?? m.common.removed;
   const ref = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState('');
+  const shown = useHasShown();
+  // The handler runs after the tag has left. By then another tag may be gone, so it is the one of the latest render.
+  const latestRemove = useRef(onRemove);
+  latestRemove.current = onRemove;
 
   // Removals are announced politely, so screen reader users know it worked.
   const handleRemove =
@@ -77,7 +85,7 @@ export function TagGroup<T extends object>({
       const remove = () => {
         if (removed) return;
         removed = true;
-        onRemove(keys);
+        latestRemove.current?.(keys);
         setAnnouncement(removedMessage(labels));
       };
       for (const tag of tags) leave(tag?.closest('.medo-tag') ?? tag, 'inline', remove);
@@ -86,11 +94,13 @@ export function TagGroup<T extends object>({
   return (
     <AriaTagGroup {...props} ref={ref} onRemove={handleRemove} className={cx('medo-field', 'medo-field--group', className)}>
       {label && <FieldLabel>{label}</FieldLabel>}
+      <TagAppearsContext.Provider value={shown.current}>
       <TagSizeContext.Provider value={size}>
         <TagList items={items} renderEmptyState={renderEmptyState} className="medo-tag-list">
           {children}
         </TagList>
       </TagSizeContext.Provider>
+      </TagAppearsContext.Provider>
       {description && (
         <div className="medo-field__footer">
           <Text slot="description" className="medo-field__description">
@@ -117,10 +127,15 @@ export interface TagProps extends Omit<AriaTagProps, 'children' | 'className'> {
 export function Tag({ children, icon, textValue, className, ...props }: TagProps) {
   const size = useContext(TagSizeContext);
   const ref = useRef<HTMLDivElement>(null);
+  // As it was when this tag came in.
+  const [appears] = useState(useContext(TagAppearsContext));
   return (
     <AriaTag
       {...props}
+      href={safeHref(props.href)}
+      rel={safeRel(props.target, props.rel)}
       ref={ref}
+      data-appears={appears || undefined}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={({ selectionMode }) => cx('medo-tag', `medo-tag--${size}`, selectionMode !== 'none' && 'medo-tag--selectable', className)}
     >

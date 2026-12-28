@@ -381,7 +381,7 @@ const contrast = {
 };
 const decl = (map, indent) => Object.entries(map).map(([k, val]) => `${indent}--${PREFIX}-color-${k}: ${val};`).join('\n');
 const contrastBlock = `/* Higher contrast: the system setting “Increase contrast” (prefers-contrast: more). */
-@media (prefers-contrast: more) {
+@media screen and (prefers-contrast: more) {
   :root,
   [data-theme] {
 ${decl(contrast.any, '    ')}
@@ -421,12 +421,15 @@ ${gradients('light')}
 ${lightBlock}
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-${darkBlock}
+/* Dark is for screens. On paper everything uses the Light values: dark areas would print as pale text on white. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+${darkBlock.replaceAll('\n  ', '\n    ').replace(/^  /, '    ')}
+  }
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 ${darkBlock.replaceAll('\n  ', '\n    ').replace(/^  /, '    ')}

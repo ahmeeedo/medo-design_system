@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { Button as AriaButton, Disclosure, DisclosurePanel } from 'react-aria-components';
 import { ChevronDown } from 'lucide-react';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 import { useMessages } from '../i18n/I18n';
 
 /*
@@ -129,9 +130,7 @@ export function OnThisPage({ items, variant = 'rail', label, className }: OnThis
     };
     place();
     // A label that wraps after the fonts load, or a rail that changes its width, moves the links.
-    const observer = new ResizeObserver(place);
-    observer.observe(el);
-    return () => observer.disconnect();
+    return observeSize(el, place);
   }, [current, variant, items]);
 
   if (!items.length) return null;

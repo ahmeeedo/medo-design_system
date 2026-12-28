@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button as AriaButton, Toolbar } from 'react-aria-components';
 import { Ellipsis, X } from 'lucide-react';
 import { Button } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { Menu, MenuButton, MenuItem, MenuTrigger } from '../menu/Menu';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
@@ -76,8 +77,21 @@ export function BulkActionBar({
     target?.focus();
   }, [visible]);
 
-  // Mobile has room for two buttons next to × and the count: with more actions, the first stays and “…” takes the rest.
-  const max = isMobile ? (actions.length > 2 ? 1 : 2) : 3;
+  // Mobile has room for two buttons next to × and the count: with more actions, or when the two are too wide (long
+  // words, large text), the first stays and “…” takes the rest.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [tight, setTight] = useState(0);
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar || !isMobile) return;
+    const check = () => {
+      if (bar.scrollWidth > bar.clientWidth + 1) setTight(bar.clientWidth);
+      else setTight((width) => (bar.clientWidth > width ? 0 : width));
+    };
+    check();
+    return observeSize(bar, check);
+  }, [isMobile, visible, actions.length]);
+  const max = isMobile ? (actions.length > 2 || tight ? 1 : 2) : 3;
   const shown = actions.slice(0, max);
   const more = actions.slice(max);
 
@@ -124,7 +138,9 @@ export function BulkActionBar({
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focusInside.current = false;
           }}
         >
-          <Toolbar aria-label={ariaLabel} className={cx('medo-bulk-bar', isMobile ? 'medo-bulk-bar--mobile' : 'medo-bulk-bar--desktop', className)}>
+          <Toolbar
+            ref={barRef}
+            aria-label={ariaLabel} className={cx('medo-bulk-bar', isMobile ? 'medo-bulk-bar--mobile' : 'medo-bulk-bar--desktop', className)}>
             {isMobile ? (
               <>
                 <span className="medo-bulk-bar__start">

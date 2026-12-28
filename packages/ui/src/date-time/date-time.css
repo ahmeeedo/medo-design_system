@@ -34,6 +34,20 @@
   outline: none;
 }
 
+/* Two dates with times are wider than a phone: the end date goes to a second line. */
+.medo-date-picker--range > .medo-date-box {
+  flex-wrap: wrap;
+  block-size: auto;
+  min-block-size: var(--medo-size-control-md);
+  row-gap: 0;
+}
+.medo-date-picker--range > .medo-date-box.medo-input--sm {
+  min-block-size: var(--medo-size-control-sm);
+}
+.medo-date-picker--range > .medo-date-box.medo-input--lg {
+  min-block-size: var(--medo-size-control-lg);
+}
+
 .medo-date-box__dash {
   color: var(--medo-color-text-secondary);
 }
@@ -126,8 +140,9 @@
 }
 
 .medo-calendar--lg {
-  --_cell: var(--medo-size-control-lg); /* 48 */
-  --_day: calc(var(--medo-size-control-lg) - var(--medo-space-1)); /* 44 */
+  /* 48, and less where seven of them and the padding do not fit (a phone with 320 px). */
+  --_cell: min(var(--medo-size-control-lg), (100vw - 2 * var(--medo-space-4)) / 7);
+  --_day: calc(var(--_cell) - var(--medo-space-1)); /* 44 */
   --_gap: var(--medo-space-3);
   --_strong: var(--medo-typography-label-lg-strong);
 }

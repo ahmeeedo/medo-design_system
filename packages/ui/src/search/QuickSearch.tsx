@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
-import { Autocomplete, Button as AriaButton, Dialog, Modal, ModalOverlay, useFilter } from 'react-aria-components';
+import { Autocomplete, Button as AriaButton, Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { Search } from 'lucide-react';
 import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
 import { Link } from '../link/Link';
 import { ListBox, ListBoxMessage, OptionHighlightContext } from '../listbox/ListBox';
 import { cx } from '../utils/cx';
+import { containsText } from '../utils/highlight';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { SearchField } from './SearchField';
 import { useMessages } from '../i18n/I18n';
@@ -25,7 +26,7 @@ export interface QuickSearchProps<T extends object> {
   inputValue?: string;
   /** Called with the search term on every change. */
   onInputChange?: (value: string) => void;
-  /** Filters the options on the client (contains, case insensitive). Off when the server filters. */
+  /** Filters the options on the client (contains, without case and accents). Off when the server filters. */
   clientFilter?: boolean;
   /** Empty field: Recent and Suggested. While typing: hits grouped by type (ListBoxSection), max 5 per group. */
   children: ReactNode | ((item: T) => ReactNode);
@@ -111,7 +112,6 @@ export function QuickSearch<T extends object>({
     if (inputValue === undefined) setInnerQuery(value);
     onInputChange?.(value);
   };
-  const { contains } = useFilter({ sensitivity: 'base' });
 
   // ⌘ K or Ctrl K – not while typing in another field.
   useEffect(() => {
@@ -141,7 +141,7 @@ export function QuickSearch<T extends object>({
     >
       <Modal className={cx('medo-dialog', 'medo-quick-search', mobile && 'medo-quick-search--mobile')}>
         <Dialog aria-label={ariaLabel} className="medo-quick-search__dialog">
-          <Autocomplete inputValue={query} onInputChange={setQuery} filter={clientFilter ? contains : undefined}>
+          <Autocomplete inputValue={query} onInputChange={setQuery} filter={clientFilter ? containsText : undefined}>
             <div className="medo-quick-search__bar">
               <SearchField
                 aria-label={ariaLabel}

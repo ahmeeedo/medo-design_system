@@ -71,6 +71,11 @@
   transform: translateY(100%);
   transition: transform var(--medo-motion-duration-normal) var(--medo-motion-easing-exit);
 }
+/* Swiped away: it is moving already, so it goes on without starting slowly again. */
+.medo-sheet-overlay[data-exiting] .medo-sheet[data-swiped],
+.medo-sheet[data-exiting][data-swiped] {
+  transition-timing-function: var(--medo-motion-easing-enter);
+}
 
 /*
  * Select sheet (popover): React Aria positions popovers with inline styles next to the trigger.
@@ -95,6 +100,7 @@
 
 /* While dragging: follow the finger, no transition. */
 .medo-sheet[data-dragging] {
+  transform: translateY(var(--_drag, 0));
   transition: none;
 }
 
@@ -193,10 +199,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Reduced motion: the sheet fades with the scrim instead of sliding. */
-  .medo-sheet-overlay {
+  .medo-sheet-overlay,
+  .medo-sheet-overlay[data-exiting] {
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
-  .medo-sheet {
+  .medo-sheet,
+  .medo-sheet[data-exiting],
+  .medo-sheet-overlay[data-exiting] .medo-sheet {
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
   .medo-sheet:is([data-entering], [data-exiting]),

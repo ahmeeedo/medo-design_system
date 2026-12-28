@@ -128,14 +128,15 @@
   }
 }
 
-/* An alert that appears (after an action) fades in and settles 4 px with a smooth spring. */
+/* An alert that appears after an action (`announce`) fades in and settles 4 px with a smooth spring. One that belongs to
+   the page stands still, however the page came up. */
 .medo-alert {
   transition:
     opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-enter),
     translate var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
 }
 @starting-style {
-  .medo-alert {
+  .medo-alert[data-appears] {
     opacity: 0;
     translate: 0 calc(-1 * var(--medo-space-1));
   }
@@ -143,7 +144,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   @starting-style {
-    .medo-alert {
+    .medo-alert[data-appears] {
       translate: none;
     }
   }

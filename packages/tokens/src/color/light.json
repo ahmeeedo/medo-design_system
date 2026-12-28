@@ -9,7 +9,7 @@
       "halo": {
         "$type": "color",
         "$value": "{color.white.0}",
-        "$description": "Solid halo between element and focus ring. Guarantees ring contrast on any surface (white / neutral-950)."
+        "$description": "Solid halo between element and focus ring. The ring has 3:1 against it, whatever lies around (white / neutral-950)."
       }
     },
     "shadow": {

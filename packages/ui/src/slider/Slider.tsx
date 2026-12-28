@@ -13,6 +13,8 @@ export interface SliderProps<T extends Value = number> extends Omit<AriaSliderPr
   label?: ReactNode;
   /** Range: a name per thumb (“Minimum price”, “Maximum price”). Default: “Minimum” / “Maximum” + label. */
   thumbLabels?: [string, string];
+  /** Name in the form data. Range: one name per thumb. */
+  name?: T extends number ? string : [string, string];
   /** A tick mark at each step, for few fixed steps: shown with 10 steps or fewer, not with more. The thumb snaps to the steps. */
   showTicks?: boolean;
   /** Min and max below the track, when the range is not obvious from the label. */
@@ -36,19 +38,21 @@ export function Slider<T extends Value = number>({
   showValue = true,
   minValue = 0,
   maxValue = 100,
-  step = 1,
+  step: stepProp,
   formatOptions,
+  name,
   className,
   ...props
 }: SliderProps<T>) {
   const m = useMessages();
+  const step = stepProp ?? 1;
   const { locale } = useLocale();
-  const format = useMemo(() => new Intl.NumberFormat(locale, formatOptions), [locale, formatOptions]);
+  const format = useMemo(() => new Intl.NumberFormat(locale, formatOptions ?? undefined), [locale, formatOptions]);
   const steps = Math.round((maxValue - minValue) / step);
   const labelText = typeof label === 'string' ? label : (props['aria-label'] ?? '');
 
   return (
-    <AriaSlider<T> {...props} minValue={minValue} maxValue={maxValue} step={step} formatOptions={formatOptions} className={cx('medo-slider', className)}>
+    <AriaSlider<T> {...props} minValue={minValue} maxValue={maxValue} step={step} formatOptions={formatOptions ?? undefined} className={cx('medo-slider', className)}>
       {({ state }) => {
         const range = state.values.length > 1;
         const start = range ? state.getThumbPercent(0) : 0;
@@ -79,6 +83,7 @@ export function Slider<T extends Value = number>({
                 <SliderThumb
                   key={i}
                   index={i}
+                  name={Array.isArray(name) ? name[i] : i === 0 ? (name as string | undefined) : undefined}
                   aria-label={range ? (thumbLabels?.[i] ?? (i === 0 ? m.slider.minimum(labelText) : m.slider.maximum(labelText))) : undefined}
                   className="medo-slider__thumb"
                 >

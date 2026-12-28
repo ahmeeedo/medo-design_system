@@ -361,7 +361,7 @@
     translate var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
 }
 @starting-style {
-  .medo-upload__item {
+  .medo-upload__item[data-appears] {
     opacity: 0;
     translate: 0 var(--medo-space-2);
   }
@@ -372,7 +372,7 @@
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
   @starting-style {
-    .medo-upload__item {
+    .medo-upload__item[data-appears] {
       translate: none;
     }
   }

@@ -149,6 +149,7 @@ const meta = {
         notes: [
           'StaticTable is a native `<table>`, read like a table.',
           'Table is a React Aria grid; sortable headers set `aria-sort`.',
+          'While rows load, `isLoading` marks the table as busy.',
           'Data logic (sort, filter, paging) stays in your code.',
         ],
       },
@@ -627,7 +628,7 @@ export const Compact: Story = {
 export const Loading: Story = {
   parameters: { docs: { description: { story: 'Skeleton rows in the shape of the data while loading. The header stays.' } } },
   render: () => (
-    <Table aria-label="Invoices" aria-busy="true">
+    <Table aria-label="Invoices" isLoading>
       <TableHeader>
         <Column isRowHeader>Invoice</Column>
         <Column>Customer</Column>
@@ -993,5 +994,20 @@ export const StaticScrollTest: Story = {
     await expect(region).toHaveFocus();
     // The browser scrolls a focused scroll container with the arrow keys (simulated keys do not scroll).
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth);
+  },
+};
+
+/** The announcement of a sorting names the column, also when only the column changes. */
+export const SortAnnouncementTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: sorting is announced',
+  render: () => <InvoiceTable />,
+  play: async ({ canvas, userEvent }) => {
+    const spoken = () => canvas.getByRole('grid').getAttribute('aria-describedby')?.split(' ').map((id) => document.getElementById(id)?.textContent).join(' ');
+    for (const name of ['Customer', 'Amount']) {
+      await userEvent.click(canvas.getByRole('columnheader', { name: new RegExp(name) }));
+      await waitFor(() => expect(spoken()).toMatch(new RegExp(`column ${name} in ascending order`)));
+    }
   },
 };
