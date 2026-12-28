@@ -1,5 +1,13 @@
 # @med-o/design-tokens
 
+## 0.37.1
+
+_Released 2026-12-28_
+
+### Patch Changes
+
+- 1c77854: Improved: The descriptions of all tokens are plain sentences, the same in the packages and in the Figma library.
+
 ## 0.37.0
 
 _Released 2026-12-27_

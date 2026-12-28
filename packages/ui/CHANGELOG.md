@@ -1,5 +1,14 @@
 # @med-o/ui
 
+## 0.37.1
+
+_Released 2026-12-28_
+
+### Patch Changes
+
+- Updated dependencies [1c77854]
+  - @med-o/design-tokens@0.37.1
+
 ## 0.37.0
 
 _Released 2026-12-27_
