@@ -22,7 +22,11 @@ const box = (el: Element) => el.getBoundingClientRect();
 const gapAbove = (el: Element) => Math.round(box(el).top - box(el.previousElementSibling!).bottom);
 const gapBelow = (el: Element) => Math.round(box(el.nextElementSibling!).top - box(el).bottom);
 /** Number of lines a text takes. */
-const lineCount = (el: Element) => Math.round(box(el).height / parseFloat(getComputedStyle(el).lineHeight));
+const lineCount = (el: Element) => {
+  const text = document.createRange();
+  text.selectNodeContents(el);
+  return new Set([...text.getClientRects()].map((line) => Math.round(line.top))).size;
+};
 
 export const HeadingScaleAndRhythm: Story = {
   name: 'Interaction test: heading scale and rhythm',
@@ -114,5 +118,54 @@ export const HeadingScaleAndRhythm: Story = {
       await expect(gapAbove(get('h3'))).toBe(40);
       await resizeViewport(1200);
     }
+  },
+};
+
+export const ContentFromACms: Story = {
+  name: 'Interaction test: content from a CMS stays inside the column',
+  render: () => (
+    <div className="medo-prose" data-testid="column" style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <p>We moved the workshop. What changes for your order, and what stays the same:</p>
+      <figure>
+        <img alt="The new workshop" width="1200" height="800" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'/%3E" />
+        <figcaption>The new workshop in Leipzig.</figcaption>
+      </figure>
+      <blockquote>
+        <p>Every bike leaves the workshop after two test rides.</p>
+      </blockquote>
+      <hr />
+      <pre tabIndex={0}>
+        <code>https://example.com/orders/2026/december/status?order=A-20418&amp;language=en&amp;format=short</code>
+      </pre>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Frame number</th>
+            <th>Delivery address</th>
+            <th>Expected delivery</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A-20418</td>
+            <td>WSBC602102P259337</td>
+            <td>Karl-Liebknecht-Straße 12, Leipzig</td>
+            <td>January 14</td>
+          </tr>
+        </tbody>
+      </table>
+      <iframe title="Map of the new address" srcDoc="<p>Map</p>" width="800" height="200" />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const column = canvas.getByTestId('column');
+    await expect(column.scrollWidth).toBeLessThanOrEqual(column.clientWidth);
+    for (const el of canvasElement.querySelectorAll('img, iframe, pre, table, hr, blockquote')) {
+      await expect(box(el).right).toBeLessThanOrEqual(box(column).right + 0.5);
+    }
+    // The picture keeps its proportions.
+    const picture = box(canvas.getByRole('img'));
+    await expect(Math.abs(picture.width / picture.height - 1.5)).toBeLessThan(0.02);
   },
 };

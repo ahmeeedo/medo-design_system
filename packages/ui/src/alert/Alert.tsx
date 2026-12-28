@@ -52,10 +52,10 @@ export function Alert({
   ...props
 }: AlertProps) {
   const m = useMessages();
-  const Icon = ICONS[tone];
+  const Icon = ICONS[tone] ?? ICONS.info;
   const role = announce ? (tone === 'danger' || tone === 'warning' ? 'alert' : 'status') : undefined;
   return (
-    <div {...props} role={role ?? props.role} className={cx('medo-alert', `medo-alert--${tone}`, variant === 'banner' && 'medo-alert--banner', className)}>
+    <div {...props} role={role ?? props.role} data-appears={announce || undefined} className={cx('medo-alert', `medo-alert--${tone}`, variant === 'banner' && 'medo-alert--banner', className)}>
       <Icon className="medo-alert__icon" aria-hidden="true" />
       <div className="medo-alert__content">
         <p className="medo-alert__title">{title}</p>

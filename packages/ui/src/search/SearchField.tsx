@@ -11,8 +11,10 @@ import { useMessages } from '../i18n/I18n';
 export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' | 'className' | 'style'> {
   /** Visible label. Without it set `aria-label` (e.g. in a table toolbar or the header). */
   label?: ReactNode;
-  /** Helper text below the field. */
+  /** Helper text below the field. Replaced by the error message when invalid. */
   description?: ReactNode;
+  /** Error text shown when the field is invalid. Default: built-in text. */
+  errorMessage?: ReactNode;
   /** A hint like “Search invoices”. Never the only label. */
   placeholder?: string;
   /** sm 32 (toolbars), md 40, lg 48 (search page, Quick search, mobile). */
@@ -29,7 +31,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' 
  * SearchField: Enter submits (`onSubmit`), Esc or × clears. Put it in a `<search>` element (search landmark);
  * keep the term in the field after searching.
  */
-export function SearchField({ label, description, placeholder, size = 'md', clearLabel, icon, className, ...props }: SearchFieldProps) {
+export function SearchField({ label, description, errorMessage, placeholder, size = 'md', clearLabel, icon, className, ...props }: SearchFieldProps) {
   const m = useMessages();
   return (
     <AriaSearchField {...props} className={cx('medo-field', 'medo-search-field', className)}>
@@ -44,7 +46,7 @@ export function SearchField({ label, description, placeholder, size = 'md', clea
           <X />
         </AriaButton>
       </div>
-      {description && <FieldFooter description={description} />}
+      <FieldFooter description={description} errorMessage={errorMessage} />
     </AriaSearchField>
   );
 }

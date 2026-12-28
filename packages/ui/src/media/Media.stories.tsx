@@ -199,7 +199,7 @@ export const Overlays: Story = {
     docs: {
       description: {
         story:
-          'Text sits only on a gradient, at the bottom (default) or at the top. One badge at most, top left. Play marks video: the whole thumbnail is the click target (here a link); hover, pressed and focus show on the play button.',
+          'Text sits only on a dark layer, at the bottom (default) or at the top. One badge at most, top left. Play marks video: the whole thumbnail is the click target (here a link); hover, pressed and focus show on the play button.',
       },
     },
   },

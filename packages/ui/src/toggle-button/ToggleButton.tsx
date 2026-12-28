@@ -6,6 +6,7 @@ import {
   Separator,
   ToggleButton as AriaToggleButton,
   ToggleButtonGroup as AriaToggleButtonGroup,
+  ToggleGroupStateContext,
   Toolbar as AriaToolbar,
   type ToggleButtonGroupProps as AriaToggleButtonGroupProps,
   type ToggleButtonProps as AriaToggleButtonProps,
@@ -72,7 +73,7 @@ export function ToggleButton({ children, icon, size, tooltip, shortcut, classNam
   return (
     <TooltipTrigger>
       {button}
-      <Tooltip shortcut={shortcut && formatShortcut(shortcut, m.keys.control)}>{tooltip ?? props['aria-label']}</Tooltip>
+      <Tooltip shortcut={shortcut && formatShortcut(shortcut, m.keys)}>{tooltip ?? props['aria-label']}</Tooltip>
     </TooltipTrigger>
   );
 }
@@ -87,6 +88,8 @@ export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps,
   size?: 'md' | 'lg';
   /** Segmented only: full width, items share the space (mobile). */
   fullWidth?: boolean;
+  /** Name in the form data: one entry per selected key. */
+  name?: string;
   /** Required when there is no visible label: names the group (“View”). */
   'aria-label'?: string;
   /** The ToggleButtons. */
@@ -105,6 +108,7 @@ export function ToggleButtonGroup({
   fullWidth,
   selectionMode,
   disallowEmptySelection,
+  name,
   children,
   className,
   ...props
@@ -139,8 +143,15 @@ export function ToggleButtonGroup({
       <SegmentedContext.Provider value={segmented}>
         <ToggleSizeContext.Provider value={itemSize}>{children}</ToggleSizeContext.Provider>
       </SegmentedContext.Provider>
+      {name && !props.isDisabled && <SelectedKeys name={name} />}
     </AriaToggleButtonGroup>
   );
+}
+
+/** Sends the selection with the form. */
+function SelectedKeys({ name }: { name: string }) {
+  const state = useContext(ToggleGroupStateContext);
+  return [...(state?.selectedKeys ?? [])].map((key) => <input key={key} type="hidden" name={name} value={String(key)} />);
 }
 
 export interface ToolbarProps extends Omit<AriaToolbarProps, 'className' | 'style'> {

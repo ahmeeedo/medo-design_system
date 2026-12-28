@@ -136,7 +136,7 @@ const meta = {
           'Add buttons at the bottom only for a decision, such as “Apply”.',
           'Ask before people lose what they typed.',
         ],
-        dont: ['Open two at once.', 'Put a task with many steps into a Drawer.'],
+        dont: ['Open two at once.', 'Put more than three short steps into a Drawer. A longer task is a page.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

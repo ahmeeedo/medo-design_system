@@ -1,16 +1,21 @@
 import { useState } from 'react';
+import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
 import { FieldErrors, Form, type FormProps } from './Form';
 import { Alert } from '../alert/Alert';
 import { Button } from '../button/Button';
 import { Checkbox } from '../checkbox/Checkbox';
+import { Combobox } from '../combobox/Combobox';
+import { DateField, TimeField } from '../date-time/DateField';
+import { DatePicker } from '../date-time/DatePicker';
 import { NumberField } from '../number-field/NumberField';
 import { Option, Select } from '../select/Select';
+import { Switch } from '../switch/Switch';
 import { TextField } from '../text-field/TextField';
 import { ToastRegion, toast } from '../toast/Toast';
-import { interactionTest } from '../story-helpers';
+import { afterPending, interactionTest, resizeViewport } from '../story-helpers';
 
 /**
  * A fake server: “taken@example.com” is registered, “Offline” as name loses the connection, invite code “OLD” has
@@ -391,5 +396,271 @@ export const BuiltInMessagesTest: Story = {
     // The language of the app, whatever the browser speaks.
     await userEvent.click(canvas.getByRole('button', { name: 'Senden' }));
     await expect(await canvas.findByText('Bitte dieses Feld ausfüllen.')).toBeInTheDocument();
+  },
+};
+
+/** What the forms of the next test sent, and how the fake server answers. */
+const server = { sent: [] as Record<string, unknown>[], answer: 'fail' as 'fail' | 'redirect' | 'ok' };
+async function publish(data: FormData) {
+  server.sent.push(Object.fromEntries(data));
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  if (server.answer === 'fail') throw new Error('Network');
+  // What a server action of Next.js does after `redirect()`.
+  if (server.answer === 'redirect') throw Object.assign(new Error('NEXT_REDIRECT'), { digest: 'NEXT_REDIRECT;push;/orders/1;307;' });
+}
+
+function LeavingForm() {
+  const [shown, setShown] = useState(true);
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setShown(!shown)}>
+        Other page
+      </Button>
+      {shown && (
+        <Form onSave={publish} className="medo-stack medo-gap-fields">
+          <TextField name="title" label="Title" defaultValue="Report" />
+          <Button type="submit" name="intent" value="draft" variant="secondary">
+            Save draft
+          </Button>
+          <Button type="submit" name="intent" value="publish">
+            Publish
+          </Button>
+        </Form>
+      )}
+      <ToastRegion />
+    </>
+  );
+}
+
+/** The form is gone when the save ends: the result is a Toast, and Retry sends the same input again. */
+export const LeavingTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: leaving while it saves',
+  parameters: afterPending,
+  render: () => <LeavingForm />,
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    toast.clear();
+    server.sent = [];
+    server.answer = 'fail';
+    const rejections = fn();
+    const onRejection = (e: PromiseRejectionEvent) => {
+      e.preventDefault();
+      rejections((e.reason as { digest?: string }).digest);
+    };
+    window.addEventListener('unhandledrejection', onRejection);
+    try {
+      await userEvent.click(canvas.getByRole('button', { name: 'Publish' }));
+      await userEvent.click(canvas.getByRole('button', { name: 'Other page' }));
+      const retry = await body.findByRole('button', { name: 'Retry' });
+      server.answer = 'ok';
+      await userEvent.click(retry);
+      await waitFor(() => expect(server.sent).toHaveLength(2));
+      // The pressed button is part of the data, the second time too.
+      await expect(server.sent[1]).toEqual({ title: 'Report', intent: 'publish' });
+
+      // A redirect is navigation: no error, and it goes on to the framework.
+      server.answer = 'redirect';
+      await userEvent.click(canvas.getByRole('button', { name: 'Other page' }));
+      await userEvent.click(canvas.getByRole('button', { name: 'Save draft' }));
+      await waitFor(() => expect(rejections).toHaveBeenCalledWith(expect.stringMatching(/^NEXT_REDIRECT/)));
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Save draft' })).not.toHaveAttribute('data-pending'));
+      await expect(body.queryByRole('button', { name: 'Retry' })).toBeNull();
+      await expect(server.sent[2]).toEqual({ title: 'Report', intent: 'draft' });
+    } finally {
+      window.removeEventListener('unhandledrejection', onRejection);
+      toast.clear();
+    }
+  },
+};
+
+/** A required Switch says why the form does not go on. */
+export const RequiredSwitchTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: required switch',
+  parameters: afterPending,
+  render: () => (
+    <Form onSave={fn()} className="medo-stack medo-gap-fields">
+      <Switch name="terms" isRequired description="You can read them later.">
+        Accept the terms
+      </Switch>
+      <Button type="submit">Send</Button>
+    </Form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(canvas.getByText('Turn this on to continue.')).toBeVisible());
+    await userEvent.click(canvas.getByRole('switch'));
+    await waitFor(() => expect(canvas.queryByText('Turn this on to continue.')).toBeNull());
+  },
+};
+
+const COUNTRIES = [
+  { id: 'de', name: 'Germany' },
+  { id: 'fr', name: 'France' },
+  { id: 'es', name: 'Spain' },
+  { id: 'it', name: 'Italy' },
+];
+const countries = COUNTRIES.map(({ id, name }) => (
+  <Option key={id} id={id}>
+    {name}
+  </Option>
+));
+
+/** What the form shows is what it sends: before and after a reset. */
+export const ResetTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: reset',
+  parameters: afterPending,
+  render: () => (
+    <Form className="medo-stack medo-gap-fields" onSave={(data) => void server.sent.push({ all: [...data] })}>
+      <TextField name="name" label="Name" defaultValue="Ada" />
+      <Select name="country" label="Country" defaultValue="de">
+        {countries}
+      </Select>
+      <Select name="visited" label="Visited" selectionMode="multiple" defaultValue={['fr', 'es']}>
+        {countries}
+      </Select>
+      <Combobox name="next" label="Next" defaultValue="it">
+        {countries}
+      </Combobox>
+      <Combobox name="wishes" label="Wishes" selectionMode="multiple" defaultValue={['de', 'it']}>
+        {countries}
+      </Combobox>
+      <Combobox name="locked" label="Locked" defaultValue="de" isDisabled>
+        {countries}
+      </Combobox>
+      <Button type="reset" variant="secondary">
+        Reset
+      </Button>
+      <Button type="submit">Save</Button>
+    </Form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const expected = [
+      ['name', 'Ada'],
+      ['country', 'de'],
+      ['visited', 'fr'],
+      ['visited', 'es'],
+      ['next', 'it'],
+      ['wishes', 'de'],
+      ['wishes', 'it'],
+    ];
+    const save = async () => {
+      server.sent = [];
+      await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+      await waitFor(() => expect(server.sent).toHaveLength(1));
+      return server.sent[0].all;
+    };
+    try {
+      for (const width of [1200, 390]) {
+        const resized = await resizeViewport(width);
+        if (width !== 1200 && !resized) return;
+        await expect(await save()).toEqual(expected);
+        await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await expect(await save()).toEqual(expected);
+      }
+    } finally {
+      await resizeViewport(1200);
+    }
+  },
+};
+
+/** The picker of the phone follows the rules of the field: a message of the server goes with a new choice. */
+export const PhonePickerTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: picker of the phone',
+  parameters: afterPending,
+  render: () => (
+    <Form
+      className="medo-stack medo-gap-fields"
+      onSave={async (data) => {
+        server.sent.push(Object.fromEntries(data));
+        if (data.get('country') === 'fr') throw new FieldErrors({ country: 'We do not deliver to France yet.' });
+      }}
+    >
+      <TextField name="email" label="Email" isRequired />
+      <Select name="country" label="Country" overlay="native" isRequired>
+        {countries}
+      </Select>
+      <Button type="submit">Send</Button>
+    </Form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    server.sent = [];
+    const send = canvas.getByRole('button', { name: 'Send' });
+    const country = canvas.getByRole('combobox', { name: 'Country' });
+    await userEvent.click(send);
+    // The first field of the form, not the picker.
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Email' })).toHaveFocus());
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Email' }), 'ada@example.com');
+    await userEvent.click(send);
+    await waitFor(() => expect(country).toHaveFocus());
+    await userEvent.selectOptions(country, 'fr');
+    await userEvent.click(send);
+    await waitFor(() => expect(canvas.getByText('We do not deliver to France yet.')).toBeVisible());
+    await userEvent.selectOptions(country, 'de');
+    await waitFor(() => expect(canvas.queryByText('We do not deliver to France yet.')).toBeNull());
+    await userEvent.click(send);
+    await waitFor(() => expect(server.sent.at(-1)).toEqual({ email: 'ada@example.com', country: 'de' }));
+  },
+};
+
+/** Dates: no half date is sent, limits are named in the language of the app, and a message goes with a value that fits. */
+export const DatesTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: dates',
+  parameters: afterPending,
+  render: () => (
+    <I18nProvider locale="de-DE">
+      <Form className="medo-stack medo-gap-fields" onSave={(data) => void server.sent.push(Object.fromEntries(data))}>
+        <DatePicker name="due" label="Fällig" isRequired />
+        <DatePicker label="Start" granularity="minute" minValue={new CalendarDateTime(2026, 3, 5, 14)} defaultValue={new CalendarDateTime(2026, 3, 5, 10)} />
+        <DateField label="Geburtstag" minValue={new CalendarDate(1900, 1, 1)} defaultValue={new CalendarDate(1899, 5, 4)} />
+        <TimeField label="Abholung" minValue={new Time(9)} defaultValue={new Time(8)} />
+        <Combobox name="country" label="Land" isRequired>
+          {countries}
+        </Combobox>
+        <Button type="submit">Speichern</Button>
+      </Form>
+    </I18nProvider>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    server.sent = [];
+    const save = canvas.getByRole('button', { name: 'Speichern' });
+    await userEvent.click(save);
+    for (const text of [
+      'Bitte ein Datum ab dem 05.03.2026, 14:00 wählen.',
+      'Bitte ein Datum ab dem 01.01.1900 wählen.',
+      'Bitte eine Uhrzeit ab 09:00 wählen.',
+      'Bitte eine Option wählen.',
+    ])
+      await waitFor(() => expect(canvas.getByText(text)).toBeVisible());
+
+    // An option that fits clears the message at once, before the field is left.
+    await userEvent.type(canvas.getByRole('combobox', { name: 'Land' }), 'Ger');
+    await userEvent.click(await within(document.body).findByRole('option', { name: 'Germany' }));
+    await waitFor(() => expect(canvas.queryByText('Bitte eine Option wählen.')).toBeNull());
+
+    const parts = within(canvas.getByRole('group', { name: 'Fällig' })).getAllByRole('spinbutton');
+    await userEvent.click(parts[0]);
+    await userEvent.keyboard('05');
+    await userEvent.click(save);
+    await waitFor(() => expect(canvas.getByText('Bitte alle Teile ausfüllen oder das Feld leeren.')).toBeVisible());
+    await userEvent.click(parts[1]);
+    await userEvent.keyboard('032026');
+    await waitFor(() => expect(canvas.queryByText('Bitte alle Teile ausfüllen oder das Feld leeren.')).toBeNull());
+    // An emptied part of a complete date is not sent as the date before.
+    await userEvent.click(parts[0]);
+    await userEvent.keyboard('{Backspace}{Backspace}');
+    await userEvent.click(save);
+    await waitFor(() => expect(canvas.getByText('Bitte alle Teile ausfüllen oder das Feld leeren.')).toBeVisible());
+    await expect(server.sent).toEqual([]);
   },
 };

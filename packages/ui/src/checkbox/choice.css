@@ -104,14 +104,14 @@
   transition: transform var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
 }
 
-/* The check pops in with a snappy spring. */
+/* The check pops in with a snappy spring when people press, not when a page shows a checked box. */
 .medo-checkbox .medo-choice__control > svg {
   transition:
     scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy),
     opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
 }
 @starting-style {
-  .medo-checkbox .medo-choice__control > svg {
+  .medo-checkbox .medo-choice__control[data-appears] > svg {
     scale: 0.4;
     opacity: 0;
   }
@@ -220,7 +220,7 @@
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
   @starting-style {
-    .medo-checkbox .medo-choice__control > svg {
+    .medo-checkbox .medo-choice__control[data-appears] > svg {
       scale: none;
     }
   }

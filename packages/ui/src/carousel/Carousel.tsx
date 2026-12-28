@@ -69,6 +69,8 @@ const THROW = 180;
 /** A programmatic move takes 300 to 600 ms, longer for a longer way. */
 const DURATION_MIN = 300;
 const DURATION_MAX = 600;
+/** A move someone stopped with a finger or the wheel lands on the nearest item once the row has rested this long. */
+const REST = 120;
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -154,6 +156,10 @@ export function Carousel({
     track.current?.style.setProperty('--_moved', String(shown < 1 ? left / (el.scrollWidth - el.clientWidth) : 0));
   }, [stage]);
 
+  // A move that was stopped on its way, and what brings the row to rest on an item again.
+  const stopped = useRef(false);
+  const landLater = useRef(() => {});
+
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
@@ -164,6 +170,7 @@ export function Carousel({
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(measure);
+      if (stopped.current) landLater.current();
     };
     el.addEventListener('scroll', onScroll, { passive: true });
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(onScroll);
@@ -178,44 +185,81 @@ export function Carousel({
   // Programmatic moves (arrows, dots, autoplay, the end of a drag) animate scrollLeft themselves: an ease-out over
   // 300 to 600 ms, longer for a longer way. The browser's smooth scrolling is linear-ish and fights the mandatory
   // snapping on the way, so snapping waits (data-animating) until the move has landed on the item's start, which is a
-  // snap position. A wheel or a press on the row stops the move where it is.
+  // snap position. A wheel or a press on the row stops the move where it is; snapping keeps waiting, because switching it
+  // on between two items makes the browser jump to one of them. The row eases to the nearest item once it rests.
   const animation = useRef(0);
-  const stopAnimation = useCallback(() => {
-    cancelAnimationFrame(animation.current);
-    delete viewport.current?.dataset.animating;
-  }, []);
+  /** The item a running move goes to: pressing Next again counts from there. */
+  const heading = useRef<number | null>(null);
+  const held = useRef(false);
   const animateTo = useCallback(
     (left: number) => {
       const el = viewport.current;
       if (!el) return;
-      stopAnimation();
+      cancelAnimationFrame(animation.current);
+      stopped.current = false;
       const from = el.scrollLeft;
       const to = clamp(left, 0, el.scrollWidth - el.clientWidth);
       const distance = to - from;
       if (reducedMotion() || Math.abs(distance) < 1) {
         el.scrollLeft = to;
+        heading.current = null;
+        delete el.dataset.animating;
         return;
       }
       const duration = clamp(DURATION_MIN + Math.abs(distance) * 0.3, DURATION_MIN, DURATION_MAX);
       const start = performance.now();
       el.dataset.animating = 'true';
       const step = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
+        // The time of the first frame can lie before the press.
+        const t = clamp((now - start) / duration, 0, 1);
         el.scrollLeft = from + distance * easeOut(t);
         if (t < 1) animation.current = requestAnimationFrame(step);
-        else delete el.dataset.animating;
+        else {
+          heading.current = null;
+          delete el.dataset.animating;
+        }
       };
       animation.current = requestAnimationFrame(step);
     },
-    [stopAnimation],
+    [],
   );
-  useEffect(() => stopAnimation, [stopAnimation]);
+  const rest = useRef(0);
+  landLater.current = () => {
+    window.clearTimeout(rest.current);
+    rest.current = window.setTimeout(() => {
+      const el = viewport.current;
+      if (!el || !stopped.current || held.current || drag.current) return;
+      animateTo(positionOf(el, el.children[nearestTo(el, el.scrollLeft)] as HTMLElement));
+    }, REST);
+  };
+  const stopMove = () => {
+    if (heading.current === null) return;
+    cancelAnimationFrame(animation.current);
+    heading.current = null;
+    stopped.current = true;
+    landLater.current();
+  };
+  const hold = () => {
+    held.current = true;
+  };
+  const release = () => {
+    held.current = false;
+    if (stopped.current) landLater.current();
+  };
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(animation.current);
+      window.clearTimeout(rest.current);
+    },
+    [],
+  );
 
   const goTo = useCallback(
     (target: number, byUser = true) => {
       const el = viewport.current;
       const kid = el?.children[clamp(target, 0, total - 1)] as HTMLElement | undefined;
       if (!el || !kid) return;
+      heading.current = clamp(target, 0, total - 1);
       animateTo(positionOf(el, kid));
       // Changes the user makes are announced; slides that move on by themselves are not.
       if (byUser) setAnnounce(m.carousel.slideLabel(clamp(target, 0, total - 1) + 1, total));
@@ -257,7 +301,7 @@ export function Carousel({
   // Capture phase: React Aria's pressable children (cards, buttons) stop pointer events from bubbling.
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     // Any press or touch takes over from a running move.
-    stopAnimation();
+    stopMove();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     const el = e.currentTarget;
     if (el.scrollWidth <= el.clientWidth) return;
@@ -290,6 +334,7 @@ export function Carousel({
     const d = drag.current;
     if (!d) return;
     drag.current = null;
+    if (stopped.current) landLater.current();
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
@@ -337,7 +382,7 @@ export function Carousel({
       icon={<ChevronLeft />}
       aria-label={m.carousel.previous}
       isDisabled={edges.start}
-      onPress={() => goTo(index - 1)}
+      onPress={() => goTo((heading.current ?? index) - 1)}
       className="medo-carousel__arrow"
     />
   );
@@ -347,7 +392,7 @@ export function Carousel({
       icon={<ChevronRight />}
       aria-label={m.carousel.next}
       isDisabled={edges.end}
-      onPress={() => goTo(index + 1)}
+      onPress={() => goTo((heading.current ?? index) + 1)}
       className="medo-carousel__arrow"
     />
   );
@@ -442,7 +487,10 @@ export function Carousel({
         onPointerMoveCapture={onPointerMove}
         onPointerUpCapture={endDrag}
         onPointerCancelCapture={endDrag}
-        onWheelCapture={stopAnimation}
+        onWheelCapture={stopMove}
+        onTouchStartCapture={hold}
+        onTouchEndCapture={release}
+        onTouchCancelCapture={release}
         onDragStartCapture={onDragStartCapture}
         onClickCapture={onClickCapture}
         // Reachable by keyboard when it scrolls and nothing inside takes the focus (WCAG 2.1.1). Already in the server

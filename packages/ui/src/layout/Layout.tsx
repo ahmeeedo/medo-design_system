@@ -53,7 +53,7 @@ export interface StackProps extends LayoutProps {
  * Vertical uses the rule `content`, horizontal the rule `inline`; pass `gap` for another rule.
  */
 export function Stack({ as: Tag = 'div', direction = 'vertical', gap, align, justify, wrap, className, ...props }: StackProps) {
-  const El = Tag as ElementType;
+  const El = (Tag ?? 'div') as ElementType;
   return (
     <El
       {...props}
@@ -86,7 +86,7 @@ export interface GridProps extends LayoutProps {
 
 /** Grid – cards, tiles and page areas in columns. The gap between items is always the rule `items` unless set. */
 export function Grid({ as: Tag = 'div', columns, minItemSize, gap, className, style, ...props }: GridProps) {
-  const El = Tag as ElementType;
+  const El = (Tag ?? 'div') as ElementType;
   const vars = {
     ...(typeof columns === 'number' ? { '--medo-grid-columns': columns } : {}),
     ...(minItemSize ? { '--medo-grid-min': minItemSize } : {}),
@@ -113,7 +113,7 @@ export interface GridItemProps extends LayoutProps {
 
 /** GridItem – a child of `Grid` that spans several columns. */
 export function GridItem({ as: Tag = 'div', span = 1, className, style, ...props }: GridItemProps) {
-  const El = Tag as ElementType;
+  const El = (Tag ?? 'div') as ElementType;
   return (
     <El
       {...props}
@@ -126,7 +126,7 @@ export function GridItem({ as: Tag = 'div', span = 1, className, style, ...props
 /* ---------- Container ---------- */
 
 export interface ContainerProps extends LayoutProps {
-  /** Width of the content: prose 680 (running text), md 768, lg 1024, xl 1280 (default), full. */
+  /** Width of the content: prose 680 (running text), md 768 (one task, such as a form), lg 1024 (one column of content), xl 1280 (default, also with a sidebar), full. */
   size?: 'prose' | 'md' | 'lg' | 'xl' | 'full';
   /** center: in the middle of the page (default); start: at the page margin, like a page with a sidebar. */
   align?: 'center' | 'start';
@@ -134,6 +134,6 @@ export interface ContainerProps extends LayoutProps {
 
 /** Container – centers the content, limits its width and adds the page margin of the layout mode. */
 export function Container({ as: Tag = 'div', size = 'xl', align = 'center', className, ...props }: ContainerProps) {
-  const El = Tag as ElementType;
+  const El = (Tag ?? 'div') as ElementType;
   return <El {...props} className={cx('medo-container', size !== 'xl' && `medo-container--${size}`, align === 'start' && 'medo-container--start', className)} />;
 }

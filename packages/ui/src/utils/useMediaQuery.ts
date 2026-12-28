@@ -9,15 +9,16 @@ import { useSyncExternalStore } from 'react';
  */
 export const MOBILE_QUERY = '(max-width: 39.99875em)';
 
-/** True while the media query matches. SSR-safe (false on the server). */
+/** True while the media query matches. False on the server and where nothing can be asked (tests in jsdom). */
 export function useMediaQuery(query: string) {
   return useSyncExternalStore(
     (onChange) => {
+      if (typeof window.matchMedia !== 'function') return () => {};
       const list = window.matchMedia(query);
       list.addEventListener('change', onChange);
       return () => list.removeEventListener('change', onChange);
     },
-    () => window.matchMedia(query).matches,
+    () => typeof window.matchMedia === 'function' && window.matchMedia(query).matches,
     () => false,
   );
 }

@@ -11,13 +11,14 @@ import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button, ButtonGroup } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 import { Alert } from '../alert/Alert';
 import { FieldErrors, focusField } from '../form/Form';
 import { useDirtyGuard, type DialogDiscardText } from './AlertDialog';
-import { ActionButton, ActionRunContext, useActionRun, useInitialFocus, useOpenState, type DialogAction, type OpenProps } from './shared';
+import { ActionButton, ActionRunContext, closeOnly, useActionRun, useInitialFocus, useOpenState, type DialogAction, type OpenProps } from './shared';
 
 /** Opens a Dialog or Alert dialog from a trigger (React Aria DialogTrigger). Focus returns to the trigger. */
 export { DialogTrigger } from 'react-aria-components';
@@ -84,9 +85,12 @@ export function Dialog({
   const [openState, setOpenState] = useOpenState(openProps);
   // The server's messages for this opening (FieldErrors from the main action); gone when the dialog closes.
   const [serverErrors, setServerErrors] = useState<FieldErrors | null>(null);
-  const { run, saving } = useActionRun(openState, (errors) => {
-    setServerErrors(errors);
-    setOpenState(true);
+  const { run, saving, count } = useActionRun(openState, {
+    reopen: (errors) => {
+      setServerErrors(errors);
+      setOpenState(true);
+    },
+    backgroundToast: primaryAction?.backgroundToast,
   });
   useEffect(() => {
     if (!openState) setServerErrors(null);
@@ -95,7 +99,9 @@ export function Dialog({
   const blocked = busy && !!primaryAction?.blocking;
   // While the main action saves, closing does not ask: the changes are being saved, not discarded.
   const guard = useDirtyGuard({ isDirty: isDirty && !busy, discardText, ...openProps });
-  const { open, confirmDiscard, forceClose } = guard;
+  const { open, confirmDiscard } = guard;
+  // Bound to this opening: `close` of the content often runs after a save, and people can close the dialog earlier.
+  const forceClose = closeOnly(run, count, guard.forceClose);
   // Blocking action: no way to close until it is done.
   const onOpenChange = (next: boolean) => (blocked && !next ? undefined : guard.onOpenChange(next));
   const content = (close: () => void) => <ServerErrorsScope errors={serverErrors}>{typeof children === 'function' ? children(close) : children}</ServerErrorsScope>;
@@ -253,11 +259,9 @@ function DialogBody({ children, onScrollsChange }: { children: ReactNode; onScro
     const body = ref.current;
     if (!body) return;
     const check = () => setScrolls(body.scrollHeight > body.clientHeight + 1);
-    const observer = new ResizeObserver(check);
-    observer.observe(body);
-    if (body.firstElementChild) observer.observe(body.firstElementChild);
     check();
-    return () => observer.disconnect();
+    const stops = [body, body.firstElementChild].map((el) => el && observeSize(el, check));
+    return () => stops.forEach((stop) => stop?.());
   }, []);
   useEffect(() => onScrollsChange(scrolls), [scrolls, onScrollsChange]);
   return (

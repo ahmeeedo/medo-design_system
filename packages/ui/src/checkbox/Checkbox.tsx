@@ -12,6 +12,7 @@ import {
 import { Check, Minus } from 'lucide-react';
 import { FieldErrorText, FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
+import { useHasShown } from '../utils/useHasShown';
 
 export type ChoiceSize = 'md' | 'lg';
 export const ChoiceSizeContext = createContext<ChoiceSize>('md');
@@ -32,12 +33,13 @@ export interface CheckboxProps extends Omit<CheckboxFieldProps, 'children' | 'cl
 /** Checkbox – on its own or inside a CheckboxGroup. */
 export function Checkbox({ children, description, errorMessage, size, className, ...props }: CheckboxProps) {
   const groupSize = useContext(ChoiceSizeContext);
+  const shown = useHasShown();
   return (
     <CheckboxField {...props} className={cx('medo-choice', 'medo-checkbox', `medo-choice--${size ?? groupSize}`, className)}>
       <CheckboxButton className="medo-choice__button">
         {({ isSelected, isIndeterminate }) => (
           <>
-            <span className="medo-choice__control" aria-hidden="true">
+            <span className="medo-choice__control" aria-hidden="true" data-appears={shown.current || undefined}>
               {isIndeterminate ? <Minus /> : isSelected ? <Check /> : null}
             </span>
             {children && <span className="medo-choice__label">{children}</span>}

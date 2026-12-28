@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ToastRegion } from '@med-o/ui';
 import { AccountApp } from './account/AccountApp';
+import { transitionsEnded } from '../../../../packages/ui/src/story-helpers';
 
 /**
  * An account area as a complete app page: side navigation, app header, three pages with their own search and
@@ -45,7 +46,7 @@ const meta = {
           'After a page change the focus moves to the content, so keyboard and screen reader users start there.',
           'Exactly one h1: the page title in the AppHeader. Sections use h2.',
           'The number of results is a polite live region; removing a filter tag is announced.',
-          'Loading tables set `aria-busy` and keep their header; skeleton cells have a hidden “Loading”.',
+          'Loading tables are marked busy (`isLoading`) and keep their header; skeleton cells have a hidden “Loading”.',
         ],
       },
     },
@@ -196,6 +197,8 @@ export const PartialFailureTest: Story = {
     await expect(await body.findByText('2 invoices archived')).toBeInTheDocument();
     await waitFor(() => expect(canvas.queryByText('2 invoices could not be archived')).toBeNull());
     await waitFor(() => expect(count()).toHaveTextContent(`${before - 5} invoices`));
+    // Two toasts glide past each other. The automatic check that follows measures them where they come to rest.
+    await Promise.all([...document.querySelectorAll('.medo-toast')].map(transitionsEnded));
   },
 };
 

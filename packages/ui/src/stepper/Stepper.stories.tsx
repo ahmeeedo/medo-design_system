@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import { Step, Stepper, type StepperProps } from './Stepper';
+import { Step, Stepper, type StepProps, type StepperProps } from './Stepper';
 import { Button, ButtonGroup } from '../button/Button';
 import { interactionTest, Examples, semantic } from '../story-helpers';
 
@@ -24,7 +24,7 @@ const meta = {
   args: { current: 1, layout: 'auto', descriptions: false, onStepPress: fn() },
   argTypes: {
     current: { control: { type: 'range', min: 0, max: 3, step: 1 }, description: 'Index of the current step, from 0. Steps before it are done.' },
-    layout: { control: 'inline-radio', options: ['auto', 'horizontal', 'compact'], description: 'auto: compact below 640 px.' },
+    layout: { control: 'inline-radio', options: ['auto', 'horizontal', 'compact'], description: 'auto: compact where the steps have less than 32 rem of room (24 for up to three steps).' },
     // A Playground helper, not a prop: the manifest lists it as a control only.
     descriptions: { control: 'boolean', description: 'A second line under each step (`description` on Step).', table: { category: 'Playground' } },
     onStepPress: { table: { disable: true } },
@@ -56,7 +56,7 @@ const meta = {
           'Keep everything people typed when they go back.',
           'End with a step to check everything.',
         ],
-        dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Next”.'],
+        dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Continue”.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -75,13 +75,13 @@ const meta = {
         notes: [
           'A navigation region (name it after the task, such as “Checkout”) with an ordered list. Screen readers say “list, 4 items”.',
           'The current step has `aria-current="step"`; done steps say “completed”.',
-          'Below 640 px one sentence is read: “Step 2 of 4: Address”. The bar segments are hidden from screen readers.',
+          'In the compact form one sentence is read: “Step 2 of 4: Address”. The bar segments are hidden from screen readers.',
           'Move the focus to the heading of the new step after Next or Back, so screen readers start there.',
         ],
       },
       styling: {
         classes: [
-          ['medo-stepper', 'Navigation; `--compact` below 640 px.'],
+          ['medo-stepper', 'Navigation; `--auto` shows the form that fits, `--compact` the short one.'],
           ['medo-stepper__list, __item', 'Ordered list; the item carries `data-state`.'],
           ['medo-stepper__step', 'Link (done) or text (current, upcoming).'],
           ['medo-stepper__marker, __label, __description', 'Number or check, name, second line.'],
@@ -94,7 +94,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use a stepper for a task in a few steps that build on each other. Done steps are links back; the current step is marked; upcoming steps cannot be reached yet. Below 640 px it shows “Step 2 of 4” and one bar segment per step.',
+          'Use a stepper for a task in a few steps that build on each other. Done steps are links back; the current step is marked; upcoming steps cannot be reached yet. Where it has less than 32 rem of room (24 for up to three steps) it shows “Step 2 of 4” and one bar segment per step.',
       },
     },
   },
@@ -129,11 +129,11 @@ export const WithDescriptions: Story = {
 };
 
 export const Compact: Story = {
-  name: 'Compact (mobile)',
+  name: 'Compact',
   args: { layout: 'compact', descriptions: true },
   parameters: {
     width: 'var(--medo-size-width-xl)',
-    docs: { description: { story: 'Below 640 px (`layout="auto"`): the step count, the current step and one bar segment per step.' } },
+    docs: { description: { story: 'With less than 32 rem of room (24 for up to three steps) (`layout="auto"`): the step count, the current step and one bar segment per step.' } },
   },
 };
 
@@ -170,7 +170,8 @@ export const InteractionTest: Story = {
   render: () => <Flow />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const nav = canvas.getByRole('navigation', { name: 'Sign-up' });
+    // The list of all steps: the short form is in the page too, for a narrow place.
+    const nav = canvas.getByRole('navigation', { name: 'Sign-up' }).querySelector<HTMLElement>('.medo-stepper__list')!;
     // Start: the first step is current, nothing is a link yet – no skipping ahead.
     await expect(within(nav).queryAllByRole('link')).toHaveLength(0);
     await expect(within(nav).getByText('Account').closest('[aria-current="step"]')).not.toBeNull();
@@ -192,5 +193,46 @@ export const InteractionTest: Story = {
     await userEvent.click(links[1]);
     await expect(within(nav).getByText('Address').closest('[aria-current="step"]')).not.toBeNull();
     await expect(canvas.getByRole('heading', { name: 'Address' })).toBeInTheDocument();
+  },
+};
+
+/** The app's own step, and a place that is narrow on a wide screen. */
+const OwnStep = (props: StepProps) => <Step {...props} />;
+
+export const RoomTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: the room decides',
+  render: () => (
+    <div data-testid="place">
+      <Stepper aria-label="Checkout" current={1}>
+        <OwnStep onPress={() => {}}>Address</OwnStep>
+        <OwnStep>Delivery</OwnStep>
+        <OwnStep>Review</OwnStep>
+      </Stepper>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const place = canvas.getByTestId('place');
+    const back = canvas.getByRole('link', { name: /^Address/ });
+    await userEvent.tab();
+    await expect(back).toHaveFocus();
+    // Going back is no link to a page, and still shows where the focus is.
+    await expect(getComputedStyle(back).boxShadow).not.toBe('none');
+    // No line runs into the number of the next step, down to the width where the short form takes over.
+    for (const width of ['var(--medo-size-width-6xl)', 'var(--medo-size-width-2xl)']) {
+      place.style.inlineSize = width;
+      const items = [...place.querySelectorAll('.medo-stepper__item')];
+      for (const [i, item] of items.slice(0, -1).entries()) {
+        // Words stay whole.
+        const label = item.querySelector('.medo-stepper__label')!;
+        if (!label.textContent!.includes(' ')) await expect(label.getClientRects()[0].height).toBeLessThan(2 * parseFloat(getComputedStyle(label).fontSize));
+        const line = item.querySelector('.medo-stepper__connector')!.getBoundingClientRect();
+        await expect(line.right).toBeLessThanOrEqual(items[i + 1].querySelector('.medo-stepper__marker')!.getBoundingClientRect().left);
+      }
+    }
+    place.style.inlineSize = 'var(--medo-size-width-xl)';
+    await waitFor(() => expect(canvas.getByText('Step 2 of 3')).toBeVisible());
+    await expect(canvas.queryByRole('link')).toBeNull();
   },
 };

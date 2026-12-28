@@ -3,6 +3,7 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { cx } from '../utils/cx';
+import { safeRel } from '../utils/href';
 
 export interface CardProps {
   /** Required: every card has a heading, so it can be scanned and announced. */
@@ -70,7 +71,7 @@ export function Card({
           <div className="medo-card__heading">
             <Heading className="medo-card__title">
               {interactive ? (
-                <AriaLink {...linkProps} href={href} className="medo-card__link">
+                <AriaLink {...linkProps} href={href} rel={safeRel(linkProps?.target, linkProps?.rel)} className="medo-card__link">
                   {title}
                 </AriaLink>
               ) : (

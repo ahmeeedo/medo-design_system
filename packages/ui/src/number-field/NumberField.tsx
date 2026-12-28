@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Input as AriaInput, NumberField as AriaNumberField, useLocale, type NumberFieldProps as AriaNumberFieldProps } from 'react-aria-components';
 import { Minus, Plus } from 'lucide-react';
-import { FieldFooter, FieldLabel } from '../field/Field';
+import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { IconButton, type IconButtonProps } from '../icon-button/IconButton';
 import type { InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
@@ -36,10 +36,10 @@ const named = {} as Pick<IconButtonProps, 'aria-label'>;
 export function NumberField({ label, description, errorMessage, placeholder, size = 'md', showButtons = false, className, ...props }: NumberFieldProps) {
   const { locale } = useLocale();
   // The limits as the field shows them, for the built-in message (commitBehavior="validate").
-  const show = (limit: number | undefined) => (limit === undefined ? undefined : new Intl.NumberFormat(locale, props.formatOptions).format(limit));
+  const show = (limit: number | undefined) => (limit == null ? undefined : new Intl.NumberFormat(locale, props.formatOptions ?? undefined).format(limit));
   const input = (
     <div className={cx('medo-input', `medo-input--${size}`)}>
-      <AriaInput className="medo-input__control medo-number-field__control" placeholder={placeholder} />
+      <AriaInput className="medo-input__control medo-number-field__control" placeholder={placeholder} onInput={clearErrorWhenValid} />
     </div>
   );
   return (

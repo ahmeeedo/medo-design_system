@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
 import { ToastRegion, toast, type ToastAction } from './Toast';
 import { Button } from '../button/Button';
-import { interactionTest, row, slot } from '../story-helpers';
+import { interactionTest, isOnTop, row, slot, transitionsEnded } from '../story-helpers';
 
 // The page has no component of its own (toast() is a function): the descriptions are in the argTypes below.
 interface ToastArgs {
@@ -60,7 +60,8 @@ const meta = {
           'The region is a landmark; new toasts are announced.',
           'Timers pause on hover, on focus and while the window is hidden (WCAG 2.2.1).',
           '5 s, with an action 8 s; `persistent` stays until closed.',
-          'Max 3 at a time; the same message is not shown twice.',
+          'Max 3 at a time. An error gives way only to another error.',
+          'The same message is not shown twice, unless it has an action: each “Undo” belongs to its own result.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
@@ -175,19 +176,6 @@ export const StackTest: Story = {
   name: 'Interaction test: stack and position',
   play: async () => {
     toast.clear();
-    // A transition skipped by the next one rejects its `ready` – an uncaught AbortError in newer browsers.
-    const errors: unknown[] = [];
-    const onRejection = (e: PromiseRejectionEvent) => errors.push(e.reason);
-    window.addEventListener('unhandledrejection', onRejection);
-    // Browsers without View Transitions (Firefox today) update the toasts directly; there is nothing to watch.
-    const start = 'startViewTransition' in document ? document.startViewTransition : undefined;
-    if (start) {
-      document.startViewTransition = function (this: Document, ...args: Parameters<Document['startViewTransition']>) {
-        const transition = start.apply(this, args);
-        transition.ready.catch((error: unknown) => errors.push(error));
-        return transition;
-      };
-    }
     const body = within(document.body);
     const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     try {
@@ -197,7 +185,7 @@ export const StackTest: Story = {
         toast(message);
         await body.findByText(message);
       }
-      // A fourth toast closes the oldest in the same task: one transition, no AbortError.
+      // A fourth toast closes the oldest.
       toast('3 members invited');
       await body.findByText('3 members invited');
       await waitFor(() => expect(body.queryByText('Changes saved')).toBeNull());
@@ -211,7 +199,8 @@ export const StackTest: Story = {
       const bottom = region.getBoundingClientRect().bottom;
       await expect(bottom).toBeLessThan(window.innerHeight);
       await expect(bottom).toBeGreaterThan(window.innerHeight / 2);
-      // All toasts share the width of the longest message, wider than the minimum.
+      // All toasts share the width of the longest message, wider than the minimum (measured when they have arrived).
+      await Promise.all([...document.querySelectorAll('.medo-toast')].map(transitionsEnded));
       const widths = [...document.querySelectorAll('.medo-toast')].map((el) => el.getBoundingClientRect().width);
       await expect(new Set(widths).size).toBe(1);
       await expect(widths[0]).toBeGreaterThan(parseFloat(getComputedStyle(document.querySelector('.medo-toast')!).minInlineSize));
@@ -219,12 +208,54 @@ export const StackTest: Story = {
       document.documentElement.style.setProperty('--medo-toast-offset', 'var(--medo-space-16)');
       await frames();
       await expect(region.getBoundingClientRect().bottom).toBeLessThan(bottom);
-      await frames();
-      await expect(errors).toEqual([]);
     } finally {
-      if (start) document.startViewTransition = start;
       document.documentElement.style.removeProperty('--medo-toast-offset');
-      window.removeEventListener('unhandledrejection', onRejection);
+      toast.clear();
+    }
+  },
+};
+
+/** The page stays usable while toasts come, move and go, and each result keeps its own action. */
+export const PageStaysUsableTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: the page stays usable',
+  play: async ({ canvas, userEvent }) => {
+    toast.clear();
+    const body = within(document.body);
+    try {
+      const button = canvas.getByRole('button', { name: 'Show toast' });
+      const undo = [fn(), fn()];
+      for (const onAction of undo) {
+        toast('Invoice deleted', { action: { label: 'Undo', onAction } });
+        await waitFor(() => expect(body.getAllByRole('button', { name: 'Undo' })).toHaveLength(undo.indexOf(onAction) + 1));
+        await expect(isOnTop(button)).toBe(true);
+        // The new one comes in under the older ones, which move out of its way.
+        await waitFor(() => expect(isOnTop(body.getAllByRole('button', { name: 'Undo' })[0])).toBe(true), { timeout: 300 });
+      }
+      // Nothing moves away from the mouse: a toast that has arrived stays in its place when its button is hovered.
+      const first = document.querySelector('.medo-toast')!;
+      await transitionsEnded(first);
+      await userEvent.hover(body.getAllByRole('button', { name: 'Undo' })[0]);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      await expect(first.getAnimations()).toHaveLength(0);
+      // Newest first in the document.
+      fireEvent.click(body.getAllByRole('button', { name: 'Undo' })[1]);
+      await waitFor(() => expect(undo[0]).toHaveBeenCalledTimes(1));
+      await expect(undo[1]).not.toHaveBeenCalled();
+      await expect(isOnTop(button)).toBe(true);
+      toast.clear();
+      // An error stays when newer messages arrive.
+      const onClose = fn();
+      toast('Could not save', { persistent: true, onClose });
+      for (const message of ['Link copied', 'Changes saved', '3 members invited']) toast(message);
+      await body.findByText('3 members invited');
+      await waitFor(() => expect(body.getByText('Could not save')).toBeVisible());
+      await expect(onClose).not.toHaveBeenCalled();
+      // The copy that fades out is gone in the end.
+      toast.clear();
+      await waitFor(() => expect(document.querySelector('.medo-toast')).toBeNull(), { timeout: 2000 });
+    } finally {
       toast.clear();
     }
   },

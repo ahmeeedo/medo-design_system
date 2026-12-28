@@ -189,7 +189,7 @@ export const Portrait: Story = {
     docs: {
       description: {
         story:
-          '`variant="aesthetic"` for a row, a gallery: pictures 3:4 with the text on a gradient (`overlay`), a large title, a line for the progress and round arrows. For navigation, wrap each tile in one link: no extra buttons inside.',
+          '`variant="aesthetic"` for a row, a gallery: pictures 3:4 with the text on a dark layer (`overlay`), a large title, a line for the progress and round arrows. For navigation, wrap each tile in one link: no extra buttons inside.',
       },
     },
   },
@@ -392,5 +392,43 @@ export const ReducedMotionTest: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Play the slides' }));
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 1 of 3' })).toHaveAttribute('aria-current', 'true'));
     await expect(canvas.getByRole('button', { name: 'Pause the slides' })).toBeInTheDocument();
+  },
+};
+
+export const PressTwiceTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Next pressed again on the way',
+  args: { title: undefined, 'aria-label': 'Landscapes', layout: 'single', children: slides(5) },
+  play: async ({ canvas }) => {
+    const next = canvas.getByRole('button', { name: 'Next slide' });
+    const viewport = canvas.getByRole('region').querySelector('.medo-carousel__viewport') as HTMLElement;
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const positions: number[] = [];
+    let watching = true;
+    const watch = () => {
+      positions.push(viewport.scrollLeft);
+      if (watching) requestAnimationFrame(watch);
+    };
+    next.click();
+    await wait(120);
+    watch();
+    // The second press counts from where the first one goes, and the row goes on from where it is.
+    next.click();
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Slide 3 of 5' })).toHaveAttribute('aria-current', 'true'));
+    await waitFor(() => expect(viewport.dataset.animating).toBeUndefined());
+    watching = false;
+    const back = positions.slice(1).some((left, i) => left < positions[i] - 1);
+    await expect(back ? positions.map(Math.round) : []).toEqual([]);
+    await expect(Math.round(viewport.scrollLeft / viewport.clientWidth)).toBe(2);
+    // Stopped by the wheel, the row stays where it is, then eases to a slide.
+    next.click();
+    await wait(80);
+    fireEvent.wheel(viewport);
+    await wait(30);
+    await expect(viewport.dataset.animating).toBe('true');
+    await waitFor(() => expect(viewport.dataset.animating).toBeUndefined());
+    const away = Array.from(viewport.children, (slide) => Math.abs((slide as HTMLElement).offsetLeft - viewport.scrollLeft));
+    await expect(Math.min(...away)).toBeLessThan(1);
   },
 };

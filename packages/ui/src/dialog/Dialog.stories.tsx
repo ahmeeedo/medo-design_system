@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
 import { Dialog, DialogTrigger } from './Dialog';
 import { Button } from '../button/Button';
 import { TextField } from '../text-field/TextField';
 import { Select } from '../select/Select';
 import { Option } from '../listbox/ListBox';
-import { interactionTest, overlaysSettled, row, semantic, slot } from '../story-helpers';
-import { ToastRegion } from '../toast/Toast';
+import { afterPending, interactionTest, overlaysSettled, row, semantic, slot } from '../story-helpers';
+import { ToastRegion, toast } from '../toast/Toast';
 import { FieldErrors, Form } from '../form/Form';
 
 const roles = [
@@ -89,7 +89,8 @@ const meta = {
         when: ['A short task that needs all the attention, such as a small form.', 'Details that people check before an action.'],
         whenNot: [
           'A yes or no before something serious: use an Alert Dialog.',
-          'Long content or several steps: use a page or a Drawer.',
+          'Long content, Tabs or up to three short steps: use a Drawer.',
+          'A longer task: use a page.',
           'A message that should not stop people: use a Toast or an Alert.',
           'A few controls next to a button: use a Popover.',
         ],
@@ -102,7 +103,7 @@ const meta = {
         dont: [
           'Open a Dialog from a Dialog. Only an Alert Dialog may open above one.',
           'Open a Dialog that nobody asked for.',
-          'Put navigation or Tabs into a Dialog.',
+          'Put navigation, Tabs or several steps into a Dialog.',
         ],
       },
       a11y: {
@@ -678,10 +679,7 @@ export const FormPendingTest: Story = {
   // Literal, so the story index (and the tag filters of the test projects) see it too.
   tags: ['!autodocs'],
   name: 'Interaction test: submits a form',
-  parameters: {
-    // React Aria's announcer of a pending state outlives the closed dialog for a few seconds.
-    a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } },
-  },
+  parameters: afterPending,
   render: () => (
     <DialogTrigger>
       <Button>Rename</Button>
@@ -718,5 +716,117 @@ export const FormPendingTest: Story = {
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
     await expect(body.queryByRole('alertdialog')).toBeNull();
+  },
+};
+
+/** Answers of the fake server for the next test, in the order of the saves. Each save waits until its answer is given. */
+const saves: { data: string; resolve: () => void; reject: (error: Error) => void }[] = [];
+
+function InviteWithForm() {
+  const [email, setEmail] = useState('');
+  return (
+    <>
+      <DialogTrigger>
+        <Button>Invite</Button>
+        <Dialog title="Invite member" primaryAction={{ label: 'Send invite', form: 'invite-late' }}>
+          {(close) => (
+            <Form
+              id="invite-late"
+              onSave={async (data) => {
+                await new Promise<void>((resolve, reject) => saves.push({ data: String(data.get('email')), resolve, reject }));
+                close();
+              }}
+            >
+              <TextField label="Email" name="email" value={email} onChange={setEmail} />
+            </Form>
+          )}
+        </Dialog>
+      </DialogTrigger>
+      <ToastRegion />
+    </>
+  );
+}
+
+/** People close the dialog while its form saves: no result is lost, and a late one touches no newer dialog. */
+export const FormClosedEarlyTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: a form closed while it saves',
+  parameters: afterPending,
+  render: () => <InviteWithForm />,
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    toast.clear();
+    saves.length = 0;
+    const open = async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Invite' }));
+      const dialog = await body.findByRole('dialog', { name: 'Invite member' });
+      await overlaysSettled();
+      return within(dialog);
+    };
+    const close = async () => {
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    };
+    const sent = (count: number) => waitFor(() => expect(saves).toHaveLength(count));
+
+    // The connection breaks after closing: Retry sends the same input again.
+    let dialog = await open();
+    await userEvent.type(dialog.getByLabelText('Email'), 'ada@example.com');
+    await userEvent.click(dialog.getByRole('button', { name: 'Send invite' }));
+    await sent(1);
+    await close();
+    saves[0].reject(new Error('Network'));
+    await userEvent.click(await body.findByRole('button', { name: 'Retry' }));
+    await sent(2);
+    await expect(saves[1].data).toBe('ada@example.com');
+
+    // The server refuses the input after closing: the way back to the field.
+    saves[1].reject(new FieldErrors({ email: 'This address is already a member.' }));
+    await userEvent.click(await body.findByRole('button', { name: 'Open again' }));
+    dialog = within(await body.findByRole('dialog', { name: 'Invite member' }));
+    await waitFor(() => expect(dialog.getByText('This address is already a member.')).toBeVisible());
+    await overlaysSettled();
+
+    // Saved, closed and opened again: the late success does not close the new dialog.
+    await userEvent.clear(dialog.getByLabelText('Email'));
+    await userEvent.type(dialog.getByLabelText('Email'), 'lea@example.com');
+    await userEvent.click(dialog.getByRole('button', { name: 'Send invite' }));
+    await sent(3);
+    await close();
+    await open();
+    saves[2].resolve();
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await expect(body.getByRole('dialog', { name: 'Invite member' })).toBeVisible();
+    await close();
+    toast.clear();
+  },
+};
+
+const createProject = fn();
+
+/** A second click while the dialog closes does not run the action again. */
+export const PressedTwiceTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: pressed twice',
+  parameters: afterPending,
+  render: () => (
+    <DialogTrigger>
+      <Button>New project</Button>
+      <Dialog title="New project" primaryAction={{ label: 'Create project', onAction: createProject }} />
+    </DialogTrigger>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    createProject.mockClear();
+    await userEvent.click(canvas.getByRole('button', { name: 'New project' }));
+    const button = await body.findByRole('button', { name: 'Create project' });
+    await overlaysSettled();
+    fireEvent.click(button);
+    await waitFor(() => expect(document.querySelector('.medo-dialog-overlay')).toHaveAttribute('data-exiting'));
+    fireEvent.click(button);
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    await expect(createProject).toHaveBeenCalledTimes(1);
   },
 };

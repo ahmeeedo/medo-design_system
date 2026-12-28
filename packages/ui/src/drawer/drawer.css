@@ -71,6 +71,7 @@
 }
 
 .medo-drawer[data-dragging] {
+  transform: translateX(var(--_drag, 0));
   transition: none;
 }
 
@@ -92,6 +93,10 @@
 .medo-drawer-overlay[data-exiting] .medo-drawer {
   transform: translateX(var(--_from));
   transition: transform var(--medo-motion-duration-normal) var(--medo-motion-easing-exit);
+}
+/* Swiped away: it is moving already, so it goes on without starting slowly again. */
+.medo-drawer-overlay[data-exiting] .medo-drawer[data-swiped] {
+  transition-timing-function: var(--medo-motion-easing-enter);
 }
 
 /* ---------- Parts ---------- */
@@ -165,10 +170,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Reduced motion: the panel fades with the scrim instead of sliding. */
-  .medo-drawer-overlay {
+  .medo-drawer-overlay,
+  .medo-drawer-overlay[data-exiting] {
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
-  .medo-drawer {
+  .medo-drawer,
+  .medo-drawer-overlay[data-exiting] .medo-drawer {
     transition: none;
   }
   .medo-drawer-overlay:is([data-entering], [data-exiting]) .medo-drawer {

@@ -388,3 +388,21 @@ export const ReadOnlyTest: Story = {
     await expect(dates).toEqual([text, text, text]);
   },
 };
+
+export const RangeOnAPhoneTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'A range with times fits a phone',
+  render: () => (
+    <div data-testid="place" style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <DateRangePicker label="Booking" granularity="minute" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const place = canvas.getByTestId('place').getBoundingClientRect();
+    for (const part of canvas.getAllByRole('spinbutton')) {
+      await expect(part.getBoundingClientRect().right).toBeLessThanOrEqual(place.right);
+    }
+    await expect(canvas.getByRole('button').getBoundingClientRect().right).toBeLessThanOrEqual(place.right);
+  },
+};

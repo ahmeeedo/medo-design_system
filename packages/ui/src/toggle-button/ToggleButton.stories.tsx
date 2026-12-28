@@ -252,3 +252,23 @@ export const ShortcutTest: Story = {
     await expect(canvas.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-keyshortcuts', 'Control+B');
   },
 };
+
+export const FormTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Sends the selection with a form',
+  render: () => (
+    <form aria-label="View">
+      <ToggleButtonGroup aria-label="Period" name="period" defaultSelectedKeys={['week']}>
+        <ToggleButton id="day">Day</ToggleButton>
+        <ToggleButton id="week">Week</ToggleButton>
+      </ToggleButtonGroup>
+    </form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const form = canvas.getByRole('form') as HTMLFormElement;
+    await expect(new FormData(form).getAll('period')).toEqual(['week']);
+    await userEvent.click(canvas.getByRole('radio', { name: 'Day' }));
+    await expect(new FormData(form).getAll('period')).toEqual(['day']);
+  },
+};

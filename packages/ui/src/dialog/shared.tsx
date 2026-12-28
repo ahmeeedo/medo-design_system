@@ -6,13 +6,15 @@
  * AlertDialog – bundlers drop unused exports per module, so one Dialog anywhere in an app would otherwise put it into
  * every page with a Popover.
  */
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { DialogContext, OverlayTriggerStateContext, Provider } from 'react-aria-components';
 import { Button, type ButtonSize } from '../button/Button';
 import { useMessages } from '../i18n/I18n';
 import type { ToastOptions } from '../toast/Toast';
 import { FieldErrors } from '../form/Form';
-import { useFormPending } from '../form/pending';
+import { ActionRunContext, isNavigation, useFormPending, type ActionRun } from '../form/pending';
+
+export { ActionRunContext };
 
 export interface DialogAction {
   /** Verb that says what happens (“Send invite”, “Delete”). Never “OK”, “Yes” or “Confirm”. */
@@ -41,7 +43,11 @@ export interface DialogAction {
    * nothing). For actions whose result people must see before they go on: a payment, a deletion of many records.
    */
   blocking?: boolean;
-  /** Id of a form in the dialog: the button submits it and is pending while the Form's `onSave` runs. The form calls `close`. */
+  /**
+   * Id of a form in the dialog: the button submits it and is pending while the Form's `onSave` runs. The form calls
+   * `close`. When people close the dialog earlier, the saving goes on: a failure shows a Toast with Retry (the same
+   * input is sent again), a message of the server a Toast that opens the dialog again.
+   */
   form?: string;
   /** Dialog only: danger for a destructive main action. */
   variant?: 'primary' | 'danger';
@@ -68,30 +74,27 @@ export function useOpenState({ isOpen, onOpenChange }: OpenProps) {
   return [open, setOpen] as const;
 }
 
-/**
- * Between a dialog and its main action: the action reports while it saves (closing then never asks “Discard
- * changes?”), the dialog tells which opening is current – a result of an earlier opening must not close this one.
- */
-interface ActionRun {
-  setSaving: (saving: boolean) => void;
-  /** Counts the openings; -1 while closed. */
-  opening: { current: number };
-  /** Opens the dialog again with the server's messages at the fields (Dialog only). */
-  reopen?: (errors: FieldErrors) => void;
-}
-export const ActionRunContext = createContext<ActionRun | null>(null);
-
-/** Provides the ActionRun of a dialog; returns its value and whether its action is saving. */
-export function useActionRun(open: boolean, reopen?: (errors: FieldErrors) => void) {
+/** Provides the ActionRun of a dialog; returns its value, whether its action is saving and the number of the opening. */
+export function useActionRun(open: boolean, { reopen, backgroundToast }: Pick<ActionRun, 'reopen' | 'backgroundToast'> = {}) {
   const [saving, setSaving] = useState(false);
-  const count = useRef(0);
-  const opening = useRef(open ? 0 : -1);
+  const [state, setState] = useState({ open, count: 1 });
+  // Counted while rendering, so the content of a new opening gets its own number from its first render on.
+  if (state.open !== open) setState({ open, count: state.count + (open ? 1 : 0) });
+  const opening = useRef(-1);
   useEffect(() => {
-    opening.current = open ? ++count.current : -1;
-  }, [open]);
+    opening.current = open ? state.count : -1;
+  }, [open, state.count]);
   const run = useRef<ActionRun>({ setSaving, opening }).current;
   run.reopen = reopen;
-  return { run, saving };
+  run.backgroundToast = backgroundToast;
+  return { run, saving, count: state.count };
+}
+
+/** A `close` that belongs to one opening: a save that ends late does not close a dialog that was opened again. */
+export function closeOnly(run: ActionRun, count: number, close: () => void) {
+  return () => {
+    if (run.opening.current === count) close();
+  };
 }
 
 interface BackgroundLabels {
@@ -170,6 +173,10 @@ export function ActionButton({ action, close, size, variant }: { action: DialogA
       if (stillOpen()) close();
       else settleInBackground(Promise.resolve(), action, labels);
     } catch (error) {
+      if (isNavigation(error)) {
+        if (stillOpen()) close();
+        throw error;
+      }
       // Open: FieldErrors go to the fields, anything else the app shows in the dialog. Closed: the error Toast
       // reports it and offers Retry – or “Open again” for FieldErrors.
       if (stillOpen()) {

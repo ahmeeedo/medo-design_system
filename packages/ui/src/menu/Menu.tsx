@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Header,
   Keyboard,
@@ -85,6 +85,14 @@ export function Menu<T extends object>({ title, overlay = 'auto', className, ...
   );
 }
 
+/** Runs when the content of the sheet is gone, however it closed (an item, the scrim, Esc): the next opening starts with the first view. */
+function OnLeave({ run }: { run: () => void }) {
+  const latest = useRef(run);
+  latest.current = run;
+  useEffect(() => () => latest.current(), []);
+  return null;
+}
+
 /** Mobile: Bottom Sheet with lg items; a submenu replaces the list as a second view with a back button. */
 function SheetMenu<T extends object>({ title, className, ...props }: Omit<MenuProps<T>, 'overlay'>) {
   const [view, setView] = useState<{ title: ReactNode; children: ReactNode } | null>(null);
@@ -92,8 +100,8 @@ function SheetMenu<T extends object>({ title, className, ...props }: Omit<MenuPr
     <BottomSheet
       title={view ? view.title : (title ?? props['aria-label'])}
       onBack={view ? () => setView(null) : undefined}
-      onOpenChange={(open) => !open && setView(null)}
     >
+      <OnLeave run={() => setView(null)} />
       <MenuModeContext.Provider value={{ size: 'lg', push: (t, c) => setView({ title: t, children: c }) }}>
         {view ? (
           <AriaMenu key="sub" aria-label={typeof view.title === 'string' ? view.title : undefined} autoFocus="first" className={cx('medo-menu', 'medo-menu--lg', className)}>
@@ -137,7 +145,7 @@ export function MenuItem({ children, icon, shortcut, variant = 'default', textVa
             {children}
           </Text>
           {/* Keyboard is linked to the item (aria-describedby), so screen readers hear the shortcut. */}
-          {shortcut && size === 'md' && <Keyboard className="medo-menu-item__shortcut">{formatShortcut(shortcut, m.keys.control)}</Keyboard>}
+          {shortcut && size === 'md' && <Keyboard className="medo-menu-item__shortcut">{formatShortcut(shortcut, m.keys)}</Keyboard>}
           {hasSubmenu && (
             <span className="medo-menu-item__chevron" aria-hidden="true">
               <ChevronRight />

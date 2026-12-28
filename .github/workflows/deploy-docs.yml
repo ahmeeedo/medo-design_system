@@ -34,6 +34,8 @@ env:
 
 jobs:
   deploy:
+    # The docs show main. A run by hand from another branch is skipped.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
@@ -54,7 +56,9 @@ jobs:
       # Plain docker commands instead of third-party actions: the repository only allows actions from GitHub,
       # its owner and changesets. The runner has Docker with Buildx; the cache lives next to the image in the registry.
       - name: Log in to ghcr.io
-        run: echo "${{ github.token }}" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
       - name: Build and push the image
         run: |

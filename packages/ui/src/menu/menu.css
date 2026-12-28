@@ -99,12 +99,17 @@
   border-radius: var(--medo-radius-sm);
   font: var(--_label);
   color: var(--_fg);
+  text-decoration: none;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Hover and keyboard focus look the same: the menu moves focus with the arrow keys. */
+/* Hover and focus have the same tint. With the keyboard a ring comes on top: the tint alone has 1.2 : 1. */
+.medo-menu-item[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring-inset);
+}
+
 .medo-menu-item:is([data-focused], [data-hovered], [data-open]) {
   background-color: var(--_hover);
 }

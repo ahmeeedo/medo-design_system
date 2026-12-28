@@ -183,6 +183,11 @@
   margin-inline-start: calc(var(--_size) * -0.25);
 }
 
+/* The avatar before covers the start: the letters sit in the middle of what is visible. */
+.medo-avatar-group > .medo-avatar + .medo-avatar > .medo-avatar__initials {
+  padding-inline-start: calc(var(--_size) * 0.16);
+}
+
 .medo-avatar--more {
   font: var(--medo-typography-label-sm);
   padding: 0;
@@ -190,7 +195,12 @@
 }
 
 .medo-avatar-group--xs .medo-avatar--more,
-.medo-avatar-group--sm .medo-avatar--more {
+.medo-avatar-group--sm /* The avatar before covers the start: the letters sit in the middle of what is visible. */
+.medo-avatar-group > .medo-avatar + .medo-avatar > .medo-avatar__initials {
+  padding-inline-start: calc(var(--_size) * 0.16);
+}
+
+.medo-avatar--more {
   font: var(--medo-typography-label-xs);
 }
 

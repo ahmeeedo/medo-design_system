@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useState, type RefObject } from 'react';
+import { observeSize } from './observeSize';
 
 /**
  * How many items of a one-line row fit, keeping room for a “+N” item (Select and Combobox tags).
@@ -39,9 +40,7 @@ export function useFitCount(
       setVisible(Math.min(total, Math.max(1, count)));
     };
     fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(row);
-    return () => observer.disconnect();
+    return observeSize(row, fit);
   }, [rowRef, measureRef, key, total, reserve]);
 
   return Math.min(visible, total);

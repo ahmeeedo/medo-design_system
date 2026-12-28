@@ -6,6 +6,8 @@ import type { EmbedMessages, Messages } from './messages';
  * Auslassungspunkte mit Leerzeichen davor („Suchen …“), weil sie für ausgelassene Wörter stehen (Duden); Englisch ohne.
  */
 
+/** Counts as people write them here: “12.500”. */
+const count = new Intl.NumberFormat('de').format;
 const embed = (title: string, subject: { nominative: string; dativeArticle: string }, load: string, remember: (p: string | undefined) => string): EmbedMessages => ({
   title,
   body: (provider, to) =>
@@ -30,6 +32,7 @@ export const de: Messages = {
     showResults: 'Ergebnisse anzeigen',
     loading: 'Wird geladen',
     readOnly: 'schreibgeschützt',
+    required: 'erforderlich',
     clear: 'Eingabe löschen',
     clearAll: 'Alle entfernen',
     noResults: 'Keine Ergebnisse',
@@ -39,11 +42,11 @@ export const de: Messages = {
     add: (text) => `„${text}“ hinzufügen`,
     create: 'Erstellen',
     reset: 'Zurücksetzen',
-    countSelected: (n) => `${n} ausgewählt`,
+    countSelected: (n) => `${count(n)} ausgewählt`,
     selectedValues: 'Ausgewählt',
     moreValues: (labels) => `${labels.length} weitere: ${labels.join(', ')}`,
   },
-  keys: { control: 'Strg' },
+  keys: { control: 'Strg', delete: 'Entf' },
   accordion: { expandAll: 'Alle aufklappen', collapseAll: 'Alle zuklappen' },
   alert: { dismiss: 'Ausblenden' },
   alertDialog: { actionFailed: 'Die Aktion konnte nicht ausgeführt werden. Bitte erneut versuchen.' },
@@ -51,21 +54,23 @@ export const de: Messages = {
     status: { online: 'online', away: 'abwesend', busy: 'beschäftigt', offline: 'offline' },
     unknownPerson: 'Unbekannte Person',
     unknownOrganization: 'Unbekannte Organisation',
-    more: (n) => `${n} weitere`,
+    more: (n) => `${count(n)} weitere`,
   },
   form: {
-    errorCount: (n) => (n === 1 ? '1 Feld muss noch korrigiert werden' : `${n} Felder müssen noch korrigiert werden`),
+    errorCount: (n) => (n === 1 ? '1 Feld muss noch korrigiert werden' : `${count(n)} Felder müssen noch korrigiert werden`),
     saveFailed: 'Speichern fehlgeschlagen. Die Eingaben bleiben erhalten. Bitte erneut versuchen.',
   },
   validation: {
     required: 'Bitte dieses Feld ausfüllen.',
     requiredChoice: 'Bitte eine Option wählen.',
     requiredCheck: 'Bitte ankreuzen, um fortzufahren.',
+    incompleteDate: 'Bitte alle Teile ausfüllen oder das Feld leeren.',
+    requiredSwitch: 'Bitte einschalten, um fortzufahren.',
     email: 'Bitte eine E-Mail-Adresse wie name@example.com eingeben.',
     url: 'Bitte eine Webadresse wie https://example.com eingeben.',
     format: 'Bitte das Format der Eingabe prüfen.',
-    minLength: (min) => `Bitte mindestens ${min} Zeichen eingeben.`,
-    maxLength: (max) => `Bitte höchstens ${max} Zeichen eingeben.`,
+    minLength: (min) => `Bitte mindestens ${count(min)} Zeichen eingeben.`,
+    maxLength: (max) => `Bitte höchstens ${count(max)} Zeichen eingeben.`,
     min: (min) => `Bitte ${min} oder mehr eingeben.`,
     max: (max) => `Bitte ${max} oder weniger eingeben.`,
   },
@@ -83,8 +88,8 @@ export const de: Messages = {
     viewAll: 'Alle anzeigen',
   },
   codeBlock: { copy: 'Kopieren', copied: 'Kopiert', copyFailed: 'Kopieren nicht möglich. Code markieren und kopieren.', label: 'Code' },
-  breadcrumbs: { label: 'Pfadnavigation', more: (n) => (n === 1 ? '1 weitere Ebene anzeigen' : `${n} weitere Ebenen anzeigen`) },
-  bulkActionBar: { label: 'Sammelaktionen', count: (n) => `${n} ausgewählt`, clear: 'Auswahl aufheben', more: 'Weitere Aktionen' },
+  breadcrumbs: { label: 'Pfadnavigation', more: (n) => (n === 1 ? '1 weitere Ebene anzeigen' : `${count(n)} weitere Ebenen anzeigen`) },
+  bulkActionBar: { label: 'Sammelaktionen', count: (n) => `${count(n)} ausgewählt`, clear: 'Auswahl aufheben', more: 'Weitere Aktionen' },
   calendar: {
     previousMonth: 'Vorheriger Monat',
     nextMonth: 'Nächster Monat',
@@ -102,6 +107,8 @@ export const de: Messages = {
     presets: 'Zeiträume',
     beforeMin: (date) => `Bitte ein Datum ab dem ${date} wählen.`,
     afterMax: (date) => `Bitte ein Datum bis zum ${date} wählen.`,
+    timeBeforeMin: (time) => `Bitte eine Uhrzeit ab ${time} wählen.`,
+    timeAfterMax: (time) => `Bitte eine Uhrzeit bis ${time} wählen.`,
     unavailable: 'Dieser Tag ist nicht verfügbar. Bitte einen anderen Tag wählen.',
     reversed: 'Das Enddatum muss nach dem Startdatum liegen.',
     today: 'Heute',
@@ -122,7 +129,7 @@ export const de: Messages = {
   },
   embed: {
     video: embed('Externes Video laden', { nominative: 'Dieses Video wird', dativeArticle: 'dieses Videos' }, 'Video laden', (p) =>
-      p ? `${p}-Videos immer laden` : 'Videos dieses Anbieters immer laden',
+      p ? `Videos von ${p} immer laden` : 'Videos dieses Anbieters immer laden',
     ),
     map: embed('Karte laden', { nominative: 'Diese Karte wird', dativeArticle: 'dieser Karte' }, 'Karte laden', (p) =>
       p ? `${p} immer laden` : 'Karten dieses Anbieters immer laden',
@@ -147,17 +154,17 @@ export const de: Messages = {
   onThisPage: { label: 'Auf dieser Seite' },
   pagination: {
     label: 'Seitennavigation',
-    summary: (from, to, total) => `${from}–${to} von ${total}`,
+    summary: (from, to, total) => `${count(from)}–${count(to)} von ${count(total)}`,
     pageSize: 'Zeilen pro Seite',
     previous: 'Vorherige Seite',
     next: 'Nächste Seite',
-    page: (p) => `Seite ${p}`,
-    pageOf: (p, total) => `Seite ${p} von ${total}`,
+    page: (p) => `Seite ${count(p)}`,
+    pageOf: (p, total) => `Seite ${count(p)} von ${count(total)}`,
   },
   quickSearch: {
     trigger: 'Suchen …',
     loading: 'Ergebnisse werden geladen …',
-    placeholder: 'Seiten, Dateien, Personen suchen …',
+    placeholder: 'Suchen …',
     suggestions: 'Vorschläge',
     allResults: (q) => `Alle Ergebnisse für „${q}“`,
     noResults: (q) => `Keine Ergebnisse für „${q}“. Bitte die Schreibweise prüfen oder andere Begriffe versuchen.`,
@@ -171,10 +178,10 @@ export const de: Messages = {
   slider: { minimum: (label) => (label ? `${label}, Minimum` : 'Minimum'), maximum: (label) => (label ? `${label}, Maximum` : 'Maximum') },
   table: { columns: 'Spalten', showColumns: 'Spalten anzeigen', scrollRegion: 'Tabelle' },
   textField: {
-    counter: (count, limit) => `${count} / ${limit}`,
-    tooMany: (over) => `${over} zu viel`,
-    charactersLeft: (left) => `Noch ${left} Zeichen`,
-    charactersTooMany: (over) => `${over} Zeichen zu viel`,
+    counter: (used, limit) => `${count(used)} / ${count(limit)}`,
+    tooMany: (over) => `${count(over)} zu viel`,
+    charactersLeft: (left) => `Noch ${count(left)} Zeichen`,
+    charactersTooMany: (over) => `${count(over)} Zeichen zu viel`,
   },
   upload: {
     title: 'Dateien hierher ziehen',
@@ -189,9 +196,11 @@ export const de: Messages = {
     retryShort: 'Wiederholen',
     uploading: (name) => `${name} wird hochgeladen`,
     progress: (loaded, total, percent) => `${loaded} von ${total} (${percent})`,
-    typeNotAllowed: (names, types) => `${names} ${names.includes(',') ? 'sind' : 'ist'} nicht erlaubt.${types ? ` Erlaubt: ${types}.` : ''}`,
+    typeNotAllowed: (names, types, count = names.includes(',') ? 2 : 1) => `${names} ${count === 1 ? 'ist' : 'sind'} nicht erlaubt.${types ? ` Erlaubt: ${types}.` : ''}`,
+    quote: (name) => `„${name}“`,
+    maxSizeHint: (size, multiple) => `max. ${size}${multiple ? ' pro Datei' : ''}`,
     tooLarge: (size, max) => `Datei ist ${size} groß, max. ${max} erlaubt`,
-    tooMany: (max) => `Höchstens ${max === 1 ? '1 Datei' : `${max} Dateien`}. Zum Hinzufügen bitte erst eine entfernen.`,
+    tooMany: (max) => `Höchstens ${max === 1 ? '1 Datei' : `${count(max)} Dateien`}. Zum Hinzufügen bitte erst eine entfernen.`,
     required: 'erforderlich',
     uploaded: (name) => `${name} hochgeladen`,
     failed: (name, error) => `${name}: ${error}`,

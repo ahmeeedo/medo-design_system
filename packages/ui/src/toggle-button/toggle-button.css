@@ -3,7 +3,8 @@
  *
  * A button that stays pressed. Builds on the Button classes (sizes, icon, focus, motion):
  *   <button class="medo-button medo-button--md medo-toggle" aria-pressed="true" data-selected>Bold</button>
- * Off looks like a ghost button (text/secondary). On: action/selected + text/brand – fill and color together.
+ * Off looks like a ghost button (text/secondary). On: action/selected + text/brand with a border in action/primary, so
+ * the state never depends on a color that is hard to see (the fill alone has 1.2 : 1).
  *
  * Groups:
  *   <div class="medo-toggle-group medo-toggle-group--segmented medo-toggle-group--md">…</div>  single select, container
@@ -30,6 +31,11 @@
   --_fg-pressed: var(--medo-color-text-brand-hover);
 }
 
+/* The border of the state. The focus ring takes its place. */
+.medo-toggle:is([data-selected], [aria-pressed='true']):not([data-focus-visible], :focus-visible) {
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--_edge, var(--medo-color-action-primary));
+}
+
 /* Disabled: off without fill, on keeps a neutral fill so the state stays visible. */
 .medo-toggle:is(:disabled, [data-disabled]) {
   --_bg: transparent;
@@ -41,6 +47,7 @@
 }
 .medo-toggle:is(:disabled, [data-disabled]):is([data-selected], [aria-pressed='true']) {
   --_bg: var(--medo-color-action-disabled);
+  --_edge: var(--medo-color-border-strong);
 }
 
 /* ---------- Groups ---------- */
@@ -71,6 +78,7 @@
 /* The selected fill is an indicator that slides between the items with a snappy spring. */
 .medo-toggle-group--segmented .medo-toggle:is([data-selected], [aria-pressed='true']) {
   --_bg: transparent;
+  --_edge: transparent;
 }
 .medo-toggle__indicator {
   position: absolute;
@@ -78,6 +86,7 @@
   z-index: -1;
   border-radius: inherit;
   background-color: var(--medo-color-action-selected);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-primary);
   transition:
     translate var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy),
     width var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy),
@@ -91,6 +100,7 @@
 }
 .medo-toggle:is(:disabled, [data-disabled]) > .medo-toggle__indicator {
   background-color: var(--medo-color-action-disabled);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

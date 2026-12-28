@@ -222,3 +222,24 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(trigger).toHaveFocus());
   },
 };
+
+export const SheetOpensFirstViewTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'The sheet starts with the first view',
+  render: () => (
+    <MenuTrigger>
+      <Button variant="secondary">Actions</Button>
+      <FileActions overlay="sheet" />
+    </MenuTrigger>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }));
+    await userEvent.click(await body.findByRole('menuitem', { name: /Move to/ }));
+    await userEvent.click(await body.findByRole('menuitem', { name: 'Finance' }));
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }));
+    await expect(await body.findByRole('menuitem', { name: /Rename/ })).toBeInTheDocument();
+  },
+};

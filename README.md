@@ -52,6 +52,8 @@ Use the semantic tokens (`surface`, `text`, `border`, `action`, `feedback` …).
 
 ### Tailwind CSS v4
 
+Tailwind CSS v3 is not supported: it processes `@layer` itself, so the styles of the components would go missing.
+
 ```css
 @import "tailwindcss";
 @import "@med-o/design-tokens/css/tokens.css";
@@ -118,7 +120,7 @@ With Tailwind v4 the utilities win as well (`<Button className="mt-4">`). The la
 
 #### Without a bundler
 
-`@med-o/ui/styles.min.css` is all component CSS in one minified file (about 20 KB gzip), e.g. for a CDN link. With a bundler import `@med-o/ui/styles.css`; it inlines and minifies the files itself.
+`@med-o/ui/styles.min.css` is all component CSS in one minified file (about 27 kB gzip), e.g. for a CDN link. With a bundler import `@med-o/ui/styles.css`; it inlines and minifies the files itself.
 
 ### Light and Dark
 
@@ -204,7 +206,7 @@ Status: **Experimental** means that the API may still change. **Beta** is comple
 | `Slider`, `SliderField` | Beta | React Aria Slider: single or range, thumbs never cross; value always shown and read in the same format (Intl); halo, value tooltip while dragging; ticks (≤ 10 steps), min/max; Slider field with number inputs (sync, clamp on blur) |
 | `UploadField`, `Dropzone`, `FileTrigger`, `FileItem`, `FileTile` | Beta | React Aria DropZone + FileTrigger: button always there, drag and drop a shortcut, paste on focus; controlled list (app uploads, `loaded`, `error`, `previewUrl`); type, size and count checked before upload, messages that fix; progress per file, Retry and Remove at the file; names truncate in the middle; List; Grid; Compact (auto below 640 px); polite announcements, focus kept on remove |
 | `DatePicker`, `DateRangePicker`, `DateField`, `TimeField`, `Calendar`, `RangeCalendar` | Beta | React Aria + `@internationalized/date` (helpers re-exported); typing first: segments, digits only, auto-advance, locale order, 24 × 24 targets; calendar as helper: month and year grids, ISO week numbers; range: two months, presets (default list or own); date + time with a time field in the panel; time slots behind a clock button, booked ones with reason; Bottom Sheet lg below 640 px; messages that name the rule |
-| `Image`, `Figure`, `MediaPlayButton`, `EmbedConsent` | Beta | Image: ratios reserve the space (1:1, 3:4, 4:3, 3:2, 16:9, 21:9, original), `alt` required, blur-up or Skeleton, fade-in, error keeps the space; cover / contain; lazy by default, `priority` for the hero; overlays: text on gradient, one badge, play (states from the surrounding link); Figure with caption and credit; Embed consent: two-click (GDPR), nothing loads before the click, Compact below 480 px, iframe takes the focus |
+| `Image`, `Figure`, `MediaPlayButton`, `EmbedConsent` | Beta | Image: ratios reserve the space (1:1, 3:4, 4:3, 3:2, 16:9, 21:9, original), `alt` required, blur-up or Skeleton, fade-in, error keeps the space; cover / contain; lazy by default, `priority` for the hero; overlays: text on a dark layer, one badge, play (states from the surrounding link); Figure with caption and credit; Embed consent: two-click (GDPR), nothing loads before the click, Compact below 480 px, iframe takes the focus |
 | `Card` | Beta | outlined, elevated, filled, brand, plain; compact; horizontal; whole card as link (`href`) |
 | `Alert` | Beta | info, success, warning, danger; inline or banner; actions, dismiss, `announce` |
 | `ToastRegion`, `toast()` | Beta | region once at the root, `toast(message, { action, persistent })` from anywhere; 5 s / 8 s with action / errors until closed; pauses on hover, focus, hidden tab; max 3; F6, Esc |
@@ -215,9 +217,9 @@ Status: **Experimental** means that the API may still change. **Beta** is comple
 | `BulkActionBar` | Beta | appears with ≥ 1 selected; desktop: floating inverse bar with Toast buttons; mobile: full-width bar, ghost lg, safe area; max 3 actions + “…” menu; count announced; Esc / × clears, focus returns; Table and List view |
 | `Link` | Beta | inline (always underlined) or standalone; external icon; new-tab hint |
 | `CodeBlock`, `CodeBlockTabs` | Experimental | code to read and copy; title (`figcaption`) or tabs for variants; copy button with label, “Copied” announced; line numbers and highlighted lines (CSS, not copied); long lines scroll as a focusable region; syntax colors from `highlight()` in `@med-o/ui/highlight` (Shiki, at build time) with the code/* tokens |
-| `Stepper`, `Step` | Experimental | 3–5 steps of one task; done steps are links back, current `aria-current="step"`, no skipping ahead; optional description; below 640 px “Step 2 of 4” with one bar segment per step |
+| `Stepper`, `Step` | Experimental | 3–5 steps of one task; done steps are links back, current `aria-current="step"`, no skipping ahead; optional description; with little room (a phone, a narrow column) “Step 2 of 4” with one bar segment per step |
 
-Marketing components (carousel, video player, hero sections) are not part of the library.
+A video player and ready-made marketing sections (hero, pricing) are not part of the library.
 
 ## Accessibility
 

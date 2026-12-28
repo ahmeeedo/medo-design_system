@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, createContext, isValidElement, useContext, useEffect, useId, useState, type ReactElement, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading, type DisclosureGroupProps, type Key } from 'react-aria-components';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../button/Button';
@@ -29,7 +29,15 @@ export interface AccordionProps extends Omit<DisclosureGroupProps, 'className' |
   className?: string;
 }
 
-const hashId = () => (typeof window === 'undefined' ? '' : decodeURIComponent(window.location.hash.slice(1)));
+/** The id in the address. A stray % (#100%) is no valid encoding: the hash is taken as it is then. */
+const hashId = () => {
+  const hash = typeof window === 'undefined' ? '' : window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return hash;
+  }
+};
 
 /**
  * Accordion – sections that open and close in place. Built on React Aria DisclosureGroup:
@@ -55,12 +63,8 @@ export function Accordion({
     .filter((c): c is ReactElement<AccordionItemProps> => isValidElement(c))
     .filter((c) => !c.props.isDisabled)
     .map((c) => c.props.id);
-  const [inner, setInner] = useState<Set<Key>>(() => {
-    const start = new Set<Key>(defaultExpandedKeys ?? []);
-    const hash = hashId();
-    if (ids.includes(hash)) start.add(hash);
-    return start;
-  });
+  // The server does not know the hash, so the section a link points to opens after the first render (effect below).
+  const [inner, setInner] = useState<Set<Key>>(() => new Set<Key>(defaultExpandedKeys ?? []));
   const expanded = expandedProp ? new Set(expandedProp) : inner;
   const setExpanded = (keys: Set<Key>) => {
     if (!expandedProp) setInner(keys);
@@ -68,17 +72,20 @@ export function Accordion({
   };
 
   // Deep link: a link to #id opens that section and scrolls to it – on load and on every hash change.
-  useEffect(() => {
-    const open = () => {
-      const hash = hashId();
-      if (!ids.includes(hash)) return;
-      setExpanded(new Set(allowsMultipleExpanded ? [...expanded, hash] : [hash]));
-      requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }));
-    };
-    if (hashId()) requestAnimationFrame(() => document.getElementById(hashId())?.scrollIntoView({ block: 'start' }));
+  const openHash = () => {
+    const hash = hashId();
+    if (!ids.includes(hash)) return;
+    if (!expanded.has(hash)) setExpanded(new Set(allowsMultipleExpanded ? [...expanded, hash] : [hash]));
+    requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }));
+  };
+  const openHashRef = useRef(openHash);
+  openHashRef.current = openHash;
+  useLayoutEffect(() => {
+    const open = () => openHashRef.current();
+    open();
     window.addEventListener('hashchange', open);
     return () => window.removeEventListener('hashchange', open);
-  });
+  }, []);
 
   const allOpen = ids.length > 0 && ids.every((id) => expanded.has(id));
   const showToggle = expandAll && allowsMultipleExpanded && Children.count(children) > 6;

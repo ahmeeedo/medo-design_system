@@ -15,10 +15,11 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # commit the references to the branch
+  contents: read
 
 jobs:
-  update:
+  create:
+    # Runs the code of the branch, so it gets no right to write.
     # main is protected (pull requests only): run it on the branch of the pull request.
     if: github.ref != 'refs/heads/main'
     # Same OS and browser as “Storybook tests”, or the references would not match there.
@@ -27,8 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          # The references are pushed with these credentials.
-          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -46,6 +46,33 @@ jobs:
           rm -rf apps/storybook/__screenshots__
           npm run build:tokens
           cd apps/storybook && npx vitest --run --update --project visual --project visual-dark
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: references
+          path: apps/storybook/__screenshots__
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    # Only moves the pictures into the branch: nothing from the branch runs here.
+    needs: create
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The references are pushed with these credentials.
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+      - run: rm -rf apps/storybook/__screenshots__
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: references
+          path: apps/storybook/__screenshots__
 
       - name: Commit references
         run: |

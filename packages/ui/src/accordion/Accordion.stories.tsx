@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { Bell, CreditCard, Lock, User } from 'lucide-react';
 import { Accordion, AccordionItem } from './Accordion';
 import { Badge } from '../badge/Badge';
@@ -225,5 +226,38 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(profile).toHaveAttribute('aria-expanded', 'false');
     await expect(args.size).toBe('md');
+  },
+};
+
+function OnRequest() {
+  const [shown, setShown] = useState(false);
+  return shown ? <Settings /> : <button onClick={() => setShown(true)}>Show</button>;
+}
+
+/** The address of the page: a stray % is no reason to fail, and the section of the link is open for everyone. */
+export const HashTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: address with a hash',
+  render: () => <OnRequest />,
+  play: async ({ canvas, userEvent }) => {
+    const address = window.location.href;
+    const go = (hash: string) => {
+      window.history.replaceState(null, '', hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    try {
+      window.history.replaceState(null, '', '#100%');
+      await userEvent.click(canvas.getByRole('button', { name: 'Show' }));
+      const billing = await canvas.findByRole('button', { name: /Billing/ });
+      await expect(billing).toHaveAttribute('aria-expanded', 'false');
+      go('#billing');
+      await waitFor(() => expect(billing).toHaveAttribute('aria-expanded', 'true'));
+      // One press closes it.
+      await userEvent.click(billing);
+      await expect(billing).toHaveAttribute('aria-expanded', 'false');
+    } finally {
+      window.history.replaceState(null, '', address);
+    }
   },
 };

@@ -16,6 +16,8 @@ import { IconButton } from '../icon-button/IconButton';
 import { IconTile } from '../empty-state/EmptyState';
 import { ProgressBar } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
+import { useHasShown } from '../utils/useHasShown';
 import { leave } from '../utils/leave';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { en, useMessages } from '../i18n/I18n';
@@ -131,7 +133,11 @@ export interface UploadTexts {
   /** “1.6 of 2.4 MB (64%)”. All three values come formatted for the locale. */
   progress: (loaded: string, total: string, percent: string) => string;
   /** Validation. */
-  typeNotAllowed: (names: string, types: string) => string;
+  typeNotAllowed: (names: string, types: string, count?: number) => string;
+  /** A file name in the quotation marks of the language. */
+  quote: (name: string) => string;
+  /** The size limit in the hint: “max. 10 MB each”. */
+  maxSizeHint: (size: string, multiple: boolean) => string;
   tooLarge: (size: string, max: string) => string;
   tooMany: (max: number) => string;
   /** Screen readers only, with the picker button of a required field. */
@@ -574,6 +580,7 @@ export function UploadField({
   const [rejected, setRejected] = useState<UploadFile[]>([]);
   const [pickerError, setPickerError] = useState<string>();
   const [announcement, setAnnouncement] = useState('');
+  const shown = useHasShown();
 
   const compact = layout === 'compact' || (layout !== 'list' && (mobile || narrow));
 
@@ -583,14 +590,12 @@ export function UploadField({
     if (!root) return;
     const measure = () => setNarrow(root.clientWidth < 20 * parseFloat(getComputedStyle(document.documentElement).fontSize));
     measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(root);
-    return () => observer.disconnect();
+    return observeSize(root, measure);
   }, []);
   const grid = layout === 'grid';
   const allowsMultiple = maxFiles !== 1;
   const maxLabel = maxSize ? formatBytes(maxSize, locale) : undefined;
-  const shownHint = hint ?? ([typesLabel, maxLabel && `max. ${maxLabel}${allowsMultiple ? ' each' : ''}`].filter(Boolean).join(', ') || undefined);
+  const shownHint = hint ?? ([typesLabel, maxLabel && t.maxSizeHint(maxLabel, allowsMultiple)].filter(Boolean).join(', ') || undefined);
 
   const add = (picked: File[]) => {
     const wrongType = picked.filter((f) => !isAccepted(f, acceptedFileTypes));
@@ -598,7 +603,7 @@ export function UploadField({
     const tooLarge = maxSize ? ok.filter((f) => f.size > maxSize) : [];
     ok = ok.filter((f) => !tooLarge.includes(f));
     const messages: string[] = [];
-    if (wrongType.length) messages.push(t.typeNotAllowed(wrongType.map((f) => `“${f.name}”`).join(', '), typesLabel ?? ''));
+    if (wrongType.length) messages.push(t.typeNotAllowed(wrongType.map((f) => t.quote(f.name)).join(', '), typesLabel ?? '', wrongType.length));
     if (maxFiles && files.length + ok.length > maxFiles) {
       ok = ok.slice(0, Math.max(0, maxFiles - files.length));
       messages.push(t.tooMany(maxFiles));
@@ -704,7 +709,7 @@ export function UploadField({
       {all.length > 0 && (
         <ul className={cx('medo-upload__list', grid && 'medo-upload__list--grid')} aria-label={t.listLabel}>
           {all.map((file) => (
-            <li key={file.id} className="medo-upload__item">
+            <li key={file.id} className="medo-upload__item" data-appears={shown.current || undefined}>
               {grid ? <FileTile file={file} {...actions} /> : <FileItem file={file} {...actions} />}
             </li>
           ))}

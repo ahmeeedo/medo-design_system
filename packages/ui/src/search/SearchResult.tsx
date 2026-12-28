@@ -7,6 +7,7 @@ import { AvatarSizeContext } from '../avatar/Avatar';
 import { Badge } from '../badge/Badge';
 import { IconTile } from '../empty-state/EmptyState';
 import { cx } from '../utils/cx';
+import { safeRel } from '../utils/href';
 import { Highlight } from '../utils/highlight';
 
 export type SearchResultType = 'page' | 'document' | 'person' | 'media';
@@ -72,7 +73,7 @@ export function SearchResult({
       <div className="medo-search-result__content">
         {path && <span className="medo-search-result__path">{path}</span>}
         <Heading className="medo-search-result__title">
-          <AriaLink {...linkProps} href={href} className="medo-search-result__link">
+          <AriaLink {...linkProps} href={href} rel={safeRel(linkProps?.target, linkProps?.rel)} className="medo-search-result__link">
             <Highlight text={title} query={query} all className="medo-search-result__match" />
           </AriaLink>
         </Heading>

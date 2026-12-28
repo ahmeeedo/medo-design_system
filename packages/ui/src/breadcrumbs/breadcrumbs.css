@@ -131,6 +131,11 @@
   color: var(--medo-color-text-secondary);
 }
 
+/* The arrows point along the reading direction. */
+.medo-breadcrumbs :is(.medo-breadcrumbs__separator, .medo-breadcrumbs__back-icon):dir(rtl) {
+  transform: scaleX(-1);
+}
+
 /* Mobile: one link to the parent page. */
 .medo-breadcrumbs__back-icon {
   flex: none;

@@ -5,6 +5,7 @@ import { Dialog, Heading, Modal, ModalOverlay, OverlayTriggerStateContext, Popov
 import { ChevronLeft, X } from 'lucide-react';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import { letGo } from '../utils/letGo';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
@@ -100,7 +101,7 @@ function SwipeArea({ onClose, children }: { onClose: () => void; children: React
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return;
     const dy = Math.max(0, e.clientY - drag.current.y);
-    drag.current.sheet.style.transform = `translateY(${dy}px)`;
+    drag.current.sheet.style.setProperty('--_drag', `${dy}px`);
   };
 
   const end = (e: PointerEvent<HTMLDivElement>) => {
@@ -109,9 +110,8 @@ function SwipeArea({ onClose, children }: { onClose: () => void; children: React
     drag.current = null;
     const dy = Math.max(0, e.clientY - d.y);
     const velocity = dy / Math.max(1, e.timeStamp - d.t);
-    d.sheet.removeAttribute('data-dragging');
-    d.sheet.style.transform = '';
-    if (dy > d.sheet.offsetHeight * CLOSE_DISTANCE || (velocity > CLOSE_VELOCITY && dy > 24)) onClose();
+    if (dy > d.sheet.offsetHeight * CLOSE_DISTANCE || (velocity > CLOSE_VELOCITY && dy > 24)) letGo(d.sheet, onClose);
+    else letGo(d.sheet);
   };
 
   return (

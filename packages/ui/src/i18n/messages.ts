@@ -17,6 +17,8 @@ export interface Messages {
     loading: string;
     /** Screen readers only, after the value of a read-only field: “Germany, read only”. */
     readOnly: string;
+    /** Screen readers only, with the button of a required field. */
+    required: string;
     clear: string;
     clearAll: string;
     noResults: string;
@@ -37,7 +39,7 @@ export interface Messages {
     moreValues: (labels: string[]) => string;
   };
   /** Key names in shortcuts (⌘, ⇧ and Alt are the same everywhere). */
-  keys: { control: string };
+  keys: { control: string; delete: string };
   accordion: { expandAll: string; collapseAll: string };
   alert: { dismiss: string };
   /** Shown in an Alert dialog when its action fails and the error has no message of its own. */
@@ -79,6 +81,10 @@ export interface Messages {
     requiredChoice: string;
     /** isRequired on a single Checkbox. */
     requiredCheck: string;
+    /** A date or time with an empty part. */
+    incompleteDate: string;
+    /** isRequired on a Switch. */
+    requiredSwitch: string;
     /** type="email" */
     email: string;
     /** type="url" */
@@ -110,6 +116,9 @@ export interface Messages {
     presets: string;
     beforeMin: (date: string) => string;
     afterMax: (date: string) => string;
+    /** The same for a time field. */
+    timeBeforeMin: (time: string) => string;
+    timeAfterMax: (time: string) => string;
     unavailable: string;
     reversed: string;
     today: string;
@@ -195,7 +204,11 @@ export interface Messages {
     uploading: (name: string) => string;
     /** All three values come formatted for the locale: “1.6”, “2.4 MB”, “64%”. */
     progress: (loaded: string, total: string, percent: string) => string;
-    typeNotAllowed: (names: string, types: string) => string;
+    typeNotAllowed: (names: string, types: string, count?: number) => string;
+    /** A file name in the quotation marks of the language. */
+    quote: (name: string) => string;
+    /** The size limit in the hint: “max. 10 MB each”. */
+    maxSizeHint: (size: string, multiple: boolean) => string;
     tooLarge: (size: string, max: string) => string;
     tooMany: (max: number) => string;
     /** Screen readers only, with the picker button of a required field. */

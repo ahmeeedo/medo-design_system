@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Button,
   Text,
@@ -45,30 +44,7 @@ const TIMEOUT = 5000;
 const TIMEOUT_ACTION = 8000;
 const MAX_VISIBLE = 3;
 
-/** Updates waiting for the View Transition that has started but not yet changed the DOM. */
-let pendingUpdates: (() => void)[] | null = null;
-
-/**
- * Changes run in a View Transition where supported. Changes in the same task (close the oldest, add the new one)
- * share one transition: a second one would skip the first, and its rejected `ready` would escape as an AbortError.
- */
-function wrapUpdate(fn: () => void) {
-  if (typeof document === 'undefined' || !('startViewTransition' in document)) return fn();
-  if (pendingUpdates) {
-    pendingUpdates.push(fn);
-    return;
-  }
-  const updates = [fn];
-  pendingUpdates = updates;
-  const transition = document.startViewTransition(() => {
-    pendingUpdates = null;
-    flushSync(() => updates.forEach((update) => update()));
-  });
-  // Skipped by another transition (a dialog, the page): the DOM still updates, only the animation is lost.
-  transition.ready.catch(() => {});
-}
-
-/** Closing a key that is already gone (timer after Esc, a second press) changes nothing and starts no transition. */
+/** Closing a key that is already gone (timer after Esc, a second press) changes nothing. */
 class MedoToastQueue extends ToastQueue<ToastContent> {
   close(key: string) {
     if (this.visibleToasts.some((t) => t.key === key)) super.close(key);
@@ -76,22 +52,82 @@ class MedoToastQueue extends ToastQueue<ToastContent> {
 }
 
 /** The app-wide queue: max 3 visible, newest first. */
-const queue = new MedoToastQueue({ maxVisibleToasts: MAX_VISIBLE, wrapUpdate });
+const queue = new MedoToastQueue({ maxVisibleToasts: MAX_VISIBLE });
+
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Motion of one toast: it glides to its new place when others come or go, and a copy of it fades out when it leaves.
+ * Only the toasts move. No View Transition: while one runs, the browser shows a picture of the page, and every click
+ * goes nowhere, also one on “Undo”. The way in is a CSS animation (toast.css).
+ */
+function useToastMotion() {
+  const ref = useRef<HTMLDivElement>(null);
+  const place = useRef<number | null>(null);
+
+  // After every change of the region: from the place it had (or the point of a running glide) to the new one.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const region = el?.parentElement?.closest<HTMLElement>('.medo-toast-region');
+    if (!el || !region) return;
+    const moved = parseFloat(getComputedStyle(el).translate.split(' ')[1]) || 0;
+    // From the layout: the box on screen is still small and lower while the toast comes in, and every render, such as a
+    // hover on its button, would look like a move.
+    const now = region.offsetHeight - el.offsetTop - el.offsetHeight;
+    const from = place.current === null ? 0 : now - place.current + moved;
+    place.current = now;
+    if (Math.abs(from) < 1 || from === moved || reducedMotion()) return;
+    const token = getComputedStyle(document.documentElement);
+    el.animate(
+      { translate: [`0 ${from}px`, '0 0'] },
+      {
+        duration: parseFloat(token.getPropertyValue('--medo-motion-spring-smooth-duration')) * 1000 || 0,
+        easing: token.getPropertyValue('--medo-motion-spring-smooth').trim() || 'ease-out',
+      },
+    );
+  });
+
+  // React removes the element at once, so a copy without function leaves in its place.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return () => {
+      if (!el.isConnected || document.hidden) return;
+      const { top, left, width } = el.getBoundingClientRect();
+      const copy = el.cloneNode(true) as HTMLElement;
+      for (const node of [copy, ...copy.querySelectorAll('[id]')]) node.removeAttribute('id');
+      copy.removeAttribute('role');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      copy.classList.add('medo-toast--leaving');
+      Object.assign(copy.style, { top: `${top}px`, left: `${left}px`, width: `${width}px` });
+      document.body.append(copy);
+      const remove = () => copy.remove();
+      copy.addEventListener('animationend', remove);
+      // An animation that never ends (a hidden tab) must not leave the copy behind.
+      setTimeout(remove, 1000);
+    };
+  }, []);
+
+  return ref;
+}
 
 /**
  * Shows a toast: short, temporary feedback after an action.
  * Write the result, not the process (“Q3-Report.pdf deleted”), one line, max about 50 characters.
- * Returns the key for `toast.close(key)`. The same message is never shown twice at once.
+ * Returns the key for `toast.close(key)`. The same message without an action is never shown twice at once.
  *
  * @param message One line that says what happened.
  * @param options An action, how long it stays and what runs when it closes.
  */
 export function toast(message: string, { action, persistent = false, onClose }: ToastOptions = {}): string {
-  const same = queue.visibleToasts.find((t) => t.content.message === message);
-  if (same) return same.key;
-  // Max 3 – the oldest leaves first (React Aria would hold it back and show it again later).
   const visible = queue.visibleToasts;
-  if (visible.length >= MAX_VISIBLE) queue.close(visible[visible.length - 1].key);
+  // With an action they are two results: each “Undo” belongs to its own deletion.
+  const same = visible.find((t) => t.content.message === message && !t.content.action && !action);
+  if (same) return same.key;
+  // Max 3 – the oldest leaves first (React Aria would hold it back and show it again later). An error stays until
+  // people close it, so it only makes room when all three are errors.
+  if (visible.length >= MAX_VISIBLE) queue.close(([...visible].reverse().find((t) => t.timeout) ?? visible[visible.length - 1]).key);
   return queue.add({ message, action }, { timeout: persistent ? undefined : action ? TIMEOUT_ACTION : TIMEOUT, onClose });
 }
 
@@ -149,34 +185,42 @@ export function ToastRegion({ closeLabel, ...props }: ToastRegionProps) {
 
   return (
     <AriaToastRegion {...props} queue={queue} className="medo-toast-region">
-      {({ toast: t }) => (
-        <AriaToast
-          toast={t}
-          className="medo-toast"
-          style={{ viewTransitionName: t.key }}
-          ref={(el) => closeOnEscape(el, t.key)}
-        >
-          <AriaToastContent className="medo-toast__content">
-            <Text slot="title" className="medo-toast__message">
-              {t.content.message}
-            </Text>
-          </AriaToastContent>
-          {t.content.action && (
-            <Button
-              className="medo-toast__button medo-toast__action"
-              onPress={() => {
-                t.content.action?.onAction();
-                queue.close(t.key);
-              }}
-            >
-              {t.content.action.label}
-            </Button>
-          )}
-          <Button slot="close" aria-label={closeLabel ?? m.common.close} className="medo-toast__button medo-toast__close">
-            <X aria-hidden="true" />
-          </Button>
-        </AriaToast>
-      )}
+      {({ toast: t }) => <ToastItem toast={t} closeLabel={closeLabel ?? m.common.close} />}
     </AriaToastRegion>
+  );
+}
+
+/** One toast: message, one action, close. */
+function ToastItem({ toast: t, closeLabel }: { toast: (typeof queue.visibleToasts)[number]; closeLabel: string }) {
+  const motion = useToastMotion();
+  return (
+    <AriaToast
+      toast={t}
+      className="medo-toast"
+      ref={(el) => {
+        motion.current = el;
+        return closeOnEscape(el, t.key);
+      }}
+    >
+      <AriaToastContent className="medo-toast__content">
+        <Text slot="title" className="medo-toast__message">
+          {t.content.message}
+        </Text>
+      </AriaToastContent>
+      {t.content.action && (
+        <Button
+          className="medo-toast__button medo-toast__action"
+          onPress={() => {
+            t.content.action?.onAction();
+            queue.close(t.key);
+          }}
+        >
+          {t.content.action.label}
+        </Button>
+      )}
+      <Button slot="close" aria-label={closeLabel} className="medo-toast__button medo-toast__close">
+        <X aria-hidden="true" />
+      </Button>
+    </AriaToast>
   );
 }

@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { BadgeCount } from '../badge/Badge';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 
 export interface TabsProps extends Omit<AriaTabsProps, 'className' | 'style' | 'orientation'> {
   /** md: tab 32 px, track 40 px. lg: tab 40 px, track 48 px. Below 640 px tabs are always lg. */
@@ -32,7 +33,9 @@ export interface TabsProps extends Omit<AriaTabsProps, 'className' | 'style' | '
  * Keep the selected tab in the URL with `selectedKey` + `onSelectionChange`.
  */
 export function Tabs({ size = 'md', fullWidth = false, className, ...props }: TabsProps) {
-  return <AriaTabs {...props} className={cx('medo-tabs', `medo-tabs--${size}`, fullWidth && 'medo-tabs--full', className)} />;
+  // null would ask for the first tab again on every render.
+  const selectedKey = props.selectedKey ?? undefined;
+  return <AriaTabs {...props} selectedKey={selectedKey} className={cx('medo-tabs', `medo-tabs--${size}`, fullWidth && 'medo-tabs--full', className)} />;
 }
 
 export interface TabListProps<T> extends Omit<AriaTabListProps<T>, 'className' | 'style'> {
@@ -116,11 +119,10 @@ function useScrollEdges(ref: React.RefObject<HTMLDivElement | null>) {
     };
     update();
     list.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(list);
+    const stop = observeSize(list, update);
     return () => {
       list.removeEventListener('scroll', update);
-      observer.disconnect();
+      stop();
     };
   }, [ref]);
 }

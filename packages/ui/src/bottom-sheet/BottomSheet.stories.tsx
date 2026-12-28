@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DialogTrigger } from 'react-aria-components';
-import { expect, fn, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
 import { BottomSheet } from './BottomSheet';
 import { Button } from '../button/Button';
 import { Checkbox, CheckboxGroup } from '../checkbox/Checkbox';
@@ -155,5 +155,41 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
     // React Aria returns the focus one frame after the overlay is gone: wait for it.
     await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+export const SwipeTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Swipe closes without a stop',
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    await body.findByRole('dialog', { name: 'Share project' });
+    const sheet = document.querySelector<HTMLElement>('.medo-sheet')!;
+    await waitFor(() => expect(sheet.getAnimations()).toHaveLength(0));
+    const grab = sheet.querySelector('.medo-sheet__grab')!;
+    grab.setPointerCapture = () => {};
+    const at = (type: string, y: number) => fireEvent(grab, new PointerEvent(type, { bubbles: true, pointerId: 7, clientX: 100, clientY: y }));
+    const top = () => sheet.getBoundingClientRect().top;
+    const start = top();
+    // Too short: it springs back.
+    at('pointerdown', 100);
+    at('pointermove', 110);
+    await expect(Math.round(top() - start)).toBe(10);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    at('pointerup', 110);
+    await waitFor(() => expect(Math.round(top() - start)).toBe(0));
+    // Far enough: from the finger it only goes down.
+    at('pointerdown', 100);
+    at('pointermove', 100 + sheet.offsetHeight / 2);
+    const tops = [top()];
+    at('pointerup', 100 + sheet.offsetHeight / 2);
+    while (sheet.isConnected) {
+      tops.push(top());
+      await new Promise(requestAnimationFrame);
+    }
+    await expect(tops.slice(1, -1).every((value, i) => value >= tops[i] - 0.5)).toBe(true);
+    await expect(body.queryByRole('dialog')).toBeNull();
   },
 };

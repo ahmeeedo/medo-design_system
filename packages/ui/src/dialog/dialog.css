@@ -45,6 +45,8 @@
   background-color: var(--medo-color-surface-raised);
   box-shadow: var(--medo-shadow-elevation-4);
   color: var(--medo-color-text-primary);
+  /* File names and addresses have no spaces: they break instead of running under the close button. */
+  overflow-wrap: anywhere;
   outline: none;
 }
 
@@ -206,8 +208,11 @@
   overflow: hidden;
   font: var(--medo-typography-label-lg);
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Two lines: beside “Abbrechen” and a long action one line cuts most titles. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: normal;
 }
 
 .medo-dialog--fullscreen .medo-dialog__body,
@@ -341,7 +346,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Reduced motion: only the cross-fade of the overlay. */
-  .medo-dialog-overlay {
+  .medo-dialog-overlay,
+  .medo-dialog-overlay[data-exiting] {
     transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
   }
   .medo-dialog-overlay:is([data-entering], [data-exiting]) .medo-dialog {

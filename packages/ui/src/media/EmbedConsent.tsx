@@ -7,6 +7,7 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { IconTile } from '../empty-state/EmptyState';
 import { Link } from '../link/Link';
 import { cx } from '../utils/cx';
+import { observeSize } from '../utils/observeSize';
 import type { ImageRatio } from './Image';
 import { en, useMessages, type Messages } from '../i18n/I18n';
 
@@ -63,6 +64,11 @@ export interface EmbedConsentProps {
   onConsent?: (remember: boolean) => void;
   /** iframe permissions, e.g. “autoplay; encrypted-media; picture-in-picture; fullscreen”. */
   allow?: string;
+  /**
+   * Restricts what the embed may do in the page (`sandbox` of the iframe), e.g. “allow-scripts allow-same-origin
+   * allow-presentation” for a video. Without it the embed may also open windows and navigate the page.
+   */
+  sandbox?: string;
   /** Own texts. Default: built-in texts for the type. */
   texts?: Partial<EmbedTexts>;
   className?: string;
@@ -74,7 +80,7 @@ export interface EmbedConsentProps {
  * placeholder in place and takes the focus. Compact below 480 px width (measured on the component).
  */
 export function EmbedConsent({
-  type = 'generic',
+  type: typeProp,
   provider,
   company,
   src,
@@ -84,10 +90,12 @@ export function EmbedConsent({
   isConsented,
   onConsent,
   allow,
+  sandbox,
   texts,
   className,
 }: EmbedConsentProps) {
   const m = useMessages();
+  const type = typeProp ?? 'generic';
   const t = { ...defaultEmbedTexts(type, provider, company, m), ...texts };
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -100,9 +108,9 @@ export function EmbedConsent({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || loaded) return;
-    const ro = new ResizeObserver(([entry]) => setCompact(entry.contentRect.width < 480));
-    ro.observe(el);
-    return () => ro.disconnect();
+    const measure = () => setCompact(el.clientWidth < 480);
+    measure();
+    return observeSize(el, measure);
   }, [loaded]);
 
   // After the click the iframe takes the focus, so keyboard users land in the content. Firefox ignores focus() on an
@@ -116,7 +124,7 @@ export function EmbedConsent({
     if (clicked) frame.current?.focus();
   }, [clicked]);
 
-  const style = { aspectRatio: ratio.replace(':', ' / ') };
+  const style = { aspectRatio: (ratio ?? '16:9').replace(':', ' / ') };
 
   if (loaded) {
     return (
@@ -126,6 +134,7 @@ export function EmbedConsent({
           src={src}
           title={title}
           allow={allow}
+          sandbox={sandbox}
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
           loading={clicked ? undefined : 'lazy'}

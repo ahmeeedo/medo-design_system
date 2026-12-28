@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import {
   Button as AriaButton,
   Popover,
@@ -102,6 +102,7 @@ export function Select<T extends object, M extends SelectMode = 'single'>({
   const [hasValue, setHasValue] = useState(false);
   /* The popover aligns to the whole field (border incl.), not only the inner trigger button. */
   const fieldRef = useRef<HTMLDivElement>(null);
+  const nativeRef = useRef<HTMLSelectElement>(null);
   return (
     <AriaSelect<T, M>
       {...props}
@@ -123,7 +124,13 @@ export function Select<T extends object, M extends SelectMode = 'single'>({
       <div ref={fieldRef} className={cx('medo-input', `medo-input--${size}`, 'medo-select__field')}>
         <ReadOnlyKeys isReadOnly={isReadOnly}>
           {/* With the native picker the invisible <select> on top takes focus and taps; the button only shows the value. */}
-          <AriaButton className="medo-select__trigger" excludeFromTabOrder={mode === 'native'} aria-hidden={mode === 'native' || undefined}>
+          <AriaButton
+            className="medo-select__trigger"
+            excludeFromTabOrder={mode === 'native'}
+            aria-hidden={mode === 'native' || undefined}
+            // A form with errors puts the focus here; the picker is what people can use.
+            onFocus={mode === 'native' ? () => nativeRef.current?.focus() : undefined}
+          >
             {leadingIcon && (
               <span className="medo-input__icon" aria-hidden="true">
                 {leadingIcon}
@@ -134,6 +141,8 @@ export function Select<T extends object, M extends SelectMode = 'single'>({
               {({ defaultChildren, isPlaceholder, selectedText }) => (
                 <>
                   {isPlaceholder ? defaultChildren : multiple ? <SelectedTags size={size} /> : selectedText}
+                  {/* A button cannot carry aria-required. */}
+                  {props.isRequired && <span className="medo-visually-hidden">, {m.common.required}</span>}
                   {isReadOnly && <span className="medo-visually-hidden">, {m.common.readOnly}</span>}
                 </>
               )}
@@ -145,7 +154,10 @@ export function Select<T extends object, M extends SelectMode = 'single'>({
             )}
           </AriaButton>
         </ReadOnlyKeys>
-        {mode === 'native' && !isReadOnly && <NativePicker label={label ?? props['aria-label']} placeholder={placeholder} isRequired={props.isRequired} />}
+        {mode === 'native' && !isReadOnly && (
+          <NativePicker ref={nativeRef} label={label ?? props['aria-label']} placeholder={placeholder} isRequired={props.isRequired} isDisabled={props.isDisabled} />
+        )}
+        <KeepAfterReset />
         <ClearButton enabled={(multiple || !!clearable) && !isReadOnly && !props.isDisabled} onHasValue={setHasValue} />
       </div>
       <FieldFooter description={description} errorMessage={errorMessage} rules={{ kind: 'choice' }} />
@@ -236,7 +248,19 @@ function SelectedTags({ size }: { size: InputSize }) {
  * Mobile, single: an invisible native <select> over the field opens the system picker.
  * The options come from the Select's collection; the change goes into the same state.
  */
-function NativePicker({ label, placeholder, isRequired }: { label: ReactNode; placeholder: string; isRequired?: boolean }) {
+function NativePicker({
+  ref,
+  label,
+  placeholder,
+  isRequired,
+  isDisabled,
+}: {
+  ref: Ref<HTMLSelectElement>;
+  label: ReactNode;
+  placeholder: string;
+  isRequired?: boolean;
+  isDisabled?: boolean;
+}) {
   const state = useContext(SelectStateContext);
   if (!state) return null;
   const keys = new Map<string, Key>();
@@ -253,11 +277,19 @@ function NativePicker({ label, placeholder, isRequired }: { label: ReactNode; pl
   const value = state.value == null || Array.isArray(state.value) ? '' : String(state.value);
   return (
     <select
+      ref={ref}
       className="medo-select__native"
       aria-label={typeof label === 'string' ? label : undefined}
-      required={isRequired}
+      // The form checks the hidden select of React Aria. A second `required` would bring the bubble of the browser.
+      aria-required={isRequired || undefined}
+      aria-invalid={state.displayValidation.isInvalid || undefined}
+      disabled={isDisabled}
       value={value}
-      onChange={(e) => state.setValue(e.target.value === '' ? null : (keys.get(e.target.value) ?? e.target.value))}
+      onChange={(e) => {
+        state.setValue(e.target.value === '' ? null : (keys.get(e.target.value) ?? e.target.value));
+        // As after a choice in the list: the message of the field, also one of the server, is checked again.
+        state.commitValidation();
+      }}
     >
       <option value="" disabled={isRequired}>
         {placeholder}
@@ -273,6 +305,33 @@ function NativePicker({ label, placeholder, isRequired }: { label: ReactNode; pl
       )}
     </select>
   );
+}
+
+/**
+ * A form reset empties the hidden select, because the browser knows no default for it, while the field shows the
+ * default again. React sees no change and leaves it empty, so the next submit would send nothing. After the reset the
+ * hidden select gets the value of the field. React 19 also resets a form after its `action`.
+ */
+function KeepAfterReset() {
+  const state = useContext(SelectStateContext);
+  const latest = useRef(state?.value);
+  latest.current = state?.value;
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const hidden = () => ref.current?.closest('.medo-select')?.querySelector<HTMLSelectElement>('[data-testid="hidden-select-container"] select');
+    const form = hidden()?.form ?? ref.current?.closest('form');
+    if (!form) return;
+    const onReset = () =>
+      setTimeout(() => {
+        const keys = new Set([latest.current ?? ''].flat().map(String));
+        for (const option of hidden()?.options ?? []) option.selected = keys.has(option.value);
+      });
+    // Once: the reset renders the field again while the event is still on its way, and a listener that is taken away
+    // and added again in between misses it.
+    form.addEventListener('reset', onReset);
+    return () => form.removeEventListener('reset', onReset);
+  }, []);
+  return <span ref={ref} hidden />;
 }
 
 /** Sheet footer for multi: live → “3 selected” + Done · onClose → result button + Reset below (thumb reach). */

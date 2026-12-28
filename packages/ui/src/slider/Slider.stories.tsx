@@ -186,3 +186,19 @@ export const InteractionTest: Story = {
     await expect(args.onChange).toHaveBeenLastCalledWith(1);
   },
 };
+
+export const FormTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Sends the values with a form',
+  render: () => (
+    <form aria-label="Filter">
+      <Slider label="Volume" name="volume" defaultValue={40} />
+      <Slider<number[]> label="Price" name={['min', 'max']} defaultValue={[20, 80]} />
+    </form>
+  ),
+  play: async ({ canvas }) => {
+    const data = new FormData(canvas.getByRole('form') as HTMLFormElement);
+    await expect(Object.fromEntries(data)).toEqual({ volume: '40', min: '20', max: '80' });
+  },
+};
