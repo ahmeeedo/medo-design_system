@@ -1,5 +1,23 @@
 # @med-o/ui
 
+## 0.39.0
+
+_Released 2026-12-28_
+
+### Minor Changes
+
+- 4e0b024: Improved: On a phone every `Button`, field, `Checkbox`, `Radio` and `Switch` has one size, the large one: 48 px high with 16 px text. The variant shows what matters, not the size.
+
+  **Breaking:** Below 640 px, `sm` and `md` look like `lg`.
+  Update: nothing in most apps. Put the class `medo-keep-size` on a control that has to stay small, such as a select in a header.
+
+- 4e0b024: Improved: Small parts react on 44 px on touch screens, such as the x of a `Tag`, a standalone `Link` and the clear button of a `SearchField`. They look the same.
+
+### Patch Changes
+
+- 4e0b024: Fixed: The list of a `Combobox` or `Select` stays inside the window when the field goes from edge to edge. In Firefox it could close while people typed.
+- @med-o/design-tokens@0.39.0
+
 ## 0.38.0
 
 _Released 2026-12-28_
