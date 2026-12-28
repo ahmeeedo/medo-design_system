@@ -89,7 +89,8 @@ const meta = {
         when: ['A short task that needs all the attention, such as a small form.', 'Details that people check before an action.'],
         whenNot: [
           'A yes or no before something serious: use an Alert Dialog.',
-          'Long content or several steps: use a page or a Drawer.',
+          'Long content, Tabs or up to three short steps: use a Drawer.',
+          'A longer task: use a page.',
           'A message that should not stop people: use a Toast or an Alert.',
           'A few controls next to a button: use a Popover.',
         ],
@@ -102,7 +103,7 @@ const meta = {
         dont: [
           'Open a Dialog from a Dialog. Only an Alert Dialog may open above one.',
           'Open a Dialog that nobody asked for.',
-          'Put navigation or Tabs into a Dialog.',
+          'Put navigation, Tabs or several steps into a Dialog.',
         ],
       },
       a11y: {

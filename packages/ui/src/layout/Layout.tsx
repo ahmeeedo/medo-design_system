@@ -126,7 +126,7 @@ export function GridItem({ as: Tag = 'div', span = 1, className, style, ...props
 /* ---------- Container ---------- */
 
 export interface ContainerProps extends LayoutProps {
-  /** Width of the content: prose 680 (running text), md 768, lg 1024, xl 1280 (default), full. */
+  /** Width of the content: prose 680 (running text), md 768 (one task, such as a form), lg 1024 (one column of content), xl 1280 (default, also with a sidebar), full. */
   size?: 'prose' | 'md' | 'lg' | 'xl' | 'full';
   /** center: in the middle of the page (default); start: at the page margin, like a page with a sidebar. */
   align?: 'center' | 'start';

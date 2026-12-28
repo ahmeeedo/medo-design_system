@@ -56,7 +56,7 @@ const meta = {
           'Keep everything people typed when they go back.',
           'End with a step to check everything.',
         ],
-        dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Next”.'],
+        dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Continue”.'],
       },
       a11y: {
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).

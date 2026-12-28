@@ -67,7 +67,7 @@ const meta = {
       subtitle: 'A container for one topic: title, optional media, content and actions.',
       usage: {
         when: ['One topic with a title, and if needed a picture and buttons.', 'A link to a page about the topic.'],
-        whenNot: ['Many objects of one kind: use a List View or a Table.', 'Fields of a form that belong together: use a heading.'],
+        whenNot: ['Many objects of one kind: use a List View or a Table.', 'Fields that are saved together with the rest of a form: use a heading. Fields with a save button of their own stand in a Card.'],
         do: [
           'Give every Card a title.',
           'Make the whole Card a link when it leads to one page.',
