@@ -65,7 +65,7 @@ interface PickerBase {
   description?: ReactNode;
   /** Own message or a function of the validation details. Default: the built-in messages (min, max, unavailable, reversed). */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** md 40 (desktop), lg 48 (touch). */
+  /** md 40, lg 48 px. On a phone always 48 px. */
   size?: 'md' | 'lg';
   /** auto: popover on desktop, Bottom Sheet with a lg calendar below 640 px. popover and sheet set one of the two. */
   overlay?: 'auto' | 'popover' | 'sheet';

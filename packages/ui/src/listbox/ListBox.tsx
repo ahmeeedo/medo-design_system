@@ -22,7 +22,7 @@ export type ListBoxSize = 'md' | 'lg';
 const ListBoxSizeContext = createContext<ListBoxSize>('md');
 
 export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' | 'style'> {
-  /** md on desktop, lg on mobile and in the Bottom Sheet. */
+  /** md on desktop, lg in the Bottom Sheet. On a phone always lg. */
   size?: ListBoxSize;
   /** While options load (server search): the list is marked busy (`aria-busy`). Show the loading row with `ListBoxMessage`. */
   isLoading?: boolean;

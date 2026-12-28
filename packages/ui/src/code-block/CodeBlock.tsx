@@ -204,7 +204,7 @@ function CopyButton({ code }: { code: string }) {
       <Button
         variant="ghost"
         size="sm"
-        className="medo-code-block__copy"
+        className="medo-code-block__copy medo-keep-size"
         startIcon={state === 'copied' ? <Check /> : <Copy />}
         onPress={press}
       >

@@ -45,7 +45,7 @@ export function MenuTrigger(props: MenuTriggerProps) {
 export interface MenuButtonProps {
   /** Names the button with its object: “More actions for Q3-Report.pdf”. */
   'aria-label': string;
-  /** Size of the Icon Button. lg for touch. */
+  /** Size of the Icon Button. On a phone always 48 px. */
   size?: 'sm' | 'md' | 'lg';
 }
 

@@ -41,7 +41,8 @@
   transform: rotate(180deg);
 }
 
-.medo-combobox__input {
+/* Room to type beside the tags. A field without tags shrinks with its place. */
+.medo-combobox__entry > .medo-combobox__input {
   min-inline-size: var(--medo-size-width-3xs);
 }
 

@@ -101,7 +101,7 @@ export function Popover({
                 <Heading slot="title" className="medo-popover__title">
                   {title}
                 </Heading>
-                <IconButton variant="ghost" size="sm" icon={<X />} aria-label={closeLabel} tooltip={false} onPress={close} />
+                <IconButton className="medo-keep-size" variant="ghost" size="sm" icon={<X />} aria-label={closeLabel} tooltip={false} onPress={close} />
               </div>
             )}
             <div className="medo-popover__body">{content(close)}</div>
@@ -157,7 +157,7 @@ export interface ToggletipProps {
 export function Toggletip({ 'aria-label': label, children, link, className }: ToggletipProps) {
   return (
     <DialogTrigger>
-      <IconButton variant="ghost" size="sm" icon={<Info />} aria-label={label} tooltip={false} />
+      <IconButton className="medo-keep-size" variant="ghost" size="sm" icon={<Info />} aria-label={label} tooltip={false} />
       <AriaPopover placement="bottom start" offset={8} containerPadding={16} className={cx('medo-popover', 'medo-toggletip', className)}>
         <AriaDialog aria-label={label} className="medo-popover__dialog medo-toggletip__dialog">
           <div className="medo-toggletip__text">{children}</div>

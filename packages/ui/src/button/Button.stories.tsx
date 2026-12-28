@@ -45,7 +45,7 @@ const meta = {
           'One primary button per area.',
           'Name the result with a verb: “Save changes” or “Request a quote”, not “OK”.',
           'Say what is happening while the action runs: “Saving…”.',
-          'Keep related buttons together, all in one size.',
+          'Keep related buttons together, all in one size. The look shows which one matters.',
         ],
         dont: [
           'Give every link of a page the look of a button. The important step then no longer stands out.',
@@ -63,7 +63,7 @@ const meta = {
           'While pending, the button keeps its size and focus; the label says what happens (“Saving…”).',
           'Disabled buttons are skipped by the keyboard.',
           'With `href` it is a link in the button look: announced as a link, because it navigates. With `target="_blank"` screen readers also hear “opens in a new tab”.',
-          'Heights: sm 32 px, md 40 px, lg 48 px for touch.',
+          'Heights: sm 32 px, md 40 px, lg 48 px. On a phone every button is 48 px high.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {

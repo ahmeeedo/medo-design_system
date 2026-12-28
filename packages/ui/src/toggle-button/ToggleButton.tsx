@@ -29,7 +29,7 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'children
   children?: ReactNode;
   /** Leading icon; alone it makes an icon-only toggle (then aria-label is required). */
   icon?: ReactNode;
-  /** sm 32, md 40, lg 48 px, like Button. Inside a group the group sets it. */
+  /** sm 32, md 40, lg 48 px, like Button. On a phone always 48 px. Inside a group the group sets it. */
   size?: ToggleSize;
   /** Icon only: tooltip text. Default: the aria-label. false turns it off. */
   tooltip?: ReactNode | false;
@@ -84,7 +84,7 @@ export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps,
    * toolbar: formatting options, any combination (or selectionMode="single", e.g. text alignment), no container.
    */
   variant?: 'segmented' | 'toolbar';
-  /** Height of the group: md 40 px, lg 48 px (segmented items are one size smaller). */
+  /** Height of the group: md 40 px, lg 48 px (segmented items are one size smaller). On a phone always 48 px. */
   size?: 'md' | 'lg';
   /** Segmented only: full width, items share the space (mobile). */
   fullWidth?: boolean;

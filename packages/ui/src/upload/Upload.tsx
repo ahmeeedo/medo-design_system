@@ -222,12 +222,12 @@ export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, classN
         {meta}
       </div>
       <div className="medo-file-item__actions">
-        {file.status === 'uploading' && <IconButton size="sm" icon={<X />} aria-label={t.cancel(file.name)} onPress={() => (onCancel ?? onRemove)(file.id)} />}
+        {file.status === 'uploading' && <IconButton className="medo-keep-size" size="sm" icon={<X />} aria-label={t.cancel(file.name)} onPress={() => (onCancel ?? onRemove)(file.id)} />}
         {file.status === 'error' && onRetry && file.canRetry !== false && (
-          <IconButton size="sm" icon={<RotateCw />} aria-label={t.retry(file.name)} onPress={() => onRetry(file.id)} />
+          <IconButton className="medo-keep-size" size="sm" icon={<RotateCw />} aria-label={t.retry(file.name)} onPress={() => onRetry(file.id)} />
         )}
         {file.status !== 'uploading' && (
-          <IconButton size="sm" icon={file.status === 'done' ? <Trash2 /> : <X />} aria-label={t.remove(file.name)} onPress={() => onRemove(file.id)} />
+          <IconButton className="medo-keep-size" size="sm" icon={file.status === 'done' ? <Trash2 /> : <X />} aria-label={t.remove(file.name)} onPress={() => onRemove(file.id)} />
         )}
       </div>
     </div>

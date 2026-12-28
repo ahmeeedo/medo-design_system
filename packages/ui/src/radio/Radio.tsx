@@ -41,7 +41,7 @@ export interface RadioGroupProps extends Omit<AriaRadioGroupProps, 'children' | 
   description?: ReactNode;
   /** Message when the group is invalid. Says how to fix it. */
   errorMessage?: ReactNode;
-  /** md (desktop), lg (touch). */
+  /** md (16 px circle, 14 px text), lg (20 px circle, 16 px text). On a phone always lg. */
   size?: ChoiceSize;
   /** The Radio items, 2–4. */
   children: ReactNode;

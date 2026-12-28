@@ -42,7 +42,7 @@ export interface SelectProps<T extends object, M extends SelectMode = 'single'> 
   errorMessage?: ReactNode;
   /** A hint like “Select…”. Never required information. */
   placeholder?: string;
-  /** sm 32, md 40, lg 48 px. lg on mobile (opens the lg list). */
+  /** sm 32, md 40, lg 48 px. On a phone always 48 px. */
   size?: InputSize;
   /** Decorative icon before the value. */
   leadingIcon?: ReactNode;

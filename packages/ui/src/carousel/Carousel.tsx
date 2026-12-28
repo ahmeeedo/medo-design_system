@@ -465,7 +465,7 @@ export function Carousel({
             </Heading>
           )}
           {viewAll && (
-            <Button variant="text" size="sm" href={viewAll.href} className="medo-carousel__view-all">
+            <Button variant="text" size="sm" href={viewAll.href} className="medo-carousel__view-all medo-keep-size">
               {viewAll.label ?? m.carousel.viewAll}
             </Button>
           )}

@@ -223,7 +223,7 @@ function DialogFrame({ title, description, fullscreen, primaryAction, cancelLabe
                   </p>
                 )}
               </div>
-              {showClose && <IconButton variant="ghost" size="sm" icon={<X />} aria-label={closeLabel} tooltip={false} isDisabled={blocked} onPress={close} />}
+              {showClose && <IconButton className="medo-keep-size" variant="ghost" size="sm" icon={<X />} aria-label={closeLabel} tooltip={false} isDisabled={blocked} onPress={close} />}
             </div>
           )}
           <DialogBody onScrollsChange={setScrolls}>

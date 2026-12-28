@@ -52,7 +52,7 @@ export interface CalendarTexts {
 export const defaultCalendarTexts: CalendarTexts = en.calendar;
 
 interface SharedProps {
-  /** md: 40 px days for desktop popovers; lg: 48 px for touch (Bottom Sheet). */
+  /** md: 40 px days; lg: 48 px. On a phone always lg. */
   size?: 'md' | 'lg';
   /** ISO week numbers (KW) before each row. */
   showWeekNumbers?: boolean;
@@ -100,7 +100,7 @@ function Header({
   if (view !== 'days') {
     const title = view === 'months' ? yearTitle.format(focused.toDate(tz)) : `${yearStart} – ${yearStart + 11}`;
     return (
-      <div className="medo-calendar__header">
+      <div className="medo-calendar__header medo-keep-size">
         {view === 'months' ? (
           <Button
             slot={null}
@@ -132,7 +132,7 @@ function Header({
       {Array.from({ length: months }, (_, i) => {
         const title = monthTitle.format(focused.add({ months: i }).toDate(tz));
         return (
-          <div key={i} className="medo-calendar__header">
+          <div key={i} className="medo-calendar__header medo-keep-size">
             <Button
               slot={null}
               variant="ghost"
