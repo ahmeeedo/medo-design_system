@@ -224,6 +224,9 @@ export const RoomTest: Story = {
       place.style.inlineSize = width;
       const items = [...place.querySelectorAll('.medo-stepper__item')];
       for (const [i, item] of items.slice(0, -1).entries()) {
+        // Words stay whole.
+        const label = item.querySelector('.medo-stepper__label')!;
+        if (!label.textContent!.includes(' ')) await expect(label.getClientRects()[0].height).toBeLessThan(2 * parseFloat(getComputedStyle(label).fontSize));
         const line = item.querySelector('.medo-stepper__connector')!.getBoundingClientRect();
         await expect(line.right).toBeLessThanOrEqual(items[i + 1].querySelector('.medo-stepper__marker')!.getBoundingClientRect().left);
       }

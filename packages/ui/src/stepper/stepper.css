@@ -34,6 +34,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  /* Words stay whole: a step is at least as wide as its longest word, and the lines give way first. */
+  overflow-wrap: break-word;
 }
 
 .medo-stepper__item {
@@ -42,7 +44,6 @@
   flex: 1 1 auto;
   align-items: flex-start;
   gap: var(--medo-space-2);
-  min-inline-size: 0;
 }
 
 .medo-stepper__item:last-child {
@@ -54,8 +55,6 @@
   flex: 0 1 auto;
   align-items: flex-start;
   gap: var(--medo-space-2);
-  min-inline-size: 0;
-  max-inline-size: 100%;
   padding: var(--medo-space-1);
   border-radius: var(--medo-radius-sm);
   color: inherit;
@@ -129,7 +128,6 @@
 /* 2 px down: the first line sits centered on the 24 px marker. */
 .medo-stepper__text {
   display: grid;
-  min-inline-size: 0;
   padding-block-start: var(--medo-space-0-5);
 }
 
