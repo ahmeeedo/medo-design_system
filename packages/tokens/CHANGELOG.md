@@ -1,5 +1,13 @@
 # @med-o/design-tokens
 
+## 0.38.0
+
+_Released 2026-12-28_
+
+### Minor Changes
+
+- 2fcebb2: Improved: The dark values apply to screens only, so a page in Dark prints with the light colors.
+
 ## 0.37.1
 
 _Released 2026-12-28_
