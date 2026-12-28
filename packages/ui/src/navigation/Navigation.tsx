@@ -45,12 +45,14 @@ export const NavFilterContext = createContext<{ query: string; showAll: boolean 
 /** Case and accents do not count: “Über” matches “uber”. */
 const normalise = plain;
 
+const itemMatches = (label: string, keywords: string | undefined, query: string) => normalise(`${label} ${keywords ?? ''}`).includes(query);
+
 /** True when an item, a group or a section in `children` – or its label – matches the normalized query. */
 function containsMatch(children: ReactNode, query: string): boolean {
   return Children.toArray(children).some((c) => {
     if (!isValidElement(c)) return false;
     const props = c.props as Partial<NavItemProps & NavGroupProps & NavSectionProps>;
-    if (c.type === NavItem) return typeof props.children === 'string' && normalise(props.children).includes(query);
+    if (c.type === NavItem) return typeof props.children === 'string' && itemMatches(props.children, props.keywords, query);
     if (c.type === NavGroup) return normalise(props.label ?? '').includes(query) || containsMatch(props.children, query);
     if (c.type === NavSection) return normalise(props.title ?? '').includes(query) || containsMatch(props.children, query);
     return false;
@@ -127,6 +129,8 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
   /** Required. A noun of 1 or 2 words, the same name in header, sidebar, tab bar and page title. */
   children: string;
+  /** Other words people look for, such as “dropdown” for Select: the filter of the menu finds the item by them. Never shown. */
+  keywords?: string;
   /** Sidebar, rail and sheet: icon before the label (decorative). Header items have no icon. */
   icon?: ReactNode;
   /** Icon after the label (decorative), e.g. ExternalLink for a page on another site. Hidden in the rail. */
@@ -149,7 +153,7 @@ export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'classNam
  * One navigation link. Built on React Aria Link, so client-side routing works
  * with any router through RouterProvider. The container decides the form (header, sidebar, rail, sheet).
  */
-export function NavItem({ children, icon, endIcon, badge, newTabLabel, isCurrent, count, countLabel, unread, ...props }: NavItemProps) {
+export function NavItem({ children, keywords, icon, endIcon, badge, newTabLabel, isCurrent, count, countLabel, unread, ...props }: NavItemProps) {
   const m = useMessages();
   const variant = useContext(NavVariantContext);
   const newTab = props.target === '_blank';
@@ -159,7 +163,7 @@ export function NavItem({ children, icon, endIcon, badge, newTabLabel, isCurrent
   const rail = variant === 'rail';
   const showBadge = Boolean(badge) && (variant === 'sidebar' || variant === 'sheet');
   // Filtered out: not rendered (the filter only runs in the sidebar and the sheet).
-  if (filter.query && !filter.showAll && !normalise(children).includes(filter.query)) return null;
+  if (filter.query && !filter.showAll && !itemMatches(children, keywords, filter.query)) return null;
   const content = (
     <>
       {icon && variant !== 'header' && (

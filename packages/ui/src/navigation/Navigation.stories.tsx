@@ -427,7 +427,7 @@ function DocsTree() {
             <NavItem href="#date-time" badge={<Badge tone="info" size="sm">Beta</Badge>}>
               Date & Time
             </NavItem>
-            <NavItem href="#slider" badge={<Badge tone="info" size="sm">Beta</Badge>}>
+            <NavItem href="#slider" keywords="range" badge={<Badge tone="info" size="sm">Beta</Badge>}>
               Slider
             </NavItem>
             <NavItem href="#stepper" badge={<Badge tone="warning" size="sm">Experimental</Badge>}>
@@ -447,7 +447,7 @@ export const FilterAndBadges: Story = {
     docs: {
       description: {
         story:
-          'Long trees, such as docs: `filter` puts a field above the tree. Typing hides items that do not match (case and accents do not count), opens groups with a match and shows the whole group when its own label matches. Nothing left: “No pages match”. `badge` marks pages that are not Stable, after the label (sidebar and sheet).',
+          'Long trees, such as docs: `filter` puts a field above the tree. Typing hides items that do not match (case and accents do not count; `keywords` adds other names of a page), opens groups with a match and shows the whole group when its own label matches. Nothing left: “No pages match”. `badge` marks pages that are not Stable, after the label (sidebar and sheet).',
       },
     },
   },
@@ -469,6 +469,11 @@ export const FilterTest: Story = {
     await expect(canvas.queryByRole('link', { name: 'Colors' })).toBeNull();
     await expect(canvas.queryByRole('button', { name: 'Foundations' })).toBeNull();
     await expect(canvas.getByRole('button', { name: 'Forms' })).toHaveAttribute('aria-expanded', 'true');
+    // Another name for the page finds it too.
+    await userEvent.clear(field);
+    await userEvent.type(field, 'range');
+    await expect(canvas.getByRole('link', { name: /^Slider/ })).toBeInTheDocument();
+    await expect(canvas.queryByRole('link', { name: /^Stepper/ })).toBeNull();
     // A matching group label shows the whole group.
     await userEvent.clear(field);
     await userEvent.type(field, 'foundations');
