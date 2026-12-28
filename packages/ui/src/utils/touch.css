@@ -69,6 +69,11 @@
     block-size: var(--medo-size-icon-lg);
   }
 
+  /* In a list row the button reaches into the room around it, so the text keeps its width and the row its height. */
+  .medo-list-row__trailing:where(:not(.medo-keep-size, .medo-keep-size *)) > .medo-button--icon-only {
+    margin: calc(-1 * var(--medo-space-2));
+  }
+
   /* The items of a segmented group are one size smaller, so the group has the height of a button. */
   .medo-toggle-group--segmented:where(:not(.medo-keep-size, .medo-keep-size *))
     .medo-toggle.medo-button {
