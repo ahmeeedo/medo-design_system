@@ -1,5 +1,65 @@
 # @med-o/ui
 
+## 0.38.0
+
+_Released 2026-12-28_
+
+### Minor Changes
+
+- 2fcebb2: New: `EmbedConsent` takes a `sandbox`, so you can limit what an embed may do in your page.
+- 2fcebb2: New: `Slider`, `SliderField` and `ToggleButtonGroup` send their value with a form when they have a `name`.
+- 2fcebb2: New: The built-in texts have entries for messages that were missing: a required switch, half-filled dates, limits of a time, file names and the size limit of `UploadField`, and the names of keys.
+
+  **Breaking:** An own `Messages` object needs the new entries.
+  Update: start from `en` or `de` and replace only your own texts, or add `common.required`, `keys.delete`, `validation.requiredSwitch`, `validation.incompleteDate`, `datePicker.timeBeforeMin`, `datePicker.timeAfterMax`, `upload.quote` and `upload.maxSizeHint`.
+
+- 2fcebb2: Improved: `Alert`, `Tag`, field errors and uploads move only when they are added. What is there when the page opens stands still.
+
+  **Breaking:** An `Alert` that you add later moves only with `announce`.
+  Update: set `announce` on alerts that appear after an action.
+
+- 2fcebb2: New: `NavItem` takes `keywords`, other words the filter of a menu finds it by, such as “dropdown” for Select.
+- 2fcebb2: Improved: The classes work better in plain HTML. Focus is visible without React, and `hidden` hides every component.
+- 2fcebb2: New: Pages print well. Paper always gets the light theme, and toasts and the tab bar stay off it.
+- 2fcebb2: New: `.medo-prose` styles pictures, videos, tables, code, quotes and lines from a CMS and keeps them inside the column.
+- 2fcebb2: Improved: `ToggleButton` and `Tabs` show the selected state with an edge as well, so it does not depend on a light tint.
+- 2fcebb2: New: `SiteHeader` lines up with a `Container` through `contentSize`.
+- 2fcebb2: Improved: `Stepper` picks its form by the room it has, not by the width of the window. It also works with steps from a server component.
+- 2fcebb2: New: `Switch` and `SearchField` show an `errorMessage`. A required `Switch` says why the form does not go out.
+- 2fcebb2: New: `Table` has `isLoading`, which tells screen readers that its rows are being loaded.
+
+### Patch Changes
+
+- 2fcebb2: Fixed: `Accordion` no longer breaks the page when the address ends with a broken `#` part, and an item opened by a link is announced as open.
+- 2fcebb2: Fixed: `Carousel` moves on smoothly when people press Next again before it has arrived.
+- 2fcebb2: Fixed: `Combobox` shows the chosen option after a search on the server, resets with its form and opens all options with Alt and the down arrow.
+- 2fcebb2: Fixed: `DatePicker`, `DateRangePicker`, `DateField` and `TimeField` do not accept half a date. Their messages are in the language of the app and name the time, and a range with times fits on a phone.
+- 2fcebb2: Fixed: `Dialog`, `AlertDialog`, `Drawer` and `BottomSheet` run an action once, also when people press twice while they close.
+- 2fcebb2: Fixed: An error in `Combobox`, `DatePicker` and `NumberField` goes as soon as the value is right, so the layout does not jump under the next press.
+- 2fcebb2: Fixed: Focus is visible in every component when the system uses its own colors, such as contrast themes in Windows.
+- 2fcebb2: Fixed: `Form` keeps what people typed when its dialog closes while it saves. A toast offers Retry with the same data, and a redirect after saving no longer shows an error.
+- 2fcebb2: Fixed: `Image` keeps the text on a picture readable on any photo. Its title and badge are part of the server HTML.
+- 2fcebb2: Fixed: `href` drops addresses that run code, such as `javascript:`, in `ListRow`, `ListCard`, `Row`, `Tag`, `Card` and `SearchResult`. Links that open a new tab get a safe `rel`.
+- 2fcebb2: Fixed: `Menu` opens with its first view on a phone, also when a submenu was open before. Items with a link are not underlined.
+- 2fcebb2: Fixed: Long words, `Calendar`, `NumberField` and `BulkActionBar` stay inside narrow columns and small phones.
+- 2fcebb2: Fixed: Components no longer crash when an optional value is `null`, as it often comes from a database.
+- 2fcebb2: Fixed: Fields have 16 px text on phones in every size, so the browser does not zoom into the page.
+- 2fcebb2: Fixed: `ProgressBar` keeps moving while the app is busy.
+- 2fcebb2: Fixed: `Dialog`, `Drawer` and `BottomSheet` close at once when people prefer reduced motion.
+- 2fcebb2: Fixed: `Breadcrumbs` points its arrows along the reading direction in right-to-left languages.
+- 2fcebb2: Fixed: `Select` sends its default value after a form reset, clears an error from the server on phones and says that it is required.
+- 2fcebb2: Fixed: `SiteHeader`, `AppHeader` and `BottomTabBar` no longer cover the element that has the focus, and toasts stay above the tab bar.
+- 2fcebb2: Fixed: `BottomSheet` and `Drawer` close in one movement after a swipe.
+- 2fcebb2: Fixed: `Table` names the column when it announces a new sort order.
+- 2fcebb2: Fixed: `TagGroup` removes both tags when people remove two in quick succession.
+- 2fcebb2: Fixed: Component tests in jsdom run without a stand-in for `ResizeObserver` or `matchMedia`.
+- 2fcebb2: Fixed: Built-in texts write numbers as people do (“12,500”), use the quotation marks of the language and name keys in German.
+- 2fcebb2: Fixed: `toast()` no longer blocks the page while it comes in or leaves. Errors stay when newer messages arrive, and each deletion keeps its own Undo.
+- 2fcebb2: Fixed: `Combobox` and `QuickSearch` find “Müller” when people type “muller”, in every language.
+- 2fcebb2: Improved: The usage rules of `Dialog`, `Drawer`, `Stepper`, `Card` and `Container` agree with each other on steps, `Tabs`, fields and widths.
+- Updated dependencies [2fcebb2]
+  - @med-o/design-tokens@0.38.0
+
 ## 0.37.1
 
 _Released 2026-12-28_
