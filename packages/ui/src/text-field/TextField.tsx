@@ -33,7 +33,7 @@ interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'clas
   trailing?: ReactNode;
   /** Soft limit: typing beyond is allowed, the counter turns red. Validate on submit. */
   characterLimit?: number;
-  /** sm 32, md 40, lg 48 px. Use lg on mobile and touch. Multi-line: md or lg only. */
+  /** sm 32, md 40, lg 48 px. On a phone always 48 px. Multi-line: md or lg only. */
   size?: InputSize;
   /** Multi-line text (Textarea): min 3 rows, grows up to 8 rows. */
   multiline?: boolean;

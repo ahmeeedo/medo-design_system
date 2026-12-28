@@ -17,7 +17,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' 
   errorMessage?: ReactNode;
   /** Example of a value. Never the only label. */
   placeholder?: string;
-  /** sm 32, md 40, lg 48 px. lg on mobile and touch. */
+  /** sm 32, md 40, lg 48 px. On a phone always 48 px. */
   size?: InputSize;
   /** Minus and plus beside the field, for small amounts people change by one or two (guests, items in a cart). */
   showButtons?: boolean;

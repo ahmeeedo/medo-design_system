@@ -125,7 +125,7 @@ interface FieldBase {
   description?: ReactNode;
   /** A function gets the validation details (rangeUnderflow, rangeOverflow, badInput), so the message can name the rule. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** md 40 px (desktop), lg 48 px (touch, below 640 px). */
+  /** md 40, lg 48 px. On a phone always 48 px. */
   size?: 'md' | 'lg';
   className?: string;
 }

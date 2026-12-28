@@ -24,7 +24,8 @@
 
 .medo-listbox-popover {
   box-sizing: border-box;
-  min-inline-size: var(--trigger-width);
+  /* As wide as the field, and never wider than the window: the page would scroll sideways, which closes the list. */
+  min-inline-size: min(var(--trigger-width), 100vw - 2 * var(--medo-space-4));
   max-inline-size: calc(100vw - 2 * var(--medo-space-4));
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-md);

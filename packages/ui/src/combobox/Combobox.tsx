@@ -49,7 +49,7 @@ export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
   errorMessage?: ReactNode;
   /** A hint like “Search…”. */
   placeholder?: string;
-  /** sm 32, md 40, lg 48 px. lg on mobile. */
+  /** sm 32, md 40, lg 48 px. On a phone always 48 px. */
   size?: InputSize;
   /** Decorative icon before the text, e.g. a search icon. */
   leadingIcon?: ReactNode;

@@ -13,7 +13,7 @@ export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'classN
   description?: ReactNode;
   /** Error text shown when the switch is invalid, such as a required one that is off. Default: built-in text. */
   errorMessage?: ReactNode;
-  /** md (36 × 20), lg (44 × 24, mobile). */
+  /** md (36 × 20 px), lg (44 × 24 px). On a phone always lg. */
   size?: 'md' | 'lg';
   /** start: label first, switch at the end (settings lists). end: switch first (forms). */
   labelPosition?: 'start' | 'end';

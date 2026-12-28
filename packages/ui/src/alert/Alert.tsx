@@ -60,10 +60,10 @@ export function Alert({
       <div className="medo-alert__content">
         <p className="medo-alert__title">{title}</p>
         {children && <div className="medo-alert__description">{children}</div>}
-        {actions && <div className="medo-alert__actions">{actions}</div>}
+        {actions && <div className="medo-alert__actions medo-keep-size">{actions}</div>}
       </div>
       {onDismiss && (
-        <IconButton className="medo-alert__close" variant="ghost" size="sm" icon={<X />} aria-label={dismissLabel ?? m.alert.dismiss} onPress={(e) => leave(e.target.closest('.medo-alert'), 'block', onDismiss)} />
+        <IconButton className="medo-alert__close medo-keep-size" variant="ghost" size="sm" icon={<X />} aria-label={dismissLabel ?? m.alert.dismiss} onPress={(e) => leave(e.target.closest('.medo-alert'), 'block', onDismiss)} />
       )}
     </div>
   );

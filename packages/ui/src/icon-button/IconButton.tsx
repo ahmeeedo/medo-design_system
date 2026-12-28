@@ -18,7 +18,7 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'cla
    * busy images, media-ghost has none and sits on a gradient bar (video controls).
    */
   variant?: 'ghost' | 'secondary' | 'primary' | 'danger' | 'media' | 'media-ghost';
-  /** sm 32, md 40, lg 48 px with 16 / 20 / 24 px icons. Media variants: sm 28 with a 44 px hit area. */
+  /** sm 32, md 40, lg 48 px with 16 / 20 / 24 px icons. On a phone always 48 px. Media variants: sm 28 with a 44 px hit area. */
   size?: 'sm' | 'md' | 'lg';
   /**
    * Tooltip text. Default: the aria-label, so everybody gets the same name.

@@ -591,6 +591,32 @@ export const ServerTextTest: Story = {
   },
 };
 
+/**
+ * A field from edge to edge: the list stays inside the window. When it stood out, the page moved sideways to the marked
+ * option, and that scroll closed the list while people typed.
+ */
+export const EdgeTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: list of a field as wide as the window',
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'fixed', inset: '0 0 auto' }}>
+      <Combobox label="City">
+        <Option id="berlin">Berlin</Option>
+        <Option id="hamburg">Hamburg</Option>
+      </Combobox>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('combobox', { name: 'City' }), 'ham');
+    // Offsets, because the list still grows while it opens.
+    const list = (await within(document.body).findByRole('listbox')).closest<HTMLElement>('.medo-listbox-popover')!;
+    await expect(list.offsetLeft).toBeGreaterThan(0);
+    await expect(list.offsetLeft + list.offsetWidth).toBeLessThan(window.innerWidth);
+  },
+};
+
 export const UmlautTest: Story = {
   ...interactionTest,
   tags: ['!autodocs'],

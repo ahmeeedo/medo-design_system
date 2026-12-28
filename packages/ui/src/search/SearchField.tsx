@@ -17,7 +17,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' 
   errorMessage?: ReactNode;
   /** A hint like “Search invoices”. Never the only label. */
   placeholder?: string;
-  /** sm 32 (toolbars), md 40, lg 48 (search page, Quick search, mobile). */
+  /** sm 32 (toolbars), md 40, lg 48 px (search page, Quick search). On a phone always 48 px. */
   size?: InputSize;
   /** Accessible name of the clear button. */
   clearLabel?: string;

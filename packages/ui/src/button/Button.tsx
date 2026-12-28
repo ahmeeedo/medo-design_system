@@ -14,7 +14,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
   /** Visual weight. One primary button per area. */
   variant?: ButtonVariant;
-  /** sm 32 px, md 40 px, lg 48 px (touch). */
+  /** sm 32, md 40, lg 48 px. On a phone always 48 px. */
   size?: ButtonSize;
   /** Icon before the label (decorative, hidden from screen readers). */
   startIcon?: ReactNode;

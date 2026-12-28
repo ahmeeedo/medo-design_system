@@ -1,0 +1,278 @@
+/**
+ * Phones and touch – med.o Design System
+ *
+ * The rules for fingers in one place. This file comes last, so it wins over the sizes of the components.
+ *
+ * 1. Phones (below 640 px) have one size of control: the large one, 48 px high with 16 px text. It does not matter
+ *    which size a component asks for. The variant shows what is important, not the size.
+ * 2. Parts inside another component keep their size, such as the x of a Tag or the copy button of a Code Block. On touch
+ *    screens of every width their hit area grows to 44 px, and the look stays.
+ *
+ * .medo-keep-size on an element or around it keeps the sizes of the desktop: for these parts, for a control in a header,
+ * and for a drawing or preview that shows the sizes.
+ *
+ * Sources: WCAG 2.5.5 and Apple 44, Android 48. Text of 16 px also stops the iPhone from zooming into a field.
+ */
+
+/* ---------- 1. One size on phones ---------- */
+
+@media (max-width: 39.99875em) {
+  /* Buttons. The small round button on pictures stays, it has its own hit area. */
+  .medo-button:where(
+    :not(
+      .medo-keep-size,
+      .medo-keep-size *,
+      .medo-button--media,
+      .medo-button--media-ghost
+    )
+  ) {
+    gap: var(--medo-space-2);
+    block-size: var(--medo-size-control-lg);
+    font: var(--medo-typography-label-lg);
+  }
+  .medo-button:not(
+    .medo-keep-size,
+    .medo-keep-size *,
+    .medo-button--media,
+    .medo-button--media-ghost,
+    .medo-button--text,
+    .medo-button--icon-only,
+    .medo-page-item
+  ) {
+    padding-inline: var(--medo-space-5);
+  }
+  .medo-button:not(
+      .medo-keep-size,
+      .medo-keep-size *,
+      .medo-button--media,
+      .medo-button--media-ghost
+    )
+    .medo-button__icon {
+    inline-size: var(--medo-size-icon-md);
+    block-size: var(--medo-size-icon-md);
+  }
+  .medo-button--icon-only:not(
+    .medo-keep-size,
+    .medo-keep-size *,
+    .medo-button--media,
+    .medo-button--media-ghost
+  ) {
+    inline-size: var(--medo-size-control-lg);
+  }
+  /* An icon beside text of 16 px has 20 px. Only a button that asks for lg shows 24 px. */
+  .medo-button--icon-only.medo-button--lg:not(
+      .medo-keep-size,
+      .medo-keep-size *
+    )
+    .medo-button__icon {
+    inline-size: var(--medo-size-icon-lg);
+    block-size: var(--medo-size-icon-lg);
+  }
+
+  /* In a list row the button reaches into the room around it, so the text keeps its width and the row its height. */
+  .medo-list-row__trailing:where(:not(.medo-keep-size, .medo-keep-size *)) > .medo-button--icon-only {
+    margin: calc(-1 * var(--medo-space-2));
+  }
+
+  /* The items of a segmented group are one size smaller, so the group has the height of a button. */
+  .medo-toggle-group--segmented:where(:not(.medo-keep-size, .medo-keep-size *))
+    .medo-toggle.medo-button {
+    block-size: var(--medo-size-control-md);
+  }
+  .medo-toggle-group--segmented:where(:not(.medo-keep-size, .medo-keep-size *))
+    .medo-toggle.medo-button--icon-only {
+    inline-size: var(--medo-size-control-md);
+  }
+
+  .medo-page-item:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    min-inline-size: var(--medo-size-control-lg);
+    block-size: var(--medo-size-control-lg);
+  }
+
+  .medo-page-item:where(
+      :not(.medo-keep-size, .medo-keep-size *)
+    )[aria-current="page"] {
+    font: var(--medo-typography-label-lg-strong);
+  }
+
+  /* Fields */
+  .medo-input:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    block-size: var(--medo-size-control-lg);
+    padding-inline: var(--medo-space-4);
+  }
+  .medo-input:where(:not(.medo-keep-size, .medo-keep-size *))
+    .medo-input__icon {
+    inline-size: var(--medo-size-icon-md);
+    block-size: var(--medo-size-icon-md);
+  }
+  .medo-input:where(:not(.medo-keep-size, .medo-keep-size *))
+    .medo-input__action {
+    inline-size: var(--medo-size-control-sm);
+    block-size: var(--medo-size-control-sm);
+  }
+  .medo-input:where(:not(.medo-keep-size, .medo-keep-size *))
+    .medo-input__action
+    > svg {
+    inline-size: var(--medo-size-icon-md);
+    block-size: var(--medo-size-icon-md);
+  }
+  .medo-textarea:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    padding: var(--medo-space-3) var(--medo-space-4);
+    min-block-size: calc(
+      3lh + 2 * var(--medo-space-3) + 2 * var(--medo-border-width-thin)
+    );
+    max-block-size: calc(
+      8lh + 2 * var(--medo-space-3) + 2 * var(--medo-border-width-thin)
+    );
+  }
+  .medo-input.medo-select__field:where(
+      :not(.medo-keep-size, .medo-keep-size *)
+    ) {
+    --_pad: var(--medo-space-4);
+    --_icon: var(--medo-size-icon-md);
+    --_clear: var(--medo-size-control-sm);
+    padding-inline: 0;
+  }
+  .medo-date-picker--range:where(:not(.medo-keep-size, .medo-keep-size *))
+    > .medo-date-box.medo-input {
+    block-size: auto;
+    min-block-size: var(--medo-size-control-lg);
+    padding-block: var(--medo-space-2);
+  }
+
+  /* Checkbox, Radio, Switch */
+  .medo-choice:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_box: var(--medo-size-icon-md);
+    font: var(--medo-typography-body-md);
+  }
+  .medo-switch:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_track-w: calc(var(--medo-space-10) + var(--medo-space-1));
+    --_track-h: var(--medo-space-6);
+    --_thumb: var(--medo-space-5);
+    font: var(--medo-typography-body-md);
+  }
+  .medo-field__options:where(:not(.medo-keep-size, .medo-keep-size *)):has(
+      > .medo-choice
+    ) {
+    gap: var(--medo-space-5);
+  }
+
+  /* Lists of choices and navigation */
+  .medo-listbox:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_pad: var(--medo-space-3);
+    --_label: var(--medo-typography-body-md);
+    --_desc: var(--medo-typography-body-sm);
+    --_icon: var(--medo-size-icon-md);
+  }
+  .medo-menu:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_pad: var(--medo-space-3);
+    --_label: var(--medo-typography-body-md);
+    --_icon: var(--medo-size-icon-md);
+  }
+  .medo-nav-item:where(:not(.medo-keep-size, .medo-keep-size *)):not(
+      .medo-nav-item--header,
+      .medo-nav-item--rail
+    ) {
+    --_h: var(--medo-size-control-lg);
+    --_label: var(--medo-typography-label-lg);
+    --_label-current: var(--medo-typography-label-lg-strong);
+    --_icon: var(--medo-size-icon-md);
+  }
+  .medo-on-this-page__link:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    padding-block: var(--medo-space-3);
+  }
+  /* 48 px for a day, and less where seven of them do not fit into the place of the calendar. */
+  .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_gap: var(--medo-space-3);
+    --_strong: var(--medo-typography-label-lg-strong);
+    container-type: inline-size;
+    inline-size: calc(7 * var(--medo-size-control-lg) + 2 * var(--medo-space-4));
+    max-inline-size: 100%;
+  }
+  .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) .medo-calendar__body {
+    --_cell: min(var(--medo-size-control-lg), 100cqi / 7);
+    --_day: calc(var(--_cell) - var(--medo-space-1));
+  }
+  .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) :where(.medo-calendar__cell, .medo-calendar__period) {
+    font: var(--medo-typography-label-lg);
+  }
+}
+
+/* ---------- 2. Hit areas ---------- */
+
+@media (pointer: coarse), (max-width: 39.99875em) {
+  :where(
+    .medo-button,
+    .medo-link--standalone:not(.medo-card__link, .medo-search-result__link),
+    .medo-tag--selectable,
+    .medo-input__action,
+    .medo-toast__button,
+    .medo-breadcrumbs__link,
+    .medo-breadcrumbs__icon-part,
+    .medo-carousel__dot,
+    .medo-choice__button,
+    .medo-switch__button,
+    .medo-site-header__logo > a,
+    .medo-app-header__logo > a
+  ) {
+    position: relative;
+  }
+
+  .medo-button::before,
+  .medo-link--standalone:not(
+      .medo-card__link,
+      .medo-search-result__link
+    )::before,
+  .medo-tag--selectable::before,
+  .medo-tag .medo-tag__remove::before,
+  .medo-input__action::before,
+  .medo-toast__button::before,
+  .medo-breadcrumbs__link::before,
+  .medo-breadcrumbs__icon-part::before,
+  .medo-tab::before,
+  .medo-nav-item::before,
+  .medo-site-header__logo > a::before,
+  .medo-app-header__logo > a::before,
+  .medo-carousel__dot::after {
+    --_hit: calc(var(--medo-size-control-lg) - var(--medo-space-1)); /* 44 */
+
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: max(100%, var(--_hit));
+    block-size: max(100%, var(--_hit));
+    translate: -50% -50%;
+  }
+
+  /* Neighbors in a row without a gap: only the height grows. */
+  .medo-toggle-group--segmented .medo-toggle::before,
+  .medo-breadcrumbs__link::before,
+  .medo-breadcrumbs__icon-part::before,
+  .medo-tab::before,
+  .medo-carousel__dot::after {
+    inline-size: 100%;
+  }
+
+  /* Behind the content, so a link in the label still works. */
+  .medo-choice__button,
+  .medo-switch__button {
+    isolation: isolate;
+  }
+  .medo-choice__button::before,
+  .medo-switch__button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    inline-size: max(
+      100%,
+      calc(var(--medo-size-control-lg) - var(--medo-space-1))
+    );
+    block-size: max(
+      100%,
+      calc(var(--medo-size-control-lg) - var(--medo-space-1))
+    );
+    translate: 0 -50%;
+  }
+}

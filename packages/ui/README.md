@@ -64,6 +64,16 @@ import { Card, Container, Grid, Stack } from '@med-o/ui';
 
 `Container` sets the content width and the page margin, `Stack` the space between blocks (`content`, or any rule with `gap`), `Grid` as many columns as fit with the gap `items`.
 
+## Phones
+
+Below 640 px every button and field is 48 px high with 16 px text, whatever its `size`, and the browser does not zoom into a field. Smaller parts, such as the x of a Tag, react on 44 px. There is nothing to set up, except one line that lets the components keep the room of the home bar free:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+Put `medo-keep-size` on an element that keeps its size on a phone, such as a select in the header.
+
 ## Component manifest
 
 `@med-o/ui/manifest.json` describes every component with a docs page, for documentation sites and tools: status, Storybook id, Figma link, import path, everything you import for it (`parts`: components and functions, each with its props, type, default and description, and the fields of object props), the Playground controls with their labels, and the usage, accessibility and styling notes. `sizes` has the bundle sizes of a few typical imports in bytes (minified, gzip).

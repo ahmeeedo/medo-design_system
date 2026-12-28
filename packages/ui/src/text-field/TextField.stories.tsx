@@ -63,7 +63,7 @@ const meta = {
         do: [
           'Always show a label.',
           'Say how to fix an error, when people leave the field or send the form.',
-          'Use the large size on screens made for touch.',
+          'Give people the keyboard that fits: digits for a postcode, the @ for an email.',
         ],
         dont: [
           'Use the placeholder as the label.',
@@ -80,7 +80,7 @@ const meta = {
           'Label, description and error text are linked to the input.',
           'An error disappears as soon as the input is valid; new errors show on blur or submit.',
           '`characterLimit` shows a counter and announces the remaining characters after a pause.',
-          'Size lg uses 16 px text, which prevents the automatic zoom of mobile browsers when the field gets the focus.',
+          'On a phone the text is 16 px in every size, so the browser does not zoom into the field.',
         ],
         // Steps for the manual test; simple components are also tested automatically (Guides / Screen reader testing).
         screenReader: {
@@ -111,7 +111,7 @@ const meta = {
       description: {
         component:
           'Label, input and helper or error text. ' +
-          'Always a visible label (a placeholder is no label). On mobile and touch use size **lg** (16 px text prevents the automatic zoom of mobile browsers). ' +
+          'Always a visible label (a placeholder is no label). On a phone every field is 48 px high with 16 px text, whatever the size. ' +
           'Built on React Aria `TextField`: label, description and error are connected for screen readers automatically.',
       },
     },

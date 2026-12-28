@@ -459,7 +459,7 @@ export interface NavAction {
 }
 
 /** Link (or press action) with the Button look – the actions of the website header. */
-function ActionLink({ action, size }: { action: NavAction; size: 'sm' | 'md' | 'lg' }) {
+function ActionLink({ action, size, className }: { action: NavAction; size: 'sm' | 'md' | 'lg'; className?: string }) {
   const closeOverlay = useContext(NavCloseContext);
   return (
     <AriaLink
@@ -468,7 +468,7 @@ function ActionLink({ action, size }: { action: NavAction; size: 'sm' | 'md' | '
         action.onPress?.(e);
         closeOverlay?.();
       }}
-      className={cx('medo-button', `medo-button--${action.variant ?? 'ghost'}`, `medo-button--${size}`)}>
+      className={cx('medo-button', `medo-button--${action.variant ?? 'ghost'}`, `medo-button--${size}`, className)}>
       <span className="medo-button__label">{action.label}</span>
     </AriaLink>
   );
@@ -554,7 +554,7 @@ export function SiteHeader({
   ) : (
     (actions as ReactNode)
   );
-  const narrowActions = compactActions ?? (primary ? <ActionLink action={primary} size="sm" /> : null);
+  const narrowActions = compactActions ?? (primary ? <ActionLink action={primary} size="sm" className="medo-keep-size" /> : null);
   return (
     <header
       className={cx(

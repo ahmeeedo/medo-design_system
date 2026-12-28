@@ -55,3 +55,4 @@
 @import './upload/upload.css' layer(components);
 @import './date-time/date-time.css' layer(components);
 @import './media/media.css' layer(components);
+@import './utils/touch.css' layer(components);
