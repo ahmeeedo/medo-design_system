@@ -1,5 +1,15 @@
 # @med-o/ui
 
+## 0.39.1
+
+_Released 2026-12-29_
+
+### Patch Changes
+
+- 2e61a84: Fixed: `TextField` and every other field have 16 px text on all touch screens, so an iPhone in landscape no longer zooms in.
+- 2e61a84: Fixed: `NumberField` keeps the number between minus and plus readable in a narrow place, such as an order on a phone.
+- @med-o/design-tokens@0.39.1
+
 ## 0.39.0
 
 _Released 2026-12-28_
