@@ -98,6 +98,8 @@ export interface Messages {
     max: (max: string) => string;
   };
   stepper: { label: string; count: (step: number, total: number) => string; completed: string };
+  /** Stat: the word screen readers hear for the arrow of a change, and what stands in place of a number. */
+  stat: { up: string; down: string; flat: string; noData: string };
   bulkActionBar: { label: string; count: (count: number) => string; clear: string; more: string };
   calendar: {
     previousMonth: string;

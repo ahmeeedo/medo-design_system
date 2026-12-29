@@ -71,6 +71,7 @@ export const en: Messages = {
     max: (max) => `Enter ${max} or less.`,
   },
   stepper: { label: 'Progress', count: (step, total) => `Step ${step} of ${total}`, completed: 'completed' },
+  stat: { up: 'Up', down: 'Down', flat: 'No change', noData: 'No data yet' },
   carousel: {
     carousel: 'carousel',
     slide: 'slide',
