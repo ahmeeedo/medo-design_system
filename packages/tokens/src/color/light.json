@@ -526,6 +526,48 @@
         "$value": "{color.border.media}",
         "$description": "Alias of border/media. Hairline around image avatars."
       }
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Color for data, place 1: the brand color. Use the places in order, from 1 on; a legend or a label names each series, color is never the only sign."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Color for data, place 2. Use the places in order, from 1 on."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.orange.600}",
+        "$description": "Color for data, place 3. Use the places in order, from 1 on."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.sky.600}",
+        "$description": "Color for data, place 4. Use the places in order, from 1 on."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.pink.600}",
+        "$description": "Color for data, place 5. Use the places in order, from 1 on."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.yellow.800}",
+        "$description": "Color for data, place 6, for more than five series. Not a state: warning has its own tokens."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.emerald.600}",
+        "$description": "Color for data, place 7, for more than five series. Not a state: success has its own tokens."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.rose.800}",
+        "$description": "Color for data, place 8, for more than five series. Not a state: danger has its own tokens."
+      }
     }
   }
 }

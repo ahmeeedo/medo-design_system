@@ -186,7 +186,7 @@ export function ContrastPairs() {
   );
 }
 
-const PRIMITIVE_GROUPS = ['brand', 'slate', 'red', 'amber', 'green', 'sky', 'violet', 'pink'];
+const PRIMITIVE_GROUPS = ['brand', 'slate', 'red', 'amber', 'green', 'sky', 'violet', 'pink', 'orange', 'yellow', 'emerald', 'rose'];
 
 export function Palette() {
   return (

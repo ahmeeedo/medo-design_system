@@ -535,6 +535,234 @@
         "$value": "#ffffff29",
         "$description": "White at 16%: state layers in Dark and on media; in UI use state/* tokens."
       }
+    },
+    "orange": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff7ed",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffedd4",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd6a7",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffb86a",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff8904",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ff6900",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#f54900",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#ca3500",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#9f2d00",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#7e2a0c",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#441306",
+        "$description": "Orange palette step behind the colors for data; in UI use those semantic tokens."
+      }
+    },
+    "yellow": {
+      "50": {
+        "$type": "color",
+        "$value": "#fefce8",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fef9c2",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fff085",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffdf20",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fdc700",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#f0b100",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d08700",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a65f00",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#894b00",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#733e0a",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#432004",
+        "$description": "Yellow palette step behind the colors for data; in UI use those semantic tokens."
+      }
+    },
+    "emerald": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecfdf5",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d0fae5",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#a4f4cf",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#5ee9b5",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#00d492",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00bc7d",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#009966",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#007a55",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#006045",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#004f3b",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#002c22",
+        "$description": "Emerald palette step behind the colors for data; in UI use those semantic tokens."
+      }
+    },
+    "rose": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff1f2",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe4e6",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffccd3",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffa1ad",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff637e",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ff2056",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#ec003f",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#c70036",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#a50036",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#8b0836",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#4d0218",
+        "$description": "Rose palette step behind the colors for data; in UI use those semantic tokens."
+      }
     }
   }
 }
