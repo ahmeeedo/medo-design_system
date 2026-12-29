@@ -32,8 +32,11 @@
     box-shadow var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
 }
 
-/* Phones: 16 px text in every size, or the browser zooms into the page when a field gets the focus. */
-@media (max-width: 39.99875em) {
+/*
+ * Phones and touch screens of every width: 16 px text in every size, or an iPhone (in landscape too) zooms into the page
+ * when a field gets the focus.
+ */
+@media (pointer: coarse), (max-width: 39.99875em) {
   .medo-input,
   .medo-textarea {
     font: var(--medo-typography-body-md);

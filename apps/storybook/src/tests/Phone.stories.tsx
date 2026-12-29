@@ -100,6 +100,30 @@ export const OneSize: Story = {
   },
 };
 
+/**
+ * The number between minus and plus stays readable where the place is too narrow: the field stops at the width of a
+ * button and has room for three digits.
+ */
+export const NumberInNarrowPlace: Story = {
+  render: () => (
+    <div style={{ inlineSize: 'var(--medo-size-width-3xs)' }}>
+      <NumberField aria-label="Quantity" size="sm" defaultValue={100} showButtons />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = canvasElement.querySelector('input')!;
+    try {
+      for (const width of [390, 1200]) {
+        if (!(await resizeViewport(width))) return;
+        await waitFor(() => expect(input.clientWidth, `room for the number at ${width} px`).toBeGreaterThanOrEqual(28));
+        await expect(input.scrollWidth, `number cut off at ${width} px`).toBeLessThanOrEqual(input.clientWidth);
+      }
+    } finally {
+      await resizeViewport(1200);
+    }
+  },
+};
+
 /** The class keeps the sizes of the desktop: a control in a header, a drawing, a preview. */
 export const KeepSize: Story = {
   render: () => (
