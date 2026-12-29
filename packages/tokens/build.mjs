@@ -8,7 +8,8 @@
  *         dist/tailwind/theme.css    Tailwind v4 theme that maps to the CSS variables
  *         dist/js/tokens.js (+ .d.ts) Resolved values for JavaScript (charts, canvas …)
  *         dist/docs/*.json           Flat token lists for the Storybook documentation
- *         dist/docs/contrast.json    Allowed text / background pairs with their contrast (from contrast-pairs.json)
+ *         dist/docs/contrast.json    Allowed text / background pairs with their contrast (from contrast-pairs.json),
+ *                                    and the colors for data with their lowest contrast on a content surface
  *
  * The build fails when an allowed pair is below the minimum contrast in Light or Dark.
  */
@@ -535,11 +536,32 @@ const higherContrast = Object.fromEntries(
     { textSecondary: lowestOn(`${theme}-more`, 'text/secondary'), borderDefault: lowestBorder(`${theme}-more`) },
   ]),
 );
-writeFileSync('dist/docs/contrast.json', JSON.stringify({ min: pairsSource.min, higherContrast, groups }, null, 2) + '\n');
+// The colors for data are marks, not text: each needs 3 : 1 against every content surface (WCAG 2.2, 1.4.11).
+const DATA_MIN = 3;
+const dataSurfaces = ['surface/canvas', 'surface/default', 'surface/raised', 'surface/subtle'];
+const dataFailures = [];
+const data = Object.keys(base.light)
+  .filter((name) => name.startsWith('data/'))
+  .map((name) => ({
+    name,
+    contrast: Object.fromEntries(
+      ['light', 'dark'].map((theme) => {
+        const lowest = Math.min(...dataSurfaces.map((surface) => ratio(themes[theme][name], themes[theme][surface])));
+        if (lowest < DATA_MIN) dataFailures.push(`${name} (${theme}): ${lowest} : 1`);
+        return [theme, lowest];
+      }),
+    ),
+  }));
+writeFileSync('dist/docs/contrast.json', JSON.stringify({ min: pairsSource.min, higherContrast, groups, data: { min: DATA_MIN, surfaces: dataSurfaces, colors: data } }, null, 2) + '\n');
 if (failures.length) {
   console.error(`✗ Contrast below ${pairsSource.min} : 1 for allowed pairs:\n  ${failures.join('\n  ')}`);
+  process.exit(1);
+}
+if (dataFailures.length) {
+  console.error(`✗ Colors for data below ${DATA_MIN} : 1 on a content surface:\n  ${dataFailures.join('\n  ')}`);
   process.exit(1);
 }
 
 console.log('✓ Tokens built: dist/css, dist/tailwind, dist/js, dist/docs');
 console.log(`✓ Contrast: ${groups.reduce((n, g) => n + g.pairs.length, 0)} pairs ≥ ${pairsSource.min} : 1 in Light and Dark, normal and higher contrast`);
+console.log(`✓ Colors for data: ${data.length} colors ≥ ${DATA_MIN} : 1 on every content surface in Light and Dark`);

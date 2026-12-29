@@ -15,7 +15,7 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink } from '../d
     <p>Three layers: <strong className="doc-strong">primitives</strong> (raw palette), <strong className="doc-strong">alias</strong> (primary, neutral, success …) and <strong className="doc-strong">semantic</strong> (what a color is for).</p>
     <p>Products use only semantic tokens. Every table shows Light and Dark side by side.</p>
   </>}
-  nav={['Surfaces', 'Text', 'Text on backgrounds', 'Borders & focus', 'Actions & states', 'Feedback', 'Avatar', 'Code', 'Shadow colors', 'Palette']}
+  nav={['Surfaces', 'Text', 'Text on backgrounds', 'Borders & focus', 'Actions & states', 'Feedback', 'Avatar', 'Code', 'Data', 'Shadow colors', 'Palette']}
 />
 
 <DocSection n={1} title="Surfaces" description="Backgrounds from page to overlay. Three levels at most: page, container, inset.">
@@ -50,11 +50,15 @@ import { DocPage, DocHeader, DocSection, DocFooter, Tok, SourceLink } from '../d
   <SemanticColors groups={['code']} />
 </DocSection>
 
-<DocSection n={9} title="Shadow colors" description="Used inside the elevation tokens, not directly.">
+<DocSection n={9} title="Data" description="Colors that tell data series apart. Use them in order, from 1 on, and name each series in a legend or a label: color is never the only sign. Each has a contrast of 3 : 1 or more against every content surface. 6 to 8 are a yellow, a green and a red in other steps than warning, success and danger; states keep their own tokens.">
+  <SemanticColors groups={['data']} />
+</DocSection>
+
+<DocSection n={10} title="Shadow colors" description="Used inside the elevation tokens, not directly.">
   <SemanticColors groups={['shadow']} />
 </DocSection>
 
-<DocSection n={10} title="Palette" description="For reference only. Products never use these directly.">
+<DocSection n={11} title="Palette" description="For reference only. Products never use these directly.">
   <Palette />
 </DocSection>
 
