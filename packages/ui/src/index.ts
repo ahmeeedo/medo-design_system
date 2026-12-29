@@ -78,6 +78,8 @@ export { ListView, ListRow, ListRowIcon, ListCard } from './list-view/ListView';
 export type { ListViewProps, ListRowProps, ListRowIconProps, ListCardProps } from './list-view/ListView';
 export { BulkActionBar } from './bulk-action-bar/BulkActionBar';
 export type { BulkActionBarProps, BulkAction } from './bulk-action-bar/BulkActionBar';
+export { Stat, StatGroup } from './stat/Stat';
+export type { StatProps, StatGroupProps, StatTrend, StatTone } from './stat/Stat';
 export { EmptyState } from './empty-state/EmptyState';
 export type { EmptyStateProps, EmptyStateAction, EmptyStateType, EmptyStateSize } from './empty-state/EmptyState';
 export { Pagination } from './pagination/Pagination';

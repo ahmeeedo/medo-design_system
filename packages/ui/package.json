@@ -187,6 +187,11 @@
       "types": "./dist/bulk-action-bar/BulkActionBar.d.ts",
       "default": "./dist/bulk-action-bar/BulkActionBar.js"
     },
+    "./stat": {
+      "@med-o/source": "./src/stat/Stat.tsx",
+      "types": "./dist/stat/Stat.d.ts",
+      "default": "./dist/stat/Stat.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
