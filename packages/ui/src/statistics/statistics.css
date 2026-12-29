@@ -1,5 +1,7 @@
 /**
- * Stat – med.o Design System
+ * Statistics – med.o Design System
+ *
+ * Stat and StatGroup. The small parts that explain a number follow in this file.
  *
  *   <div class="medo-stat medo-stat--md">
  *     <span class="medo-stat__icon" aria-hidden="true"><svg/></span>            optional

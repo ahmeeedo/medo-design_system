@@ -12,7 +12,7 @@ import { interactionTest, slot } from '../story-helpers';
 const EURO = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const;
 
 const meta = {
-  title: 'Components/Data display/Stat',
+  title: 'Components/Data display/Statistics',
   component: Stat,
   tags: ['autodocs', 'status:beta'],
   args: { label: 'Revenue', value: 12480, formatOptions: EURO, change: '+8.2%', trend: 'up', comparison: 'from last week', size: 'md', variant: 'plain', order: 'label-first', layout: 'stacked', isLoading: false },
@@ -33,7 +33,7 @@ const meta = {
   parameters: {
     medo: {
       figma: '712:121',
-      subtitle: 'One number with its label and how it changed.',
+      subtitle: 'Numbers people should see at a glance, with their label and how they changed.',
       usage: {
         when: [
           'A number people should see at a glance: revenue, open orders, people online.',
