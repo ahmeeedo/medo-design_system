@@ -10,11 +10,6 @@
         ],
         "$description": "DM Sans for all text: headings, body, labels, metadata."
       },
-      "heading": {
-        "$type": "fontFamily",
-        "$value": "{font.family.sans}",
-        "$description": "The font of headings: the display and heading text styles. It follows the sans font; set it to give headings a font of their own."
-      },
       "mono": {
         "$type": "fontFamily",
         "$value": [
@@ -23,6 +18,11 @@
           "monospace"
         ],
         "$description": "DM Mono for code only: code samples, token and class names, prop types."
+      },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$description": "The font of headings: the display and heading text styles. It follows the sans font; set it to give headings a font of their own."
       }
     },
     "size": {

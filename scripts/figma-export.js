@@ -59,7 +59,9 @@ for (const s of await figma.getLocalTextStylesAsync()) {
   const lh = s.lineHeight.unit === 'PIXELS' ? s.lineHeight.value : s.lineHeight.unit === 'PERCENT' ? `${s.lineHeight.value}%` : '100%';
   const ls = s.letterSpacing.unit === 'PERCENT' ? s.letterSpacing.value : (s.letterSpacing.value / s.fontSize) * 100;
   const transform = s.textCase === 'UPPER' ? 'uppercase' : s.textCase === 'LOWER' ? 'lowercase' : 'none';
-  out.textStyles.push([s.name, s.fontName.family, weight[s.fontName.style] ?? 400, s.fontSize, lh, +ls.toFixed(2), transform]);
+  // The font family variable a style is bound to comes last, so a style can follow font/family/heading.
+  const family = s.boundVariables?.fontFamily ? [nameById[s.boundVariables.fontFamily.id]] : [];
+  out.textStyles.push([s.name, s.fontName.family, weight[s.fontName.style] ?? 400, s.fontSize, lh, +ls.toFixed(2), transform, ...family]);
   // Style descriptions under their token path, next to the variable descriptions (Usage in the token docs).
   if (s.description) out.descriptions[`typography/${s.name}`] = s.description;
 }
