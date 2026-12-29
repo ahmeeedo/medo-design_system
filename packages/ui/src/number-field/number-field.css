@@ -15,7 +15,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The field between the buttons stays narrow, so minus and plus are close to each other in a wide form too. */
+/*
+ * The field between the buttons stays narrow, so minus and plus are close to each other in a wide form too. In a narrow
+ * place it stops at the width of a large button: the number is centered, so it needs little padding, and three digits fit.
+ */
 .medo-number-field__row {
   display: flex;
   align-items: center;
@@ -27,8 +30,9 @@
 }
 
 .medo-number-field__row > .medo-input {
-  min-inline-size: 0;
+  min-inline-size: var(--medo-size-control-lg);
   max-inline-size: var(--medo-size-width-3xs);
+  padding-inline: var(--medo-space-2);
 }
 
 .medo-number-field__row .medo-number-field__control {
