@@ -90,7 +90,9 @@ for (const [name, value] of Object.entries(T)) {
   const [, kind, key] = name.split('/');
   if (kind === 'family') {
     const fallback = key === 'mono' ? ['ui-monospace', 'monospace'] : ['system-ui', 'sans-serif'];
-    set(typography, `font.family.${key}`, { $type: 'fontFamily', $value: [value, ...fallback], ...described(name) });
+    // A family that points to another one ("{font/family/sans}") stays a reference: font/family/heading follows sans.
+    const family = String(value).startsWith('{') ? `{${figmaPath(value.slice(1, -1))}}` : [value, ...fallback];
+    set(typography, `font.family.${key}`, { $type: 'fontFamily', $value: family, ...described(name) });
   } else if (kind === 'size') {
     set(typography, `font.size.${key}`, { $type: 'dimension', $value: dim(value), ...described(name) });
     fontTokens.size[value] = `{font.size.${key}}`;
@@ -106,12 +108,12 @@ for (const [name, value] of Object.entries(T)) {
   }
 }
 const families = { 'DM Sans': '{font.family.sans}', 'DM Mono': '{font.family.mono}' };
-for (const [name, family, weight, size, lineHeight, tracking, transform] of raw.textStyles) {
+for (const [name, family, weight, size, lineHeight, tracking, transform, familyVariable] of raw.textStyles) {
   const lh = typeof lineHeight === 'number' ? +(lineHeight / size).toFixed(4) : parseFloat(lineHeight) / 100;
   const token = {
     $type: 'typography',
     $value: {
-      fontFamily: families[family],
+      fontFamily: familyVariable ? `{${figmaPath(familyVariable)}}` : families[family],
       fontSize: fontTokens.size[size] ?? dim(size),
       fontWeight: fontTokens.weight[weight] ?? weight,
       lineHeight: lh,

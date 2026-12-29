@@ -18,6 +18,11 @@
           "monospace"
         ],
         "$description": "DM Mono for code only: code samples, token and class names, prop types."
+      },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$description": "The font of headings: the display and heading text styles. It follows the sans font; set it to give headings a font of their own."
       }
     },
     "size": {
@@ -254,7 +259,7 @@
       "xl": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.6xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.0625,
@@ -265,7 +270,7 @@
       "lg": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.5xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1,
@@ -276,7 +281,7 @@
       "md": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.4xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.1111,
@@ -289,7 +294,7 @@
       "xl": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.3xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.2,
@@ -300,7 +305,7 @@
       "lg": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.2xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.3333,
@@ -311,7 +316,7 @@
       "md": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.xl}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.4,
@@ -322,7 +327,7 @@
       "sm": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{font.family.sans}",
+          "fontFamily": "{font.family.heading}",
           "fontSize": "{font.size.lg}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": 1.5556,
