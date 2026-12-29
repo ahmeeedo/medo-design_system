@@ -72,9 +72,13 @@ const meta = {
       figma: '112:324',
       subtitle: 'Choose one or several values from a list.',
       usage: {
-        when: ['One value from about five to ten options.', 'Several values in little space.'],
+        when: [
+          'One value from about five to ten options.',
+          'Several values in little space.',
+          'A setting in a narrow panel next to other settings, also with two to four options.',
+        ],
         whenNot: [
-          'Two to four options: use Radio, so people see all of them.',
+          'Two to four options in a form: use Radio, so people see all of them.',
           'More than ten options: use a Combobox.',
           'A list of actions: use a Menu.',
         ],
