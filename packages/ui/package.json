@@ -212,6 +212,11 @@
       "types": "./dist/statistics/Tracker.d.ts",
       "default": "./dist/statistics/Tracker.js"
     },
+    "./sparkline": {
+      "@med-o/source": "./src/statistics/Sparkline.tsx",
+      "types": "./dist/statistics/Sparkline.d.ts",
+      "default": "./dist/statistics/Sparkline.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
