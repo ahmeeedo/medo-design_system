@@ -373,8 +373,8 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@med-o/design-tokens": "0.39.1",
-    "lucide-react": "^1.59.0",
-    "react-aria-components": "^1.22.1"
+    "lucide-react": "^1.96.0",
+    "react-aria-components": "^1.23.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -388,9 +388,9 @@
   },
   "devDependencies": {
     "@size-limit/preset-small-lib": "^14.3.0",
-    "lightningcss": "^1.32.0",
-    "react-docgen": "^8.0.4",
-    "shiki": "^4.6.0",
+    "lightningcss": "^1.33.0",
+    "react-docgen": "^8.0.5",
+    "shiki": "^4.8.2",
     "size-limit": "^14.3.0",
     "storybook": "^10.6.2",
     "tsup": "^8.5.1",
