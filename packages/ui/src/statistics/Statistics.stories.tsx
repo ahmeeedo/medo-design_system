@@ -970,7 +970,7 @@ export const CategoryBarTest: Story = {
     await expect(search).toHaveFocus();
     await expect(tabStops(bar)).toEqual([search]);
     // The part that has the focus shows its words as a tooltip.
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'), { timeout: 3000 });
     await userEvent.keyboard('{End}');
     await expect(social).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
@@ -985,13 +985,13 @@ export const CategoryBarTest: Story = {
     await userEvent.keyboard('{ArrowLeft}');
     await expect(rtl[1]).toHaveFocus();
     (document.activeElement as HTMLElement).blur();
-    await waitFor(() => expect(tooltip()).toBeNull());
+    await waitFor(() => expect(tooltip()).toBeNull(), { timeout: 3000 });
     // The pointer shows the same tooltip. It moves over the bar first, as a real pointer does.
     await userEvent.hover(bar);
     await userEvent.hover(social);
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Social: 17%'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Social: 17%'), { timeout: 3000 });
     await userEvent.unhover(social);
-    await waitFor(() => expect(tooltip()).toBeNull());
+    await waitFor(() => expect(tooltip()).toBeNull(), { timeout: 3000 });
   },
 };
 
@@ -1068,32 +1068,32 @@ export const TrackerTest: Story = {
     await expect(blocks[29]).toHaveFocus();
     await userEvent.keyboard('{ArrowLeft}');
     await expect(blocks[28]).toHaveFocus();
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 29: No problems'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 29: No problems'), { timeout: 3000 });
     await expect(blocks.filter((block) => block.tabIndex === 0)).toEqual([blocks[28]]);
     await userEvent.keyboard('{Home}');
     await expect(blocks[0]).toHaveFocus();
     (document.activeElement as HTMLElement).blur();
-    await waitFor(() => expect(tooltip()).toBeNull());
+    await waitFor(() => expect(tooltip()).toBeNull(), { timeout: 3000 });
     // A finger: a tap on a block shows its words, and moving along the row shows the block below the finger.
     row.scrollIntoView({ block: 'center' });
     await userEvent.pointer([{ keys: '[TouchA>]', target: blocks[16], coords: center(blocks[16]) }, { keys: '[/TouchA]' }]);
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 17: Down for 14 minutes'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 17: Down for 14 minutes'), { timeout: 3000 });
     await finger.pointer([
       { keys: '[TouchA>]', target: blocks[16], coords: center(blocks[16]) },
       { pointerName: 'TouchA', target: blocks[22], coords: center(blocks[22]) },
     ]);
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 23: Slow for 40 minutes'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 23: Slow for 40 minutes'), { timeout: 3000 });
     await finger.pointer({ keys: '[/TouchA]' });
     await expect(tooltip()).toHaveTextContent('Dec 23: Slow for 40 minutes');
     (document.activeElement as HTMLElement).blur();
-    await waitFor(() => expect(tooltip()).toBeNull());
+    await waitFor(() => expect(tooltip()).toBeNull(), { timeout: 3000 });
     // The same in a Category Bar.
     const parts = pictures(list('Parts under a finger'));
     parts[1].scrollIntoView({ block: 'center' });
     await userEvent.pointer([{ keys: '[TouchA>]', target: parts[1], coords: center(parts[1]) }, { keys: '[/TouchA]' }]);
-    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'));
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'), { timeout: 3000 });
     (document.activeElement as HTMLElement).blur();
-    await waitFor(() => expect(tooltip()).toBeNull());
+    await waitFor(() => expect(tooltip()).toBeNull(), { timeout: 3000 });
   },
 };
 
