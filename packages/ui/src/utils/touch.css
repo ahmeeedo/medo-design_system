@@ -253,6 +253,17 @@
     inline-size: 100%;
   }
 
+  /* Rows of a Bar List that are links stand further apart, so each has 44 px for a finger and none reaches into
+     its neighbor. The look of a row stays. */
+  .medo-bar-list--links .medo-bar-list__rows {
+    row-gap: var(--medo-space-3);
+  }
+  .medo-bar-list__link::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--medo-space-1-5)) 0;
+  }
+
   /* Behind the content, so a link in the label still works. */
   .medo-choice__button,
   .medo-switch__button {

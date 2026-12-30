@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { I18nProvider } from 'react-aria-components';
 import { Package, ShoppingCart, Users } from 'lucide-react';
 import { Stat, StatGroup } from './Stat';
 import { Meter } from './Meter';
+import { BarList } from './BarList';
 import { Button } from '../button/Button';
 import { Card } from '../card/Card';
 import { Grid } from '../layout/Layout';
@@ -39,6 +40,7 @@ const meta = {
           'A number people should see at a glance: revenue, open orders, people online.',
           'A few numbers at the start of a page that say how things stand.',
           'A measured value in a known range, such as storage used or a goal reached: a Meter.',
+          'A ranking of a few names by one number, such as the pages people open most: a Bar List.',
         ],
         whenNot: [
           'Many numbers to compare: use a Table.',
@@ -60,6 +62,8 @@ const meta = {
           'With the number above the label, screen readers still hear the label first.',
           'While it loads, the Stat is marked as busy and screen readers hear “Loading” in place of the number.',
           'A Meter is announced as a meter with its name and value. The mark of a target is written out below the bar.',
+          'A Bar List is a list: screen readers hear each name with its number. The bars are a picture of the numbers and hidden from them.',
+          'A row of a Bar List that opens something is one link with the name and the number of the row; the whole row can be pressed.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
@@ -67,6 +71,7 @@ const meta = {
             ['Go to the heading “Playground”, then on with the next element.', '“Revenue”, then “€12,480”, then “Up, +8.2%” and “from last week”.'],
             ['Set Trend to “Down” (`trend`), then read the change again.', '“Down” before the change, not only another color.'],
             ['Go to the Meter “Storage used” in the section Meter.', '“Storage used”, “64%”, and the text below the bar.'],
+            ['Go to the list “Top pages” in the section Bar List and read its rows.', 'A list with four items, then each name with its number: “/pricing”, “4,210”.'],
           ],
         },
       },
@@ -86,13 +91,18 @@ const meta = {
           ['medo-meter--{tone}', '`success`, `warning`, `danger` change the color of the value.'],
           ['medo-meter__target', 'The mark of a target on a bar.'],
           ['medo-meter__ring-text', 'The value in the middle of a ring.'],
+          ['medo-bar-list', 'The Bar List; `medo-bar-list--links` when rows are links.'],
+          ['medo-bar-list__head', 'The headings of names and numbers.'],
+          ['medo-bar-list__row', 'One row; `medo-bar-list__bar`, `medo-bar-list__label` and `medo-bar-list__value` inside.'],
+          ['medo-bar-list__link', 'The link of a row that opens something; it holds bar, label and number.'],
+          ['medo-bar-list__message', 'An error or “No data yet” in place of the rows.'],
         ],
       },
     },
     docs: {
       description: {
         component:
-          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. Styles: `medo-stat`, `medo-meter`.',
+          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`.',
       },
     },
   },
@@ -240,6 +250,85 @@ export const MeterTones: Story = {
       <Meter tone="warning" label="Storage used" value={86} description="Almost full" />
       <Meter tone="danger" label="Storage used" value={98} description="Full soon: delete files or get more room" />
     </div>
+  ),
+};
+
+const PAGES = [
+  { label: '/pricing', value: 4210 },
+  { label: '/docs', value: 3180 },
+  { label: '/blog', value: 1940 },
+  { label: '/changelog', value: 820 },
+];
+
+export const BarListBasic: Story = {
+  name: 'Bar List',
+  parameters: { docs: { description: { story: 'A ranking: each row is a name, a number and a bar as long as its share of the largest number. The largest number comes first.' } } },
+  render: () => <BarList label="Top pages" valueLabel="Views" items={PAGES} style={narrow} />,
+};
+
+export const BarListLinks: Story = {
+  name: 'Bar List with links',
+  parameters: { docs: { description: { story: 'A row with `href` opens the place its number comes from. The whole row can be pressed; on touch screens the rows stand a little further apart.' } } },
+  render: () => (
+    <Card title="Top pages" subtitle="Last 30 days" style={narrow}>
+      <BarList label="Page" valueLabel="Views" items={PAGES.map((page) => ({ ...page, href: `#${page.label}` }))} />
+    </Card>
+  ),
+};
+
+export const BarListOrder: Story = {
+  name: 'Bar List in a given order',
+  parameters: {
+    docs: { description: { story: 'Steps that follow each other keep their order with `sort="none"`. Shares of a whole get `maxValue`, so a bar of 64% is not as long as the row.' } },
+  },
+  render: () => (
+    <Grid minItemSize="var(--medo-size-width-lg)">
+      <BarList
+        sort="none"
+        label="Step"
+        valueLabel="People"
+        items={[
+          { label: 'Opened the page', value: 4210 },
+          { label: 'Started the trial', value: 1280 },
+          { label: 'Invited a colleague', value: 640 },
+          { label: 'Paid', value: 310 },
+        ]}
+      />
+      <BarList
+        maxValue={1}
+        formatOptions={{ style: 'percent' }}
+        label="Browser"
+        valueLabel="Share"
+        items={[
+          { label: 'Chrome', value: 0.64 },
+          { label: 'Safari', value: 0.21 },
+          { label: 'Firefox', value: 0.09 },
+          { label: 'Edge', value: 0.06 },
+        ]}
+      />
+    </Grid>
+  ),
+};
+
+export const BarListStates: Story = {
+  name: 'Bar List states',
+  parameters: { docs: { description: { story: 'Loading, no data and an error look different, as with a Stat.' } } },
+  render: () => (
+    <Grid minItemSize="var(--medo-size-width-lg)">
+      <BarList label="Top pages" valueLabel="Views" items={[]} isLoading />
+      <BarList label="Top pages" valueLabel="Views" items={[]} />
+      <BarList
+        label="Top pages"
+        valueLabel="Views"
+        items={[]}
+        errorMessage="Could not load the pages"
+        errorAction={
+          <Button variant="text" size="sm">
+            Try again
+          </Button>
+        }
+      />
+    </Grid>
   ),
 };
 
@@ -457,5 +546,127 @@ export const MeterTest: Story = {
     await expect(ring).not.toHaveAttribute('aria-describedby');
     await expect(meter('Ring large').querySelector('.medo-meter__ring-value')).toHaveAttribute('stroke-dasharray', '100 100');
     await expect(meter('Ring empty').querySelector('.medo-meter__ring-value')).toBeNull();
+  },
+};
+
+export const BarListTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: Bar List',
+  render: () => (
+    <div className="medo-stack medo-gap-group" style={narrow}>
+      <BarList label="Top pages" valueLabel="Views" items={[PAGES[2], PAGES[0], PAGES[3], PAGES[1]]} />
+      <BarList aria-label="Given order" sort="none" items={[PAGES[2], PAGES[0]]} />
+      <BarList aria-label="Smallest first" sort="ascending" items={PAGES} />
+      <BarList aria-label="Shares" maxValue={100} items={[{ label: 'Chrome', value: 64 }, { label: 'Too much', value: 180 }]} />
+      <BarList
+        aria-label="Edges"
+        items={[
+          { label: 'Large', value: 100000 },
+          { label: 'Tiny', value: 1 },
+          { label: 'Zero', value: 0 },
+          { label: 'Below zero', value: -5 },
+          { label: 'A very long name that does not fit into the row and is cut off at its end with an ellipsis', value: 50000 },
+          { id: 'twin-1', label: 'Twin', value: 3 },
+          { id: 'twin-2', label: 'Twin', value: 2 },
+        ]}
+      />
+      <I18nProvider locale="de-DE">
+        <BarList label="Seiten" valueLabel="Aufrufe" items={PAGES} />
+        <div data-testid="german-empty">
+          <BarList aria-label="Leer" items={[]} />
+        </div>
+      </I18nProvider>
+      <Card title="In a card">
+        <BarList label="Linked pages" items={PAGES.map((page) => ({ ...page, href: `#${page.label}` }))} />
+      </Card>
+      <div data-testid="loading">
+        <BarList label="Loading pages" items={PAGES} isLoading />
+      </div>
+      <div data-testid="empty">
+        <BarList label="No pages" items={[]} />
+      </div>
+      <div data-testid="empty-words">
+        <BarList label="No pages yet" items={[]} emptyText="Nobody has opened a page yet" />
+      </div>
+      <div data-testid="error">
+        <BarList label="Failed pages" items={PAGES} errorMessage="Could not load the pages" errorAction={<Button size="sm">Try again</Button>} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const list = (name: string) => canvas.getByRole('list', { name });
+    const rows = (el: HTMLElement) => within(el).getAllByRole('listitem');
+    const labels = (el: HTMLElement) => rows(el).map((row) => row.querySelector('.medo-bar-list__label')!.textContent);
+    const width = (el: Element | null) => el!.getBoundingClientRect().width;
+    const bar = (row: HTMLElement) => row.querySelector<HTMLElement>('.medo-bar-list__bar');
+    // A list named by its heading, each row with name and number, the largest number first.
+    const pages = list('Top pages');
+    await expect(pages.tagName).toBe('OL');
+    await expect(labels(pages)).toEqual(['/pricing', '/docs', '/blog', '/changelog']);
+    await expect(rows(pages)[0]).toHaveTextContent('/pricing4,210');
+    await expect(canvas.getByText('Views')).toBeVisible();
+    // The bars are a picture: hidden from screen readers, as long as the share of the largest number, all measured on one length.
+    const [first, second, , last] = rows(pages);
+    await expect(bar(first)).toHaveAttribute('aria-hidden', 'true');
+    const name = width(first) - width(first.querySelector('.medo-bar-list__value')) - px(getComputedStyle(pages).columnGap);
+    await expect(Math.abs(width(bar(first)) - name)).toBeLessThan(1);
+    await expect(Math.abs(width(bar(second)) / width(bar(first)) - 3180 / 4210)).toBeLessThan(0.01);
+    await expect(Math.abs(width(bar(last)) / width(bar(first)) - 820 / 4210)).toBeLessThan(0.01);
+    await expect(px(getComputedStyle(first).height)).toBe(32);
+    // The numbers stand in one column, flush at the end.
+    const right = (row: HTMLElement) => Math.round(row.querySelector('.medo-bar-list__value')!.getBoundingClientRect().right);
+    await expect(right(last)).toBe(right(first));
+    await expect(width(last.querySelector('.medo-bar-list__value'))).toBe(width(first.querySelector('.medo-bar-list__value')));
+    // The order: as given, or the smallest first.
+    await expect(labels(list('Given order'))).toEqual(['/blog', '/pricing']);
+    await expect(labels(list('Smallest first'))).toEqual(['/changelog', '/blog', '/docs', '/pricing']);
+    // Shares of a whole: 64 of 100 is not a full bar, and more than the whole is not longer than the row.
+    const [tooMuch, chrome] = rows(list('Shares'));
+    await expect(Math.abs(width(bar(chrome)) / width(bar(tooMuch)) - 0.64)).toBeLessThan(0.01);
+    await expect(width(bar(tooMuch))).toBeLessThanOrEqual(width(tooMuch));
+    // Edges: a tiny number still shows a sliver, zero and less have no bar, a long name is cut and the row keeps its height,
+    // two rows with the same name both stand.
+    const edges = list('Edges');
+    const edge = (label: string) => rows(edges).find((row) => row.textContent!.startsWith(label))!;
+    await expect(px(getComputedStyle(bar(edge('Tiny'))!).width)).toBe(4);
+    await expect(bar(edge('Zero'))).toBeNull();
+    await expect(bar(edge('Below zero'))).toBeNull();
+    await expect(edge('Below zero')).toHaveTextContent('-5');
+    const long = edge('A very long').querySelector('.medo-bar-list__label')!;
+    await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth);
+    await expect(px(getComputedStyle(edge('A very long')).height)).toBe(32);
+    await expect(rows(edges).filter((row) => row.textContent!.startsWith('Twin'))).toHaveLength(2);
+    // German: the numbers and the built-in text.
+    await expect(rows(list('Seiten'))[0]).toHaveTextContent('/pricing4.210');
+    await expect(within(canvas.getByTestId('german-empty')).getByText('Noch keine Daten')).toBeVisible();
+    // A row with href is one link with the name and the number of the row, and the whole row can be pressed, in a Card too.
+    const linked = list('Linked pages');
+    const link = within(linked).getByRole('link', { name: /^\/pricing\s+4,210$/ });
+    await expect(link).toHaveAttribute('href', '#/pricing');
+    await expect(within(linked).getAllByRole('link')).toHaveLength(4);
+    link.scrollIntoView({ block: 'center' });
+    await expect(Math.abs(width(link) - width(rows(linked)[0]))).toBeLessThan(1);
+    const value = rows(linked)[0].querySelector('.medo-bar-list__value')!.getBoundingClientRect();
+    await expect(document.elementFromPoint(value.left + value.width / 2, value.top + value.height / 2)!.closest('a')).toBe(link);
+    await expect(Math.abs(width(bar(rows(linked)[1])) / width(bar(rows(linked)[0])) - 3180 / 4210)).toBeLessThan(0.01);
+    await expect(within(pages).queryByRole('link')).toBeNull();
+    // The keyboard reaches every link, and the focus ring lies around the row.
+    link.focus();
+    await userEvent.tab();
+    const docs = within(linked).getByRole('link', { name: /^\/docs/ });
+    await expect(docs).toHaveFocus();
+    await expect(getComputedStyle(docs, '::after').outlineStyle).toBe('solid');
+    (document.activeElement as HTMLElement).blur();
+    // Loading, no data and an error stand in place of the rows.
+    const loading = canvas.getByTestId('loading');
+    await expect(loading.querySelector('.medo-bar-list')).toHaveAttribute('aria-busy', 'true');
+    await expect(within(loading).queryByRole('list')).toBeNull();
+    await expect(within(loading).getByText('Loading')).toBeInTheDocument();
+    await expect(within(canvas.getByTestId('empty')).getByText('No data yet')).toBeVisible();
+    await expect(within(canvas.getByTestId('empty-words')).getByText('Nobody has opened a page yet')).toBeVisible();
+    const error = canvas.getByTestId('error');
+    await expect(within(error).getByText('Could not load the pages')).toBeVisible();
+    await expect(within(error).getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(within(error).queryByRole('list')).toBeNull();
   },
 };

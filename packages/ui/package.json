@@ -197,6 +197,11 @@
       "types": "./dist/statistics/Meter.d.ts",
       "default": "./dist/statistics/Meter.js"
     },
+    "./bar-list": {
+      "@med-o/source": "./src/statistics/BarList.tsx",
+      "types": "./dist/statistics/BarList.d.ts",
+      "default": "./dist/statistics/BarList.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
