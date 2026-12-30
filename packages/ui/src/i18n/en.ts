@@ -72,6 +72,7 @@ export const en: Messages = {
   },
   stepper: { label: 'Progress', count: (step, total) => `Step ${step} of ${total}`, completed: 'completed' },
   stat: { up: 'Up', down: 'Down', flat: 'No change', noData: 'No data yet' },
+  meter: { target: (value) => `Target: ${value}` },
   carousel: {
     carousel: 'carousel',
     slide: 'slide',
