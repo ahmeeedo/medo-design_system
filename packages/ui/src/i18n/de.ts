@@ -78,6 +78,7 @@ export const de: Messages = {
   stat: { up: 'Gestiegen', down: 'Gesunken', flat: 'Unverändert', noData: 'Noch keine Daten', other: 'Sonstige', part: (name, value) => `${name}: ${value}` },
   meter: { target: (value) => `Ziel: ${value}` },
   colorSwatch: { none: 'Keine Farbe', copy: (value) => `${value} kopieren`, copyThis: 'kopieren', copied: 'Kopiert', copyFailed: 'Kopieren nicht möglich. Wert von Hand kopieren.' },
+  colorField: { open: 'Farbe wählen', format: 'Format', hex: 'Hex', swatches: 'Vorgeschlagene Farben', invalid: 'Bitte eine Farbe als Hex-Wert eingeben, zum Beispiel #1A2B3C.' },
   carousel: {
     carousel: 'Karussell',
     slide: 'Folie',

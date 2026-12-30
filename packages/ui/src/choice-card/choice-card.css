@@ -1,0 +1,206 @@
+/**
+ * Choice card – a choice as a card, inside a RadioGroup or a CheckboxGroup.
+ *
+ *   <div class="medo-choice medo-radio medo-choice--md medo-choice-card" data-selected …>
+ *     <label class="medo-choice-card__button" data-hovered data-focus-visible …>
+ *       <span class="medo-choice__control" />        circle or box of Radio and Checkbox (choice.css)
+ *       <span class="medo-choice-card__icon" />
+ *       <span class="medo-choice-card__title">Title <span class="medo-badge" /></span>
+ *     </label>
+ *     <div class="medo-choice-card__details">        the description of the control; its two parts lie in the grid
+ *       <span class="medo-choice-card__description" />
+ *       <span class="medo-choice-card__trailing" />
+ *     </div>
+ *   </div>
+ *
+ * Modifiers: medo-choice-card--plain (no control), medo-choice-card--icon.
+ * State contract: [data-selected] [data-invalid] [data-disabled] [data-readonly] on the card,
+ * [data-hovered] [data-pressed] [data-focus-visible] on the button.
+ */
+
+.medo-choice-card {
+  --_edge: var(--medo-color-border-default);
+  --_edge-width: var(--medo-border-width-thin);
+  /* Where the description starts: below the title, after the control and the icon. */
+  --_indent: calc(var(--_box) + var(--medo-space-3));
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title trailing'
+    'description description';
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-lg);
+  background-color: var(--medo-color-surface-default);
+  transition: background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+.medo-choice-card--icon {
+  --_indent: calc(var(--_box) + var(--medo-size-icon-md) + 2 * var(--medo-space-3));
+}
+.medo-choice-card--plain {
+  --_indent: 0;
+}
+.medo-choice-card--plain.medo-choice-card--icon {
+  --_indent: calc(var(--medo-size-icon-md) + var(--medo-space-3));
+}
+
+/* The edge lies on top of the card: 1 px at rest and 2 px when chosen, and nothing in the card moves. */
+.medo-choice-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--_edge-width) solid var(--_edge);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-choice-card__button {
+  grid-area: title;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--medo-space-3);
+  min-inline-size: 0;
+  cursor: pointer;
+}
+/* The whole card is the label: a press anywhere chooses it. */
+.medo-choice-card__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--medo-radius-lg);
+}
+
+.medo-choice-card__icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--medo-size-icon-md);
+  block-size: 1lh;
+  font: var(--medo-typography-label-md-strong);
+  color: var(--medo-color-text-secondary);
+}
+.medo-choice-card__icon > svg {
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+}
+
+.medo-choice-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--medo-space-2);
+  row-gap: var(--medo-space-1);
+  min-inline-size: 0;
+  font: var(--medo-typography-label-md-strong);
+  overflow-wrap: anywhere;
+}
+
+.medo-choice-card__details {
+  display: contents;
+}
+.medo-choice-card__description {
+  grid-area: description;
+  margin-block-start: var(--medo-space-0-5);
+  padding-inline-start: var(--_indent);
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.medo-choice-card__trailing {
+  grid-area: trailing;
+  margin-inline-start: var(--medo-space-3);
+  font: var(--medo-typography-label-md);
+  white-space: nowrap;
+}
+
+/* lg (and every card on a phone): text of 16 px, as Radio and Checkbox. */
+.medo-choice-card.medo-choice--lg .medo-choice-card__title,
+.medo-choice-card.medo-choice--lg .medo-choice-card__icon {
+  font: var(--medo-typography-label-lg-strong);
+}
+.medo-choice-card.medo-choice--lg .medo-choice-card__trailing {
+  font: var(--medo-typography-label-lg);
+}
+
+/* ---------- States ---------- */
+
+/* A card with an error keeps its red edge under the pointer. */
+.medo-choice-card:not([data-invalid]):has(> .medo-choice-card__button[data-hovered]) {
+  --_edge: var(--medo-color-border-strong);
+}
+.medo-choice-card[data-selected]:has(> .medo-choice-card__button[data-hovered]) {
+  --_edge: var(--medo-color-action-primary-hover);
+}
+.medo-choice-card__button[data-hovered] {
+  --_border: var(--medo-color-border-strong-hover);
+  --_accent: var(--medo-color-action-primary-hover);
+}
+.medo-choice-card[data-invalid] {
+  --_edge: var(--medo-color-border-danger);
+}
+.medo-choice-card[data-selected] {
+  --_edge: var(--medo-color-action-primary);
+  --_edge-width: var(--medo-border-width-thick);
+  background-color: var(--medo-color-surface-brand-subtle);
+}
+.medo-choice-card:has(> .medo-choice-card__button[data-focus-visible]) {
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+.medo-choice-card[data-readonly] .medo-choice-card__button {
+  cursor: default;
+}
+.medo-choice-card[data-disabled] {
+  --_edge: var(--medo-color-border-default);
+  background-color: var(--medo-color-surface-subtle);
+}
+.medo-choice-card[data-disabled][data-selected] {
+  --_edge: var(--medo-color-border-strong);
+}
+.medo-choice-card[data-disabled] .medo-choice-card__button {
+  cursor: not-allowed;
+}
+/* The title and the icon are gray. The description and the value stay readable: they say why the card is not offered. */
+.medo-choice-card[data-disabled] .medo-choice-card__icon {
+  color: inherit;
+}
+.medo-choice-card[data-disabled] .medo-choice-card__trailing {
+  color: var(--medo-color-text-secondary);
+}
+
+/* ---------- In a group ---------- */
+
+.medo-field .medo-field__options:has(> .medo-choice-card) {
+  gap: var(--medo-space-3);
+}
+/* Side by side from 640 px: columns of equal width. On a phone the cards always stand in one column. */
+@media (min-width: 40em) {
+  .medo-field[data-orientation='horizontal'] .medo-field__options:has(> .medo-choice-card) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 39.99875em) {
+  .medo-field[data-orientation='horizontal'] .medo-field__options:has(> .medo-choice-card) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .medo-choice-card::before {
+    border-color: CanvasText;
+  }
+  .medo-choice-card[data-selected]::before {
+    border-color: Highlight;
+  }
+  .medo-choice-card[data-disabled]::before {
+    border-color: GrayText;
+  }
+  .medo-choice-card:has(> .medo-choice-card__button[data-focus-visible]) {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+    outline-offset: var(--medo-space-0-5);
+  }
+}

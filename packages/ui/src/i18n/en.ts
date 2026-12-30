@@ -74,6 +74,7 @@ export const en: Messages = {
   stat: { up: 'Up', down: 'Down', flat: 'No change', noData: 'No data yet', other: 'Other', part: (name, value) => `${name}: ${value}` },
   meter: { target: (value) => `Target: ${value}` },
   colorSwatch: { none: 'No color', copy: (value) => `copy ${value}`, copyThis: 'copy', copied: 'Copied', copyFailed: 'Could not copy. Copy the value by hand.' },
+  colorField: { open: 'Choose a color', format: 'Format', hex: 'Hex', swatches: 'Suggested colors', invalid: 'Enter a color as a hex value, such as #1A2B3C.' },
   carousel: {
     carousel: 'carousel',
     slide: 'slide',

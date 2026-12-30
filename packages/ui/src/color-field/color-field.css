@@ -1,0 +1,152 @@
+/**
+ * Color field – a color as text with a sample, and a panel to choose it by eye.
+ *
+ *   <div class="medo-field medo-color-field">
+ *     <label class="medo-field__label">Theme color</label>
+ *     <div class="medo-input medo-input--md">
+ *       <span class="medo-input__icon medo-color-field__sample">  Color Swatch xs  </span>
+ *       <input class="medo-input__control medo-color-field__control" />
+ *       <button class="medo-input__action">  palette  </button>
+ *     </div>
+ *     <div class="medo-field__footer">…</div>
+ *   </div>
+ *
+ * The panel, in a Popover (fit) or a Bottom Sheet:
+ *
+ *   <div class="medo-color-panel [medo-color-panel--lg]">
+ *     <div class="medo-color-area">  <div class="medo-color-thumb" />  </div>
+ *     <div class="medo-color-slider [medo-color-slider--alpha]">
+ *       <div class="medo-color-slider__track">  <div class="medo-color-thumb" />  </div>
+ *     </div>
+ *     Toggle Button Group (segmented): Hex · RGB · HSL
+ *     <div class="medo-color-panel__value">  Text Field or Number Fields  </div>
+ *     Color Swatch Picker                                                   optional
+ *   </div>
+ *
+ * React Aria draws the colors of the area and the tracks and places the thumbs (inline styles).
+ * State contract of a thumb: [data-dragging] [data-focus-visible] [data-disabled].
+ */
+
+/* The sample takes the place of an icon; its edge and pattern come from Color Swatch. */
+.medo-color-field__sample {
+  display: inline-grid;
+  place-items: center;
+}
+
+.medo-color-popover {
+  max-inline-size: calc(100vw - 2 * var(--medo-space-4));
+}
+
+.medo-color-panel {
+  --_thumb: var(--medo-space-5); /* 20 */
+  --_track: var(--medo-space-3); /* 12 */
+  display: grid;
+  /* One column that may be narrower than its fields ask for: they share the width. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-space-4);
+  inline-size: var(--medo-size-width-md);
+  max-inline-size: 100%;
+}
+/* In a Bottom Sheet: as wide as the sheet, with thumbs for fingers. */
+.medo-color-panel--lg {
+  --_thumb: calc(var(--medo-space-6) + var(--medo-space-1)); /* 28 */
+  inline-size: auto;
+  gap: var(--medo-space-5);
+  /* Room at the sides for a thumb at the end of a track. */
+  padding: var(--medo-space-2) var(--medo-space-6) var(--medo-space-5);
+}
+
+.medo-color-area {
+  position: relative;
+  inline-size: 100%;
+  block-size: calc(2 * var(--medo-space-20)); /* 160 */
+  border-radius: var(--medo-radius-md);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
+  forced-color-adjust: none;
+  touch-action: none;
+}
+.medo-color-panel--lg .medo-color-area {
+  block-size: calc(2 * var(--medo-space-24)); /* 192 */
+}
+
+.medo-color-slider {
+  display: grid;
+  border-radius: var(--medo-radius-full);
+}
+/* The pattern below a see-through color, as in Color Swatch. */
+.medo-color-slider--alpha {
+  background: repeating-conic-gradient(var(--medo-color-border-default) 0 25%, var(--medo-color-surface-default) 0 50%) 0 0 / var(--medo-space-2) var(--medo-space-2);
+}
+.medo-color-slider__track {
+  position: relative;
+  block-size: var(--_track);
+  border-radius: var(--medo-radius-full);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
+  forced-color-adjust: none;
+  touch-action: none;
+}
+/* A track is thin: its area for the pointer and the finger is 44 high. */
+.medo-color-slider__track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--_track) - var(--medo-size-control-lg) + var(--medo-space-1)) / 2);
+}
+
+/* A white ring around the color under it, so the thumb shows on every color. */
+.medo-color-thumb {
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border: var(--medo-space-1) solid var(--medo-color-text-on-dark);
+  border-radius: var(--medo-radius-full);
+  box-shadow:
+    0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch),
+    var(--medo-shadow-elevation-1);
+  forced-color-adjust: none;
+  transition: scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
+}
+.medo-color-slider__track > .medo-color-thumb {
+  inset-block-start: 50%;
+}
+.medo-color-thumb[data-dragging] {
+  scale: 1.2;
+}
+.medo-color-thumb[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+.medo-color-thumb[data-disabled] {
+  border-color: var(--medo-color-border-default);
+}
+
+/* The value: one field for Hex, three for RGB and HSL, and one more for the transparency. */
+.medo-color-panel__value {
+  display: flex;
+  gap: var(--medo-space-2);
+}
+.medo-color-panel__value > .medo-field {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+.medo-color-panel__value > .medo-color-panel__hex {
+  flex-grow: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-color-thumb {
+    transition: none;
+  }
+  .medo-color-thumb[data-dragging] {
+    scale: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .medo-color-thumb {
+    border-color: CanvasText;
+  }
+  .medo-color-thumb[data-focus-visible] {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+    outline-offset: var(--medo-space-0-5);
+  }
+}
