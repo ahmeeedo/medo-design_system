@@ -369,3 +369,158 @@
     transition: none;
   }
 }
+
+/**
+ * Bar List – a ranking: a name, a number and a bar as long as the share of the largest number.
+ *
+ *   <div class="medo-bar-list">
+ *     <div class="medo-bar-list__head"><span id="l">Top pages</span><span>Views</span></div>        optional
+ *     <ol class="medo-bar-list__rows" role="list" aria-labelledby="l">
+ *       <li class="medo-bar-list__row">
+ *         <span class="medo-bar-list__bar" style="inline-size: 76%" aria-hidden="true"></span>
+ *         <span class="medo-bar-list__label">/docs</span>
+ *         <span class="medo-bar-list__value">3,180</span>
+ *       </li>
+ *     </ol>
+ *   </div>
+ *
+ *   A row that opens something: bar, label and number stand in <a class="medo-bar-list__link"> inside the row, and
+ *   the list has medo-bar-list--links. On touch screens such rows stand further apart (utils/touch.css).
+ *   medo-bar-list__message: an error or “No data yet” in place of the rows.
+ */
+
+.medo-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-2);
+  min-inline-size: 0;
+}
+
+.medo-bar-list__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--medo-space-2);
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
+}
+
+/* One grid for all rows: the names share a column, so every bar is measured on the same length. */
+.medo-bar-list__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--medo-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medo-bar-list__rows > .medo-skeleton {
+  grid-column: 1 / -1;
+}
+
+/* The name with the bar behind it share the first cell; the number stands in the second. A link in the row takes
+   the place of the row for its three parts. */
+.medo-bar-list__row,
+.medo-bar-list__link {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--medo-space-8);
+  border-radius: var(--medo-radius-sm);
+}
+
+.medo-bar-list__row {
+  font: var(--medo-typography-label-sm);
+  color: var(--medo-color-text-primary);
+}
+
+/* A number above zero always shows a sliver. The border is transparent: the high contrast mode of the operating
+   system removes backgrounds and draws the border, so the bar stays. */
+.medo-bar-list__bar {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  justify-self: start;
+  min-inline-size: var(--medo-space-1);
+  border: var(--medo-border-width-thin) solid transparent;
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-brand-muted);
+  transition: inline-size var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
+}
+
+.medo-bar-list__label {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  padding-inline: var(--medo-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medo-bar-list__value {
+  grid-area: 1 / 2;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The whole row can be pressed. ::after shows hover, press and focus above the bar. */
+.medo-bar-list__link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.medo-bar-list__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-bar-list__link:is([data-hovered], :not([data-rac]):hover)::after {
+  background-color: var(--medo-color-state-hover);
+}
+
+.medo-bar-list__link:is([data-pressed], :not([data-rac]):active)::after {
+  background-color: var(--medo-color-state-pressed);
+}
+
+.medo-bar-list__link:is([data-focus-visible], :not([data-rac]):focus-visible)::after {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: var(--medo-space-0-5);
+}
+
+.medo-bar-list__message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--medo-space-2);
+  margin: 0;
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-primary);
+}
+
+.medo-bar-list__message > p {
+  margin: 0;
+}
+
+.medo-bar-list__message--empty {
+  color: var(--medo-color-text-secondary);
+}
+
+@media (forced-colors: active) {
+  .medo-bar-list__link:is([data-focus-visible], :not([data-rac]):focus-visible)::after {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-bar-list__bar {
+    transition-duration: var(--medo-motion-duration-fast);
+  }
+}
