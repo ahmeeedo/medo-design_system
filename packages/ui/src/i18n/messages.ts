@@ -107,6 +107,7 @@ export interface Messages {
   meter: { target: (value: string) => string };
   colorSwatch: { none: string; copy: (value: string) => string; copyThis: string; copied: string; copyFailed: string };
   colorField: { open: string; format: string; hex: string; swatches: string; invalid: string };
+  codeField: { checking: string; right: string; wrong: string; incomplete: (length: number) => string; sentWhenComplete: string };
   bulkActionBar: { label: string; count: (count: number) => string; clear: string; more: string };
   calendar: {
     previousMonth: string;
@@ -199,6 +200,9 @@ export interface Messages {
     /** Announcement after a pause. */
     charactersLeft: (left: number) => string;
     charactersTooMany: (over: number) => string;
+    showPassword: string;
+    hidePassword: string;
+    capsLock: string;
   };
   upload: {
     title: string;

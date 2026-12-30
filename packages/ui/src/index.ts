@@ -96,6 +96,8 @@ export { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from './color-s
 export type { ColorSwatchProps, ColorSwatchPickerProps, ColorSwatchPickerItemProps } from './color-swatch/ColorSwatch';
 export { ColorField } from './color-field/ColorField';
 export type { ColorFieldProps, ColorFieldSwatch } from './color-field/ColorField';
+export { CodeField } from './code-field/CodeField';
+export type { CodeFieldProps } from './code-field/CodeField';
 export { EmptyState } from './empty-state/EmptyState';
 export type { EmptyStateProps, EmptyStateAction, EmptyStateType, EmptyStateSize } from './empty-state/EmptyState';
 export { Pagination } from './pagination/Pagination';

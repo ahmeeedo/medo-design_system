@@ -75,6 +75,7 @@ export const en: Messages = {
   meter: { target: (value) => `Target: ${value}` },
   colorSwatch: { none: 'No color', copy: (value) => `copy ${value}`, copyThis: 'copy', copied: 'Copied', copyFailed: 'Could not copy. Copy the value by hand.' },
   colorField: { open: 'Choose a color', format: 'Format', hex: 'Hex', swatches: 'Suggested colors', invalid: 'Enter a color as a hex value, such as #1A2B3C.' },
+  codeField: { checking: 'Checking the code', right: 'The code is right', wrong: 'This code is not right. Check it or get a new one.', incomplete: (length) => `Enter all ${length} characters.`, sentWhenComplete: 'The code is checked as soon as it is complete.' },
   carousel: {
     carousel: 'carousel',
     slide: 'slide',
@@ -176,6 +177,9 @@ export const en: Messages = {
     tooMany: (over) => `${count(over)} too many`,
     charactersLeft: (left) => `${count(left)} ${s(left, 'character', 'characters')} left`,
     charactersTooMany: (over) => `${count(over)} ${s(over, 'character', 'characters')} too many`,
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    capsLock: 'Caps Lock is on.',
   },
   upload: {
     title: 'Drag and drop files here',

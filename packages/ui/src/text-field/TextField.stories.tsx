@@ -1,8 +1,8 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
-import { useState } from 'react';
-import { Eye, EyeOff, Mail, Search } from 'lucide-react';
+import { expect, fn, waitFor, within } from 'storybook/test';
+import { Eye, Mail, Search, X } from 'lucide-react';
+import { I18nProvider } from 'react-aria-components';
 import { InputAction, TextField } from './TextField';
 import { interactionTest, slot, spokenPhrases, stack, StateGrid, tokenColor, transitionsEnded } from '../story-helpers';
 
@@ -190,17 +190,8 @@ export const InteractiveStates: Story = {
   ),
 };
 
-function PasswordField() {
-  const [visible, setVisible] = useState(false);
-  return (
-    <TextField
-      label="Password"
-      type={visible ? 'text' : 'password'}
-      description="At least 12 characters."
-      trailing={<InputAction aria-label={visible ? 'Hide password' : 'Show password'} icon={visible ? <EyeOff /> : <Eye />} onPress={() => setVisible((v) => !v)} />}
-    />
-  );
-}
+/** A password: the field brings the button that shows it. */
+const PasswordField = () => <TextField label="Password" type="password" description="At least 12 characters." />;
 
 export const IconsAndActions: Story = {
   decorators: narrow,
@@ -258,6 +249,113 @@ export const StatesTest: Story = {
     // Hover does not replace the error border.
     await userEvent.hover(frame('Postcode'));
     await expect(await border(frame('Postcode'))).toBe(tokenColor('--medo-color-border-danger', canvasElement));
+  },
+};
+
+// The password stories stand before the screen reader test: after the Virtual Screen Reader has run, typed keys no longer reach a field of the next story.
+export const Password: Story = {
+  decorators: narrow,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `type="password"` the field hides the text as dots and brings a button that shows it. A second press hides it again, and so does sending the form. A hint says when Caps Lock is on. A new password shows its rule from the start, as help below the field.',
+      },
+    },
+  },
+  render: () => (
+    <div style={stack}>
+      <TextField label="Password" type="password" autoComplete="current-password" defaultValue="harbor-2026" />
+      <TextField label="New password" type="password" autoComplete="new-password" description="At least 12 characters." />
+    </div>
+  ),
+};
+
+const sent = fn();
+
+export const PasswordTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: password',
+  // The texts of the button and the hint are asked for in English here; the German ones have their own field below.
+  tags: ['!autodocs', '!locale-de'],
+  render: () => (
+    <div style={stack}>
+      <form
+        style={stack}
+        onSubmit={(event) => {
+          event.preventDefault();
+          sent(Object.fromEntries(new FormData(event.currentTarget)));
+        }}
+      >
+        <TextField label="Password" name="password" type="password" autoComplete="current-password" />
+        <TextField label="PIN" type="password" trailing={<InputAction aria-label="Clear" icon={<X />} />} />
+        <TextField label="Email" type="email" />
+        <button type="submit">Sign in</button>
+      </form>
+      <I18nProvider locale="de-DE">
+        <div data-testid="german">
+          <TextField label="Passwort" type="password" autoComplete="current-password" />
+        </div>
+      </I18nProvider>
+    </div>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const password = canvas.getByLabelText('Password') as HTMLInputElement;
+
+    await step('a password is hidden, is not corrected or capitalized, and brings the button that shows it', async () => {
+      await expect(password).toHaveAttribute('type', 'password');
+      await expect(password).toHaveAttribute('spellcheck', 'false');
+      await expect(password).toHaveAttribute('autocapitalize', 'none');
+      await userEvent.type(password, 'harbor-2026');
+      await expect(password).toHaveValue('harbor-2026');
+      await userEvent.click(canvas.getByRole('button', { name: 'Show password' }));
+      await expect(password).toHaveAttribute('type', 'text');
+      await expect(password).toHaveValue('harbor-2026');
+      // The name of the button says what the next press does.
+      await userEvent.click(canvas.getByRole('button', { name: 'Hide password' }));
+      await expect(password).toHaveAttribute('type', 'password');
+      await expect(canvas.getByRole('button', { name: 'Show password' })).toBeInTheDocument();
+    });
+
+    await step('a shown password is hidden again when the form is sent', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Show password' }));
+      await expect(password).toHaveAttribute('type', 'text');
+      await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }));
+      await waitFor(() => expect(sent).toHaveBeenLastCalledWith(expect.objectContaining({ password: 'harbor-2026' })));
+      await waitFor(() => expect(password).toHaveAttribute('type', 'password'));
+    });
+
+    await step('a hint says when Caps Lock is on, and goes when the field is left', async () => {
+      await userEvent.click(password);
+      await userEvent.keyboard('{CapsLock}a');
+      await waitFor(() => expect(canvas.getAllByText('Caps Lock is on.').length).toBe(2));
+      // Screen readers hear it from a region that is always in the page.
+      await expect(canvas.getAllByText('Caps Lock is on.').some((el) => el.getAttribute('aria-live') === 'polite')).toBe(true);
+      await userEvent.tab();
+      await waitFor(() => expect(canvas.queryByText('Caps Lock is on.')).toBeNull());
+      // Back in the field the next key shows it again; then the key is turned off.
+      await userEvent.click(password);
+      await userEvent.keyboard('a');
+      await waitFor(() => expect(canvas.getAllByText('Caps Lock is on.').length).toBe(2));
+      await userEvent.keyboard('{CapsLock}b');
+      await waitFor(() => expect(canvas.queryByText('Caps Lock is on.')).toBeNull());
+    });
+
+    await step('an action of your own takes the place of the button, and other fields have none', async () => {
+      await expect(canvas.getAllByRole('button', { name: /password/ })).toHaveLength(1);
+      await expect(canvas.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+      await expect(canvas.getByLabelText('PIN')).toHaveAttribute('type', 'password');
+    });
+
+    await step('in German the button and the hint speak German', async () => {
+      const german = within(canvas.getByTestId('german'));
+      await userEvent.click(german.getByRole('button', { name: 'Passwort anzeigen' }));
+      await expect(german.getByRole('button', { name: 'Passwort verbergen' })).toBeInTheDocument();
+      await userEvent.click(german.getByLabelText('Passwort'));
+      await userEvent.keyboard('{CapsLock}a');
+      await waitFor(() => expect(german.getAllByText('Die Feststelltaste ist an.').length).toBe(2));
+      await userEvent.keyboard('{CapsLock}');
+    });
   },
 };
 

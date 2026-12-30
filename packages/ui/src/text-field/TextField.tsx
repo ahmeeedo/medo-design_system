@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import {
   Button as AriaButton,
   Input as AriaInput,
@@ -9,6 +9,7 @@ import {
   type ButtonProps as AriaButtonProps,
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
+import { Eye, EyeOff } from 'lucide-react';
 import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
 import { useMessages } from '../i18n/I18n';
@@ -29,7 +30,7 @@ interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'clas
   placeholder?: string;
   /** Decorative icon before the text (hidden from screen readers). */
   leadingIcon?: ReactNode;
-  /** Trailing action, e.g. `<InputAction aria-label="Show password" />`. */
+  /** Trailing action, such as a button that clears the field. A field with `type="password"` brings its own button that shows the password; a trailing action given here takes its place. */
   trailing?: ReactNode;
   /** Soft limit: typing beyond is allowed, the counter turns red. Validate on submit. */
   characterLimit?: number;
@@ -66,9 +67,31 @@ export function TextField({
   const value = props.value === null ? '' : props.value;
   const count = value?.length ?? length;
 
+  // A password: hidden as dots, with a button that shows it. Hidden again when the form is sent, so the browser
+  // does not keep it as plain text. A hint says when Caps Lock is on.
+  const t = useMessages().textField;
+  const isPassword = props.type === 'password' && !multiline;
+  const hasOwnButton = isPassword && trailing === undefined;
+  const input = useRef<HTMLInputElement>(null);
+  const [isShown, setShown] = useState(false);
+  const [capsLock, setCapsLock] = useState(false);
+  useEffect(() => {
+    const form = isShown ? input.current?.form : null;
+    if (!form) return;
+    const hide = () => {
+      if (input.current) input.current.type = 'password';
+      setShown(false);
+    };
+    form.addEventListener('submit', hide);
+    return () => form.removeEventListener('submit', hide);
+  }, [isShown]);
+  const readCapsLock = isPassword ? (event: KeyboardEvent<HTMLInputElement>) => setCapsLock(event.getModifierState('CapsLock')) : undefined;
+
   return (
     <AriaTextField
+      {...(isPassword ? { autoCapitalize: 'none' as const, spellCheck: 'false' } : null)}
       {...props}
+      type={hasOwnButton && isShown ? 'text' : props.type}
       value={value}
       className={cx('medo-field', className)}
       onChange={(value) => {
@@ -86,13 +109,36 @@ export function TextField({
               {leadingIcon}
             </span>
           )}
-          <AriaInput className="medo-input__control" placeholder={placeholder} onInput={clearErrorWhenValid} />
-          {trailing}
+          <AriaInput
+            ref={input}
+            className="medo-input__control"
+            placeholder={placeholder}
+            onInput={clearErrorWhenValid}
+            onKeyDown={readCapsLock}
+            onKeyUp={readCapsLock}
+            onBlur={isPassword ? () => setCapsLock(false) : undefined}
+          />
+          {hasOwnButton ? (
+            <InputAction icon={isShown ? <EyeOff /> : <Eye />} aria-label={isShown ? t.hidePassword : t.showPassword} isDisabled={props.isDisabled} onPress={() => setShown((shown) => !shown)} />
+          ) : (
+            trailing
+          )}
         </div>
       )}
       <FieldFooter description={description} errorMessage={errorMessage} rules={{ type: props.type, minLength: props.minLength, maxLength: props.maxLength }}>
         {characterLimit !== undefined && <CharacterCount count={count} limit={characterLimit} />}
+        {capsLock && (
+          <span className="medo-field__note" aria-hidden="true">
+            {t.capsLock}
+          </span>
+        )}
       </FieldFooter>
+      {/* Always in the page, so screen readers hear the hint when it comes. */}
+      {isPassword && (
+        <span className="medo-visually-hidden" aria-live="polite">
+          {capsLock ? t.capsLock : ''}
+        </span>
+      )}
     </AriaTextField>
   );
 }

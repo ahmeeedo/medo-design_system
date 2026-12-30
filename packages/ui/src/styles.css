@@ -30,6 +30,7 @@
 @import './color-swatch/color-swatch.css' layer(components);
 @import './choice-card/choice-card.css' layer(components);
 @import './color-field/color-field.css' layer(components);
+@import './code-field/code-field.css' layer(components);
 @import './pagination/pagination.css' layer(components);
 @import './search/search.css' layer(components);
 @import './breadcrumbs/breadcrumbs.css' layer(components);
