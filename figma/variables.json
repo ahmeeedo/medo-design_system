@@ -1,6 +1,6 @@
 {
   "source": "Figma file vOTfMtcpCwAJjuSZUkfpfj (med.o Design System)",
-  "exportedAt": "2026-12-29",
+  "exportedAt": "2026-12-30",
   "note": "Raw export of Figma variables and styles. Do not edit by hand: re-export from Figma (scripts/figma-export.js), then run `npm run tokens:from-figma`.",
   "collections": {
     "Foundation Colors": {
@@ -137,7 +137,13 @@
         "data/5": ["{pink/600}", "{pink/500}"],
         "data/6": ["{yellow/800}", "{yellow/600}"],
         "data/7": ["{emerald/600}", "{emerald/600}"],
-        "data/8": ["{rose/800}", "{rose/500}"]
+        "data/8": ["{rose/800}", "{rose/500}"],
+        "data/success": ["{emerald/600}", "{emerald/500}"],
+        "data/warning": ["{orange/600}", "{amber/400}"],
+        "data/danger": ["{red/800}", "{red/500}"],
+        "data/neutral": ["{neutral/500}", "{neutral/500}"],
+        "data/muted": ["{primary/400}", "{primary/400}"],
+        "data/strong": ["{primary/600}", "{primary/200}"]
       }
     },
     "Foundation Spacing": { "modes": ["Base"], "vars": { "space/0": 0, "space/0-5": 2, "space/1": 4, "space/1-5": 6, "space/2": 8, "space/3": 12, "space/4": 16, "space/5": 20, "space/6": 24, "space/8": 32, "space/10": 40, "space/12": 48, "space/16": 64, "space/20": 80, "space/24": 96 } },
@@ -289,6 +295,12 @@
     "data/6": "Color for data, place 6, for more than five series. Not a state: warning has its own tokens.",
     "data/7": "Color for data, place 7, for more than five series. Not a state: success has its own tokens.",
     "data/8": "Color for data, place 8, for more than five series. Not a state: danger has its own tokens.",
+    "data/success": "State in data: all is well. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too; color is never the only sign.",
+    "data/warning": "State in data: something needs attention. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too.",
+    "data/danger": "State in data: a failure or an outage. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too.",
+    "data/neutral": "A mark without a state or without data, and the part that holds the rest (“Other”) when there are more parts than colors for data. 3 : 1 or more against every content surface.",
+    "data/muted": "A mark of the brand series that steps back behind the one that stands out, such as the older bars of a Sparkline. 3 : 1 or more against every content surface.",
+    "data/strong": "The mark of the brand series that stands out, such as the newest bar of a Sparkline. Use it with data/muted.",
     "slate/50": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",
     "slate/100": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",
     "slate/200": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",

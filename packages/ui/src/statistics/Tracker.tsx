@@ -12,7 +12,7 @@ export interface TrackerItem {
   label: string;
   /** Its state in words: “Operational”, “Down for 12 minutes”, “No data”. It stands with the label in the tooltip and for screen readers, so the color is never the only sign. */
   status: string;
-  /** Color of the block. The product sets it; `neutral` is for a time without data. */
+  /** State of the block, shown as a color and as a height: the worse the state, the lower the block. The product sets it; `neutral` is for a time without data. */
   tone?: TrackerTone;
   /** Tells two blocks with the same label apart. */
   id?: string | number;
@@ -31,6 +31,7 @@ export interface TrackerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
 
 /**
  * Tracker – the state of something over time, as a row of blocks: uptime per day, the last runs of a job.
+ * The state shows as a color and as a height, so color is never the only sign.
  * A list for screen readers, each block with its label and its state in words. Every block shows the same words as
  * a tooltip; the keyboard reaches the row with one Tab and moves between the blocks with the arrow keys, and on a
  * touch screen a finger that moves along the row shows the block below it.

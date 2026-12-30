@@ -8,7 +8,7 @@ export interface SparklineProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
   values: number[];
   /** `line`: how a number moved. `bars`: amounts that stand for themselves, such as orders per day. */
   type?: 'line' | 'bars';
-  /** Bars: which one stands out in the full color, while the others step back. `last` is the newest, `highest` the largest; `none` shows all alike. */
+  /** Bars: which one stands out, while the others step back in a lighter color. `last` is the newest, `highest` the largest; `none` shows all alike. */
   emphasis?: 'last' | 'highest' | 'none';
   /** What the picture shows, in words: “Revenue of the last 7 days, rising”. Without it the picture is hidden from screen readers, which is right when the text beside it already says the same. */
   'aria-label'?: string;
@@ -45,7 +45,7 @@ export function Sparkline({ values, type = 'line', emphasis = 'last', className,
         {numbers.map((value, index) => (
           <span
             key={index}
-            className={cx('medo-sparkline__bar', emphasis !== 'none' && index !== marked && 'medo-sparkline__bar--muted')}
+            className={cx('medo-sparkline__bar', emphasis !== 'none' && (index === marked ? 'medo-sparkline__bar--strong' : 'medo-sparkline__bar--muted'))}
             style={{ blockSize: `${max > 0 ? round((Math.max(0, value) / max) * 100) : 0}%` }}
           />
         ))}
