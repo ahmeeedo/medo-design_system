@@ -14,9 +14,10 @@
  *   medo-color-swatch--square, --circle: round corners or a circle.
  *   medo-color-swatch--stacked: the texts stand below a sample that fills its place.
  *   medo-color-swatch--none: no color, a surface with a slash.
- *   medo-color-swatch--copy: the swatch is a <button> that copies the value. medo-color-swatch__plate holds the
- *   icon on the sample, medo-color-swatch__action the icon after the texts; both show on hover, focus and for
- *   two seconds after a copy ([data-copied]).
+ *   medo-color-swatch--copy: the swatch is a <button> that copies the value. medo-color-swatch__icon is the icon
+ *   on the sample, medo-color-swatch__action the icon after the texts; both show on hover, focus and for two
+ *   seconds after a copy ([data-copied]).
+ *   medo-color-swatch--on-light: the color is a light ground, so the icon on the sample is black, not white.
  *
  * The sample takes its color from --_color. The edge lies on the color (color-border-swatch), so a light color
  * stands out from a light surface. A pattern lies behind the color and shows through a color with transparency.
@@ -148,20 +149,20 @@
   outline-offset: var(--medo-space-0-5);
 }
 
-/* The icon stands on the dark layer for content on pictures, so it can be read on every color. */
-.medo-color-swatch__plate {
+/* The icon lies on the color itself: white on a dark color, black on a light one, whichever reads better. */
+.medo-color-swatch__icon {
   position: absolute;
   inset: 50% auto auto 50%;
   display: grid;
   place-items: center;
-  inline-size: var(--medo-size-icon-lg);
-  block-size: var(--medo-size-icon-lg);
-  border-radius: var(--medo-radius-full);
-  background: var(--medo-color-overlay-media);
-  color: var(--medo-color-text-on-media);
+  color: var(--medo-color-text-on-dark);
   translate: -50% -50%;
   opacity: 0;
   transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-color-swatch--on-light .medo-color-swatch__icon {
+  color: var(--medo-color-text-on-light);
 }
 
 .medo-color-swatch__action {
@@ -173,18 +174,18 @@
   transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
 }
 
-.medo-color-swatch__plate > svg,
+.medo-color-swatch__icon > svg,
 .medo-color-swatch__action > svg {
   inline-size: var(--medo-size-icon-sm);
   block-size: var(--medo-size-icon-sm);
 }
 
-.medo-color-swatch--copy:is([data-hovered], [data-focus-visible], [data-copied], :not([data-rac]):is(:hover, :focus-visible)) :is(.medo-color-swatch__plate, .medo-color-swatch__action) {
+.medo-color-swatch--copy:is([data-hovered], [data-focus-visible], [data-copied], :not([data-rac]):is(:hover, :focus-visible)) :is(.medo-color-swatch__icon, .medo-color-swatch__action) {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .medo-color-swatch__plate,
+  .medo-color-swatch__icon,
   .medo-color-swatch__action {
     transition: none;
   }
@@ -193,11 +194,5 @@
 @media (forced-colors: active) {
   .medo-color-swatch--copy:is([data-focus-visible], :not([data-rac]):focus-visible) {
     outline-color: Highlight;
-  }
-
-  .medo-color-swatch__plate {
-    background: Canvas;
-    color: CanvasText;
-    forced-color-adjust: none;
   }
 }

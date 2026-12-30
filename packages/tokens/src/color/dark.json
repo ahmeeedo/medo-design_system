@@ -151,6 +151,16 @@
         "$type": "color",
         "$value": "{color.white.0}",
         "$description": "Text and icons on top of images, always on overlay/media. White in both themes."
+      },
+      "on-dark": {
+        "$type": "color",
+        "$value": "{color.white.0}",
+        "$description": "Text and icons on a dark color the product does not choose, such as a color sample. White in both themes. Use it or text/on-light, whichever has the higher contrast: one of the two always reaches 4.5:1."
+      },
+      "on-light": {
+        "$type": "color",
+        "$value": "{color.black.1000}",
+        "$description": "Text and icons on a light color the product does not choose, such as a color sample. Black in both themes. Use it or text/on-dark, whichever has the higher contrast: one of the two always reaches 4.5:1."
       }
     },
     "code": {

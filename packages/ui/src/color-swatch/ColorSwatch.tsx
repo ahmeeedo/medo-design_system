@@ -5,6 +5,7 @@ import { Button as AriaButton, parseColor, useLocale, type Color } from 'react-a
 import { Check, Copy } from 'lucide-react';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import { groundOf } from '../utils/onColor';
 
 export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'color'> {
   /** The color to show: any CSS color, also a token such as `var(--medo-color-data-1)`. A color without any opacity, such as `transparent`, shows as “no color”. */
@@ -22,7 +23,7 @@ export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'chi
   shape?: 'square' | 'circle';
   /** `inline`: name and value stand beside the sample, in a line of text. `stacked`: they stand below a sample that fills its place, as in a palette. */
   layout?: 'inline' | 'stacked';
-  /** A press copies the value. The pointer or the focus shows a copy icon, and a check confirms the copy. The smallest size needs a `label` for it, because 16 px are too small to press. */
+  /** A press copies the value. The pointer or the focus shows a copy icon, white on a dark color and black on a light one, and a check confirms the copy. The smallest size needs a `label` for it, because 16 px are too small to press. */
   allowsCopying?: boolean;
   /** What a press copies when it is not `value`, such as the CSS variable of a token. Without both, the color itself is copied as a hex value. */
   copyValue?: string;
@@ -73,6 +74,8 @@ export function ColorSwatch({
   const sample = useRef<HTMLSpanElement>(null);
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [announcement, setAnnouncement] = useState('');
+  // The ground of a token or of a color with transparency is known only in the browser.
+  const [measured, setMeasured] = useState<'dark' | 'light' | null>(null);
   useEffect(() => {
     if (state === 'idle') return;
     const timer = setTimeout(() => setState('idle'), 2000);
@@ -80,6 +83,15 @@ export function ColorSwatch({
   }, [state]);
 
   const parsed = read(color);
+  const known = parsed && parsed.getChannelValue('alpha') === 1 ? groundOf(parsed) : null;
+  const ground = known ?? measured ?? 'dark';
+  /** Reads the color as the browser resolved it, with the surface that shows through it. */
+  const measure = () => {
+    if (known || !sample.current) return;
+    const computed = getComputedStyle(sample.current);
+    const resolvedColor = read(computed.color);
+    if (resolvedColor) setMeasured(groundOf(resolvedColor, read(computed.getPropertyValue('--medo-color-surface-default').trim()) ?? undefined));
+  };
   const isNone = color.trim() === 'transparent' || parsed?.getChannelValue('alpha') === 0;
   const hasText = label != null || value != null;
   const stacked = layout === 'stacked';
@@ -95,6 +107,7 @@ export function ColorSwatch({
     stacked && 'medo-color-swatch--stacked',
     isNone && 'medo-color-swatch--none',
     copies && 'medo-color-swatch--copy',
+    copies && ground === 'light' && 'medo-color-swatch--on-light',
     className,
   );
   const icon = state === 'copied' ? <Check /> : <Copy />;
@@ -108,7 +121,7 @@ export function ColorSwatch({
         {...(hasText || copies ? { 'aria-hidden': true } : { role: 'img', 'aria-label': name })}
       >
         {onSample && (
-          <span className="medo-color-swatch__plate" aria-hidden="true">
+          <span className="medo-color-swatch__icon" aria-hidden="true">
             {icon}
           </span>
         )}
@@ -141,6 +154,7 @@ export function ColorSwatch({
   }
 
   const press = async () => {
+    measure();
     const text = copyValue ?? value ?? (parsed ? hex(parsed) : resolved(sample.current, color));
     try {
       await navigator.clipboard.writeText(text);
@@ -165,6 +179,8 @@ export function ColorSwatch({
         style={style}
         aria-label={hasText ? undefined : `${name}, ${copied == null || copied === name ? m.colorSwatch.copyThis : m.colorSwatch.copy(copied)}`}
         data-copied={state === 'copied' || undefined}
+        onHoverStart={measure}
+        onFocus={measure}
         onPress={press}
       >
         {content}

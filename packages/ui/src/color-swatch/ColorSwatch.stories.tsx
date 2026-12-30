@@ -50,7 +50,7 @@ const meta = {
           'Beside a name the sample is hidden from screen readers, so they read the name and the value once.',
           'The edge of the sample has a contrast of 3 : 1 or more against every content surface, also around white in Light and around black in Dark.',
           'A sample that copies is a button. Its name says what a press copies. After the copy screen readers hear “Copied”.',
-          'The copy icon shows for the pointer and for the keyboard focus. It stands on a dark layer, so it can be read on every color.',
+          'The copy icon shows for the pointer and for the keyboard focus. It is white on a dark color and black on a light one, whichever reads better, so it has a contrast of 4.5 : 1 or more on every color.',
           'On touch screens a sample that copies has an area of 44 px for the finger.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
@@ -72,7 +72,8 @@ const meta = {
           ['medo-color-swatch--copy', 'The swatch is a button that copies its value.'],
           ['medo-color-swatch__sample', 'The color. It takes its value from `--_color`.'],
           ['medo-color-swatch__text', 'Name and value; `medo-color-swatch__label` and `medo-color-swatch__value`.'],
-          ['medo-color-swatch__plate, medo-color-swatch__action', 'The copy icon on the sample, or after the texts.'],
+          ['medo-color-swatch__icon, medo-color-swatch__action', 'The copy icon on the sample, or after the texts.'],
+          ['medo-color-swatch--on-light', 'The color is a light ground: the icon on the sample is black, not white.'],
         ],
       },
     },
@@ -306,6 +307,8 @@ export const Test: Story = {
         <ColorSwatch allowsCopying color="#F54900" size="sm" label="Orange" value="#F54900" />
         <ColorSwatch allowsCopying color="var(--medo-color-data-2)" size="xs" label="color-data-2" copyValue="var(--medo-color-data-2)" />
         <ColorSwatch allowsCopying color="#0084D1" size="xs" colorName="Too small" />
+        <ColorSwatch allowsCopying color="#FEF9C2" colorName="Light yellow" />
+        <ColorSwatch allowsCopying color="transparent" />
       </div>
     </div>
   ),
@@ -352,20 +355,42 @@ export const Test: Story = {
       const copy = within(canvas.getByTestId('copy'));
       const buttons = copy.getAllByRole('button');
       // The smallest sample alone is too small to press: it stays a picture.
-      await expect(buttons).toHaveLength(4);
+      await expect(buttons).toHaveLength(6);
       await expect(copy.getByRole('img', { name: 'Too small' })).toBeVisible();
-      const [plain, token, withName, variable] = buttons;
+      const [plain, token, withName, variable, lightOne, noColor] = buttons;
       await expect(plain).toHaveAccessibleName(`${parseColor('#7F22FE').getColorName('en-US')}, copy #7F22FE`);
       await expect(withName).toHaveAccessibleName('Orange #F54900 , copy');
       await expect(variable).toHaveAccessibleName('color-data-2 , copy var(--medo-color-data-2)');
       await expect(token).toHaveAccessibleName('Data 1, copy');
-      const plate = plain.querySelector('.medo-color-swatch__plate')!;
-      await expect(getComputedStyle(plate).opacity).toBe('0');
-      // The pointer shows the icon, on the dark layer for pictures.
+      const iconOf = (button: Element) => button.querySelector('.medo-color-swatch__icon')!;
+      await expect(getComputedStyle(iconOf(plain)).opacity).toBe('0');
+      // The pointer shows the icon. It lies on the color itself, without a surface of its own: white on a dark
+      // color, black on a light one, and with 4.5 : 1 or more on a token and on the surface behind no color.
+      const luminance = (css: string) => {
+        const color = parseColor(css).toFormat('rgb');
+        const channel = (value: number) => ((value /= 255) <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * channel(color.getChannelValue('red')) + 0.7152 * channel(color.getChannelValue('green')) + 0.0722 * channel(color.getChannelValue('blue'));
+      };
+      const contrast = (a: string, b: string) => {
+        const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (high + 0.05) / (low + 0.05);
+      };
+      const grounds: [Element, string, string?][] = [
+        [plain, '#7F22FE', '--medo-color-text-on-dark'],
+        [lightOne, '#FEF9C2', '--medo-color-text-on-light'],
+        [token, tokenColor('--medo-color-data-1')],
+        [noColor, tokenColor('--medo-color-surface-default')],
+      ];
+      for (const [button, ground, expected] of grounds) {
+        const icon = iconOf(button);
+        await userEvent.hover(button);
+        await waitFor(() => expect(getComputedStyle(icon).opacity).toBe('1'));
+        await expect(getComputedStyle(icon).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+        if (expected) await expect(getComputedStyle(icon).color).toBe(tokenColor(expected));
+        await expect(contrast(getComputedStyle(icon).color, ground)).toBeGreaterThanOrEqual(4.5);
+        await userEvent.unhover(button);
+      }
       await userEvent.hover(plain);
-      await waitFor(() => expect(getComputedStyle(plate).opacity).toBe('1'));
-      await expect(getComputedStyle(plate).backgroundColor).toBe(tokenColor('--medo-color-overlay-media'));
-      await expect(px(plate)).toBe(24);
       // A press copies, a check and a message confirm it.
       await userEvent.click(plain);
       await waitFor(() => expect(written).toEqual(['#7F22FE']));
@@ -376,7 +401,7 @@ export const Test: Story = {
       await userEvent.click(token);
       await waitFor(() => expect(written.at(-1)).toBe(hexOf(tokenColor('--medo-color-data-1'))));
       // With a name the icon stands after the texts, and the keyboard copies too.
-      await expect(withName.querySelector('.medo-color-swatch__plate')).toBeNull();
+      await expect(withName.querySelector('.medo-color-swatch__icon')).toBeNull();
       const action = withName.querySelector('.medo-color-swatch__action')!;
       withName.focus();
       await userEvent.keyboard('{Enter}');
