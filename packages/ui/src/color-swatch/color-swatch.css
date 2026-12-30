@@ -1,0 +1,203 @@
+/**
+ * Color swatch
+ * A sample of one color: alone, with its name and value beside it, or as a tile with the texts below.
+ *
+ *   <span class="medo-color-swatch medo-color-swatch--md medo-color-swatch--square">
+ *     <span class="medo-color-swatch__sample" style="--_color: #005f54" role="img" aria-label="Brand"></span>
+ *     <span class="medo-color-swatch__text">
+ *       <span class="medo-color-swatch__label">Brand</span>
+ *       <span class="medo-color-swatch__value">#005F54</span>
+ *     </span>
+ *   </span>
+ *
+ *   medo-color-swatch--xs, --sm, --md, --lg: the sample is 16, 24, 32 or 40 px.
+ *   medo-color-swatch--square, --circle: round corners or a circle.
+ *   medo-color-swatch--stacked: the texts stand below a sample that fills its place.
+ *   medo-color-swatch--none: no color, a surface with a slash.
+ *   medo-color-swatch--copy: the swatch is a <button> that copies the value. medo-color-swatch__plate holds the
+ *   icon on the sample, medo-color-swatch__action the icon after the texts; both show on hover, focus and for
+ *   two seconds after a copy ([data-copied]).
+ *
+ * The sample takes its color from --_color. The edge lies on the color (color-border-swatch), so a light color
+ * stands out from a light surface. A pattern lies behind the color and shows through a color with transparency.
+ */
+
+.medo-color-swatch {
+  --_size: var(--medo-size-control-sm);
+  --_radius: var(--medo-radius-md);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--medo-typography-label-md);
+  color: var(--medo-color-text-primary);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.medo-color-swatch--xs {
+  --_size: var(--medo-size-icon-sm);
+  --_radius: var(--medo-radius-sm);
+}
+
+.medo-color-swatch--sm {
+  --_size: var(--medo-size-icon-lg);
+  --_radius: var(--medo-radius-sm);
+}
+
+.medo-color-swatch--lg {
+  --_size: var(--medo-size-control-md);
+}
+
+.medo-color-swatch--circle {
+  --_radius: var(--medo-radius-full);
+}
+
+.medo-color-swatch--stacked {
+  --_radius: var(--medo-radius-md);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+/* The color lies as a layer above the pattern, so the pattern shows only through a color with transparency. `color`
+   carries the same value: the browser resolves a token there, and a press can read it. The sample keeps its color
+   in the high contrast mode of the operating system, because the color is what it is there to show. */
+.medo-color-swatch__sample {
+  --_check: var(--medo-color-border-default);
+
+  position: relative;
+  flex: none;
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-swatch);
+  border-radius: var(--_radius);
+  background:
+    linear-gradient(var(--_color), var(--_color)) border-box,
+    repeating-conic-gradient(var(--_check) 0 25%, var(--medo-color-surface-default) 0 50%) border-box 0 0 / var(--medo-space-2) var(--medo-space-2);
+  color: var(--_color);
+  forced-color-adjust: none;
+}
+
+.medo-color-swatch--stacked > .medo-color-swatch__sample {
+  inline-size: 100%;
+  block-size: var(--medo-space-16);
+}
+
+/* No color: the surface with a slash from corner to corner. */
+.medo-color-swatch--none > .medo-color-swatch__sample {
+  --_line: var(--medo-border-width-thin);
+
+  border-color: var(--medo-color-border-strong);
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - var(--_line)), var(--medo-color-border-strong) calc(50% - var(--_line)) calc(50% + var(--_line)), transparent calc(50% + var(--_line))) border-box,
+    var(--medo-color-surface-default) border-box;
+}
+
+.medo-color-swatch__text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--medo-space-2);
+  min-inline-size: 0;
+}
+
+.medo-color-swatch--stacked > .medo-color-swatch__text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--medo-space-1);
+}
+
+.medo-color-swatch__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.medo-color-swatch--stacked .medo-color-swatch__label {
+  font: var(--medo-typography-label-md-strong);
+}
+
+.medo-color-swatch__value {
+  font: var(--medo-typography-code-sm);
+  color: var(--medo-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Copying the value ---------- */
+
+.medo-color-swatch--copy {
+  position: relative;
+  border-radius: var(--_radius);
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medo-color-swatch--copy:is([data-focus-visible], :not([data-rac]):focus-visible) {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: var(--medo-space-0-5);
+}
+
+/* The icon stands on the dark layer for content on pictures, so it can be read on every color. */
+.medo-color-swatch__plate {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--medo-size-icon-lg);
+  block-size: var(--medo-size-icon-lg);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-overlay-media);
+  color: var(--medo-color-text-on-media);
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-color-swatch__action {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--medo-color-text-secondary);
+  opacity: 0;
+  transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-color-swatch__plate > svg,
+.medo-color-swatch__action > svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+.medo-color-swatch--copy:is([data-hovered], [data-focus-visible], [data-copied], :not([data-rac]):is(:hover, :focus-visible)) :is(.medo-color-swatch__plate, .medo-color-swatch__action) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-color-swatch__plate,
+  .medo-color-swatch__action {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .medo-color-swatch--copy:is([data-focus-visible], :not([data-rac]):focus-visible) {
+    outline-color: Highlight;
+  }
+
+  .medo-color-swatch__plate {
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

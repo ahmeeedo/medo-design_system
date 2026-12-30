@@ -210,6 +210,7 @@
     .medo-breadcrumbs__link,
     .medo-breadcrumbs__icon-part,
     .medo-carousel__dot,
+    .medo-color-swatch--copy,
     .medo-choice__button,
     .medo-switch__button,
     .medo-site-header__logo > a,
@@ -231,6 +232,7 @@
   .medo-breadcrumbs__icon-part::before,
   .medo-tab::before,
   .medo-nav-item::before,
+  .medo-color-swatch--copy::before,
   .medo-site-header__logo > a::before,
   .medo-app-header__logo > a::before,
   .medo-carousel__dot::after {

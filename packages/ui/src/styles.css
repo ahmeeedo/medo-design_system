@@ -27,6 +27,7 @@
 @import './bulk-action-bar/bulk-action-bar.css' layer(components);
 @import './empty-state/empty-state.css' layer(components);
 @import './statistics/statistics.css' layer(components);
+@import './color-swatch/color-swatch.css' layer(components);
 @import './pagination/pagination.css' layer(components);
 @import './search/search.css' layer(components);
 @import './breadcrumbs/breadcrumbs.css' layer(components);
