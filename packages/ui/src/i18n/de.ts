@@ -75,7 +75,7 @@ export const de: Messages = {
     max: (max) => `Bitte ${max} oder weniger eingeben.`,
   },
   stepper: { label: 'Fortschritt', count: (step, total) => `Schritt ${step} von ${total}`, completed: 'erledigt' },
-  stat: { up: 'Gestiegen', down: 'Gesunken', flat: 'Unverändert', noData: 'Noch keine Daten' },
+  stat: { up: 'Gestiegen', down: 'Gesunken', flat: 'Unverändert', noData: 'Noch keine Daten', other: 'Sonstige', part: (name, value) => `${name}: ${value}` },
   meter: { target: (value) => `Ziel: ${value}` },
   carousel: {
     carousel: 'Karussell',

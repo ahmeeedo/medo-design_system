@@ -121,8 +121,9 @@
   color: var(--medo-color-text-secondary);
 }
 
+/* 16 px below the number or the change, together with the gap of the body. */
 .medo-stat__extra {
-  margin-block-start: var(--medo-space-2);
+  margin-block-start: var(--medo-space-3);
 }
 
 /* The number above its label: only the look changes, the label stays first in the document. */
@@ -523,4 +524,111 @@
   .medo-bar-list__bar {
     transition-duration: var(--medo-motion-duration-fast);
   }
+}
+
+/**
+ * Parts of a picture – shared by Category Bar and Tracker.
+ *
+ *   <li><span class="medo-stat-part" role="img" aria-label="Direct: 52%" tabindex="0"></span></li>
+ *
+ *   Each part fills its list item and says in words what it stands for. One part of a list takes the Tab key
+ *   (tabindex="0"), the others have tabindex="-1" and are reached with the arrow keys.
+ */
+
+.medo-stat-part {
+  display: block;
+  block-size: 100%;
+  border: var(--medo-border-width-thin) solid transparent;
+  border-radius: var(--medo-radius-sm);
+  background: var(--_color);
+  outline: none;
+}
+
+.medo-stat-part:is([data-focus-visible], :not([data-rac]):focus-visible) {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: var(--medo-space-0-5);
+}
+
+/**
+ * Category Bar – the parts of a number, side by side in one bar.
+ *
+ *   <div class="medo-category-bar">
+ *     <ul class="medo-category-bar__bar" role="list" aria-label="Visits by source">
+ *       <li class="medo-category-bar__part" style="flex-grow: 52; --_color: var(--medo-color-data-1)">
+ *         <span class="medo-stat-part" role="img" aria-label="Direct: 52%" tabindex="0"></span>
+ *       </li>
+ *     </ul>
+ *     <ul class="medo-category-bar__legend" aria-hidden="true">                                    optional
+ *       <li class="medo-category-bar__entry">
+ *         <span class="medo-category-bar__dot" style="--_color: var(--medo-color-data-1)"></span>
+ *         <span class="medo-category-bar__name">Direct</span><span class="medo-category-bar__value">52%</span>
+ *       </li>
+ *     </ul>
+ *   </div>
+ *
+ *   The parts take the colors for data in their order, color-data-1 to color-data-8. A gap of the surface stands
+ *   between two parts, so neighbors never touch. The legend repeats the bar and is hidden from screen readers.
+ */
+
+.medo-category-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-4);
+  min-inline-size: 0;
+}
+
+.medo-category-bar__bar,
+.medo-category-bar__legend {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medo-category-bar__bar {
+  gap: var(--medo-space-0-5);
+  block-size: var(--medo-space-2);
+}
+
+/* The length is the share of the sum (flex-grow). The smallest part is as long as the bar is high, so it stays a dot. */
+.medo-category-bar__part {
+  flex: 0 0 0;
+  min-inline-size: var(--medo-space-2);
+}
+
+.medo-category-bar__legend {
+  flex-direction: column;
+  gap: var(--medo-space-2);
+}
+
+.medo-category-bar__entry {
+  display: flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+}
+
+.medo-category-bar__dot {
+  flex: none;
+  inline-size: var(--medo-space-2);
+  block-size: var(--medo-space-2);
+  border: var(--medo-border-width-thin) solid transparent;
+  border-radius: var(--medo-radius-full);
+  background: var(--_color);
+}
+
+.medo-category-bar__name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-category-bar__value {
+  flex: none;
+  font: var(--medo-typography-label-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--medo-color-text-primary);
 }
