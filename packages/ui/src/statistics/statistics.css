@@ -533,6 +533,7 @@
  *
  *   Each part fills its list item and says in words what it stands for. One part of a list takes the Tab key
  *   (tabindex="0"), the others have tabindex="-1" and are reached with the arrow keys.
+ *   medo-stat-part--success, --warning, --danger, --neutral: the color of a state, for the blocks of a Tracker.
  */
 
 .medo-stat-part {
@@ -547,6 +548,23 @@
 .medo-stat-part:is([data-focus-visible], :not([data-rac]):focus-visible) {
   outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
   outline-offset: var(--medo-space-0-5);
+}
+
+/* The tones of a state, set by the product. Neutral stands for a time without data. */
+.medo-stat-part--success {
+  --_color: var(--medo-color-feedback-success-solid);
+}
+
+.medo-stat-part--warning {
+  --_color: var(--medo-color-feedback-warning-solid);
+}
+
+.medo-stat-part--danger {
+  --_color: var(--medo-color-feedback-danger-solid);
+}
+
+.medo-stat-part--neutral {
+  --_color: var(--medo-color-border-default);
 }
 
 /**
@@ -631,4 +649,54 @@
   font: var(--medo-typography-label-sm);
   font-variant-numeric: tabular-nums;
   color: var(--medo-color-text-primary);
+}
+
+/**
+ * Tracker – the state of something over time, as a row of blocks.
+ *
+ *   <div class="medo-tracker">
+ *     <ul class="medo-tracker__blocks" role="list" aria-label="Uptime, last 30 days">
+ *       <li class="medo-tracker__block">
+ *         <span class="medo-stat-part medo-stat-part--success" role="img" aria-label="Dec 3: Operational" tabindex="0"></span>
+ *       </li>
+ *     </ul>
+ *     <div class="medo-tracker__scale"><span>30 days ago</span><span>Today</span></div>          optional
+ *   </div>
+ *
+ *   The blocks share the width of the row. The color is never the only sign: each block says its state in words.
+ */
+
+.medo-tracker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-2);
+  min-inline-size: 0;
+}
+
+/* A finger that moves along the row reads the blocks; up and down still scrolls the page. */
+.medo-tracker__blocks,
+.medo-category-bar__bar {
+  touch-action: pan-y;
+}
+
+.medo-tracker__blocks {
+  display: flex;
+  gap: var(--medo-space-0-5);
+  block-size: calc(var(--medo-space-6) + var(--medo-space-1));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medo-tracker__block {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.medo-tracker__scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--medo-space-2);
+  font: var(--medo-typography-caption);
+  color: var(--medo-color-text-secondary);
 }

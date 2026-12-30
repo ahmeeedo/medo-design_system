@@ -86,6 +86,8 @@ export { BarList } from './statistics/BarList';
 export type { BarListProps, BarListItem } from './statistics/BarList';
 export { CategoryBar } from './statistics/CategoryBar';
 export type { CategoryBarProps, CategoryBarItem } from './statistics/CategoryBar';
+export { Tracker } from './statistics/Tracker';
+export type { TrackerProps, TrackerItem, TrackerTone } from './statistics/Tracker';
 export { EmptyState } from './empty-state/EmptyState';
 export type { EmptyStateProps, EmptyStateAction, EmptyStateType, EmptyStateSize } from './empty-state/EmptyState';
 export { Pagination } from './pagination/Pagination';

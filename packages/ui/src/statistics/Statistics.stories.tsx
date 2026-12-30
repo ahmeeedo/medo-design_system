@@ -6,6 +6,7 @@ import { Stat, StatGroup } from './Stat';
 import { Meter } from './Meter';
 import { BarList } from './BarList';
 import { CategoryBar } from './CategoryBar';
+import { Tracker, type TrackerItem } from './Tracker';
 import { Button } from '../button/Button';
 import { Card } from '../card/Card';
 import { Grid } from '../layout/Layout';
@@ -43,6 +44,7 @@ const meta = {
           'A measured value in a known range, such as storage used or a goal reached: a Meter.',
           'A ranking of a few names by one number, such as the pages people open most: a Bar List.',
           'The parts that make up one number, such as visits by source: a Category Bar.',
+          'The state of something over time, day by day or run by run, such as the uptime of a service: a Tracker.',
         ],
         whenNot: [
           'Many numbers to compare: use a Table.',
@@ -54,8 +56,9 @@ const meta = {
           'Say in words what the change compares with.',
           'Set the tone when down is good news, as with returns or costs.',
           'Round large numbers: 518M reads faster than 517,893,412.',
+          'Say the state of today in words beside a Tracker, as a Badge or in a Stat. The blocks show the history.',
         ],
-        dont: ['Show more than five numbers in one group.', 'Show a Category Bar without its legend unless the numbers stand beside it: touch screens have no tooltips.', 'Put tiles into a StatGroup: outlined and filled Stats stand in a Grid.', 'Use color as the only sign of good or bad.', 'Shorten the label until only insiders know what is counted.'],
+        dont: ['Show more than five numbers in one group.', 'Show a Category Bar without its legend unless the numbers stand beside it: a tooltip is no place for what everybody needs.', 'Put tiles into a StatGroup: outlined and filled Stats stand in a Grid.', 'Use color as the only sign of good or bad.', 'Shorten the label until only insiders know what is counted.'],
       },
       a11y: {
         notes: [
@@ -67,7 +70,9 @@ const meta = {
           'A Bar List is a list: screen readers hear each name with its number. The bars are a picture of the numbers and hidden from them.',
           'A row of a Bar List that opens something is one link with the name and the number of the row; the whole row can be pressed.',
           'A Category Bar is a list of its parts, each a picture with its name and number. The legend below repeats them and is hidden from screen readers.',
-          'The keyboard reaches a Category Bar with one Tab. The arrow keys, Home and End move between the parts, and each shows its name and number as a tooltip.',
+          'A Tracker is a list of its blocks, each a picture with its label and its state in words. The color of a block is never the only sign.',
+          'The keyboard reaches a Category Bar or a Tracker with one Tab. The arrow keys, Home and End move between the parts, and each shows its words as a tooltip.',
+          'On a touch screen a tap on a part shows its tooltip, and a finger that moves along the row shows one part after the other.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
@@ -77,6 +82,7 @@ const meta = {
             ['Go to the Meter “Storage used” in the section Meter.', '“Storage used”, “64%”, and the text below the bar.'],
             ['Go to the list “Top pages” in the section Bar List and read its rows.', 'A list with four items, then each name with its number: “/pricing”, “4,210”.'],
             ['Go to the list “Visits by source” in the section Category Bar and read its parts.', 'A list with three items: “Direct: 52%”, “Search: 31%”, “Social: 17%”, each once.'],
+            ['Go to the list “Uptime, last 30 days” in the section Tracker and read some blocks.', 'A list with 30 items, each with its day and its state: “Dec 17: Down for 14 minutes”.'],
           ],
         },
       },
@@ -104,14 +110,17 @@ const meta = {
           ['medo-category-bar', 'The Category Bar.'],
           ['medo-category-bar__bar', 'The bar; each `medo-category-bar__part` takes its share of the length and holds a `medo-stat-part`.'],
           ['medo-category-bar__legend', 'The legend; `medo-category-bar__entry` with `__dot`, `__name` and `__value`.'],
-          ['medo-stat-part', 'One part of a Category Bar: a picture with a name that takes the focus.'],
+          ['medo-stat-part', 'One part of a Category Bar or one block of a Tracker: a picture with a name that takes the focus.'],
+          ['medo-stat-part--{tone}', '`success`, `warning`, `danger`, `neutral`: the color of a block.'],
+          ['medo-tracker', 'The Tracker; `medo-tracker__blocks` holds one `medo-tracker__block` per item.'],
+          ['medo-tracker__scale', 'The texts below the first and the last block.'],
         ],
       },
     },
     docs: {
       description: {
         component:
-          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. A `CategoryBar` shows the parts that make up a number. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`, `medo-category-bar`.',
+          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. A `CategoryBar` shows the parts that make up a number. A `Tracker` shows the state of something over time. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`, `medo-category-bar`, `medo-tracker`.',
       },
     },
   },
@@ -404,7 +413,7 @@ export const CategoryBarNumbers: Story = {
 
 export const CategoryBarAlone: Story = {
   name: 'Category Bar without a legend',
-  parameters: { docs: { description: { story: 'Only where the numbers stand beside the bar, as in this row of Stats. Touch screens show no tooltips.' } } },
+  parameters: { docs: { description: { story: 'Only where the numbers stand beside the bar, as in this row of Stats.' } } },
   render: () => (
     <div className="medo-stack medo-gap-group">
       <CategoryBar aria-label="Visits by source" legend="none" items={SOURCES} />
@@ -414,6 +423,53 @@ export const CategoryBarAlone: Story = {
         ))}
       </StatGroup>
     </div>
+  ),
+};
+
+const INCIDENTS: Record<number, Pick<TrackerItem, 'status' | 'tone'>> = {
+  1: { status: 'No data', tone: 'neutral' },
+  2: { status: 'No data', tone: 'neutral' },
+  3: { status: 'No data', tone: 'neutral' },
+  12: { status: 'Slow for 2 hours', tone: 'warning' },
+  17: { status: 'Down for 14 minutes', tone: 'danger' },
+  23: { status: 'Slow for 40 minutes', tone: 'warning' },
+};
+const UPTIME: TrackerItem[] = Array.from({ length: 30 }, (_, index) => ({ label: `Dec ${index + 1}`, ...(INCIDENTS[index + 1] ?? { status: 'No problems', tone: 'success' }) }));
+
+export const TrackerBasic: Story = {
+  name: 'Tracker',
+  parameters: {
+    docs: { description: { story: 'The state of something over time, one block per day. Each block says its day and its state in words: as a tooltip, on focus, and under a finger that moves along the row.' } },
+  },
+  render: () => <Tracker aria-label="Uptime, last 30 days" items={UPTIME} startLabel="30 days ago" endLabel="Today" style={narrow} />,
+};
+
+export const TrackerWithStat: Story = {
+  name: 'Tracker with a Stat',
+  parameters: { docs: { description: { story: 'The Stat says how things stand, the Tracker shows how they got there.' } } },
+  render: () => (
+    <Card title="Payments API" subtitle="Last 30 days" style={narrow}>
+      <Stat label="Uptime" value={0.9994} formatOptions={{ style: 'percent', maximumFractionDigits: 2 }} comparison="1 outage, 2 slow days">
+        <Tracker aria-label="Uptime, last 30 days" items={UPTIME} startLabel="30 days ago" endLabel="Today" />
+      </Stat>
+    </Card>
+  ),
+};
+
+export const TrackerRuns: Story = {
+  name: 'Tracker of runs',
+  parameters: { docs: { description: { story: 'A block can stand for anything that happens again and again, such as the runs of a nightly job. With fewer blocks each one is wider.' } } },
+  render: () => (
+    <Tracker
+      aria-label="Nightly backup, last 12 runs"
+      style={narrow}
+      startLabel="12 runs ago"
+      endLabel="Last night"
+      items={Array.from({ length: 12 }, (_, index) => ({
+        label: `Run ${401 + index}`,
+        ...(index === 4 ? { status: 'Failed after 2 minutes', tone: 'danger' as const } : index === 9 ? { status: 'Finished with 3 warnings', tone: 'warning' as const } : { status: 'Finished in 6 minutes', tone: 'success' as const }),
+      }))}
+    />
   ),
 };
 
@@ -863,6 +919,99 @@ export const CategoryBarTest: Story = {
     await userEvent.hover(social);
     await waitFor(() => expect(tooltip()).toHaveTextContent('Social: 17%'));
     await userEvent.unhover(social);
+    await waitFor(() => expect(tooltip()).toBeNull());
+  },
+};
+
+export const TrackerTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: Tracker',
+  render: () => (
+    <div className="medo-stack medo-gap-group" style={narrow}>
+      <div data-testid="uptime">
+        <Tracker aria-label="Uptime, last 30 days" items={UPTIME} startLabel="30 days ago" endLabel="Today" />
+      </div>
+      <div data-testid="bare">
+        <Tracker
+          aria-label="Without a scale"
+          items={[
+            { label: 'Same', status: 'Fine', tone: 'success' },
+            { label: 'Same', status: 'Fine', tone: 'success' },
+            { label: 'No tone', status: 'Unknown' },
+          ]}
+        />
+      </div>
+      <Tracker aria-label="No blocks" items={[]} />
+      <CategoryBar aria-label="Parts under a finger" legend="none" items={SOURCES} />
+    </div>
+  ),
+  // The userEvent of the story keeps a finger down from one call to the next.
+  play: async ({ canvas, userEvent: finger }) => {
+    const list = (name: string) => canvas.getByRole('list', { name });
+    const pictures = (el: HTMLElement) => within(el).getAllByRole('img');
+    const tooltip = () => document.querySelector('.medo-tooltip:not([data-exiting])');
+    const center = (el: Element) => {
+      const box = el.getBoundingClientRect();
+      return { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+    };
+    // A list of its blocks, the oldest first, each a picture with its day and its state in words.
+    const row = list('Uptime, last 30 days');
+    const blocks = pictures(row);
+    await expect(within(row).getAllByRole('listitem')).toHaveLength(30);
+    await expect(blocks[0]).toHaveAccessibleName('Dec 1: No data');
+    await expect(blocks[16]).toHaveAccessibleName('Dec 17: Down for 14 minutes');
+    await expect(blocks[29]).toHaveAccessibleName('Dec 30: No problems');
+    // The blocks share the width of the row, 28 px high, with a gap between neighbors.
+    const widths = blocks.map((block) => block.getBoundingClientRect().width);
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(0.5);
+    await expect(px(getComputedStyle(row).height)).toBe(28);
+    await expect(Math.round(blocks[1].getBoundingClientRect().left - blocks[0].getBoundingClientRect().right)).toBe(2);
+    await expect(Math.abs(blocks[29].getBoundingClientRect().right - row.getBoundingClientRect().right)).toBeLessThan(1);
+    // The tone sets the color; a block without a tone is neutral.
+    await expect(getComputedStyle(blocks[0]).backgroundColor).toBe(tokenColor('--medo-color-border-default'));
+    await expect(getComputedStyle(blocks[5]).backgroundColor).toBe(tokenColor('--medo-color-feedback-success-solid'));
+    await expect(getComputedStyle(blocks[11]).backgroundColor).toBe(tokenColor('--medo-color-feedback-warning-solid'));
+    await expect(getComputedStyle(blocks[16]).backgroundColor).toBe(tokenColor('--medo-color-feedback-danger-solid'));
+    const bare = pictures(list('Without a scale'));
+    await expect(getComputedStyle(bare[2]).backgroundColor).toBe(tokenColor('--medo-color-border-default'));
+    // Two blocks with the same label both stand. The scale shows only with a text.
+    await expect(bare.map((block) => block.getAttribute('aria-label'))).toEqual(['Same: Fine', 'Same: Fine', 'No tone: Unknown']);
+    const scale = canvas.getByTestId('uptime').querySelector('.medo-tracker__scale')!;
+    await expect(scale).toHaveTextContent('30 days agoToday');
+    await expect(canvas.getByTestId('bare').querySelector('.medo-tracker__scale')).toBeNull();
+    await expect(within(list('No blocks')).queryAllByRole('listitem')).toHaveLength(0);
+    // The keyboard: one block takes the Tab key, the arrow keys, Home and End move, and the block with the focus shows its words.
+    await expect(blocks.filter((block) => block.tabIndex === 0)).toEqual([blocks[0]]);
+    blocks[0].focus();
+    await userEvent.keyboard('{End}');
+    await expect(blocks[29]).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(blocks[28]).toHaveFocus();
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 29: No problems'));
+    await expect(blocks.filter((block) => block.tabIndex === 0)).toEqual([blocks[28]]);
+    await userEvent.keyboard('{Home}');
+    await expect(blocks[0]).toHaveFocus();
+    (document.activeElement as HTMLElement).blur();
+    await waitFor(() => expect(tooltip()).toBeNull());
+    // A finger: a tap on a block shows its words, and moving along the row shows the block below the finger.
+    row.scrollIntoView({ block: 'center' });
+    await userEvent.pointer([{ keys: '[TouchA>]', target: blocks[16], coords: center(blocks[16]) }, { keys: '[/TouchA]' }]);
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 17: Down for 14 minutes'));
+    await finger.pointer([
+      { keys: '[TouchA>]', target: blocks[16], coords: center(blocks[16]) },
+      { pointerName: 'TouchA', target: blocks[22], coords: center(blocks[22]) },
+    ]);
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Dec 23: Slow for 40 minutes'));
+    await finger.pointer({ keys: '[/TouchA]' });
+    await expect(tooltip()).toHaveTextContent('Dec 23: Slow for 40 minutes');
+    (document.activeElement as HTMLElement).blur();
+    await waitFor(() => expect(tooltip()).toBeNull());
+    // The same in a Category Bar.
+    const parts = pictures(list('Parts under a finger'));
+    parts[1].scrollIntoView({ block: 'center' });
+    await userEvent.pointer([{ keys: '[TouchA>]', target: parts[1], coords: center(parts[1]) }, { keys: '[/TouchA]' }]);
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'));
+    (document.activeElement as HTMLElement).blur();
     await waitFor(() => expect(tooltip()).toBeNull());
   },
 };
