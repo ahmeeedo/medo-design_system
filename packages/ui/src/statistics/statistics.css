@@ -700,3 +700,67 @@
   font: var(--medo-typography-caption);
   color: var(--medo-color-text-secondary);
 }
+
+/**
+ * Sparkline – a small picture of how a number moved: a line or a few bars, 96 by 32 px unless the place sets a size.
+ *
+ *   <span class="medo-sparkline medo-sparkline--line" role="img" aria-label="Revenue of the last 7 days, rising">
+ *     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="…" vector-effect="non-scaling-stroke"/></svg>
+ *   </span>
+ *
+ *   <span class="medo-sparkline medo-sparkline--bars" style="--_count: 7" aria-hidden="true">
+ *     <span class="medo-sparkline__bar medo-sparkline__bar--muted" style="block-size: 44%"></span> …
+ *   </span>
+ *
+ *   The line keeps its thickness at every size. A bar is twice as wide as the gap beside it; --_count is the number
+ *   of bars. medo-sparkline__bar--muted steps back behind the bar that stands out.
+ */
+
+.medo-sparkline {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--medo-space-24);
+  block-size: var(--medo-space-8);
+  vertical-align: middle;
+  color: var(--medo-color-action-primary);
+}
+
+/* Room for half the line on every side, so its round ends and its highest point stay inside the box. */
+.medo-sparkline--line {
+  padding: calc(0.5 * var(--medo-border-width-thick));
+}
+
+.medo-sparkline--line > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--medo-border-width-thick);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.medo-sparkline--bars {
+  align-items: flex-end;
+  gap: calc(100% / (3 * var(--_count) - 1));
+}
+
+/* Every bar shows at least a stub, so a day of zero is a place in the row and not a hole. */
+.medo-sparkline__bar {
+  flex: 1 1 0;
+  min-block-size: var(--medo-border-width-thick);
+  border: var(--medo-border-width-thin) solid transparent;
+  border-radius: var(--medo-radius-sm);
+  background: currentColor;
+}
+
+.medo-sparkline__bar--muted {
+  opacity: var(--medo-opacity-40);
+}
+
+@media (forced-colors: active) {
+  .medo-sparkline--line > svg {
+    stroke: CanvasText;
+  }
+}

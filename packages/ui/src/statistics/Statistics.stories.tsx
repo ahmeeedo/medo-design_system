@@ -7,6 +7,7 @@ import { Meter } from './Meter';
 import { BarList } from './BarList';
 import { CategoryBar } from './CategoryBar';
 import { Tracker, type TrackerItem } from './Tracker';
+import { Sparkline } from './Sparkline';
 import { Button } from '../button/Button';
 import { Card } from '../card/Card';
 import { Grid } from '../layout/Layout';
@@ -45,6 +46,7 @@ const meta = {
           'A ranking of a few names by one number, such as the pages people open most: a Bar List.',
           'The parts that make up one number, such as visits by source: a Category Bar.',
           'The state of something over time, day by day or run by run, such as the uptime of a service: a Tracker.',
+          'How a number moved, as a small picture beside it: a Sparkline.',
         ],
         whenNot: [
           'Many numbers to compare: use a Table.',
@@ -73,6 +75,7 @@ const meta = {
           'A Tracker is a list of its blocks, each a picture with its label and its state in words. The color of a block is never the only sign.',
           'The keyboard reaches a Category Bar or a Tracker with one Tab. The arrow keys, Home and End move between the parts, and each shows its words as a tooltip.',
           'On a touch screen a tap on a part shows its tooltip, and a finger that moves along the row shows one part after the other.',
+          'A Sparkline is a picture. With `aria-label` screen readers hear what it shows; without one it is hidden from them, which is right when the Stat beside it says the change in words.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
@@ -83,6 +86,7 @@ const meta = {
             ['Go to the list “Top pages” in the section Bar List and read its rows.', 'A list with four items, then each name with its number: “/pricing”, “4,210”.'],
             ['Go to the list “Visits by source” in the section Category Bar and read its parts.', 'A list with three items: “Direct: 52%”, “Search: 31%”, “Social: 17%”, each once.'],
             ['Go to the list “Uptime, last 30 days” in the section Tracker and read some blocks.', 'A list with 30 items, each with its day and its state: “Dec 17: Down for 14 minutes”.'],
+            ['Go to the first picture in the section Sparkline.', '“Revenue of the last 7 days, rising”, as a picture.'],
           ],
         },
       },
@@ -114,13 +118,15 @@ const meta = {
           ['medo-stat-part--{tone}', '`success`, `warning`, `danger`, `neutral`: the color of a block.'],
           ['medo-tracker', 'The Tracker; `medo-tracker__blocks` holds one `medo-tracker__block` per item.'],
           ['medo-tracker__scale', 'The texts below the first and the last block.'],
+          ['medo-sparkline', 'The Sparkline; `medo-sparkline--line` or `medo-sparkline--bars`. Its `color` is the color of the line and the bars.'],
+          ['medo-sparkline__bar', 'One bar; `medo-sparkline__bar--muted` steps back behind the bar that stands out.'],
         ],
       },
     },
     docs: {
       description: {
         component:
-          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. A `CategoryBar` shows the parts that make up a number. A `Tracker` shows the state of something over time. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`, `medo-category-bar`, `medo-tracker`.',
+          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. A `CategoryBar` shows the parts that make up a number. A `Tracker` shows the state of something over time. A `Sparkline` is a small picture of how a number moved. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`, `medo-category-bar`, `medo-tracker`, `medo-sparkline`.',
       },
     },
   },
@@ -470,6 +476,55 @@ export const TrackerRuns: Story = {
         ...(index === 4 ? { status: 'Failed after 2 minutes', tone: 'danger' as const } : index === 9 ? { status: 'Finished with 3 warnings', tone: 'warning' as const } : { status: 'Finished in 6 minutes', tone: 'success' as const }),
       }))}
     />
+  ),
+};
+
+const REVENUE = [1210, 1340, 1290, 1480, 1420, 1690, 1840];
+const ORDERS = [14, 10, 18, 13, 22, 20, 32];
+
+export const SparklineBasic: Story = {
+  name: 'Sparkline',
+  parameters: {
+    docs: { description: { story: 'A small picture of how a number moved, without axes and numbers: a line for a course, bars for amounts that stand for themselves. Say in `aria-label` what it shows.' } },
+  },
+  render: () => (
+    <div style={{ ...row, gap: 'var(--medo-space-8)' }}>
+      <Sparkline aria-label="Revenue of the last 7 days, rising" values={REVENUE} />
+      <Sparkline type="bars" aria-label="Orders per day this week, most of them today" values={ORDERS} />
+    </div>
+  ),
+};
+
+export const SparklineWithStat: Story = {
+  name: 'Sparkline with a Stat',
+  parameters: { docs: { description: { story: 'Beside a Stat the picture needs no label: the Stat says the change in words, so screen readers skip the picture.' } } },
+  render: () => (
+    <Grid minItemSize="var(--medo-size-width-lg)">
+      <Card title="Revenue" subtitle="Last 7 days">
+        <div style={{ ...row, flexWrap: 'nowrap', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <Stat label="Total" value={10270} formatOptions={EURO} change="+8.2%" trend="up" comparison="from last week" />
+          <Sparkline values={REVENUE} />
+        </div>
+      </Card>
+      <Card title="Orders" subtitle="This week">
+        <div style={{ ...row, flexWrap: 'nowrap', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <Stat label="Today" value={32} change="+12" trend="up" comparison="from yesterday" />
+          <Sparkline type="bars" values={ORDERS} />
+        </div>
+      </Card>
+    </Grid>
+  ),
+};
+
+export const SparklineBars: Story = {
+  name: 'Sparkline bars',
+  parameters: { docs: { description: { story: 'One bar stands out and the others step back: the newest by default, the highest with `emphasis="highest"`. With `emphasis="none"` all bars are alike.' } } },
+  render: () => (
+    <div style={{ ...row, gap: 'var(--medo-space-8)' }}>
+      <Sparkline type="bars" aria-label="Orders per day this week, most of them today" values={ORDERS} />
+      <Sparkline type="bars" emphasis="highest" aria-label="Visits per day this week, most of them on Thursday" values={[210, 260, 240, 410, 300, 180, 150]} />
+      <Sparkline type="bars" emphasis="none" aria-label="Sign-ups per month this year, about the same each month" values={[18, 21, 19, 22, 20, 23, 21, 19, 22, 24, 21, 20]} />
+    </div>
   ),
 };
 
@@ -1013,5 +1068,76 @@ export const TrackerTest: Story = {
     await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'));
     (document.activeElement as HTMLElement).blur();
     await waitFor(() => expect(tooltip()).toBeNull());
+  },
+};
+
+export const SparklineTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: Sparkline',
+  render: () => (
+    <div className="medo-stack medo-gap-group">
+      <Sparkline aria-label="Rising" values={[1, 2, 3]} />
+      <div data-testid="hidden">
+        <Sparkline values={[0, 10]} />
+      </div>
+      <Sparkline aria-label="Level" values={[5, 5, 5]} />
+      <Sparkline aria-label="One number" values={[7]} />
+      <Sparkline aria-label="No numbers" values={[]} />
+      <Sparkline aria-label="A gap" values={[1, Number.NaN, 3]} />
+      <Sparkline aria-label="Wide" values={[3, 1, 2]} style={{ inlineSize: 'var(--medo-size-width-sm)' }} />
+      <Sparkline type="bars" aria-label="Bars" values={[16, 0, 32, -4, 8]} />
+      <Sparkline type="bars" emphasis="highest" aria-label="Highest" values={[16, 0, 32, -4, 8]} />
+      <Sparkline type="bars" emphasis="none" aria-label="All alike" values={[1, 2]} />
+      <div data-testid="hidden-bars">
+        <Sparkline type="bars" values={[1, 2]} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const picture = (name: string) => canvas.getByRole('img', { name });
+    const path = (el: HTMLElement) => el.querySelector('path');
+    const size = (el: Element) => [px(getComputedStyle(el).width), px(getComputedStyle(el).height)];
+    // A picture with a name, 96 by 32 px, the drawing itself hidden. The line runs from the first number to the last.
+    const rising = picture('Rising');
+    await expect(size(rising)).toEqual([96, 32]);
+    await expect(rising.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(path(rising)).toHaveAttribute('d', 'M0 100 C25 100 25 50 50 50 C75 50 75 0 100 0');
+    // The line is 2 px thick at every size, with round ends, in the color of the Sparkline.
+    const drawing = getComputedStyle(rising.querySelector('svg')!);
+    await expect(px(drawing.strokeWidth)).toBe(2);
+    await expect(drawing.strokeLinecap).toBe('round');
+    await expect(drawing.stroke).toBe(tokenColor('--medo-color-action-primary'));
+    await expect(path(rising)).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+    const wide = picture('Wide');
+    await expect(size(wide)[0]).toBeGreaterThan(96);
+    await expect(Math.round(wide.querySelector('svg')!.getBoundingClientRect().width)).toBe(size(wide)[0] - 2);
+    // The curve is level at each number, so it never swings beyond one.
+    await expect(path(canvas.getByTestId('hidden').firstElementChild as HTMLElement)).toHaveAttribute('d', 'M0 100 C50 100 50 0 100 0');
+    // Without a name it is hidden from screen readers.
+    const hidden = canvas.getByTestId('hidden').firstElementChild!;
+    await expect(hidden).toHaveAttribute('aria-hidden', 'true');
+    await expect(hidden).not.toHaveAttribute('role');
+    await expect(canvas.getByTestId('hidden-bars').firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    // Level numbers and a single number give a level line in the middle, no numbers give no line, and what is no number is left out.
+    await expect(path(picture('Level'))).toHaveAttribute('d', 'M0 50 C25 50 25 50 50 50 C75 50 75 50 100 50');
+    await expect(path(picture('One number'))).toHaveAttribute('d', 'M0 50 C50 50 50 50 100 50');
+    await expect(path(picture('No numbers'))).toBeNull();
+    await expect(size(picture('No numbers'))).toEqual([96, 32]);
+    await expect(path(picture('A gap'))).toHaveAttribute('d', 'M0 100 C50 100 50 0 100 0');
+    // Bars: one per number, as high as its share of the largest; zero and less show a stub; a bar is twice as wide as the gap.
+    const bars = (name: string) => [...picture(name).querySelectorAll<HTMLElement>('.medo-sparkline__bar')];
+    const heights = bars('Bars').map((bar) => px(getComputedStyle(bar).height));
+    await expect(heights).toEqual([16, 2, 32, 2, 8]);
+    const [first, second] = bars('Bars').map((bar) => bar.getBoundingClientRect());
+    await expect(Math.abs(first.width / (second.left - first.right) - 2)).toBeLessThan(0.05);
+    await expect(Math.abs(bars('Bars')[4].getBoundingClientRect().right - picture('Bars').getBoundingClientRect().right)).toBeLessThan(0.5);
+    await expect(Math.round(first.bottom)).toBe(Math.round(picture('Bars').getBoundingClientRect().bottom));
+    // One bar stands out: the newest, the highest, or none.
+    const standsOut = (name: string) => bars(name).map((bar) => getComputedStyle(bar).opacity === '1');
+    await expect(standsOut('Bars')).toEqual([false, false, false, false, true]);
+    await expect(standsOut('Highest')).toEqual([false, false, true, false, false]);
+    await expect(standsOut('All alike')).toEqual([true, true]);
+    await expect(getComputedStyle(bars('Bars')[0]).opacity).toBe('0.4');
+    await expect(getComputedStyle(bars('Bars')[4]).backgroundColor).toBe(tokenColor('--medo-color-action-primary'));
   },
 };

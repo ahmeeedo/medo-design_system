@@ -88,6 +88,8 @@ export { CategoryBar } from './statistics/CategoryBar';
 export type { CategoryBarProps, CategoryBarItem } from './statistics/CategoryBar';
 export { Tracker } from './statistics/Tracker';
 export type { TrackerProps, TrackerItem, TrackerTone } from './statistics/Tracker';
+export { Sparkline } from './statistics/Sparkline';
+export type { SparklineProps } from './statistics/Sparkline';
 export { EmptyState } from './empty-state/EmptyState';
 export type { EmptyStateProps, EmptyStateAction, EmptyStateType, EmptyStateSize } from './empty-state/EmptyState';
 export { Pagination } from './pagination/Pagination';
