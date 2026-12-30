@@ -47,6 +47,11 @@
       "types": "./dist/radio/Radio.d.ts",
       "default": "./dist/radio/Radio.js"
     },
+    "./choice-card": {
+      "@med-o/source": "./src/choice-card/ChoiceCard.tsx",
+      "types": "./dist/choice-card/ChoiceCard.d.ts",
+      "default": "./dist/choice-card/ChoiceCard.js"
+    },
     "./switch": {
       "@med-o/source": "./src/switch/Switch.tsx",
       "types": "./dist/switch/Switch.d.ts",
@@ -221,6 +226,11 @@
       "@med-o/source": "./src/color-swatch/ColorSwatch.tsx",
       "types": "./dist/color-swatch/ColorSwatch.d.ts",
       "default": "./dist/color-swatch/ColorSwatch.js"
+    },
+    "./color-field": {
+      "@med-o/source": "./src/color-field/ColorField.tsx",
+      "types": "./dist/color-field/ColorField.d.ts",
+      "default": "./dist/color-field/ColorField.js"
     },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
@@ -488,7 +498,7 @@
       "path": "dist/index.js",
       "import": "*",
       "gzip": true,
-      "limit": "276 kB"
+      "limit": "284 kB"
     },
     {
       "name": "Styles",

@@ -145,6 +145,13 @@
     --_box: var(--medo-size-icon-md);
     font: var(--medo-typography-body-md);
   }
+  /* A Choice Card follows: its title and its value get the text size of lg. */
+  .medo-choice-card:where(:not(.medo-keep-size, .medo-keep-size *)) :is(.medo-choice-card__title, .medo-choice-card__icon) {
+    font: var(--medo-typography-label-lg-strong);
+  }
+  .medo-choice-card:where(:not(.medo-keep-size, .medo-keep-size *)) .medo-choice-card__trailing {
+    font: var(--medo-typography-label-lg);
+  }
   .medo-switch:where(:not(.medo-keep-size, .medo-keep-size *)) {
     --_track-w: calc(var(--medo-space-10) + var(--medo-space-1));
     --_track-h: var(--medo-space-6);
