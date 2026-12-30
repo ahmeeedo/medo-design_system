@@ -11,7 +11,7 @@ import {
   type LinkProps as AriaLinkProps,
   type PressEvent,
 } from 'react-aria-components';
-import { ChevronDown, Funnel, Menu as MenuIcon, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Funnel, Menu as MenuIcon, X } from 'lucide-react';
 import { BadgeCount, BadgeDot } from '../badge/Badge';
 import { IconButton } from '../icon-button/IconButton';
 import { Tooltip, TooltipLink, TooltipTrigger } from '../tooltip/Tooltip';
@@ -135,6 +135,8 @@ export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'classNam
   icon?: ReactNode;
   /** Icon after the label (decorative), e.g. ExternalLink for a page on another site. Hidden in the rail. */
   endIcon?: ReactNode;
+  /** Another website: shows the external icon after the label. With target="_blank" screen readers also hear “opens in a new tab”. */
+  external?: boolean;
   /** Sidebar and sheet: a Badge (size sm) after the label, e.g. the status of a page that is not Stable. Part of the link's name. Hidden in the rail and the header. */
   badge?: ReactNode;
   /** target="_blank" adds rel="noopener noreferrer" and this hidden text. Default: built-in text (“(opens in a new tab)”). */
@@ -153,10 +155,11 @@ export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'classNam
  * One navigation link. Built on React Aria Link, so client-side routing works
  * with any router through RouterProvider. The container decides the form (header, sidebar, rail, sheet).
  */
-export function NavItem({ children, keywords, icon, endIcon, badge, newTabLabel, isCurrent, count, countLabel, unread, ...props }: NavItemProps) {
+export function NavItem({ children, keywords, icon, endIcon, external, badge, newTabLabel, isCurrent, count, countLabel, unread, ...props }: NavItemProps) {
   const m = useMessages();
   const variant = useContext(NavVariantContext);
   const newTab = props.target === '_blank';
+  const trailingIcon = endIcon ?? (external ? <ExternalLink /> : undefined);
   const sideNav = useContext(SideNavContext);
   const closeOverlay = useContext(NavCloseContext);
   const filter = useContext(NavFilterContext);
@@ -178,9 +181,9 @@ export function NavItem({ children, keywords, icon, endIcon, badge, newTabLabel,
         {showBadge && <span className="medo-visually-hidden">,</span>}
       </span>
       {showBadge && <span className="medo-nav-item__badge">{badge}</span>}
-      {endIcon && !rail && (
+      {trailingIcon && !rail && (
         <span className="medo-nav-item__icon medo-nav-item__end-icon" aria-hidden="true">
-          {endIcon}
+          {trailingIcon}
         </span>
       )}
       {count !== undefined &&

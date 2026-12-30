@@ -198,7 +198,7 @@ const meta = {
           ['medo-site-header, --start, --center, --translucent', 'Website header, the position of its links, and the header a backdrop runs through.'],
           ['medo-site-header__wide, __narrow', 'Parts for 768 px and up, and below (switched in CSS).'],
           ['medo-nav-fullscreen__content', 'Extra sections in the fullscreen menu (`menuContent`).'],
-          ['medo-nav-item__end-icon', 'Icon after the label (`endIcon`).'],
+          ['medo-nav-item__end-icon', 'Icon after the label (`external`, `endIcon`).'],
           ['medo-nav-item__badge', 'Badge after the label (`badge`), sidebar and sheet.'],
           ['medo-nav-filter, __status', 'Filter field above the tree (`filter`) and the “No pages match” status.'],
           ['medo-sidenav, --collapsed', 'Side navigation and rail.'],
@@ -270,10 +270,10 @@ function DocsHeader({ layout }: { layout: 'auto' | 'desktop' | 'mobile' }) {
       }
       menuContent={
         <NavList variant="sheet" aria-label="Resources">
-          <NavItem href="#storybook" target="_blank" icon={<BookOpen />} endIcon={<ExternalLink />}>
+          <NavItem href="#storybook" external target="_blank" icon={<BookOpen />}>
             Storybook
           </NavItem>
-          <NavItem href="#github" target="_blank" icon={<ExternalLink />}>
+          <NavItem href="#github" external target="_blank">
             GitHub
           </NavItem>
         </NavList>
@@ -344,9 +344,10 @@ export const CenteredTest: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Menu' }));
     const dialog = await within(document.body).findByRole('dialog');
     const resources = within(dialog).getByRole('navigation', { name: 'Resources' });
-    // A link that opens a new tab says so and gets rel="noopener noreferrer".
+    // A link that opens a new tab says so, shows the external icon and gets rel="noopener noreferrer".
     const storybook = within(resources).getByRole('link', { name: 'Storybook (opens in a new tab)' });
     await expect(storybook).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(storybook.querySelector('.medo-nav-item__end-icon svg')).not.toBeNull();
     // Pinned at the bottom: the free menu actions.
     await expect(within(dialog).getByRole('link', { name: 'Give feedback (opens in a new tab)' })).toBeInTheDocument();
     // Choosing a page closes the menu (with a client-side router the page itself stays).
