@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import { parseColor } from 'react-aria-components';
 import { ColorField } from './ColorField';
@@ -18,6 +18,9 @@ const BRAND = [
 ];
 
 const onChange = fn();
+
+/** The width of a field in a form, so an example does not stretch across the page. */
+const fieldWidth: CSSProperties = { maxInlineSize: 'var(--medo-size-width-xl)' };
 
 const meta = {
   title: 'Components/Forms/Color field',
@@ -149,16 +152,16 @@ export const States: Story = {
   },
   render: () => (
     <Examples>
-      <Example label="Empty">
+      <Example label="Empty" style={fieldWidth}>
         <ColorField label="Accent color" placeholder="#000000" />
       </Example>
-      <Example label="Error">
+      <Example label="Error" style={fieldWidth}>
         <ColorField label="Accent color" defaultValue="#7139BF" isInvalid errorMessage="Choose a darker color. White text on it has a contrast of 2.1 : 1." />
       </Example>
-      <Example label="Disabled">
+      <Example label="Disabled" style={fieldWidth}>
         <ColorField label="Accent color" defaultValue="#7139BF" isDisabled />
       </Example>
-      <Example label="Read-only">
+      <Example label="Read-only" style={fieldWidth}>
         <ColorField label="Accent color" defaultValue="#7139BF" isReadOnly />
       </Example>
     </Examples>
