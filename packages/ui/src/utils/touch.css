@@ -196,6 +196,17 @@
   .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) :where(.medo-calendar__cell, .medo-calendar__period) {
     font: var(--medo-typography-label-lg);
   }
+  /* The colors of a picker: 40 px, and 48 px with the ring of the chosen one. */
+  .medo-color-swatch-picker__item:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_size: var(--medo-size-control-md);
+  }
+  .medo-color-swatch-picker__item.medo-color-swatch--square:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_radius: var(--medo-radius-md);
+  }
+  .medo-color-swatch-picker__item:where(:not(.medo-keep-size, .medo-keep-size *)) .medo-color-swatch__icon > svg {
+    inline-size: var(--medo-size-icon-md);
+    block-size: var(--medo-size-icon-md);
+  }
 }
 
 /* ---------- 2. Hit areas ---------- */
@@ -233,6 +244,7 @@
   .medo-tab::before,
   .medo-nav-item::before,
   .medo-color-swatch--copy::before,
+  .medo-color-swatch-picker__item::before,
   .medo-site-header__logo > a::before,
   .medo-app-header__logo > a::before,
   .medo-carousel__dot::after {
@@ -264,6 +276,17 @@
     content: "";
     position: absolute;
     inset: calc(-1 * var(--medo-space-1-5)) 0;
+  }
+
+  /* Small colors of a picker stand further apart, so each has 44 px for a finger and none reaches into its neighbor.
+     On a phone they are large, so only those that keep their size need it there. */
+  .medo-color-swatch-picker--sm:where(.medo-keep-size, .medo-keep-size *) {
+    gap: var(--medo-space-5);
+  }
+  @media (min-width: 40em) {
+    .medo-color-swatch-picker--sm {
+      gap: var(--medo-space-5);
+    }
   }
 
   /* Behind the content, so a link in the label still works. */

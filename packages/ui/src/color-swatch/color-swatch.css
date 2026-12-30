@@ -17,7 +17,23 @@
  *   medo-color-swatch--copy: the swatch is a <button> that copies the value. medo-color-swatch__icon is the icon
  *   on the sample, medo-color-swatch__action the icon after the texts; both show on hover, focus and for two
  *   seconds after a copy ([data-copied]).
- *   medo-color-swatch--on-light: the color is a light ground, so the icon on the sample is black, not white.
+ *   medo-color-swatch--on-light: the color is a light ground, so the icon on the sample is black, not white. It
+ *   stands on the swatch, or on the sample of a color in a picker.
+ *
+ * Choosing one of a few colors:
+ *
+ *   <div class="medo-color-swatch-picker medo-color-swatch-picker--md" role="listbox" aria-label="Color">
+ *     <div class="medo-color-swatch medo-color-swatch--md medo-color-swatch--square medo-color-swatch-picker__item"
+ *          role="option" aria-label="Violet" aria-selected="true" data-selected>
+ *       <span class="medo-color-swatch__sample" style="--_color: #7f22fe" aria-hidden="true">
+ *         <span class="medo-color-swatch__icon"><svg>check</svg></span>
+ *       </span>
+ *     </div>
+ *   </div>
+ *
+ *   medo-color-swatch-picker--sm, --md, --lg: the size of its colors, for the distance between them on touch screens.
+ *   State contract of an item (data attributes, set by React Aria – other frameworks set the same):
+ *   [data-selected] [data-hovered] [data-focus-visible] [data-disabled]
  *
  * The sample takes its color from --_color. The edge lies on the color (color-border-swatch), so a light color
  * stands out from a light surface. A pattern lies behind the color and shows through a color with transparency.
@@ -184,6 +200,90 @@
   opacity: 1;
 }
 
+/* ---------- Choosing a color ---------- */
+
+/* The colors stand 12 px apart: with a color of 32 px each has 44 px for a finger, and two rings never touch. */
+.medo-color-swatch-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--medo-space-3);
+  outline: none;
+}
+
+.medo-color-swatch-picker__item {
+  position: relative;
+  border-radius: var(--_radius);
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The ring around the color under the pointer and around the chosen color: 2 px wide and 2 px away from it. */
+.medo-color-swatch-picker__item::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--medo-space-1));
+  border: var(--medo-border-width-thick) solid transparent;
+  border-radius: calc(var(--_radius) + var(--medo-space-1));
+  pointer-events: none;
+}
+
+.medo-color-swatch-picker__item[data-hovered]::after {
+  border-color: var(--medo-color-border-strong);
+}
+
+.medo-color-swatch-picker__item[data-selected]::after {
+  border-color: var(--medo-color-text-primary);
+}
+
+/* The check of the chosen color is there all the time, not only for the pointer. */
+.medo-color-swatch-picker__item[data-selected] .medo-color-swatch__icon {
+  opacity: 1;
+}
+
+.medo-color-swatch-picker__item.medo-color-swatch--lg .medo-color-swatch__icon > svg {
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+}
+
+/* No color, chosen: the slash makes room for the check. */
+.medo-color-swatch-picker__item.medo-color-swatch--none[data-selected] > .medo-color-swatch__sample {
+  background:
+    radial-gradient(circle, var(--medo-color-surface-default) calc(var(--_size) * 0.3), transparent 0) border-box,
+    linear-gradient(to bottom right, transparent calc(50% - var(--_line)), var(--medo-color-border-strong) calc(50% - var(--_line)) calc(50% + var(--_line)), transparent calc(50% + var(--_line))) border-box,
+    var(--medo-color-surface-default) border-box;
+}
+
+/* The focus ring takes the place of the ring for the pointer, and stands around the ring of the chosen color. */
+.medo-color-swatch-picker__item[data-focus-visible] {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: var(--medo-space-0-5);
+}
+
+.medo-color-swatch-picker__item[data-focus-visible]:not([data-selected])::after {
+  border-color: transparent;
+}
+
+.medo-color-swatch-picker__item[data-selected][data-focus-visible] {
+  outline-offset: calc(var(--medo-space-1) + var(--medo-space-0-5));
+}
+
+.medo-color-swatch-picker__item[data-disabled] {
+  cursor: not-allowed;
+}
+
+.medo-color-swatch-picker__item[data-disabled] > .medo-color-swatch__sample {
+  opacity: var(--medo-opacity-40);
+}
+
+.medo-color-swatch-picker__item[data-disabled]::after {
+  border-color: transparent;
+}
+
+.medo-color-swatch-picker__item[data-disabled][data-selected]::after {
+  border-color: var(--medo-color-border-default);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .medo-color-swatch__icon,
   .medo-color-swatch__action {
@@ -192,7 +292,16 @@
 }
 
 @media (forced-colors: active) {
-  .medo-color-swatch--copy:is([data-focus-visible], :not([data-rac]):focus-visible) {
+  .medo-color-swatch--copy:is([data-focus-visible], :not([data-rac]):focus-visible),
+  .medo-color-swatch-picker__item[data-focus-visible] {
     outline-color: Highlight;
+  }
+
+  .medo-color-swatch-picker__item[data-selected]::after {
+    border-color: Highlight;
+  }
+
+  .medo-color-swatch-picker__item[data-disabled][data-selected]::after {
+    border-color: GrayText;
   }
 }
