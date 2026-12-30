@@ -17,7 +17,7 @@ export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'chi
   // lint-tokens-ignore: the description names a value as an example.
   /** The value of the color as text, such as `#005F54`, shown after the name. */
   value?: string;
-  /** The size of the sample: 16, 24, 32 or 40 px. A sample in `stacked` layout fills its place instead. */
+  /** The size of the sample: 16, 24, 32 or 40 px. The smallest shows a color beside its name and is never pressed on its own. A sample in `stacked` layout fills its place instead. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** A square with round corners, or a circle. */
   shape?: 'square' | 'circle';
