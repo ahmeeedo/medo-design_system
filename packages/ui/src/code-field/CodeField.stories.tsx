@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type CSSProperties } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
+import { I18nProvider } from 'react-aria-components';
 import { CodeField } from './CodeField';
 import { Button } from '../button/Button';
 import { FieldErrors, Form } from '../form/Form';
@@ -438,6 +439,41 @@ export const CheckTest: Story = {
       // The message goes with the next change.
       await userEvent.type(input, '{Backspace}');
       await waitFor(() => expect(input).not.toHaveAttribute('aria-invalid'));
+    });
+  },
+};
+
+/** A check that says nothing when the code is wrong, so the field has to bring its own words. */
+const silentCheck = (code: string) => new Promise<void>((resolve, reject) => setTimeout(() => (code === '4829' ? resolve() : reject()), 300));
+
+export const GermanTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: German',
+  tags: ['!autodocs'],
+  render: () => (
+    <I18nProvider locale="de-DE">
+      <CodeField label="Bestätigungscode" onComplete={silentCheck} />
+    </I18nProvider>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const input = canvas.getByRole('textbox', { name: 'Bestätigungscode' }) as HTMLInputElement;
+    const status = canvas.getByRole('status');
+
+    await step('screen readers hear in German that the code is checked by itself', async () => {
+      await expect(input).toHaveAccessibleDescription(expect.stringContaining('Der Code wird geprüft, sobald er vollständig ist.'));
+    });
+
+    await step('the check and its result speak German', async () => {
+      await userEvent.type(input, '4829');
+      await waitFor(() => expect(status).toHaveTextContent('Code wird geprüft'));
+      await waitFor(() => expect(status).toHaveTextContent('Der Code stimmt'), { timeout: 3000 });
+    });
+
+    await step('a wrong code without a message of the check gets the built-in one', async () => {
+      await userEvent.clear(input);
+      await userEvent.type(input, '1111');
+      await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'), { timeout: 3000 });
+      await expect(input).toHaveAccessibleDescription(expect.stringContaining('Dieser Code stimmt nicht. Bitte prüfen oder einen neuen anfordern.'));
     });
   },
 };

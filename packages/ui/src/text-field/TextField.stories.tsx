@@ -1,7 +1,8 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, waitFor } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Eye, Mail, Search, X } from 'lucide-react';
+import { I18nProvider } from 'react-aria-components';
 import { InputAction, TextField } from './TextField';
 import { interactionTest, slot, spokenPhrases, stack, StateGrid, tokenColor, transitionsEnded } from '../story-helpers';
 
@@ -275,20 +276,28 @@ const sent = fn();
 export const PasswordTest: Story = {
   ...interactionTest,
   name: 'Interaction test: password',
-  tags: ['!autodocs'],
+  // The texts of the button and the hint are asked for in English here; the German ones have their own field below.
+  tags: ['!autodocs', '!locale-de'],
   render: () => (
-    <form
-      style={stack}
-      onSubmit={(event) => {
-        event.preventDefault();
-        sent(Object.fromEntries(new FormData(event.currentTarget)));
-      }}
-    >
-      <TextField label="Password" name="password" type="password" autoComplete="current-password" />
-      <TextField label="PIN" type="password" trailing={<InputAction aria-label="Clear" icon={<X />} />} />
-      <TextField label="Email" type="email" />
-      <button type="submit">Sign in</button>
-    </form>
+    <div style={stack}>
+      <form
+        style={stack}
+        onSubmit={(event) => {
+          event.preventDefault();
+          sent(Object.fromEntries(new FormData(event.currentTarget)));
+        }}
+      >
+        <TextField label="Password" name="password" type="password" autoComplete="current-password" />
+        <TextField label="PIN" type="password" trailing={<InputAction aria-label="Clear" icon={<X />} />} />
+        <TextField label="Email" type="email" />
+        <button type="submit">Sign in</button>
+      </form>
+      <I18nProvider locale="de-DE">
+        <div data-testid="german">
+          <TextField label="Passwort" type="password" autoComplete="current-password" />
+        </div>
+      </I18nProvider>
+    </div>
   ),
   play: async ({ canvas, userEvent, step }) => {
     const password = canvas.getByLabelText('Password') as HTMLInputElement;
@@ -336,6 +345,16 @@ export const PasswordTest: Story = {
       await expect(canvas.getAllByRole('button', { name: /password/ })).toHaveLength(1);
       await expect(canvas.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
       await expect(canvas.getByLabelText('PIN')).toHaveAttribute('type', 'password');
+    });
+
+    await step('in German the button and the hint speak German', async () => {
+      const german = within(canvas.getByTestId('german'));
+      await userEvent.click(german.getByRole('button', { name: 'Passwort anzeigen' }));
+      await expect(german.getByRole('button', { name: 'Passwort verbergen' })).toBeInTheDocument();
+      await userEvent.click(german.getByLabelText('Passwort'));
+      await userEvent.keyboard('{CapsLock}a');
+      await waitFor(() => expect(german.getAllByText('Die Feststelltaste ist an.').length).toBe(2));
+      await userEvent.keyboard('{CapsLock}');
     });
   },
 };
