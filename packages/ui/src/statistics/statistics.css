@@ -234,3 +234,138 @@
     border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   }
 }
+
+/**
+ * Meter – a measured value in a known range.
+ *
+ *   Bar, with the classes of the Progress Bar so both look alike:
+ *   <div class="medo-meter medo-meter--bar medo-meter--md medo-progress" role="meter" aria-valuenow="64" …>
+ *     <div class="medo-progress__header"><span class="medo-progress__label">Storage used</span><span class="medo-progress__value">64%</span></div>
+ *     <div class="medo-meter__bar">
+ *       <div class="medo-progress__track"><div class="medo-progress__fill" style="inline-size: 64%"></div></div>
+ *       <span class="medo-meter__target" style="inset-inline-start: 75%"></span>            optional mark
+ *     </div>
+ *     <div class="medo-progress__description">6.4 of 10 GB</div>
+ *   </div>
+ *
+ *   Ring: sm 48 px, md 72 px, lg 96 px, the value in the middle, round ends.
+ *   <div class="medo-meter medo-meter--ring medo-meter--md" role="meter" …>
+ *     <svg class="medo-meter__ring" viewBox="0 0 100 100" aria-hidden="true">
+ *       <circle class="medo-meter__ring-track" …/><circle class="medo-meter__ring-value" …/>
+ *     </svg>
+ *     <span class="medo-meter__ring-text" aria-hidden="true">64%</span>
+ *   </div>
+ *
+ *   Tones: --success --warning --danger. The product sets them; say the state in words too.
+ */
+
+.medo-meter {
+  --_fill: var(--medo-color-action-primary);
+}
+
+.medo-meter--success {
+  --_fill: var(--medo-color-feedback-success-text);
+}
+
+.medo-meter--warning {
+  --_fill: var(--medo-color-feedback-warning-text);
+}
+
+.medo-meter--danger {
+  --_fill: var(--medo-color-feedback-danger-text);
+}
+
+.medo-meter__bar {
+  position: relative;
+}
+
+/* The mark reaches a little beyond the track on both sides, so it shows on a full and on an empty bar. */
+.medo-meter__target {
+  position: absolute;
+  inset-block: calc(-1 * var(--medo-space-1));
+  inline-size: var(--medo-border-width-thick);
+  margin-inline-start: calc(-0.5 * var(--medo-border-width-thick));
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-text-primary);
+}
+
+.medo-meter--ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.medo-meter--ring.medo-meter--sm {
+  --_size: var(--medo-space-12);
+}
+
+.medo-meter--ring.medo-meter--md {
+  --_size: calc(var(--medo-space-16) + var(--medo-space-2));
+}
+
+.medo-meter--ring.medo-meter--lg {
+  --_size: var(--medo-space-24);
+}
+
+.medo-meter__ring {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  /* The value starts at the top and runs with the clock. */
+  rotate: -90deg;
+}
+
+.medo-meter__ring-track,
+.medo-meter__ring-value {
+  fill: none;
+}
+
+.medo-meter__ring-track {
+  stroke: var(--medo-color-surface-subtle);
+}
+
+.medo-meter__ring-value {
+  stroke: var(--_fill);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--medo-motion-spring-smooth-duration) var(--medo-motion-spring-smooth);
+}
+
+.medo-meter__ring-text {
+  grid-area: 1 / 1;
+  font: var(--medo-typography-label-md-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--medo-color-text-primary);
+}
+
+.medo-meter--sm .medo-meter__ring-text {
+  font: var(--medo-typography-label-sm-strong);
+}
+
+.medo-meter--lg .medo-meter__ring-text {
+  font: var(--medo-typography-heading-sm);
+}
+
+/* High contrast mode of the operating system removes fills and backgrounds: system colors keep the value readable. */
+@media (forced-colors: active) {
+  .medo-meter .medo-progress__fill,
+  .medo-meter__target {
+    background: CanvasText;
+  }
+
+  .medo-meter__ring-track {
+    stroke: GrayText;
+  }
+
+  .medo-meter__ring-value {
+    stroke: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-meter__ring-value {
+    transition: none;
+  }
+}
