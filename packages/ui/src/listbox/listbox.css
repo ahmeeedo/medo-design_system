@@ -163,6 +163,8 @@
 .medo-option__check {
   display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   inline-size: var(--_icon);
   block-size: var(--_icon);
   margin-block-start: var(--medo-space-0-5);

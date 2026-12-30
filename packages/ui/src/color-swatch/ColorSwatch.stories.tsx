@@ -5,8 +5,10 @@ import { I18nProvider, parseColor } from 'react-aria-components';
 import { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from './ColorSwatch';
 import { Button } from '../button/Button';
 import { Grid } from '../layout/Layout';
+import { Option } from '../listbox/ListBox';
+import { Select } from '../select/Select';
 import { TextField } from '../text-field/TextField';
-import { Example, Examples, StateGrid, interactionTest, row, stack, tokenColor } from '../story-helpers';
+import { Example, Examples, StateGrid, interactionTest, overlaysSettled, row, stack, tokenColor } from '../story-helpers';
 
 // lint-tokens-disable: the colors in this file are what the samples show, not colors of the UI.
 const meta = {
@@ -47,10 +49,11 @@ const meta = {
           'Show a token in Light and in Dark as two samples side by side, each in its theme.',
           'Give a token its name in `colorName` or `label`: a name cannot be made from a variable.',
           'Give a picker a label that says what the color is for, such as “Label color”.',
+          'Use the smallest size only to show a color beside its name, such as in a Select of themes or in a legend. It is for display and is never pressed on its own.',
         ],
         dont: [
           'Let a sample alone carry a meaning. A color without a name says nothing to people who cannot tell it apart.',
-          'Use the smallest size where people should press it.',
+          'Use the smallest size where people should press it. It has no area for a finger.',
           'Offer more colors in a picker than people take in at a glance. Up to twelve work well.',
         ],
       },
@@ -125,7 +128,7 @@ const PRIMARY: [step: string, value: string][] = [
 export const Playground: Story = {};
 
 export const Sizes: Story = {
-  parameters: { docs: { description: { story: 'Four sizes: 16 px for a line of text, 24 px for lists and legends, 32 px as the usual size, 40 px for tables with room. A circle suits a round product, a square is the usual shape.' } } },
+  parameters: { docs: { description: { story: 'Four sizes: 16 px to show a color beside its name, 24 px for lists and legends, 32 px as the usual size, 40 px for tables with room. The smallest size is for display only: it is never pressed on its own and has no place in a picker. A circle suits a round product, a square is the usual shape.' } } },
   render: () => (
     <Examples>
       <Example label="Square">
@@ -288,6 +291,62 @@ export const Copying: Story = {
       </Example>
     </Examples>
   ),
+};
+
+const THEMES: [id: string, name: string, color: string][] = [
+  ['teal', 'Teal', '#005F54'],
+  ['violet', 'Violet', '#7F22FE'],
+  ['orange', 'Orange', '#F54900'],
+  ['sky', 'Sky', '#0084D1'],
+  ['pink', 'Pink', '#E60076'],
+];
+
+function ThemeSelect() {
+  const [theme, setTheme] = useState('violet');
+  const dot = (color: string) => <ColorSwatch color={color} size="xs" shape="circle" />;
+  return (
+    <div style={{ maxInlineSize: 'var(--medo-size-width-md)' }}>
+      <Select label="Theme" value={theme} onChange={(key) => setTheme(String(key))} leadingIcon={dot(THEMES.find(([id]) => id === theme)![2])}>
+        {THEMES.map(([id, name, color]) => (
+          <Option key={id} id={id} icon={dot(color)}>
+            {name}
+          </Option>
+        ))}
+      </Select>
+    </div>
+  );
+}
+
+export const BesideAName: Story = {
+  name: 'Beside a name in a Select',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The smallest sample shows the color of each option, and the chosen one in the field. Here it is decoration: the name says the color, the sample is hidden from screen readers, and a press goes to the option, not to the sample.',
+      },
+    },
+  },
+  render: () => <ThemeSelect />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByRole('button', { name: /Theme/ });
+    const sampleIn = (el: Element) => el.querySelector('.medo-color-swatch__sample')!;
+    // The field shows the chosen color at 16 px, hidden from screen readers.
+    await expect(Math.round(sampleIn(field).getBoundingClientRect().width)).toBe(16);
+    await expect(getComputedStyle(sampleIn(field)).color).toBe('rgb(127, 34, 254)');
+    await expect(sampleIn(field).closest('[aria-hidden="true"]')).not.toBeNull();
+    // On a touch screen the Select opens the list of the system, which shows names only.
+    if (canvasElement.querySelector('.medo-select__native')) return;
+    await userEvent.click(field);
+    const options = within(await within(document.body).findByRole('listbox')).getAllByRole('option');
+    await overlaysSettled();
+    // Every option is named by its text alone, and its sample is no control.
+    await expect(options.map((option) => option.textContent?.trim())).toEqual(['Teal', 'Violet', 'Orange', 'Sky', 'Pink']);
+    await expect(options.every((option) => sampleIn(option).closest('[aria-hidden="true"]') !== null && option.querySelector('button') === null)).toBe(true);
+    await userEvent.click(options[2]);
+    await waitFor(() => expect(getComputedStyle(sampleIn(canvas.getByRole('button', { name: /Theme/ }))).color).toBe('rgb(245, 73, 0)'));
+  },
 };
 
 const LABEL_COLORS: [color: string, name: string][] = [
