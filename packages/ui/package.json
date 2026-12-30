@@ -232,6 +232,11 @@
       "types": "./dist/color-field/ColorField.d.ts",
       "default": "./dist/color-field/ColorField.js"
     },
+    "./code-field": {
+      "@med-o/source": "./src/code-field/CodeField.tsx",
+      "types": "./dist/code-field/CodeField.d.ts",
+      "default": "./dist/code-field/CodeField.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
@@ -464,7 +469,7 @@
       "path": "dist/index.js",
       "import": "{ Form, TextField, Select, Checkbox, Button }",
       "gzip": true,
-      "limit": "80 kB"
+      "limit": "81 kB"
     },
     {
       "name": "Form screen by paths",
@@ -477,7 +482,7 @@
         "./dist/button/Button.js": "{ Button }"
       },
       "gzip": true,
-      "limit": "80 kB"
+      "limit": "81 kB"
     },
     {
       "name": "QuickSearch",
@@ -504,7 +509,7 @@
       "name": "Styles",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "32 kB",
+      "limit": "34 kB",
       "rolldown": false
     }
   ]

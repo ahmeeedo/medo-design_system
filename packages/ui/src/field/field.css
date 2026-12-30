@@ -101,6 +101,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A short hint at the end of the line, such as “Caps Lock is on.” */
+.medo-field__note {
+  margin-inline-start: auto;
+  color: var(--medo-color-text-secondary);
+  white-space: nowrap;
+}
+
 .medo-field__counter[data-over] {
   color: var(--medo-color-text-danger);
 }

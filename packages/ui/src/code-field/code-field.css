@@ -1,0 +1,206 @@
+/**
+ * Code field – a short code, one place per character. It is one input; the places only draw its characters.
+ *
+ *   <div class="medo-field medo-code-field medo-code-field--boxes medo-code-field--md" data-invalid data-checking>
+ *     <label class="medo-field__label">Code</label>
+ *     <div class="medo-code-field__box">
+ *       <input class="medo-code-field__input" />                 lies over the places, not visible
+ *       <span class="medo-code-field__places" aria-hidden="true">
+ *         <span class="medo-code-field__place" data-filled data-active data-caret data-group-start>4</span> …
+ *       </span>
+ *     </div>
+ *     <div class="medo-field__footer">…</div>
+ *     <div class="medo-code-field__status" role="status">  Spinner or check, and its text  </div>
+ *   </div>
+ *
+ * Looks: medo-code-field--boxes, --lines (a line below each character), --field (a `medo-input` with the input in it).
+ * Sizes: medo-code-field--md (40), --lg (48). `--_length` holds the number of places.
+ * State contract: [data-invalid] [data-disabled] [data-readonly] [data-checking] on the field,
+ * [data-filled] [data-active] [data-caret] on a place.
+ */
+
+.medo-code-field {
+  --_place: var(--medo-size-control-md);
+  --_border: var(--medo-color-border-strong);
+}
+.medo-code-field--lg {
+  --_place: var(--medo-size-control-lg);
+}
+
+.medo-code-field__box {
+  position: relative;
+  /* As wide as its places; a long code on a narrow screen shares the width. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+/* The real field: over all places, so a press anywhere gives it the focus. 16 px text, or an iPhone zooms in. */
+.medo-code-field__input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font: var(--medo-typography-body-md);
+  cursor: text;
+}
+.medo-code-field[data-disabled] .medo-code-field__input {
+  cursor: not-allowed;
+}
+
+.medo-code-field__places {
+  display: flex;
+  gap: var(--medo-space-2);
+}
+.medo-code-field__place {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  /* 48 or 40 wide; narrower only when a long code does not fit. */
+  flex: 0 1 auto;
+  inline-size: var(--_place);
+  min-inline-size: 0;
+  block-size: var(--_place);
+  border: var(--medo-border-width-thin) solid var(--_border);
+  border-radius: var(--medo-radius-md);
+  background-color: var(--medo-color-surface-default);
+  color: var(--medo-color-text-primary);
+  font: var(--medo-typography-label-lg-strong);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
+    box-shadow var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+.medo-code-field--lg .medo-code-field__place {
+  font: var(--medo-typography-heading-sm);
+}
+/* Two groups: the second starts with more room before it. */
+.medo-code-field__place[data-group-start] {
+  margin-inline-start: var(--medo-space-2);
+}
+.medo-code-field__dot {
+  inline-size: var(--medo-space-2);
+  block-size: var(--medo-space-2);
+  border-radius: var(--medo-radius-full);
+  background-color: currentColor;
+}
+
+/* Lines: no box, a line below each character. */
+.medo-code-field--lines .medo-code-field__place {
+  border-width: 0;
+  border-block-end-width: var(--medo-border-width-thick);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* One field: as wide as its characters need. */
+.medo-code-field--field .medo-code-field__box {
+  inline-size: calc(var(--_length) * 1.6em + 2 * var(--medo-space-3));
+}
+.medo-code-field__control {
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- States ---------- */
+
+@media (hover: hover) {
+  .medo-code-field:not([data-disabled], [data-readonly], [data-invalid]) .medo-code-field__box:hover .medo-code-field__place {
+    --_border: var(--medo-color-border-strong-hover);
+  }
+}
+.medo-code-field[data-invalid] .medo-code-field__place {
+  --_border: var(--medo-color-border-danger);
+}
+/* The place that takes the next character has the focus ring of a field, and the caret. */
+.medo-code-field__place[data-active] {
+  --_border: var(--medo-color-focus-ring);
+}
+.medo-code-field--boxes .medo-code-field__place[data-active] {
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-focus-ring);
+}
+.medo-code-field__place[data-caret]::after {
+  content: '';
+  inline-size: var(--medo-border-width-thick);
+  block-size: calc(var(--_place) / 2);
+  border-radius: var(--medo-radius-full);
+  background-color: var(--medo-color-text-primary);
+}
+/* It blinks only in the field that has the focus; a drawn state shows it at rest. */
+.medo-code-field__box:focus-within .medo-code-field__place[data-caret]::after {
+  animation: medo-code-field-caret 1.2s steps(1) infinite;
+}
+@keyframes medo-code-field-caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* Read-only, also while the code is checked: the places are locked. */
+.medo-code-field[data-readonly] .medo-code-field__place {
+  --_border: var(--medo-color-border-default);
+}
+.medo-code-field--boxes[data-readonly] .medo-code-field__place {
+  background-color: var(--medo-color-surface-subtle);
+}
+.medo-code-field[data-disabled] .medo-code-field__place {
+  --_border: var(--medo-color-border-default);
+  color: var(--medo-color-text-disabled);
+}
+.medo-code-field--boxes[data-disabled] .medo-code-field__place {
+  background-color: var(--medo-color-action-disabled);
+}
+
+/* What the check says, in the place of the helper text. */
+.medo-code-field__status {
+  display: flex;
+  align-items: center;
+  gap: var(--medo-space-1);
+  padding-inline-start: var(--medo-space-0-5);
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
+}
+/* Empty: out of the flow, but still in the page, so screen readers hear the text when it comes. */
+.medo-code-field__status:empty {
+  position: absolute;
+}
+.medo-code-field:has(> .medo-code-field__status:not(:empty)) > .medo-field__footer {
+  display: none;
+}
+.medo-code-field__right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-1);
+  color: var(--medo-color-feedback-success-text);
+}
+.medo-code-field__right > svg {
+  flex-shrink: 0;
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-code-field__box:focus-within .medo-code-field__place[data-caret]::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .medo-code-field__place {
+    border-color: CanvasText;
+  }
+  .medo-code-field__place[data-active] {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+  }
+  .medo-code-field__place[data-caret]::after {
+    background-color: CanvasText;
+  }
+  .medo-code-field[data-disabled] .medo-code-field__place {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

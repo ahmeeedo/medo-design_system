@@ -79,6 +79,7 @@ export const de: Messages = {
   meter: { target: (value) => `Ziel: ${value}` },
   colorSwatch: { none: 'Keine Farbe', copy: (value) => `${value} kopieren`, copyThis: 'kopieren', copied: 'Kopiert', copyFailed: 'Kopieren nicht möglich. Wert von Hand kopieren.' },
   colorField: { open: 'Farbe wählen', format: 'Format', hex: 'Hex', swatches: 'Vorgeschlagene Farben', invalid: 'Bitte eine Farbe als Hex-Wert eingeben, zum Beispiel #1A2B3C.' },
+  codeField: { checking: 'Code wird geprüft', right: 'Der Code stimmt', wrong: 'Dieser Code stimmt nicht. Bitte prüfen oder einen neuen anfordern.', incomplete: (length) => `Bitte alle ${length} Zeichen eingeben.`, sentWhenComplete: 'Der Code wird geprüft, sobald er vollständig ist.' },
   carousel: {
     carousel: 'Karussell',
     slide: 'Folie',
@@ -186,6 +187,9 @@ export const de: Messages = {
     tooMany: (over) => `${count(over)} zu viel`,
     charactersLeft: (left) => `Noch ${count(left)} Zeichen`,
     charactersTooMany: (over) => `${count(over)} Zeichen zu viel`,
+    showPassword: 'Passwort anzeigen',
+    hidePassword: 'Passwort verbergen',
+    capsLock: 'Die Feststelltaste ist an.',
   },
   upload: {
     title: 'Dateien hierher ziehen',
