@@ -1104,7 +1104,7 @@ export const SparklineTest: Story = {
     await expect(path(rising)).toHaveAttribute('d', 'M0 100 C25 100 25 50 50 50 C75 50 75 0 100 0');
     // The line is 2 px thick at every size, with round ends, in the color of the Sparkline.
     const drawing = getComputedStyle(rising.querySelector('svg')!);
-    await expect(drawing.strokeWidth).toBe('2px');
+    await expect(px(drawing.strokeWidth)).toBe(2);
     await expect(drawing.strokeLinecap).toBe('round');
     await expect(drawing.stroke).toBe(tokenColor('--medo-color-action-primary'));
     await expect(path(rising)).toHaveAttribute('vector-effect', 'non-scaling-stroke');
