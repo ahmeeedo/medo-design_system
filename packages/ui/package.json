@@ -207,6 +207,11 @@
       "types": "./dist/statistics/CategoryBar.d.ts",
       "default": "./dist/statistics/CategoryBar.js"
     },
+    "./tracker": {
+      "@med-o/source": "./src/statistics/Tracker.tsx",
+      "types": "./dist/statistics/Tracker.d.ts",
+      "default": "./dist/statistics/Tracker.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
