@@ -98,8 +98,11 @@ export interface Messages {
     max: (max: string) => string;
   };
   stepper: { label: string; count: (step: number, total: number) => string; completed: string };
-  /** Stat: the word screen readers hear for the arrow of a change, and what stands in place of a number. */
-  stat: { up: string; down: string; flat: string; noData: string };
+  /**
+   * Statistics. Stat: the word screen readers hear for the arrow of a change, and what stands in place of a number.
+   * Category Bar and Tracker: a part with what it stands for (“Direct: 52%”), and the part that holds the rest.
+   */
+  stat: { up: string; down: string; flat: string; noData: string; other: string; part: (name: string, value: string) => string };
   /** Meter: how screen readers hear the mark of a target. */
   meter: { target: (value: string) => string };
   bulkActionBar: { label: string; count: (count: number) => string; clear: string; more: string };

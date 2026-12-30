@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { I18nProvider } from 'react-aria-components';
 import { Package, ShoppingCart, Users } from 'lucide-react';
 import { Stat, StatGroup } from './Stat';
 import { Meter } from './Meter';
 import { BarList } from './BarList';
+import { CategoryBar } from './CategoryBar';
 import { Button } from '../button/Button';
 import { Card } from '../card/Card';
 import { Grid } from '../layout/Layout';
-import { interactionTest, row, slot } from '../story-helpers';
+import { interactionTest, row, slot, tokenColor } from '../story-helpers';
 
 const EURO = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const;
 
@@ -41,6 +42,7 @@ const meta = {
           'A few numbers at the start of a page that say how things stand.',
           'A measured value in a known range, such as storage used or a goal reached: a Meter.',
           'A ranking of a few names by one number, such as the pages people open most: a Bar List.',
+          'The parts that make up one number, such as visits by source: a Category Bar.',
         ],
         whenNot: [
           'Many numbers to compare: use a Table.',
@@ -53,7 +55,7 @@ const meta = {
           'Set the tone when down is good news, as with returns or costs.',
           'Round large numbers: 518M reads faster than 517,893,412.',
         ],
-        dont: ['Show more than five numbers in one group.', 'Put tiles into a StatGroup: outlined and filled Stats stand in a Grid.', 'Use color as the only sign of good or bad.', 'Shorten the label until only insiders know what is counted.'],
+        dont: ['Show more than five numbers in one group.', 'Show a Category Bar without its legend unless the numbers stand beside it: touch screens have no tooltips.', 'Put tiles into a StatGroup: outlined and filled Stats stand in a Grid.', 'Use color as the only sign of good or bad.', 'Shorten the label until only insiders know what is counted.'],
       },
       a11y: {
         notes: [
@@ -64,6 +66,8 @@ const meta = {
           'A Meter is announced as a meter with its name and value. The mark of a target is written out below the bar.',
           'A Bar List is a list: screen readers hear each name with its number. The bars are a picture of the numbers and hidden from them.',
           'A row of a Bar List that opens something is one link with the name and the number of the row; the whole row can be pressed.',
+          'A Category Bar is a list of its parts, each a picture with its name and number. The legend below repeats them and is hidden from screen readers.',
+          'The keyboard reaches a Category Bar with one Tab. The arrow keys, Home and End move between the parts, and each shows its name and number as a tooltip.',
         ],
         // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
         screenReader: {
@@ -72,6 +76,7 @@ const meta = {
             ['Set Trend to “Down” (`trend`), then read the change again.', '“Down” before the change, not only another color.'],
             ['Go to the Meter “Storage used” in the section Meter.', '“Storage used”, “64%”, and the text below the bar.'],
             ['Go to the list “Top pages” in the section Bar List and read its rows.', 'A list with four items, then each name with its number: “/pricing”, “4,210”.'],
+            ['Go to the list “Visits by source” in the section Category Bar and read its parts.', 'A list with three items: “Direct: 52%”, “Search: 31%”, “Social: 17%”, each once.'],
           ],
         },
       },
@@ -96,13 +101,17 @@ const meta = {
           ['medo-bar-list__row', 'One row; `medo-bar-list__bar`, `medo-bar-list__label` and `medo-bar-list__value` inside.'],
           ['medo-bar-list__link', 'The link of a row that opens something; it holds bar, label and number.'],
           ['medo-bar-list__message', 'An error or “No data yet” in place of the rows.'],
+          ['medo-category-bar', 'The Category Bar.'],
+          ['medo-category-bar__bar', 'The bar; each `medo-category-bar__part` takes its share of the length and holds a `medo-stat-part`.'],
+          ['medo-category-bar__legend', 'The legend; `medo-category-bar__entry` with `__dot`, `__name` and `__value`.'],
+          ['medo-stat-part', 'One part of a Category Bar: a picture with a name that takes the focus.'],
         ],
       },
     },
     docs: {
       description: {
         component:
-          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`.',
+          'A Stat shows one number with its label and, if wanted, how it changed. Plain, it stands in a `Card` or in the row of a `StatGroup`; `outlined` or `filled`, it is a tile of its own, and several tiles stand in a `Grid`. The area below the number takes anything that explains it. A `Meter` shows a measured value in a range, as a bar or as a ring. A `BarList` ranks a few names by one number. A `CategoryBar` shows the parts that make up a number. Styles: `medo-stat`, `medo-meter`, `medo-bar-list`, `medo-category-bar`.',
       },
     },
   },
@@ -329,6 +338,82 @@ export const BarListStates: Story = {
         }
       />
     </Grid>
+  ),
+};
+
+const SOURCES = [
+  { label: 'Direct', value: 12574 },
+  { label: 'Search', value: 7496 },
+  { label: 'Social', value: 4110 },
+];
+
+export const CategoryBarBasic: Story = {
+  name: 'Category Bar',
+  parameters: { docs: { description: { story: 'The parts of a number, side by side in one bar. The legend names each part and its share, and every part shows the same words as a tooltip.' } } },
+  render: () => <CategoryBar aria-label="Visits by source" items={SOURCES} style={narrow} />,
+};
+
+export const CategoryBarWithStat: Story = {
+  name: 'Category Bar with a Stat',
+  parameters: { docs: { description: { story: 'Below a Stat the bar explains what the number is made of.' } } },
+  render: () => (
+    <Card title="Visits" subtitle="Last 30 days" style={narrow}>
+      <Stat label="All sources" value={24180} change="+12%" trend="up" comparison="from the 30 days before">
+        <CategoryBar aria-label="Visits by source" items={SOURCES} />
+      </Stat>
+    </Card>
+  ),
+};
+
+export const CategoryBarNumbers: Story = {
+  name: 'Category Bar with numbers',
+  parameters: {
+    docs: { description: { story: 'With `formatOptions` the legend shows the numbers themselves. Eight parts have a color; from the ninth on, the last part is “Other” and holds the rest.' } },
+  },
+  render: () => (
+    <Grid minItemSize="var(--medo-size-width-lg)">
+      <CategoryBar
+        aria-label="Costs by team"
+        formatOptions={EURO}
+        items={[
+          { label: 'Engineering', value: 48200 },
+          { label: 'Design', value: 21400 },
+          { label: 'Marketing', value: 17900 },
+          { label: 'Sales', value: 12300 },
+          { label: 'Support', value: 8600 },
+        ]}
+      />
+      <CategoryBar
+        aria-label="Visits by country"
+        items={[
+          { label: 'Germany', value: 30 },
+          { label: 'France', value: 18 },
+          { label: 'Spain', value: 13 },
+          { label: 'Italy', value: 10 },
+          { label: 'Poland', value: 8 },
+          { label: 'Netherlands', value: 7 },
+          { label: 'Austria', value: 5 },
+          { label: 'Sweden', value: 4 },
+          { label: 'Denmark', value: 3 },
+          { label: 'Ireland', value: 2 },
+        ]}
+      />
+    </Grid>
+  ),
+};
+
+export const CategoryBarAlone: Story = {
+  name: 'Category Bar without a legend',
+  parameters: { docs: { description: { story: 'Only where the numbers stand beside the bar, as in this row of Stats. Touch screens show no tooltips.' } } },
+  render: () => (
+    <div className="medo-stack medo-gap-group">
+      <CategoryBar aria-label="Visits by source" legend="none" items={SOURCES} />
+      <StatGroup aria-label="Visits by source">
+        {SOURCES.map((source) => (
+          <Stat key={source.label} size="sm" label={source.label} value={source.value} />
+        ))}
+      </StatGroup>
+    </div>
   ),
 };
 
@@ -668,5 +753,116 @@ export const BarListTest: Story = {
     await expect(within(error).getByText('Could not load the pages')).toBeVisible();
     await expect(within(error).getByRole('button', { name: 'Try again' })).toBeVisible();
     await expect(within(error).queryByRole('list')).toBeNull();
+  },
+};
+
+export const CategoryBarTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: Category Bar',
+  render: () => (
+    <div className="medo-stack medo-gap-group" style={narrow}>
+      <div data-testid="basic">
+        <CategoryBar aria-label="Visits by source" items={[{ label: 'Direct', value: 52 }, { label: 'Search', value: 31 }, { label: 'Social', value: 17 }]} />
+      </div>
+      <div data-testid="alone">
+        <CategoryBar aria-label="Bar alone" legend="none" items={SOURCES} />
+      </div>
+      <div data-testid="edges">
+        <CategoryBar aria-label="Edges" items={[{ label: 'Large', value: 100000 }, { label: 'Tiny', value: 1 }, { label: 'Zero', value: 0 }, { label: 'Below zero', value: -20 }]} />
+      </div>
+      <CategoryBar aria-label="Fractions" items={[{ label: 'Half', value: 0.5 }, { label: 'Quarter', value: 0.25 }, { label: 'Another quarter', value: 0.25 }]} />
+      <div data-testid="money">
+        <CategoryBar aria-label="Costs" formatOptions={EURO} items={[{ label: 'Design', value: 12400 }, { label: 'Sales', value: 7600 }]} />
+      </div>
+      <div data-testid="many">
+        <CategoryBar aria-label="Ten parts" items={Array.from({ length: 10 }, (_, index) => ({ label: `Part ${index + 1}`, value: 10 }))} />
+      </div>
+      <CategoryBar aria-label="Eight parts" items={Array.from({ length: 8 }, (_, index) => ({ label: `Part ${index + 1}`, value: 10 }))} />
+      <I18nProvider locale="de-DE">
+        <CategoryBar aria-label="Zehn Teile" items={Array.from({ length: 10 }, (_, index) => ({ label: `Teil ${index + 1}`, value: 10 }))} />
+      </I18nProvider>
+      <I18nProvider locale="ar-EG">
+        <CategoryBar aria-label="Right to left" legend="none" items={SOURCES} />
+      </I18nProvider>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const list = (name: string) => canvas.getByRole('list', { name });
+    const pictures = (el: HTMLElement) => within(el).getAllByRole('img');
+    const names = (el: HTMLElement) => pictures(el).map((part) => part.getAttribute('aria-label'));
+    const width = (el: Element | null) => el!.getBoundingClientRect().width;
+    const tooltip = () => document.querySelector('.medo-tooltip:not([data-exiting])');
+    // A list of its parts, each a picture with its name and its share of the sum.
+    const bar = list('Visits by source');
+    await expect(within(bar).getAllByRole('listitem')).toHaveLength(3);
+    await expect(names(bar)).toEqual(['Direct: 52%', 'Search: 31%', 'Social: 17%']);
+    // Each part is as long as its share, in the colors for data, with a gap between neighbors.
+    const [direct, search, social] = pictures(bar);
+    const room = width(direct) + width(search) + width(social);
+    await expect(Math.abs(width(direct) / room - 0.52)).toBeLessThan(0.01);
+    await expect(Math.abs(width(social) / room - 0.17)).toBeLessThan(0.01);
+    await expect(px(getComputedStyle(bar).height)).toBe(8);
+    await expect(Math.round(search.getBoundingClientRect().left - direct.getBoundingClientRect().right)).toBe(2);
+    await expect(getComputedStyle(direct).backgroundColor).toBe(tokenColor('--medo-color-data-1'));
+    await expect(getComputedStyle(search).backgroundColor).toBe(tokenColor('--medo-color-data-2'));
+    await expect(getComputedStyle(social).backgroundColor).toBe(tokenColor('--medo-color-data-3'));
+    // The legend repeats the bar for the eyes: names, numbers and the same colors. Screen readers get the bar only.
+    const legend = canvas.getByTestId('basic').querySelector<HTMLElement>('.medo-category-bar__legend')!;
+    await expect(legend).toHaveAttribute('aria-hidden', 'true');
+    await expect([...legend.children].map((entry) => entry.textContent)).toEqual(['Direct52%', 'Search31%', 'Social17%']);
+    await expect(getComputedStyle(legend.querySelectorAll('.medo-category-bar__dot')[1]).backgroundColor).toBe(tokenColor('--medo-color-data-2'));
+    // Without the legend the list still says everything.
+    await expect(canvas.getByTestId('alone').querySelector('.medo-category-bar__legend')).toBeNull();
+    await expect(names(list('Bar alone'))).toEqual(['Direct: 52%', 'Search: 31%', 'Social: 17%']);
+    // Edges: a tiny part stays a dot, a part of zero or less has no picture but stays in the list and in the legend.
+    const edges = list('Edges');
+    await expect(names(edges)).toEqual(['Large: 100%', 'Tiny: 0%']);
+    await expect(px(getComputedStyle(pictures(edges)[1]).width)).toBe(8);
+    await expect(within(edges).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['', '', 'Zero: 0%', 'Below zero: 0%']);
+    await expect(canvas.getByTestId('edges').querySelectorAll('.medo-category-bar__entry')).toHaveLength(4);
+    // Numbers below one fill the bar all the same.
+    const fractions = list('Fractions');
+    await expect(names(fractions)).toEqual(['Half: 50%', 'Quarter: 25%', 'Another quarter: 25%']);
+    await expect(Math.abs(pictures(fractions)[2].getBoundingClientRect().right - fractions.getBoundingClientRect().right)).toBeLessThan(1);
+    // With formatOptions the numbers themselves.
+    await expect(names(list('Costs'))).toEqual(['Design: €12,400', 'Sales: €7,600']);
+    await expect(canvas.getByTestId('money').querySelector('.medo-category-bar__value')).toHaveTextContent('€12,400');
+    // Eight colors: eight parts stand as they are; from the ninth on the last part holds the rest.
+    await expect(names(list('Eight parts'))[7]).toBe('Part 8: 13%');
+    const many = list('Ten parts');
+    await expect(names(many)).toHaveLength(8);
+    await expect(names(many)[7]).toBe('Other: 30%');
+    await expect(getComputedStyle(pictures(many)[7]).backgroundColor).toBe(tokenColor('--medo-color-data-8'));
+    await expect(names(list('Zehn Teile'))[7]).toBe('Sonstige: 30\u00a0%');
+    // The keyboard: one part takes the Tab key, the arrow keys, Home and End move between the parts.
+    const tabStops = (el: HTMLElement) => pictures(el).filter((part) => part.tabIndex === 0);
+    await expect(tabStops(bar)).toEqual([direct]);
+    direct.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(search).toHaveFocus();
+    await expect(tabStops(bar)).toEqual([search]);
+    // The part that has the focus shows its words as a tooltip.
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Search: 31%'));
+    await userEvent.keyboard('{End}');
+    await expect(social).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(social).toHaveFocus();
+    await userEvent.keyboard('{Home}');
+    await expect(direct).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(direct).toHaveFocus();
+    // From right to left the arrow keys follow the eye.
+    const rtl = pictures(list('Right to left'));
+    rtl[0].focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(rtl[1]).toHaveFocus();
+    (document.activeElement as HTMLElement).blur();
+    await waitFor(() => expect(tooltip()).toBeNull());
+    // The pointer shows the same tooltip. It moves over the bar first, as a real pointer does.
+    await userEvent.hover(bar);
+    await userEvent.hover(social);
+    await waitFor(() => expect(tooltip()).toHaveTextContent('Social: 17%'));
+    await userEvent.unhover(social);
+    await waitFor(() => expect(tooltip()).toBeNull());
   },
 };

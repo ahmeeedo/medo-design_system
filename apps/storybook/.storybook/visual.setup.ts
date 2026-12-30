@@ -34,10 +34,15 @@ afterEach(async (context) => {
   corner.style.cssText = 'position: fixed; inset: 0 auto auto 0; z-index: 2147483647; inline-size: 1px; block-size: 1px;';
   document.body.append(corner);
   await userEvent.hover(corner);
-  corner.remove();
 
-  // Component as folder, story as file: light/components-actions-button/variants.png
-  await expect.element(page.elementLocator(document.body)).toMatchScreenshot(story.id.replace('--', '/'), {
-    screenshotOptions: { animations: 'disabled', caret: 'hide' },
-  });
+  try {
+    // Component as folder, story as file: light/components-actions-button/variants.png
+    await expect.element(page.elementLocator(document.body)).toMatchScreenshot(story.id.replace('--', '/'), {
+      screenshotOptions: { animations: 'disabled', caret: 'hide' },
+    });
+  } finally {
+    // The target stays until the shot is taken: without it the pointer would rest on whatever the story has in
+    // its corner, and a part with a tooltip there would show it.
+    corner.remove();
+  }
 });

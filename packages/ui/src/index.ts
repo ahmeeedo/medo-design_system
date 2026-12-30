@@ -84,6 +84,8 @@ export { Meter } from './statistics/Meter';
 export type { MeterProps, MeterTone } from './statistics/Meter';
 export { BarList } from './statistics/BarList';
 export type { BarListProps, BarListItem } from './statistics/BarList';
+export { CategoryBar } from './statistics/CategoryBar';
+export type { CategoryBarProps, CategoryBarItem } from './statistics/CategoryBar';
 export { EmptyState } from './empty-state/EmptyState';
 export type { EmptyStateProps, EmptyStateAction, EmptyStateType, EmptyStateSize } from './empty-state/EmptyState';
 export { Pagination } from './pagination/Pagination';

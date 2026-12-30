@@ -202,6 +202,11 @@
       "types": "./dist/statistics/BarList.d.ts",
       "default": "./dist/statistics/BarList.js"
     },
+    "./category-bar": {
+      "@med-o/source": "./src/statistics/CategoryBar.tsx",
+      "types": "./dist/statistics/CategoryBar.d.ts",
+      "default": "./dist/statistics/CategoryBar.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
