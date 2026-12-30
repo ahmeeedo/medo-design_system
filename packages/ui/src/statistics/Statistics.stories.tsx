@@ -59,6 +59,7 @@ const meta = {
           'Set the tone when down is good news, as with returns or costs.',
           'Round large numbers: 518M reads faster than 517,893,412.',
           'Say the state of today in words beside a Tracker, as a Badge or in a Stat. The blocks show the history.',
+          'Keep the value of a Meter visible, or show the number beside it.',
         ],
         dont: ['Show more than five numbers in one group.', 'Show a Category Bar without its legend unless the numbers stand beside it: a tooltip is no place for what everybody needs.', 'Put tiles into a StatGroup: outlined and filled Stats stand in a Grid.', 'Use color as the only sign of good or bad.', 'Shorten the label until only insiders know what is counted.'],
       },
@@ -72,7 +73,8 @@ const meta = {
           'A Bar List is a list: screen readers hear each name with its number. The bars are a picture of the numbers and hidden from them.',
           'A row of a Bar List that opens something is one link with the name and the number of the row; the whole row can be pressed.',
           'A Category Bar is a list of its parts, each a picture with its name and number. The legend below repeats them and is hidden from screen readers.',
-          'A Tracker is a list of its blocks, each a picture with its label and its state in words. The color of a block is never the only sign.',
+          'A Tracker is a list of its blocks, each a picture with its label and its state in words. The color of a block is never the only sign: the worse its state, the lower the block.',
+          'The colors for data have a contrast of 3 : 1 or more against every content surface, so marks without a number beside them, such as the blocks of a Tracker, stay visible.',
           'The keyboard reaches a Category Bar or a Tracker with one Tab. The arrow keys, Home and End move between the parts, and each shows its words as a tooltip.',
           'On a touch screen a tap on a part shows its tooltip, and a finger that moves along the row shows one part after the other.',
           'A Sparkline is a picture. With `aria-label` screen readers hear what it shows; without one it is hidden from them, which is right when the Stat beside it says the change in words.',
@@ -115,11 +117,11 @@ const meta = {
           ['medo-category-bar__bar', 'The bar; each `medo-category-bar__part` takes its share of the length and holds a `medo-stat-part`.'],
           ['medo-category-bar__legend', 'The legend; `medo-category-bar__entry` with `__dot`, `__name` and `__value`.'],
           ['medo-stat-part', 'One part of a Category Bar or one block of a Tracker: a picture with a name that takes the focus.'],
-          ['medo-stat-part--{tone}', '`success`, `warning`, `danger`, `neutral`: the color of a block.'],
+          ['medo-stat-part--{tone}', '`success`, `warning`, `danger`, `neutral`: the state of a block, as a color for data and as a height.'],
           ['medo-tracker', 'The Tracker; `medo-tracker__blocks` holds one `medo-tracker__block` per item.'],
           ['medo-tracker__scale', 'The texts below the first and the last block.'],
-          ['medo-sparkline', 'The Sparkline; `medo-sparkline--line` or `medo-sparkline--bars`. Its `color` is the color of the line and the bars.'],
-          ['medo-sparkline__bar', 'One bar; `medo-sparkline__bar--muted` steps back behind the bar that stands out.'],
+          ['medo-sparkline', 'The Sparkline; `medo-sparkline--line` or `medo-sparkline--bars`.'],
+          ['medo-sparkline__bar', 'One bar; `medo-sparkline__bar--strong` stands out, `medo-sparkline__bar--muted` steps back.'],
         ],
       },
     },
@@ -383,7 +385,7 @@ export const CategoryBarWithStat: Story = {
 export const CategoryBarNumbers: Story = {
   name: 'Category Bar with numbers',
   parameters: {
-    docs: { description: { story: 'With `formatOptions` the legend shows the numbers themselves. Eight parts have a color; from the ninth on, the last part is “Other” and holds the rest.' } },
+    docs: { description: { story: 'With `formatOptions` the legend shows the numbers themselves. Eight parts have a color of their own; what comes after them is one part “Other” in the neutral color.' } },
   },
   render: () => (
     <Grid minItemSize="var(--medo-size-width-lg)">
@@ -445,7 +447,12 @@ const UPTIME: TrackerItem[] = Array.from({ length: 30 }, (_, index) => ({ label:
 export const TrackerBasic: Story = {
   name: 'Tracker',
   parameters: {
-    docs: { description: { story: 'The state of something over time, one block per day. Each block says its day and its state in words: as a tooltip, on focus, and under a finger that moves along the row.' } },
+    docs: {
+      description: {
+        story:
+          'The state of something over time, one block per day. The state shows as a color and as a height: the worse the day, the lower its block. Each block says its day and its state in words: as a tooltip, on focus, and under a finger that moves along the row.',
+      },
+    },
   },
   render: () => <Tracker aria-label="Uptime, last 30 days" items={UPTIME} startLabel="30 days ago" endLabel="Today" style={narrow} />,
 };
@@ -518,7 +525,9 @@ export const SparklineWithStat: Story = {
 
 export const SparklineBars: Story = {
   name: 'Sparkline bars',
-  parameters: { docs: { description: { story: 'One bar stands out and the others step back: the newest by default, the highest with `emphasis="highest"`. With `emphasis="none"` all bars are alike.' } } },
+  parameters: {
+    docs: { description: { story: 'One bar stands out and the others step back in a lighter color: the newest by default, the highest with `emphasis="highest"`. With `emphasis="none"` all bars are alike.' } },
+  },
   render: () => (
     <div style={{ ...row, gap: 'var(--medo-space-8)' }}>
       <Sparkline type="bars" aria-label="Orders per day this week, most of them today" values={ORDERS} />
@@ -889,6 +898,7 @@ export const CategoryBarTest: Story = {
         <CategoryBar aria-label="Ten parts" items={Array.from({ length: 10 }, (_, index) => ({ label: `Part ${index + 1}`, value: 10 }))} />
       </div>
       <CategoryBar aria-label="Eight parts" items={Array.from({ length: 8 }, (_, index) => ({ label: `Part ${index + 1}`, value: 10 }))} />
+      <CategoryBar aria-label="Nine parts" items={Array.from({ length: 9 }, (_, index) => ({ label: `Part ${index + 1}`, value: 10 }))} />
       <I18nProvider locale="de-DE">
         <CategoryBar aria-label="Zehn Teile" items={Array.from({ length: 10 }, (_, index) => ({ label: `Teil ${index + 1}`, value: 10 }))} />
       </I18nProvider>
@@ -938,13 +948,20 @@ export const CategoryBarTest: Story = {
     // With formatOptions the numbers themselves.
     await expect(names(list('Costs'))).toEqual(['Design: €12,400', 'Sales: €7,600']);
     await expect(canvas.getByTestId('money').querySelector('.medo-category-bar__value')).toHaveTextContent('€12,400');
-    // Eight colors: eight parts stand as they are; from the ninth on the last part holds the rest.
+    // Eight colors: eight parts have their own. A ninth keeps its name in the neutral color; several after the eighth are one part.
     await expect(names(list('Eight parts'))[7]).toBe('Part 8: 13%');
+    const nine = list('Nine parts');
+    await expect(names(nine)).toHaveLength(9);
+    await expect(names(nine)[8]).toBe('Part 9: 11%');
+    await expect(getComputedStyle(pictures(nine)[7]).backgroundColor).toBe(tokenColor('--medo-color-data-8'));
+    await expect(getComputedStyle(pictures(nine)[8]).backgroundColor).toBe(tokenColor('--medo-color-data-neutral'));
     const many = list('Ten parts');
-    await expect(names(many)).toHaveLength(8);
-    await expect(names(many)[7]).toBe('Other: 30%');
-    await expect(getComputedStyle(pictures(many)[7]).backgroundColor).toBe(tokenColor('--medo-color-data-8'));
-    await expect(names(list('Zehn Teile'))[7]).toBe('Sonstige: 30\u00a0%');
+    await expect(names(many)).toHaveLength(9);
+    await expect(names(many)[7]).toBe('Part 8: 10%');
+    await expect(names(many)[8]).toBe('Other: 20%');
+    await expect(getComputedStyle(pictures(many)[8]).backgroundColor).toBe(tokenColor('--medo-color-data-neutral'));
+    await expect(canvas.getByTestId('many').querySelectorAll('.medo-category-bar__entry')).toHaveLength(9);
+    await expect(names(list('Zehn Teile'))[8]).toBe('Sonstige: 20\u00a0%');
     // The keyboard: one part takes the Tab key, the arrow keys, Home and End move between the parts.
     const tabStops = (el: HTMLElement) => pictures(el).filter((part) => part.tabIndex === 0);
     await expect(tabStops(bar)).toEqual([direct]);
@@ -1016,19 +1033,28 @@ export const TrackerTest: Story = {
     await expect(blocks[0]).toHaveAccessibleName('Dec 1: No data');
     await expect(blocks[16]).toHaveAccessibleName('Dec 17: Down for 14 minutes');
     await expect(blocks[29]).toHaveAccessibleName('Dec 30: No problems');
-    // The blocks share the width of the row, 28 px high, with a gap between neighbors.
+    // The blocks share the width of the row, with a gap between neighbors. Every picture fills its slot of 28 px.
     const widths = blocks.map((block) => block.getBoundingClientRect().width);
     await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(0.5);
     await expect(px(getComputedStyle(row).height)).toBe(28);
+    await expect(blocks.map((block) => px(getComputedStyle(block).height)).every((height) => height === 28)).toBe(true);
     await expect(Math.round(blocks[1].getBoundingClientRect().left - blocks[0].getBoundingClientRect().right)).toBe(2);
     await expect(Math.abs(blocks[29].getBoundingClientRect().right - row.getBoundingClientRect().right)).toBeLessThan(1);
-    // The tone sets the color; a block without a tone is neutral.
-    await expect(getComputedStyle(blocks[0]).backgroundColor).toBe(tokenColor('--medo-color-border-default'));
-    await expect(getComputedStyle(blocks[5]).backgroundColor).toBe(tokenColor('--medo-color-feedback-success-solid'));
-    await expect(getComputedStyle(blocks[11]).backgroundColor).toBe(tokenColor('--medo-color-feedback-warning-solid'));
-    await expect(getComputedStyle(blocks[16]).backgroundColor).toBe(tokenColor('--medo-color-feedback-danger-solid'));
+    // The state sets a color for data and a height: the worse the state, the lower the block. Without a tone a block is neutral.
+    const mark = (block: HTMLElement) => getComputedStyle(block, '::after');
+    await expect(mark(blocks[5]).backgroundColor).toBe(tokenColor('--medo-color-data-success'));
+    await expect(mark(blocks[11]).backgroundColor).toBe(tokenColor('--medo-color-data-warning'));
+    await expect(mark(blocks[16]).backgroundColor).toBe(tokenColor('--medo-color-data-danger'));
+    await expect(mark(blocks[0]).backgroundColor).toBe(tokenColor('--medo-color-data-neutral'));
+    await expect([blocks[5], blocks[11], blocks[16], blocks[0]].map((block) => Math.round(parseFloat(mark(block).height)))).toEqual([28, 19, 9, 4]);
+    await expect(mark(blocks[16]).bottom).toBe(mark(blocks[5]).bottom);
+    // The rest of the slot has a light wash of the same color, so a day with a problem stays a full column.
+    const wash = getComputedStyle(blocks[16], '::before');
+    await expect(px(wash.height)).toBe(28);
+    await expect(wash.backgroundColor).toBe(tokenColor('--medo-color-data-danger'));
+    await expect(parseFloat(wash.opacity)).toBeLessThan(0.5);
     const bare = pictures(list('Without a scale'));
-    await expect(getComputedStyle(bare[2]).backgroundColor).toBe(tokenColor('--medo-color-border-default'));
+    await expect(mark(bare[2]).backgroundColor).toBe(tokenColor('--medo-color-data-neutral'));
     // Two blocks with the same label both stand. The scale shows only with a text.
     await expect(bare.map((block) => block.getAttribute('aria-label'))).toEqual(['Same: Fine', 'Same: Fine', 'No tone: Unknown']);
     const scale = canvas.getByTestId('uptime').querySelector('.medo-tracker__scale')!;
@@ -1106,7 +1132,7 @@ export const SparklineTest: Story = {
     const drawing = getComputedStyle(rising.querySelector('svg')!);
     await expect(px(drawing.strokeWidth)).toBe(2);
     await expect(drawing.strokeLinecap).toBe('round');
-    await expect(drawing.stroke).toBe(tokenColor('--medo-color-action-primary'));
+    await expect(drawing.stroke).toBe(tokenColor('--medo-color-data-1'));
     await expect(path(rising)).toHaveAttribute('vector-effect', 'non-scaling-stroke');
     const wide = picture('Wide');
     await expect(size(wide)[0]).toBeGreaterThan(96);
@@ -1132,12 +1158,15 @@ export const SparklineTest: Story = {
     await expect(Math.abs(first.width / (second.left - first.right) - 2)).toBeLessThan(0.05);
     await expect(Math.abs(bars('Bars')[4].getBoundingClientRect().right - picture('Bars').getBoundingClientRect().right)).toBeLessThan(0.5);
     await expect(Math.round(first.bottom)).toBe(Math.round(picture('Bars').getBoundingClientRect().bottom));
-    // One bar stands out: the newest, the highest, or none.
-    const standsOut = (name: string) => bars(name).map((bar) => getComputedStyle(bar).opacity === '1');
-    await expect(standsOut('Bars')).toEqual([false, false, false, false, true]);
-    await expect(standsOut('Highest')).toEqual([false, false, true, false, false]);
-    await expect(standsOut('All alike')).toEqual([true, true]);
-    await expect(getComputedStyle(bars('Bars')[0]).opacity).toBe('0.4');
-    await expect(getComputedStyle(bars('Bars')[4]).backgroundColor).toBe(tokenColor('--medo-color-action-primary'));
+    // One bar stands out and the others step back, both in colors for data: the newest, the highest, or none.
+    const colors = (name: string) => bars(name).map((bar) => getComputedStyle(bar).backgroundColor);
+    const strong = tokenColor('--medo-color-data-strong');
+    const muted = tokenColor('--medo-color-data-muted');
+    const alike = tokenColor('--medo-color-data-1');
+    await expect(colors('Bars')).toEqual([muted, muted, muted, muted, strong]);
+    await expect(colors('Highest')).toEqual([muted, muted, strong, muted, muted]);
+    await expect(colors('All alike')).toEqual([alike, alike]);
+    await expect(muted).not.toBe(strong);
+    await expect(bars('Bars').every((bar) => getComputedStyle(bar).opacity === '1')).toBe(true);
   },
 };

@@ -18,7 +18,8 @@ export interface CategoryBarItem {
 export interface CategoryBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /**
    * The parts of the whole, in a fixed order: each part takes the next color for data, so a part keeps its color as long
-   * as its place stays. Eight parts at most; with more, the eighth is “Other” and holds the rest.
+   * as its place stays. Eight parts have a color of their own. A ninth stands in the neutral color; with more, the
+   * parts from the ninth on are one part “Other”.
    */
   items: CategoryBarItem[];
   /** What the whole is, for screen readers: “Visits by source”. */
@@ -42,14 +43,14 @@ export function CategoryBar({ items, formatOptions, legend = 'list', className, 
   const { locale } = useLocale();
   const parts = useMemo(() => {
     const format = new Intl.NumberFormat(locale, formatOptions ?? { style: 'percent', maximumFractionDigits: 0 });
-    // More parts than colors: the last color stands for all the rest.
-    const rest = items.slice(COLORS - 1);
-    const kept: CategoryBarItem[] = rest.length > 1 ? [...items.slice(0, COLORS - 1), { id: 'medo-other', label: m.stat.other, value: rest.reduce((sum, item) => sum + Math.max(0, item.value), 0) }] : items;
+    // More parts than colors: what comes after the eighth stands in the neutral color, several of them as one part.
+    const rest = items.slice(COLORS);
+    const kept: CategoryBarItem[] = rest.length > 1 ? [...items.slice(0, COLORS), { id: 'medo-other', label: m.stat.other, value: rest.reduce((sum, item) => sum + Math.max(0, item.value), 0) }] : items;
     const total = kept.reduce((sum, item) => sum + Math.max(0, item.value), 0);
     return kept.map((item, index) => {
       const value = Math.max(0, item.value);
       const text = format.format(formatOptions ? item.value : total > 0 ? value / total : 0);
-      return { key: item.id ?? item.label, label: item.label, share: total > 0 ? value / total : 0, text, color: `var(--medo-color-data-${index + 1})` };
+      return { key: item.id ?? item.label, label: item.label, share: total > 0 ? value / total : 0, text, color: index < COLORS ? `var(--medo-color-data-${index + 1})` : 'var(--medo-color-data-neutral)' };
     });
   }, [items, formatOptions, locale, m]);
   return (

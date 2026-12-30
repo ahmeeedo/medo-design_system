@@ -567,6 +567,36 @@
         "$type": "color",
         "$value": "{color.rose.800}",
         "$description": "Color for data, place 8, for more than five series. Not a state: danger has its own tokens."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.emerald.600}",
+        "$description": "State in data: all is well. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too; color is never the only sign."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.orange.600}",
+        "$description": "State in data: something needs attention. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.800}",
+        "$description": "State in data: a failure or an outage. For a mark that stands for a state, such as a block of a Tracker. 3 : 1 or more against every content surface. Say the state in words too."
+      },
+      "neutral": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "A mark without a state or without data, and the part that holds the rest (“Other”) when there are more parts than colors for data. 3 : 1 or more against every content surface."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.primary.400}",
+        "$description": "A mark of the brand series that steps back behind the one that stands out, such as the older bars of a Sparkline. 3 : 1 or more against every content surface."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "The mark of the brand series that stands out, such as the newest bar of a Sparkline. Use it with data/muted."
       }
     }
   }

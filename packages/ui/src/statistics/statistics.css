@@ -441,6 +441,7 @@
    system removes backgrounds and draws the border, so the bar stays. */
 .medo-bar-list__bar {
   grid-area: 1 / 1;
+  box-sizing: border-box;
   align-self: stretch;
   justify-self: start;
   min-inline-size: var(--medo-space-1);
@@ -533,11 +534,13 @@
  *
  *   Each part fills its list item and says in words what it stands for. One part of a list takes the Tab key
  *   (tabindex="0"), the others have tabindex="-1" and are reached with the arrow keys.
- *   medo-stat-part--success, --warning, --danger, --neutral: the color of a state, for the blocks of a Tracker.
+ *   medo-stat-part--success, --warning, --danger, --neutral: the state of a block of a Tracker, as a color for
+ *   data and as a height.
  */
 
 .medo-stat-part {
   display: block;
+  box-sizing: border-box;
   block-size: 100%;
   border: var(--medo-border-width-thin) solid transparent;
   border-radius: var(--medo-radius-sm);
@@ -550,21 +553,26 @@
   outline-offset: var(--medo-space-0-5);
 }
 
-/* The tones of a state, set by the product. Neutral stands for a time without data. */
+/* The states of a block, set by the product. Each has a color for data and a height of its own, so the state
+   shows in shape too and color is never the only sign: the worse the state, the lower the block. Neutral stands
+   for a time without data. */
 .medo-stat-part--success {
-  --_color: var(--medo-color-feedback-success-solid);
+  --_color: var(--medo-color-data-success);
 }
 
 .medo-stat-part--warning {
-  --_color: var(--medo-color-feedback-warning-solid);
+  --_color: var(--medo-color-data-warning);
+  --_share: calc(100% * 2 / 3);
 }
 
 .medo-stat-part--danger {
-  --_color: var(--medo-color-feedback-danger-solid);
+  --_color: var(--medo-color-data-danger);
+  --_share: calc(100% / 3);
 }
 
 .medo-stat-part--neutral {
-  --_color: var(--medo-color-border-default);
+  --_color: var(--medo-color-data-neutral);
+  --_share: var(--medo-space-1);
 }
 
 /**
@@ -627,6 +635,7 @@
 
 .medo-category-bar__dot {
   flex: none;
+  box-sizing: border-box;
   inline-size: var(--medo-space-2);
   block-size: var(--medo-space-2);
   border: var(--medo-border-width-thin) solid transparent;
@@ -663,7 +672,8 @@
  *     <div class="medo-tracker__scale"><span>30 days ago</span><span>Today</span></div>          optional
  *   </div>
  *
- *   The blocks share the width of the row. The color is never the only sign: each block says its state in words.
+ *   The blocks share the width of the row. The color is never the only sign: a block is the lower, the worse its
+ *   state, and each block says its state in words.
  */
 
 .medo-tracker {
@@ -693,6 +703,36 @@
   min-inline-size: 0;
 }
 
+/* The picture fills its slot, so the pointer, a finger and the focus ring have the whole height. The color stands
+   on the ground of the slot, as high as the state says (::after). A light wash of the same color fills the rest of
+   the slot (::before), so a day with a problem stays a full column to the eye; the wash carries no information. */
+.medo-tracker .medo-stat-part {
+  position: relative;
+  border: 0;
+  background: none;
+}
+
+.medo-tracker .medo-stat-part::before,
+.medo-tracker .medo-stat-part::after {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-radius: var(--medo-radius-sm);
+  background: var(--_color);
+}
+
+.medo-tracker .medo-stat-part::before {
+  inset-block-start: 0;
+  opacity: var(--medo-opacity-20);
+}
+
+.medo-tracker .medo-stat-part::after {
+  block-size: var(--_share, 100%);
+  border: var(--medo-border-width-thin) solid transparent;
+}
+
 .medo-tracker__scale {
   display: flex;
   justify-content: space-between;
@@ -710,10 +750,12 @@
  *
  *   <span class="medo-sparkline medo-sparkline--bars" style="--_count: 7" aria-hidden="true">
  *     <span class="medo-sparkline__bar medo-sparkline__bar--muted" style="block-size: 44%"></span> …
+ *     <span class="medo-sparkline__bar medo-sparkline__bar--strong" style="block-size: 100%"></span>
  *   </span>
  *
  *   The line keeps its thickness at every size. A bar is twice as wide as the gap beside it; --_count is the number
- *   of bars. medo-sparkline__bar--muted steps back behind the bar that stands out.
+ *   of bars. medo-sparkline__bar--strong is the bar that stands out, medo-sparkline__bar--muted the ones that step
+ *   back; without either all bars have the first color for data.
  */
 
 .medo-sparkline {
@@ -722,7 +764,6 @@
   inline-size: var(--medo-space-24);
   block-size: var(--medo-space-8);
   vertical-align: middle;
-  color: var(--medo-color-action-primary);
 }
 
 /* Room for half the line on every side, so its round ends and its highest point stay inside the box. */
@@ -735,7 +776,7 @@
   block-size: 100%;
   overflow: visible;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--medo-color-data-1);
   stroke-width: var(--medo-border-width-thick);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -749,14 +790,20 @@
 /* Every bar shows at least a stub, so a day of zero is a place in the row and not a hole. */
 .medo-sparkline__bar {
   flex: 1 1 0;
+  box-sizing: border-box;
   min-block-size: var(--medo-border-width-thick);
   border: var(--medo-border-width-thin) solid transparent;
   border-radius: var(--medo-radius-sm);
-  background: currentColor;
+  background: var(--medo-color-data-1);
 }
 
+/* One bar stands out, the others step back. Both keep 3 : 1 against the surface. */
 .medo-sparkline__bar--muted {
-  opacity: var(--medo-opacity-40);
+  background: var(--medo-color-data-muted);
+}
+
+.medo-sparkline__bar--strong {
+  background: var(--medo-color-data-strong);
 }
 
 @media (forced-colors: active) {
