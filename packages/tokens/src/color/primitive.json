@@ -495,6 +495,11 @@
         "$type": "color",
         "$value": "#0f172b29",
         "$description": "Slate at 16%: state layers and shadows in Light; in UI use state/* and shadow/* tokens."
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#0f172b80",
+        "$description": "Slate at 50%: the edge of a color sample in Light; in UI use border/swatch."
       }
     },
     "black-alpha": {
@@ -534,6 +539,11 @@
         "$type": "color",
         "$value": "#ffffff29",
         "$description": "White at 16%: state layers in Dark and on media; in UI use state/* tokens."
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#ffffff80",
+        "$description": "White at 50%: the edge of a color sample in Dark; in UI use border/swatch."
       }
     },
     "orange": {

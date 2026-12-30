@@ -73,6 +73,7 @@ export const en: Messages = {
   stepper: { label: 'Progress', count: (step, total) => `Step ${step} of ${total}`, completed: 'completed' },
   stat: { up: 'Up', down: 'Down', flat: 'No change', noData: 'No data yet', other: 'Other', part: (name, value) => `${name}: ${value}` },
   meter: { target: (value) => `Target: ${value}` },
+  colorSwatch: { none: 'No color', copy: (value) => `copy ${value}`, copyThis: 'copy', copied: 'Copied', copyFailed: 'Could not copy. Copy the value by hand.' },
   carousel: {
     carousel: 'carousel',
     slide: 'slide',

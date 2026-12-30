@@ -77,6 +77,7 @@ export const de: Messages = {
   stepper: { label: 'Fortschritt', count: (step, total) => `Schritt ${step} von ${total}`, completed: 'erledigt' },
   stat: { up: 'Gestiegen', down: 'Gesunken', flat: 'Unverändert', noData: 'Noch keine Daten', other: 'Sonstige', part: (name, value) => `${name}: ${value}` },
   meter: { target: (value) => `Ziel: ${value}` },
+  colorSwatch: { none: 'Keine Farbe', copy: (value) => `${value} kopieren`, copyThis: 'kopieren', copied: 'Kopiert', copyFailed: 'Kopieren nicht möglich. Wert von Hand kopieren.' },
   carousel: {
     carousel: 'Karussell',
     slide: 'Folie',

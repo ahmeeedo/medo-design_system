@@ -552,7 +552,26 @@ const data = Object.keys(base.light)
       }),
     ),
   }));
-writeFileSync('dist/docs/contrast.json', JSON.stringify({ min: pairsSource.min, higherContrast, groups, data: { min: DATA_MIN, surfaces: dataSurfaces, colors: data } }, null, 2) + '\n');
+// The edge of a color sample shows where the sample ends. It lies on the color, so it is measured on the color that is
+// hardest to see, white in Light and black in Dark: 3 : 1 against every content surface (WCAG 2.2, 1.4.11).
+const plain = ([r, g, b]) => `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+const swatchEdge = Object.fromEntries(
+  [
+    ['light', [255, 255, 255]],
+    ['dark', [0, 0, 0]],
+  ].map(([theme, under]) => {
+    const [r, g, b, alpha] = rgba(themes[theme]['border/swatch']);
+    const edge = plain([r, g, b].map((c, i) => c * alpha + under[i] * (1 - alpha)));
+    return [theme, Math.min(...dataSurfaces.map((surface) => ratio(edge, themes[theme][surface])))];
+  }),
+);
+const swatchFailures = Object.entries(swatchEdge)
+  .filter(([, lowest]) => lowest < DATA_MIN)
+  .map(([theme, lowest]) => `border/swatch (${theme}): ${lowest} : 1`);
+writeFileSync(
+  'dist/docs/contrast.json',
+  JSON.stringify({ min: pairsSource.min, higherContrast, groups, data: { min: DATA_MIN, surfaces: dataSurfaces, colors: data }, swatchEdge: { min: DATA_MIN, surfaces: dataSurfaces, contrast: swatchEdge } }, null, 2) + '\n',
+);
 if (failures.length) {
   console.error(`✗ Contrast below ${pairsSource.min} : 1 for allowed pairs:\n  ${failures.join('\n  ')}`);
   process.exit(1);
@@ -562,6 +581,28 @@ if (dataFailures.length) {
   process.exit(1);
 }
 
+// Content on a color the product does not choose takes text/on-dark or text/on-light, whichever has the higher contrast.
+// The color on which both are equally good is the worst case: there the pair must still reach the minimum for text.
+const onColor = Object.fromEntries(
+  ['light', 'dark'].map((theme) => {
+    const [high, low] = ['text/on-dark', 'text/on-light'].map((name) => luminance(overWhite(rgba(themes[theme][name]))) + 0.05).sort((x, y) => y - x);
+    return [theme, Math.floor(Math.sqrt(high / low) * 100) / 100];
+  }),
+);
+const onColorFailures = Object.entries(onColor)
+  .filter(([, worst]) => worst < pairsSource.min)
+  .map(([theme, worst]) => `text/on-dark and text/on-light (${theme}): ${worst} : 1 at the worst color`);
+if (onColorFailures.length) {
+  console.error(`✗ Content on any color below ${pairsSource.min} : 1:\n  ${onColorFailures.join('\n  ')}`);
+  process.exit(1);
+}
+if (swatchFailures.length) {
+  console.error(`✗ Edge of a color sample below ${DATA_MIN} : 1 on a content surface:\n  ${swatchFailures.join('\n  ')}`);
+  process.exit(1);
+}
+
 console.log('✓ Tokens built: dist/css, dist/tailwind, dist/js, dist/docs');
 console.log(`✓ Contrast: ${groups.reduce((n, g) => n + g.pairs.length, 0)} pairs ≥ ${pairsSource.min} : 1 in Light and Dark, normal and higher contrast`);
 console.log(`✓ Colors for data: ${data.length} colors ≥ ${DATA_MIN} : 1 on every content surface in Light and Dark`);
+console.log(`✓ Edge of a color sample: ${swatchEdge.light} : 1 around white in Light, ${swatchEdge.dark} : 1 around black in Dark`);
+console.log(`✓ Content on any color: text-on-dark or text-on-light reaches ${Math.min(onColor.light, onColor.dark)} : 1 or more`);

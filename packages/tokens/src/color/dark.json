@@ -151,6 +151,16 @@
         "$type": "color",
         "$value": "{color.white.0}",
         "$description": "Text and icons on top of images, always on overlay/media. White in both themes."
+      },
+      "on-dark": {
+        "$type": "color",
+        "$value": "{color.white.0}",
+        "$description": "Text and icons on a dark color the product does not choose, such as a color sample. White in both themes. Use it or text/on-light, whichever has the higher contrast: one of the two always reaches 4.5:1."
+      },
+      "on-light": {
+        "$type": "color",
+        "$value": "{color.black.1000}",
+        "$description": "Text and icons on a light color the product does not choose, such as a color sample. Black in both themes. Use it or text/on-dark, whichever has the higher contrast: one of the two always reaches 4.5:1."
       }
     },
     "code": {
@@ -215,6 +225,11 @@
         "$type": "color",
         "$value": "{color.white-alpha.12}",
         "$description": "Hairline around images and media so light images do not bleed into light surfaces."
+      },
+      "swatch": {
+        "$type": "color",
+        "$value": "{color.white-alpha.50}",
+        "$description": "Edge of a color sample, drawn inside it, so a light color stands out from a light surface and a dark color from a dark one. ≥ 3:1 against content surfaces, measured for white in Light and for black in Dark."
       }
     },
     "action": {

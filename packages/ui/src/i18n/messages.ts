@@ -105,6 +105,7 @@ export interface Messages {
   stat: { up: string; down: string; flat: string; noData: string; other: string; part: (name: string, value: string) => string };
   /** Meter: how screen readers hear the mark of a target. */
   meter: { target: (value: string) => string };
+  colorSwatch: { none: string; copy: (value: string) => string; copyThis: string; copied: string; copyFailed: string };
   bulkActionBar: { label: string; count: (count: number) => string; clear: string; more: string };
   calendar: {
     previousMonth: string;

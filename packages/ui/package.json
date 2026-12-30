@@ -217,6 +217,11 @@
       "types": "./dist/statistics/Sparkline.d.ts",
       "default": "./dist/statistics/Sparkline.js"
     },
+    "./color-swatch": {
+      "@med-o/source": "./src/color-swatch/ColorSwatch.tsx",
+      "types": "./dist/color-swatch/ColorSwatch.d.ts",
+      "default": "./dist/color-swatch/ColorSwatch.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
@@ -483,7 +488,7 @@
       "path": "dist/index.js",
       "import": "*",
       "gzip": true,
-      "limit": "267 kB"
+      "limit": "276 kB"
     },
     {
       "name": "Styles",
