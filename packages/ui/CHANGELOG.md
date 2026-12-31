@@ -1,5 +1,49 @@
 # @med-o/ui
 
+## 0.40.0
+
+_Released 2026-12-31_
+
+### Minor Changes
+
+- 12e46cf: New: `BarList` ranks a few names by one number, each row with a bar as long as its share, and rows can be links.
+- 3887f64: New: `CategoryBar` shows the parts of a number side by side in one bar, in the colors for data, with a legend and a tooltip for each part.
+- 66f5e20: New: `ChoiceCard` shows a choice as a card with a title, a description, an icon and a value, inside a `RadioGroup` or a `CheckboxGroup`.
+- 0a6432e: Improved: `CodeBlock` says “Not copied” on its button when the browser refuses the copy.
+- 42e06c3: New: `CodeField` takes a short code with one place per character, checks it in the background and sends the form when it is right.
+- 66f5e20: New: `ColorField` takes any color as a hex value, typed or chosen by eye in a panel with an area, a hue slider and fields for Hex, RGB or HSL.
+- 037acfa: New: `ColorSwatchPicker` lets people choose one of a few given colors, with a ring and a check on the chosen one.
+- 971bbbc: New: `ColorSwatch` shows a sample of one color, alone or with its name and value, and can copy the value on a press.
+- 0a6432e: New: `CopyButton` copies a value and shows a check for two seconds, and `CopyValue` is a value that copies itself.
+- 722fdb4: Improved: `DescriptionList` has `variant="sums"` for amounts that add up to a total, with `isTotal`, `hint` and `note` on `DescriptionItem`.
+- 0a6432e: New: `Key` names a key of the keyboard, and `Shortcut` shows several with the words of the device, such as the Command key on a Mac and Ctrl everywhere else.
+- 722fdb4: Improved: `ListRow` shows a line item with `amount` at the end of the title line and `controls` in a line below the text, for a cart or the positions of an order.
+- a4617ee: Improved: `MenuItem` shows a check when it is chosen in a `Menu` with `selectionMode`.
+- 9b588cd: New: `Meter` shows a measured value in a range as a bar or as a ring, with a mark for a target and a tone the product sets.
+- 0a6432e: New: `Note` sets a tip or a warning apart from running text, in the four kinds note, tip, warning and caution.
+- 0a6432e: New: `Person` shows the picture, the name and a second line of a person in one line of a table, a menu or a byline.
+- 722fdb4: New: `PreviousNext` links to the page before and the page after by their names, plain or as cards, for docs, articles and the steps of a guide.
+- a4617ee: New: `Rating` shows a value from 0 to 5 as stars, and `RatingField` asks for a rating of one to five stars in a form.
+- a4617ee: New: `SiteFooter` ends every page of a website in one of three sizes, with `FooterGroup` and `FooterLink` for its links.
+- 44850c7: New: `Sparkline` is a small picture of how a number moved, as a line or as bars, for the place beside a Stat.
+- 7fc20b6: New: `Stat` shows one number with its label, its change and a free area below, and `StatGroup` puts several into one row with dividers.
+- 42e06c3: Improved: `TextField` with `type="password"` brings a button that shows the password and says when Caps Lock is on.
+- a4617ee: New: `ThemeSwitch` lets people choose the theme of the device, Light or Dark and keeps the choice, and `ThemeScript` applies it before the first paint.
+- 0a6432e: Improved: `Tooltip` and `QuickSearchTrigger` show a shortcut as keys, and Shift and Alt are words on Windows and symbols on Apple devices.
+- 08b362e: New: `Tracker` shows the state of something over time as a row of blocks, each with its label and state in words as a tooltip.
+
+### Patch Changes
+
+- 814fb47: Improved: `Option` centers a leading part that is smaller than its place, such as a `ColorSwatch` of 16 px.
+- 3f61b7d: Improved: the usage rules of `Select` allow two to four options for a setting in a narrow panel, where a Radio would take too much room.
+- Updated dependencies [971bbbc]
+- Updated dependencies [250e3f2]
+- Updated dependencies [a4617ee]
+- Updated dependencies [cb391a8]
+- Updated dependencies [3f61b7d]
+- Updated dependencies [971bbbc]
+  - @med-o/design-tokens@0.40.0
+
 ## 0.39.1
 
 _Released 2026-12-29_

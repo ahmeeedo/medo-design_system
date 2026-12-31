@@ -1,5 +1,18 @@
 # @med-o/design-tokens
 
+## 0.40.0
+
+_Released 2026-12-31_
+
+### Minor Changes
+
+- 971bbbc: New: `color-border-swatch` is the edge of a color sample, so a light color stands out from a light surface and a dark color from a dark one; it has 3 : 1 or more against every content surface.
+- 250e3f2: New: `color-data-1` to `color-data-8` tell data series apart in a fixed order, with the new palettes `orange`, `yellow`, `emerald` and `rose` behind them.
+- a4617ee: New: `color-data-rating` is the color of the filled stars of a rating, with a contrast of 3 : 1 or more against every content surface.
+- cb391a8: New: `color-data-success`, `color-data-warning`, `color-data-danger` and `color-data-neutral` stand for a state in data, and `color-data-muted` with `color-data-strong` lets one mark stand out; each has 3 : 1 or more against every content surface.
+- 3f61b7d: New: `font-family-heading` is the font of the display and heading text styles, and it follows `font-family-sans` until you set it.
+- 971bbbc: New: `color-text-on-dark` and `color-text-on-light` are for text and icons on a color the product does not choose; the one with the higher contrast always has 4.5 : 1 or more.
+
 ## 0.39.1
 
 _Released 2026-12-29_
