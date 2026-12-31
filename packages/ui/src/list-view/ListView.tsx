@@ -164,7 +164,8 @@ export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'clas
   amount?: ReactNode;
   /**
    * A line item: a line of controls below the text. The quantity as a Number Field with buttons (`size="sm"`) and at
-   * most one quiet action (Button `variant="text"`, `size="sm"`).
+   * most one quiet action: a Button (`variant="text"`, `size="sm"`), or an Icon Button (`variant="ghost"`) where the
+   * row is too narrow for words.
    */
   controls?: ReactNode;
   /** One trailing type per list: Badge, Menu (“…”), Switch or max 2 Button sm. With buttons the row has no action. */

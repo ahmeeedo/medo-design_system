@@ -22,8 +22,8 @@ const meta = {
   args: { label: 'Revenue', value: 12480, formatOptions: EURO, change: '+8.2%', trend: 'up', comparison: 'from last week', size: 'md', variant: 'plain', order: 'label-first', layout: 'stacked', isLoading: false },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    trend: { control: 'inline-radio', options: [undefined, 'up', 'down', 'flat'], optionLabels: ['None', 'Up', 'Down', 'Flat'] },
-    tone: { control: 'inline-radio', options: [undefined, 'positive', 'negative', 'neutral'], optionLabels: ['Follows the trend', 'Positive', 'Negative', 'Neutral'] },
+    trend: { control: 'inline-radio', options: [undefined, 'up', 'down', 'flat'], optionLabels: { undefined: 'None', up: 'Up', down: 'Down', flat: 'Flat' } },
+    tone: { control: 'inline-radio', options: [undefined, 'positive', 'negative', 'neutral'], optionLabels: { undefined: 'Follows the trend', positive: 'Positive', negative: 'Negative', neutral: 'Neutral' } },
     variant: { control: 'inline-radio', options: ['plain', 'outlined', 'filled'] },
     order: { control: 'inline-radio', options: ['label-first', 'value-first'] },
     layout: { control: 'inline-radio', options: ['stacked', 'inline'] },

@@ -23,7 +23,7 @@ const onChange = fn();
 const fieldWidth: CSSProperties = { maxInlineSize: 'var(--medo-size-width-xl)' };
 
 const meta = {
-  title: 'Components/Forms/Color field',
+  title: 'Components/Forms/Color Field',
   component: ColorField,
   tags: ['autodocs', 'status:beta'],
   args: {

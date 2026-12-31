@@ -104,7 +104,7 @@ const severalFooters = {
 const page: React.CSSProperties = { minBlockSize: 'var(--medo-space-24)', padding: 'var(--medo-space-6)', font: 'var(--medo-typography-body-sm)', color: 'var(--medo-color-text-secondary)' };
 
 const meta = {
-  title: 'Components/Navigation/Site footer',
+  title: 'Components/Navigation/Site Footer',
   component: SiteFooter,
   tags: ['autodocs', 'status:beta'],
   args: { copyright: '© 2026 med.o', logo: null, legal: null, actions: null, links: null, children: null },

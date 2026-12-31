@@ -127,8 +127,16 @@ try {
   }
   const taken = new Set(pages.map((page) => page.main));
   const mains = new Set(pages.map((page) => page.exportName).filter(Boolean));
+  /** Which page lists a module that has no page of its own: the first page of its folder (Navigation before Site Footer). */
+  const listed = new Map();
   for (const { entry, main, exportName, folder, title } of pages) {
-    entry.parts = partsOf(modulesOf(main, folder, taken), exportName, mains);
+    const modules = modulesOf(main, folder, taken);
+    for (const module of modules.slice(1)) {
+      if (listed.has(module)) problems.push(`${title}: ${module.subpath} is a part of ${listed.get(module)} already, a part belongs to one page`);
+      listed.set(module, title);
+      taken.add(module);
+    }
+    entry.parts = partsOf(modules, exportName, mains);
     checkParts(title, entry.parts);
   }
 } finally {
@@ -256,7 +264,10 @@ function playground(argTypes, args) {
     const entry = { name, label: argType?.label ?? controlLabel(name), control, default: serializable(args[name]) };
     if (argType?.options) {
       entry.options = [...argType.options];
-      entry.optionLabels = entry.options.map((option) => argType.optionLabels?.[option] ?? optionLabel(option));
+      // The labels are an object with one entry per option. A list would give the methods of a list for options such as “flat”.
+      const own = argType.optionLabels;
+      if (own !== undefined && (typeof own !== 'object' || Array.isArray(own))) throw new Error(`optionLabels of “${name}” is no object with one label per option.`);
+      entry.optionLabels = entry.options.map((option) => (typeof own?.[option] === 'string' ? own[option] : optionLabel(option)));
     }
     // A mapping of plain values travels along (icon → the prop that gets the icon); one with elements does not.
     if (argType?.mapping && Object.values(argType.mapping).every((v) => v === undefined || typeof v === 'string')) entry.mapping = argType.mapping;
