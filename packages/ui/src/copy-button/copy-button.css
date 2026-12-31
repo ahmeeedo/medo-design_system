@@ -1,0 +1,123 @@
+/**
+ * Copy Button and Copy Value
+ *
+ *   <button class="medo-button medo-button--ghost medo-icon-button medo-copy-button" data-state="idle|copied|failed">…</button>
+ *   <button class="medo-button medo-button--secondary medo-copy-button" data-state="…">
+ *     <span class="medo-copy-button__faces">
+ *       <span class="medo-copy-button__face" data-shown>icon, “Copy link”</span>
+ *       <span class="medo-copy-button__face" aria-hidden="true">icon, “Copied”</span>
+ *     </span>
+ *   </button>
+ *   <button class="medo-copy-value" data-state="idle|copied|failed">
+ *     <span class="medo-copy-value__text">MD-48291</span>
+ *     <span class="medo-copy-value__icon">…</span>
+ *   </button>
+ *
+ * State contract: [data-state] on both; [data-hovered] [data-pressed] [data-focus-visible] [data-disabled] (React Aria).
+ */
+
+/* A copy that did not work shows in the danger color. The icon is not the only sign: label and tooltip say it too. */
+.medo-copy-button[data-state='failed'] svg {
+  color: var(--medo-color-text-danger);
+}
+
+/* Icon and label of each state lie in one cell: the widest one sets the width, one is shown, each in the middle.
+   So the button keeps its width while it says “Copied”. “Not copied” joins only when a copy fails. */
+.medo-copy-button__faces {
+  display: inline-grid;
+  justify-items: center;
+  /* On the top of its line, so the line is as high as a plain label and the button's content stays in the middle. */
+  vertical-align: top;
+}
+
+.medo-copy-button__face {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: var(--medo-space-2);
+  visibility: hidden;
+}
+
+.medo-button--sm .medo-copy-button__face {
+  gap: var(--medo-space-1);
+}
+
+.medo-copy-button__face[data-shown] {
+  visibility: visible;
+}
+
+.medo-copy-value {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-1-5);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--medo-space-0-5) var(--medo-space-1-5);
+  border: 0;
+  border-radius: var(--medo-radius-sm);
+  background-color: transparent;
+  font: var(--medo-typography-label-md);
+  color: var(--medo-color-text-primary);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-copy-value--code {
+  font: var(--medo-typography-code-sm);
+}
+
+.medo-copy-value__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.medo-copy-value__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-copy-value__icon svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+.medo-copy-value[data-hovered] {
+  background-color: var(--medo-color-state-hover);
+}
+
+.medo-copy-value[data-pressed] {
+  background-color: var(--medo-color-state-pressed);
+}
+
+.medo-copy-value[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+.medo-copy-value[data-state='failed'] .medo-copy-value__icon {
+  color: var(--medo-color-text-danger);
+}
+
+.medo-copy-value[data-disabled] {
+  color: var(--medo-color-text-disabled);
+  cursor: default;
+}
+
+.medo-copy-value[data-disabled] .medo-copy-value__icon {
+  color: var(--medo-color-text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-copy-value {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .medo-copy-value[data-focus-visible] {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+  }
+}

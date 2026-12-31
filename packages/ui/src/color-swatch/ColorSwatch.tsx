@@ -5,6 +5,7 @@ import { Button as AriaButton, ListBox as AriaListBox, ListBoxItem as AriaListBo
 import { Check, Copy } from 'lucide-react';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import { useCopy } from '../utils/useCopy';
 import { groundOf } from '../utils/onColor';
 
 export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'color'> {
@@ -104,13 +105,7 @@ export function ColorSwatch({
   const m = useMessages();
   const { locale } = useLocale();
   const sample = useRef<HTMLSpanElement>(null);
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const [announcement, setAnnouncement] = useState('');
-  useEffect(() => {
-    if (state === 'idle') return;
-    const timer = setTimeout(() => setState('idle'), 2000);
-    return () => clearTimeout(timer);
-  }, [state]);
+  const { state, announcement, copy } = useCopy({ copied: m.colorSwatch.copied, failed: m.colorSwatch.copyFailed }, onCopied);
 
   const parsed = read(color);
   const [ground, measure] = useGround(color, parsed, sample);
@@ -175,19 +170,9 @@ export function ColorSwatch({
     );
   }
 
-  const press = async () => {
+  const press = () => {
     measure();
-    const text = copyValue ?? value ?? (parsed ? hex(parsed) : resolved(sample.current, color));
-    try {
-      await navigator.clipboard.writeText(text);
-      setState('copied');
-      // The same text again must be announced again: alternate a trailing no-break space.
-      setAnnouncement((before) => m.colorSwatch.copied + (before.endsWith(' ') ? '' : ' '));
-      onCopied?.(text);
-    } catch {
-      setState('failed');
-      setAnnouncement(m.colorSwatch.copyFailed);
-    }
+    void copy(copyValue ?? value ?? (parsed ? hex(parsed) : resolved(sample.current, color)));
   };
   // What a press copies, as far as it is known before the press: a token is resolved only then.
   const copied = copyValue ?? value ?? (parsed ? hex(parsed) : undefined);

@@ -73,6 +73,12 @@
   margin-inline-start: auto;
 }
 
+/* The button stands at the end of the block and has no surface: it takes the room of what it shows, so “Copy” ends
+   where the block's padding ends. While it says “Copied” it grows towards the start. */
+.medo-code-block__copy .medo-copy-button__face:not([data-shown]) {
+  display: none;
+}
+
 .medo-code-block__body {
   display: flex;
   align-items: flex-start;

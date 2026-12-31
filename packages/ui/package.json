@@ -237,6 +237,26 @@
       "types": "./dist/code-field/CodeField.d.ts",
       "default": "./dist/code-field/CodeField.js"
     },
+    "./key": {
+      "@med-o/source": "./src/key/Key.tsx",
+      "types": "./dist/key/Key.d.ts",
+      "default": "./dist/key/Key.js"
+    },
+    "./copy-button": {
+      "@med-o/source": "./src/copy-button/CopyButton.tsx",
+      "types": "./dist/copy-button/CopyButton.d.ts",
+      "default": "./dist/copy-button/CopyButton.js"
+    },
+    "./person": {
+      "@med-o/source": "./src/person/Person.tsx",
+      "types": "./dist/person/Person.d.ts",
+      "default": "./dist/person/Person.js"
+    },
+    "./note": {
+      "@med-o/source": "./src/note/Note.tsx",
+      "types": "./dist/note/Note.d.ts",
+      "default": "./dist/note/Note.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
@@ -503,7 +523,7 @@
       "path": "dist/index.js",
       "import": "*",
       "gzip": true,
-      "limit": "284 kB"
+      "limit": "286 kB"
     },
     {
       "name": "Styles",

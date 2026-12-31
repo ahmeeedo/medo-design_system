@@ -1,0 +1,86 @@
+/**
+ * Key and Shortcut
+ *
+ *   <kbd class="medo-key medo-key--boxed medo-key--md">Esc</kbd>
+ *   <kbd class="medo-shortcut medo-shortcut--boxed">
+ *     <kbd class="medo-key medo-key--boxed medo-key--md">Ctrl</kbd>
+ *     <kbd class="medo-key medo-key--boxed medo-key--md">K</kbd>
+ *   </kbd>
+ *
+ * Looks: boxed (default), plain (text alone), inverse (for surfaces that are dark in both themes).
+ * A key is set in the text font: it is a name, not code.
+ */
+
+.medo-key {
+  --_size: var(--medo-size-icon-lg);
+  --_pad: var(--medo-space-1-5);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--_size);
+  margin: 0;
+  font: var(--medo-typography-label-md-strong);
+  color: var(--medo-color-text-primary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.medo-key--sm {
+  --_size: var(--medo-size-icon-md);
+  --_pad: var(--medo-space-1);
+  font: var(--medo-typography-label-sm-strong);
+}
+
+/* One letter makes a square, a longer name makes the box wider. */
+.medo-key--boxed,
+.medo-key--inverse {
+  min-inline-size: var(--_size);
+  padding-inline: var(--_pad);
+  border-radius: var(--medo-radius-sm);
+}
+
+.medo-key--boxed {
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  background-color: var(--medo-color-surface-subtle);
+}
+
+.medo-key--inverse {
+  background-color: var(--medo-color-state-hover-inverse);
+  color: var(--medo-color-text-inverse);
+}
+
+.medo-key--plain {
+  font: var(--medo-typography-label-md);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-key--plain.medo-key--sm {
+  font: var(--medo-typography-label-sm);
+}
+
+.medo-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-1);
+  margin: 0;
+  font: inherit;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.medo-shortcut__then {
+  font: var(--medo-typography-label-sm);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-shortcut--inverse .medo-shortcut__then {
+  color: var(--medo-color-text-inverse-secondary);
+}
+
+/* The wash of the inverse look is gone in the high contrast mode, so the key gets an edge. */
+@media (forced-colors: active) {
+  .medo-key--inverse {
+    border: var(--medo-border-width-thin) solid CanvasText;
+  }
+}

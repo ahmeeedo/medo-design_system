@@ -52,7 +52,7 @@ const meta = {
       styling: {
         classes: [
           ['medo-tooltip', 'The tooltip.'],
-          ['medo-tooltip__shortcut', 'Keyboard shortcut inside.'],
+          ['medo-tooltip__shortcut', 'The keyboard shortcut inside, shown as keys (see Key).'],
         ],
         states: ['data-entering', 'data-exiting', 'data-placement'],
       },
@@ -81,9 +81,9 @@ export const Playground: Story = {
 };
 
 export const Variants: Story = {
-  parameters: { docs: { description: { story: 'Label, label with shortcut, long text wraps at 240 px.' } } },
+  parameters: { docs: { description: { story: 'Label, label with a shortcut shown as keys, long text wraps at 240 px.' } } },
   render: () => (
-    <div style={{ ...row, gap: 'var(--medo-space-24)', alignItems: 'flex-end' }}>
+    <div style={{ ...row, gap: 'var(--medo-space-24)', justifyContent: 'space-between', alignItems: 'flex-end', inlineSize: 'var(--medo-size-width-4xl)', maxInlineSize: '100%' }}>
       <TooltipTrigger defaultOpen>
         <IconButton aria-label="Copy" tooltip={false} icon={<Copy />} variant="secondary" />
         <Tooltip>Copy</Tooltip>

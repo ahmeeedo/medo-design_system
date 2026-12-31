@@ -39,7 +39,28 @@ export interface Messages {
     moreValues: (labels: string[]) => string;
   };
   /** Key names in shortcuts (⌘, ⇧ and Alt are the same everywhere). */
-  keys: { control: string; delete: string };
+  keys: {
+    control: string;
+    delete: string;
+    /** The Shift key on keyboards that print a word on it. */
+    shift: string;
+    /** Between keys that are pressed one after the other: “G then D”. */
+    then: string;
+    /** Screen readers only: the name of a key that is shown as a symbol. */
+    names: { command: string; shift: string; option: string; control: string; enter: string; backspace: string; up: string; down: string; left: string; right: string };
+  };
+  copyButton: {
+    copy: string;
+    copied: string;
+    /** Label of the button for two seconds after a copy that did not work. */
+    notCopied: string;
+    /** Announcement and tooltip after a copy that did not work. */
+    failed: string;
+    /** Screen readers only, after a value that copies itself: “MD-48291, copy”. */
+    copyThis: string;
+  };
+  /** The four kinds of a Note. Each is the title when the note has none of its own. */
+  note: { note: string; tip: string; warning: string; caution: string };
   accordion: { expandAll: string; collapseAll: string };
   alert: { dismiss: string };
   /** Shown in an Alert dialog when its action fails and the error has no message of its own. */

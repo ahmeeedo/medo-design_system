@@ -1,0 +1,92 @@
+/**
+ * Person
+ *
+ *   <span class="medo-person medo-person--md">
+ *     <span class="medo-avatar …" aria-hidden="true">AS</span>
+ *     <span class="medo-person__text">
+ *       <span class="medo-person__name">Anna Schmidt</span>
+ *       <span class="medo-person__description">Product designer</span>
+ *     </span>
+ *   </span>
+ *
+ * As a link the root is an <a class="medo-person medo-person--link">.
+ * State contract of the link: [data-hovered] [data-pressed] [data-focus-visible] (React Aria).
+ */
+
+.medo-person {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-3);
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--medo-color-text-primary);
+  text-align: start;
+  text-decoration: none;
+}
+
+.medo-person--sm {
+  gap: var(--medo-space-2);
+}
+
+.medo-person > .medo-avatar {
+  flex: none;
+}
+
+/* The text takes the room that is left; name and line are cut off when it is too narrow. */
+.medo-person__text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.medo-person__name,
+.medo-person__description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medo-person__name {
+  font: var(--medo-typography-label-md-strong);
+}
+
+.medo-person--sm .medo-person__name {
+  font: var(--medo-typography-label-md);
+}
+
+.medo-person--lg .medo-person__name {
+  font: var(--medo-typography-label-lg-strong);
+}
+
+.medo-person__description {
+  font: var(--medo-typography-caption);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-person--lg .medo-person__description {
+  font: var(--medo-typography-body-sm);
+}
+
+/* As a link: the whole person is one target with one ring, and the name is underlined under the pointer. */
+.medo-person--link {
+  border-radius: var(--medo-radius-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.medo-person--link:is([data-hovered], [data-pressed]) .medo-person__name {
+  text-decoration: underline;
+  text-underline-offset: var(--medo-space-0-5);
+}
+
+.medo-person--link[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+@media (forced-colors: active) {
+  .medo-person--link[data-focus-visible] {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+    outline-offset: var(--medo-space-0-5);
+  }
+}
