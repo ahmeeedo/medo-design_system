@@ -2,6 +2,12 @@
  * Copy Button and Copy Value
  *
  *   <button class="medo-button medo-button--ghost medo-icon-button medo-copy-button" data-state="idle|copied|failed">…</button>
+ *   <button class="medo-button medo-button--secondary medo-copy-button" data-state="…">
+ *     <span class="medo-copy-button__faces">
+ *       <span class="medo-copy-button__face" data-shown>icon, “Copy link”</span>
+ *       <span class="medo-copy-button__face" aria-hidden="true">icon, “Copied”</span>
+ *     </span>
+ *   </button>
  *   <button class="medo-copy-value" data-state="idle|copied|failed">
  *     <span class="medo-copy-value__text">MD-48291</span>
  *     <span class="medo-copy-value__icon">…</span>
@@ -15,19 +21,26 @@
   color: var(--medo-color-text-danger);
 }
 
-/* The label and “Copied” lie in one cell: the wider one sets the width, one is shown. Both start at the icon, so the
-   text does not jump when it changes. “Not copied” joins them only when a copy fails. */
-.medo-copy-button__labels {
+/* Icon and label of each state lie in one cell: the widest one sets the width, one is shown, each in the middle.
+   So the button keeps its width while it says “Copied”. “Not copied” joins only when a copy fails. */
+.medo-copy-button__faces {
   display: inline-grid;
-  justify-items: start;
+  justify-items: center;
 }
 
-.medo-copy-button__labels > * {
+.medo-copy-button__face {
+  display: inline-flex;
   grid-area: 1 / 1;
+  align-items: center;
+  gap: var(--medo-space-2);
   visibility: hidden;
 }
 
-.medo-copy-button__labels > [data-shown] {
+.medo-button--sm .medo-copy-button__face {
+  gap: var(--medo-space-1);
+}
+
+.medo-copy-button__face[data-shown] {
   visibility: visible;
 }
 

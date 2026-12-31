@@ -11,6 +11,18 @@ import { useMessages } from '../i18n/I18n';
 
 const icon = (state: CopyState) => (state === 'copied' ? <Check /> : state === 'failed' ? <CircleAlert /> : <Copy />);
 
+/** What a button with a label shows in one state: the icon of the state and its words. */
+function Face({ state, isShown, children }: { state: CopyState; isShown: boolean; children: ReactNode }) {
+  return (
+    <span className="medo-copy-button__face" data-shown={isShown || undefined} aria-hidden={!isShown || undefined}>
+      <span className="medo-button__icon" aria-hidden="true">
+        {icon(state)}
+      </span>
+      {children}
+    </span>
+  );
+}
+
 export interface CopyButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'onPress'> {
   /** What a press copies. */
   value: string;
@@ -58,17 +70,21 @@ export function CopyButton({ value, children, variant, size = 'md', copiedLabel,
           onPress={press}
         />
       ) : (
-        <Button {...props} className={classes} data-state={state} variant={variant ?? 'secondary'} size={size} startIcon={icon(state)} onPress={press}>
-          {/* The label and “Copied” share one cell, so the button keeps its width while the label changes. */}
-          <span className="medo-copy-button__labels">
-            <span data-shown={state === 'idle' || undefined} aria-hidden={state !== 'idle' || undefined}>
+        <Button {...props} className={classes} data-state={state} variant={variant ?? 'secondary'} size={size} onPress={press}>
+          {/* Icon and label of each state lie in one cell, each in its middle: the button keeps its width while they change. */}
+          <span className="medo-copy-button__faces">
+            <Face state="idle" isShown={state === 'idle'}>
               {children}
-            </span>
-            <span data-shown={state === 'copied' || undefined} aria-hidden={state !== 'copied' || undefined}>
+            </Face>
+            <Face state="copied" isShown={state === 'copied'}>
               {copied}
-            </span>
+            </Face>
             {/* The rare case takes no room until it happens. */}
-            {state === 'failed' && <span data-shown>{m.copyButton.notCopied}</span>}
+            {state === 'failed' && (
+              <Face state="failed" isShown>
+                {m.copyButton.notCopied}
+              </Face>
+            )}
           </span>
         </Button>
       )}

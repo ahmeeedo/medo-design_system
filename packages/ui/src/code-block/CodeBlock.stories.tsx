@@ -192,10 +192,13 @@ export const InteractionTest: Story = {
     await expect(parseFloat(getComputedStyle(canvasElement.querySelector('pre')!).fontSize)).toBe(14);
 
     // Copies the code as it is – line numbers are CSS, not text.
+    const atRest = cardCopy.getBoundingClientRect().width;
     await userEvent.click(cardCopy);
     await expect(write).toHaveBeenLastCalledWith(css);
     // The label changes after the clipboard answers – later in WebKit than in Chromium.
-    await waitFor(() => expect(cardCopy).toHaveTextContent('Copied'));
+    await waitFor(() => expect(cardCopy).toHaveAccessibleName('Copied'));
+    // At the end of the block the button takes the room of what it shows: “Copy” keeps no room for “Copied”.
+    await expect(cardCopy.getBoundingClientRect().width).toBeGreaterThan(atRest);
     await waitFor(() => expect(canvas.getAllByRole('status')[0]).toHaveTextContent('Copied'));
     await expect(canvasElement.querySelector('figure code')?.textContent).toBe(css);
 

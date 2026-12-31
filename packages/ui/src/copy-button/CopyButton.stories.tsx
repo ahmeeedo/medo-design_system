@@ -58,7 +58,8 @@ const meta = {
       styling: {
         classes: [
           ['medo-copy-button', 'On the Button or the Icon Button.'],
-          ['medo-copy-button__labels', 'Holds the label and “Copied” in one cell, so the width stays.'],
+          ['medo-copy-button__faces', 'Holds icon and label of each state in one cell, so the width stays.'],
+          ['medo-copy-button__face', 'Icon and label of one state. `data-shown` marks the one in view.'],
           ['medo-copy-value', 'A value that copies itself. `medo-copy-value--code` sets it in the code font.'],
           ['medo-copy-value__text, medo-copy-value__icon', 'The text and the small icon after it.'],
         ],
@@ -249,11 +250,16 @@ export const Test: Story = {
       await step('with a label: the label says “Copied”, and the button keeps its width', async () => {
         const button = part('label').getByRole('button', { name: 'Copy link' });
         const before = button.getBoundingClientRect().width;
-        // “Not copied” takes no room before a copy fails: the cell is as wide as the label.
-        const [label, copied, ...rest] = [...button.querySelector('.medo-copy-button__labels')!.children];
+        // “Not copied” takes no room before a copy fails: the cell is as wide as the wider of label and “Copied”.
+        const cell = button.querySelector('.medo-copy-button__faces')!;
+        const [label, copied, ...rest] = [...cell.children];
         await expect(rest).toHaveLength(0);
-        await expect(button.querySelector('.medo-copy-button__labels')!.getBoundingClientRect().width).toBe(Math.max(label.getBoundingClientRect().width, copied.getBoundingClientRect().width));
-        await expect(copied.getBoundingClientRect().left).toBe(label.getBoundingClientRect().left);
+        await expect(cell.getBoundingClientRect().width).toBe(Math.max(label.getBoundingClientRect().width, copied.getBoundingClientRect().width));
+        // Each state stands in the middle of the cell, icon and label together.
+        const middle = (el: Element) => el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2;
+        await expect(Math.abs(middle(copied) - middle(label))).toBeLessThan(1);
+        await expect(label.querySelector('.lucide-copy')).not.toBeNull();
+        await expect(copied.querySelector('.lucide-check')).not.toBeNull();
         await userEvent.click(button);
         await waitFor(() => expect(button).toHaveAccessibleName('Copied'));
         await expect(clipboard.written).toEqual(['first', 'second']);
