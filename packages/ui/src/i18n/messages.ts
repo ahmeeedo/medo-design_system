@@ -61,6 +61,10 @@ export interface Messages {
   };
   /** The four kinds of a Note. Each is the title when the note has none of its own. */
   note: { note: string; tip: string; warning: string; caution: string };
+  /** Theme Switch: its name and the three choices. */
+  themeSwitch: { label: string; system: string; light: string; dark: string };
+  /** Rating: the name of the picture, with the value written in the language of the page, and the names of the five stars to choose from. */
+  rating: { value: (value: string) => string; stars: (count: number) => string };
   accordion: { expandAll: string; collapseAll: string };
   alert: { dismiss: string };
   /** Shown in an Alert dialog when its action fails and the error has no message of its own. */
@@ -186,6 +190,9 @@ export interface Messages {
     expand: string;
     filter: string;
     noMatch: string;
+    /** Site Footer: the names of its two navigation regions. */
+    footer: string;
+    legal: string;
   };
   onThisPage: { label: string };
   pagination: {

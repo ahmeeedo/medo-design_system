@@ -257,6 +257,31 @@
       "types": "./dist/note/Note.d.ts",
       "default": "./dist/note/Note.js"
     },
+    "./rating": {
+      "@med-o/source": "./src/rating/Rating.tsx",
+      "types": "./dist/rating/Rating.d.ts",
+      "default": "./dist/rating/Rating.js"
+    },
+    "./site-footer": {
+      "@med-o/source": "./src/navigation/SiteFooter.tsx",
+      "types": "./dist/navigation/SiteFooter.d.ts",
+      "default": "./dist/navigation/SiteFooter.js"
+    },
+    "./theme-switch": {
+      "@med-o/source": "./src/theme-switch/ThemeSwitch.tsx",
+      "types": "./dist/theme-switch/ThemeSwitch.d.ts",
+      "default": "./dist/theme-switch/ThemeSwitch.js"
+    },
+    "./theme-script": {
+      "@med-o/source": "./src/theme-switch/ThemeScript.tsx",
+      "types": "./dist/theme-switch/ThemeScript.d.ts",
+      "default": "./dist/theme-switch/ThemeScript.js"
+    },
+    "./theme": {
+      "@med-o/source": "./src/theme-switch/theme.ts",
+      "types": "./dist/theme-switch/theme.d.ts",
+      "default": "./dist/theme-switch/theme.js"
+    },
     "./empty-state": {
       "@med-o/source": "./src/empty-state/EmptyState.tsx",
       "types": "./dist/empty-state/EmptyState.d.ts",
@@ -523,13 +548,13 @@
       "path": "dist/index.js",
       "import": "*",
       "gzip": true,
-      "limit": "286 kB"
+      "limit": "288 kB"
     },
     {
       "name": "Styles",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "34 kB",
+      "limit": "36 kB",
       "rolldown": false
     }
   ]

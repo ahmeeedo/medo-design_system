@@ -221,6 +221,10 @@
     inline-size: var(--medo-size-icon-md);
     block-size: var(--medo-size-icon-md);
   }
+  /* A Rating Field has the large stars. A rating that is only shown keeps its size. */
+  .medo-rating--field:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_size: var(--medo-size-control-sm);
+  }
 }
 
 /* ---------- 2. Hit areas ---------- */
@@ -238,6 +242,7 @@
     .medo-color-swatch--copy,
     .medo-copy-value,
     .medo-person--link,
+    .medo-rating__option,
     .medo-choice__button,
     .medo-switch__button,
     .medo-site-header__logo > a,
@@ -262,6 +267,7 @@
   .medo-color-swatch--copy::before,
   .medo-copy-value::before,
   .medo-person--link::before,
+  .medo-rating__option::before,
   .medo-color-swatch-picker__item::before,
   .medo-site-header__logo > a::before,
   .medo-app-header__logo > a::before,
@@ -305,6 +311,11 @@
     .medo-color-swatch-picker--sm {
       gap: var(--medo-space-5);
     }
+  }
+
+  /* The stars of a Rating Field stand 44 px from one to the next, so each has its own area for a finger. */
+  .medo-rating--field {
+    --_gap: calc(var(--medo-size-control-lg) - var(--medo-space-1) - var(--_size));
   }
 
   /* Behind the content, so a link in the label still works. */

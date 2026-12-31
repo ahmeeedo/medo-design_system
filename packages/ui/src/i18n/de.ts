@@ -55,6 +55,8 @@ export const de: Messages = {
   },
   copyButton: { copy: 'Kopieren', copied: 'Kopiert', notCopied: 'Nicht kopiert', failed: 'Kopieren nicht möglich', copyThis: 'kopieren' },
   note: { note: 'Hinweis', tip: 'Tipp', warning: 'Warnung', caution: 'Achtung' },
+  themeSwitch: { label: 'Darstellung', system: 'System', light: 'Hell', dark: 'Dunkel' },
+  rating: { value: (value) => `${value} von 5 Sternen`, stars: (count) => (count === 1 ? '1 Stern' : `${count} Sterne`) },
   accordion: { expandAll: 'Alle aufklappen', collapseAll: 'Alle zuklappen' },
   alert: { dismiss: 'Ausblenden' },
   alertDialog: { actionFailed: 'Die Aktion konnte nicht ausgeführt werden. Bitte erneut versuchen.' },
@@ -163,6 +165,8 @@ export const de: Messages = {
     expand: 'Navigation ausklappen',
     filter: 'Menü filtern',
     noMatch: 'Keine passenden Seiten',
+    footer: 'Fußzeile',
+    legal: 'Rechtliches',
   },
   onThisPage: { label: 'Auf dieser Seite' },
   pagination: {

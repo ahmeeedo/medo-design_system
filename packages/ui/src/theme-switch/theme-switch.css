@@ -1,0 +1,20 @@
+/**
+ * Theme Switch
+ *
+ * It is built from a Toggle Button Group, an Icon Button with a Menu, or a Select, and takes their styles:
+ *
+ *   <div class="medo-toggle-group medo-toggle-group--segmented medo-theme-switch medo-theme-switch--segmented [medo-theme-switch--both]">…</div>
+ *   <button class="medo-button medo-button--icon-only medo-theme-switch medo-theme-switch--menu">…</button>
+ *   <div class="medo-field medo-select medo-theme-switch medo-theme-switch--select">…</div>
+ */
+
+/* On a phone three words fit beside the margins of a card only without their icons, and with less room at their sides. */
+@media (max-width: 39.99875em) {
+  .medo-theme-switch--both .medo-button__icon {
+    display: none;
+  }
+
+  .medo-theme-switch--segmented .medo-toggle:not(.medo-button--icon-only) {
+    padding-inline: var(--medo-space-3);
+  }
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Key } from 'react-aria-components';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import { Archive, Copy, Download, FileText, Folder, FolderInput, Link2, Pencil, Share2, Trash2 } from 'lucide-react';
+import { Archive, ArrowDownAZ, CalendarArrowDown, Copy, Download, FileText, Folder, FolderInput, Link2, Pencil, Share2, Trash2 } from 'lucide-react';
 import { Menu, MenuButton, MenuItem, MenuSection, MenuTrigger, Submenu } from './Menu';
 import { Button } from '../button/Button';
 import { AlertDialog } from '../dialog/AlertDialog';
@@ -83,7 +83,7 @@ const meta = {
       usage: {
         when: ['Several actions for one object, behind a button with three dots.', 'Actions that people need now and then.'],
         whenNot: [
-          'A value: use a Select.',
+          'A value in a form: use a Select. A menu holds a choice only where a field has no room, such as the theme behind an icon in a header.',
           'Another view: use a Toggle Button Group or Tabs.',
           'Other pages: use Navigation.',
           'One or two actions: show them as Buttons.',
@@ -117,6 +117,7 @@ const meta = {
           'The trigger is announced as a menu button and shows whether it is open.',
           'Shortcuts are shown on desktop only (`Mod` = ⌘ on Apple, Ctrl elsewhere).',
           'Below 640 px the menu opens as a Bottom Sheet; a submenu becomes a second view with a back button.',
+          'A menu to choose from (`selectionMode`) has items that are radio buttons or checkboxes of a menu. The chosen ones have a check at the end.',
         ],
       },
       styling: {
@@ -126,8 +127,9 @@ const meta = {
           ['medo-menu__section', 'A group with an optional header.'],
           ['medo-menu-item', 'One item; `--danger` for destructive actions.'],
           ['medo-menu-item__icon, __label, __shortcut, __chevron', 'Parts of an item.'],
+          ['medo-menu-item__check', 'The check of a chosen item in a menu to choose from.'],
         ],
-        states: ['data-focused', 'data-hovered', 'data-pressed', 'data-disabled', 'data-has-submenu', 'data-open'],
+        states: ['data-focused', 'data-hovered', 'data-pressed', 'data-disabled', 'data-selected', 'data-has-submenu', 'data-open'],
       },
     },
     docs: {
@@ -187,6 +189,29 @@ export const TextTrigger: Story = {
       </Menu>
     </MenuTrigger>
   ),
+};
+
+function SortMenu() {
+  const [sort, setSort] = useState<Key>('name');
+  return (
+    <MenuTrigger>
+      <Button variant="secondary">Sort</Button>
+      <Menu overlay="popover" selectionMode="single" disallowEmptySelection selectedKeys={[sort]} onSelectionChange={(keys) => keys !== 'all' && setSort([...keys][0])}>
+        <MenuItem id="name" icon={<ArrowDownAZ />}>
+          By name
+        </MenuItem>
+        <MenuItem id="date" icon={<CalendarArrowDown />}>
+          By date
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+
+export const Choice: Story = {
+  name: 'A menu to choose from',
+  parameters: { docs: { description: { story: 'With `selectionMode` the items are a choice instead of actions, and the chosen one has a check. For a choice that has no room for a field, such as the order of a list or the theme of a site.' } } },
+  render: () => <SortMenu />,
 };
 
 export const Mobile: Story = {
