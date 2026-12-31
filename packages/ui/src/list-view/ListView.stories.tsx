@@ -1,17 +1,21 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import { Archive, Bell, CreditCard, Eye, Globe, Mail, Trash2 } from 'lucide-react';
+import { Archive, Bell, CreditCard, Eye, Globe, Lamp, Mail, NotebookPen, Trash2, Truck } from 'lucide-react';
 import { ListCard, ListRow, ListRowIcon, ListView } from './ListView';
 import { Avatar } from '../avatar/Avatar';
 import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
+import { Card } from '../card/Card';
+import { Divider } from '../divider/Divider';
+import { DescriptionItem, DescriptionList } from '../list/List';
 import { Menu, MenuButton, MenuItem, MenuTrigger } from '../menu/Menu';
+import { NumberField } from '../number-field/NumberField';
 import { Switch } from '../switch/Switch';
 import { Tag, TagGroup } from '../tag/Tag';
 import { EmptyState } from '../empty-state/EmptyState';
 import { ToastRegion, toast } from '../toast/Toast';
-import { interactionTest, row, semantic } from '../story-helpers';
+import { interactionTest, resizeViewport, row, semantic, Example, Examples } from '../story-helpers';
 
 const box: React.CSSProperties = { maxInlineSize: 'var(--medo-size-width-4xl)' };
 
@@ -90,6 +94,7 @@ const meta = {
           'Unread rows have strong text, a dot and a hidden “Unread”.',
           '`isLoading` shows skeleton rows.',
           'Swipe actions work on touch only; the menu holds the same actions.',
+          'In a line item the arrow keys change the quantity while the field has the focus. Tab leaves the field.',
         ],
       },
       styling: {
@@ -98,6 +103,7 @@ const meta = {
           ['medo-list-row', 'One row; `--lines-{1|2|3}`, `--unread`.'],
           ['medo-list-row__leading, __content, __title, __description', 'Parts of a row.'],
           ['medo-list-row__meta, __trailing, __chevron', 'End of the row.'],
+          ['medo-list-row--item, medo-list-row__amount, medo-list-row__controls', 'A line item: the amount at the end of the title line, the controls in a line below the text.'],
           ['medo-list-row__icon, --md, --lg, --brand', 'The icon tile (ListRowIcon): in a row, or on its own with a size and tone.'],
           ['medo-list-card', 'A record as a card.'],
         ],
@@ -525,5 +531,258 @@ export const UnsafeAddressTest: Story = {
     } finally {
       window.removeEventListener('medo-unsafe', ran);
     }
+  },
+};
+
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' });
+const CART = [
+  { id: 'lamp', name: 'Desk lamp', text: 'Black', price: 59, icon: <Lamp /> },
+  { id: 'notebook', name: 'Notebook', text: 'Lined, A5', price: 8.5, icon: <NotebookPen /> },
+];
+
+/** A cart: the quantities change the amounts, and a row can be removed. */
+function Cart({ onRemove = () => {} }: { onRemove?: (id: string) => void }) {
+  const [counts, setCounts] = useState<Record<string, number>>({ lamp: 1, notebook: 2 });
+  const items = CART.filter((item) => counts[item.id] !== undefined);
+  return (
+    <ListView aria-label="Your cart">
+      {items.map((item) => (
+        <ListRow
+          key={item.id}
+          id={item.id}
+          title={item.name}
+          description={item.text}
+          leading={<ListRowIcon>{item.icon}</ListRowIcon>}
+          amount={money.format(item.price * counts[item.id])}
+          controls={
+            <>
+              <NumberField
+                showButtons
+                size="sm"
+                aria-label={`Quantity of ${item.name}`}
+                minValue={1}
+                maxValue={10}
+                value={counts[item.id]}
+                // An empty field is NaN. The last quantity stays then.
+                onChange={(count) => setCounts((before) => ({ ...before, [item.id]: count || before[item.id] }))}
+              />
+              <Button
+                variant="text"
+                size="sm"
+                aria-label={`Remove ${item.name}`}
+                onPress={() => {
+                  setCounts(({ [item.id]: _removed, ...rest }) => rest);
+                  onRemove(item.id);
+                }}
+              >
+                Remove
+              </Button>
+            </>
+          }
+        />
+      ))}
+    </ListView>
+  );
+}
+
+const readOnly = (
+  <ListView aria-label="Your order">
+    <ListRow id="lamp" title="Desk lamp" description="Black, quantity 1" leading={<ListRowIcon>{<Lamp />}</ListRowIcon>} amount="€59.00" />
+    <ListRow id="notebook" title="Notebook" description="Lined, A5, quantity 2" leading={<ListRowIcon>{<NotebookPen />}</ListRowIcon>} amount="€17.00" />
+  </ListView>
+);
+
+export const LineItems: Story = {
+  name: 'Line items',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A row for something people buy or book. `amount` stands at the end of the title line and never wraps. `controls` is a line below the text: the quantity as a Number Field with buttons, and at most one quiet action. Such a row has no action of its own, and its picture is larger. Without controls it is a row to read.',
+      },
+    },
+  },
+  render: () => (
+    <Examples>
+      <Example label="With controls" style={{ maxInlineSize: 'var(--medo-size-width-3xl)' }}>
+        <Cart />
+      </Example>
+      <Example label="To read" style={{ maxInlineSize: 'var(--medo-size-width-3xl)' }}>
+        {readOnly}
+      </Example>
+      <Example label="Without a picture, one action, a long name" style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }}>
+        <ListView aria-label="Extras">
+          <ListRow
+            id="delivery"
+            title="Express delivery to a pickup station near you"
+            description="Arrives tomorrow, Nov 28"
+            amount="€9.90"
+            controls={
+              <Button variant="text" size="sm" aria-label="Change the delivery">
+                Change
+              </Button>
+            }
+          />
+          <ListRow
+            id="support"
+            title="Priority support"
+            description="Answer within four hours"
+            leading={<ListRowIcon>{<Truck />}</ListRowIcon>}
+            amount="Free"
+            controls={
+              <Button variant="text" size="sm" aria-label="Remove Priority support">
+                Remove
+              </Button>
+            }
+          />
+        </ListView>
+      </Example>
+    </Examples>
+  ),
+};
+
+export const LineItemsInUse: Story = {
+  name: 'Line items: a cart',
+  parameters: {
+    docs: { description: { story: 'A cart in a Card: the rows to change, then the sums as a Description list with `variant="sums"`, then the button that leads on.' } },
+  },
+  render: () => (
+    <div style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }}>
+      <Card title="Your cart" headingLevel={3} footer={<Button>Check out</Button>}>
+        <div className="medo-stack medo-gap-content">
+          <Cart />
+          <Divider isDecorative />
+          <DescriptionList variant="sums">
+            <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+            <DescriptionItem term="Delivery">Free</DescriptionItem>
+            <DescriptionItem term="Total" hint="with VAT" isTotal>
+              €76.00
+            </DescriptionItem>
+          </DescriptionList>
+        </div>
+      </Card>
+    </div>
+  ),
+};
+
+export const LineItemTest: Story = {
+  name: 'Interaction test: line items',
+  tags: ['!autodocs'],
+  args: { onAction: fn() },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)', maxInlineSize: 'var(--medo-size-width-3xl)' }}>
+      <div data-testid="cart">
+        <Cart onRemove={args.onAction as (id: string) => void} />
+      </div>
+      <div data-testid="read">{readOnly}</div>
+      <div data-testid="narrow" style={{ maxInlineSize: 'var(--medo-size-width-lg)' }}>
+        <ListView aria-label="Extras">
+          <ListRow id="delivery" title="Express delivery to a pickup station near you" description="Arrives tomorrow, Nov 28" amount="€1,440.00" />
+        </ListView>
+      </div>
+      <div data-testid="plain">
+        <ListView aria-label="Files">
+          <ListRow id="a" title="Q3-Report.pdf" description="2.4 MB" leading={<ListRowIcon>{<Mail />}</ListRowIcon>} meta="09:41" />
+        </ListView>
+      </div>
+    </div>
+  ),
+  play: async ({ canvas, userEvent, args, step }) => {
+    const part = (id: string) => within(canvas.getByTestId(id));
+    const box = (element: Element) => element.getBoundingClientRect();
+    const cart = part('cart');
+    const lamp = await cart.findByRole('row', { name: 'Desk lamp' });
+
+    await step('the amount stands at the end of the title line, strong and in one line', async () => {
+      const amount = lamp.querySelector<HTMLElement>('.medo-list-row__amount')!;
+      const title = lamp.querySelector('.medo-list-row__title')!;
+      await expect(amount).toHaveTextContent('€59.00');
+      await expect(Math.abs(box(amount).top - box(title).top)).toBeLessThan(4);
+      await expect(Math.round(box(amount).right)).toBe(Math.round(box(lamp).right));
+      await expect(getComputedStyle(amount).whiteSpace).toBe('nowrap');
+      await expect(getComputedStyle(amount).fontVariantNumeric).toContain('tabular-nums');
+      await expect(parseFloat(getComputedStyle(amount).fontWeight)).toBeGreaterThanOrEqual(500);
+    });
+
+    await step('the controls stand in a line of their own below the text, starting where the text starts', async () => {
+      const controls = lamp.querySelector('.medo-list-row__controls')!;
+      const description = lamp.querySelector('.medo-list-row__description')!;
+      await expect(box(controls).top).toBeGreaterThanOrEqual(box(description).bottom);
+      await expect(Math.round(box(controls).left)).toBe(Math.round(box(description).left));
+      const field = cart.getByRole('textbox', { name: 'Quantity of Desk lamp' });
+      const remove = cart.getByRole('button', { name: 'Remove Desk lamp' });
+      await expect(Math.abs(box(field).top + box(field).height / 2 - (box(remove).top + box(remove).height / 2))).toBeLessThan(2);
+    });
+
+    await step('the picture of a line item is 64 px, and the row starts at the edge of the list', async () => {
+      const tile = lamp.querySelector('.medo-list-row__icon')!;
+      await expect(box(tile).width).toBe(64);
+      await expect(box(tile).height).toBe(64);
+      await expect(Math.round(box(tile).left)).toBe(Math.round(box(lamp).left));
+      // A row without an amount and controls keeps the picture of 40 px and its space at the start.
+      const plain = part('plain').getByRole('row', { name: 'Q3-Report.pdf' });
+      await expect(box(plain.querySelector('.medo-list-row__icon')!).width).toBe(40);
+      await expect(box(plain.querySelector('.medo-list-row__icon')!).left).toBeGreaterThan(box(plain).left);
+    });
+
+    await step('a line runs across the whole row, and the last row has none', async () => {
+      const rows = cart.getAllByRole('row');
+      await expect(parseFloat(getComputedStyle(rows[0]).borderBlockEndWidth)).toBe(1);
+      await expect(getComputedStyle(rows[0]).borderBlockEndColor).not.toBe(getComputedStyle(rows[1]).borderBlockEndColor);
+      // The inset line of other rows is gone: its color has no opacity left.
+      await expect(getComputedStyle(rows[0].querySelector('.medo-list-row__main')!).borderBlockEndColor).toMatch(/, 0\)$/);
+    });
+
+    await step('the quantity changes the amount: with the buttons and with the arrow keys in the field', async () => {
+      const book = cart.getByRole('row', { name: 'Notebook' });
+      await expect(book.querySelector('.medo-list-row__amount')).toHaveTextContent('€17.00');
+      // The buttons of a Number Field: minus, then plus.
+      await userEvent.click(within(book).getAllByRole('button')[1]);
+      await waitFor(() => expect(book.querySelector('.medo-list-row__amount')).toHaveTextContent('€25.50'));
+      const field = cart.getByRole('textbox', { name: 'Quantity of Notebook' });
+      await userEvent.click(field);
+      await userEvent.keyboard('{ArrowDown}');
+      await waitFor(() => expect(book.querySelector('.medo-list-row__amount')).toHaveTextContent('€17.00'));
+      // The arrow keys stay in the field: the focus does not move to another row.
+      await expect(field).toHaveFocus();
+    });
+
+    await step('a long name wraps, the amount stays whole', async () => {
+      const row = part('narrow').getByRole('row');
+      const title = row.querySelector<HTMLElement>('.medo-list-row__title')!;
+      const amount = row.querySelector<HTMLElement>('.medo-list-row__amount')!;
+      await expect(box(title).height).toBeGreaterThan(parseFloat(getComputedStyle(title).lineHeight) * 1.5);
+      await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
+      await expect(box(amount).height).toBeLessThan(parseFloat(getComputedStyle(amount).lineHeight) * 1.5);
+      await expect(box(amount).right).toBeLessThanOrEqual(box(row).right + 0.5);
+    });
+
+    await step('to read: no controls, and the row is nothing to press', async () => {
+      const row = part('read').getByRole('row', { name: 'Desk lamp' });
+      await expect(row.querySelector('.medo-list-row__controls')).toBeNull();
+      await expect(getComputedStyle(row).cursor).toBe('default');
+    });
+
+    await step('on a phone the controls have the size of a phone and the amount stays beside the name', async () => {
+      try {
+        if (!(await resizeViewport(390))) return;
+        const buttons = within(lamp).getAllByRole('button');
+        for (const button of buttons.slice(0, 2)) await expect(box(button).height).toBe(48);
+        const amount = lamp.querySelector('.medo-list-row__amount')!;
+        await expect(Math.abs(box(amount).top - box(lamp.querySelector('.medo-list-row__title')!).top)).toBeLessThan(4);
+        await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+        await resizeViewport(320);
+        await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+      } finally {
+        await resizeViewport(1200);
+      }
+    });
+
+    await step('the quiet action removes the row', async () => {
+      await userEvent.click(cart.getByRole('button', { name: 'Remove Desk lamp' }));
+      await waitFor(() => expect(cart.queryByRole('row', { name: 'Desk lamp' })).toBeNull());
+      await expect(args.onAction).toHaveBeenCalledWith('lamp');
+      await expect(cart.getAllByRole('row')).toHaveLength(1);
+    });
   },
 };

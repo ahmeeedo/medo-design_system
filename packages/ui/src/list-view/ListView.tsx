@@ -157,6 +157,16 @@ export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'clas
   leading?: ReactNode;
   /** Meta text (time, size) in caption. */
   meta?: ReactNode;
+  /**
+   * A line item: the key number at the end of the title line, such as a price. Strong, and it never wraps. A row with
+   * an amount or with controls has a larger picture, lets a long title wrap and has no action of its own.
+   */
+  amount?: ReactNode;
+  /**
+   * A line item: a line of controls below the text. The quantity as a Number Field with buttons (`size="sm"`) and at
+   * most one quiet action (Button `variant="text"`, `size="sm"`).
+   */
+  controls?: ReactNode;
   /** One trailing type per list: Badge, Menu (“…”), Switch or max 2 Button sm. With buttons the row has no action. */
   trailing?: ReactNode;
   /** Shows a chevron, because the row leads to another page (href). */
@@ -184,18 +194,22 @@ export interface SwipeAction {
   tone?: 'danger' | 'primary';
 }
 
-/** One row of a List view: something in front, the content, something at the end. Height 48, 64 or 88 by lines. */
-export function ListRow({ title, description, lines, leading, meta, trailing, chevron, unread, unreadLabel, swipeActions, ...props }: ListRowProps) {
+/**
+ * One row of a List view: something in front, the content, something at the end. Height 48, 64 or 88 by lines. With
+ * `amount` or `controls` it is a line item: a product in a cart, a position of an order.
+ */
+export function ListRow({ title, description, lines, leading, meta, amount, controls, trailing, chevron, unread, unreadLabel, swipeActions, ...props }: ListRowProps) {
   const m = useMessages();
   const rowLines = description ? (lines ?? 2) : 1;
   const swipe = swipeActions?.start || swipeActions?.end;
+  const isItem = amount != null || controls != null;
   return (
     <GridListItem
       {...props}
       href={safeHref(props.href)}
       rel={safeRel(props.target, props.rel)}
       textValue={title}
-      className={cx('medo-list-row', `medo-list-row--lines-${rowLines}`, unread && 'medo-list-row--unread', swipe && 'medo-list-row--swipe')}
+      className={cx('medo-list-row', `medo-list-row--lines-${rowLines}`, isItem && 'medo-list-row--item', unread && 'medo-list-row--unread', swipe && 'medo-list-row--swipe')}
     >
       {({ selectionMode }) => {
         const content = (
@@ -219,6 +233,7 @@ export function ListRow({ title, description, lines, leading, meta, trailing, ch
                 </span>
                 {description && <span className="medo-list-row__description">{description}</span>}
               </span>
+              {amount != null && <span className="medo-list-row__amount">{amount}</span>}
               {(meta || unread) && (
                 <span className="medo-list-row__meta">
                   {meta && <span className="medo-list-row__meta-text">{meta}</span>}
@@ -231,6 +246,7 @@ export function ListRow({ title, description, lines, leading, meta, trailing, ch
                   <ChevronRight />
                 </span>
               )}
+              {controls != null && <span className="medo-list-row__controls">{controls}</span>}
             </span>
           </>
         );

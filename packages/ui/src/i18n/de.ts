@@ -177,6 +177,9 @@ export const de: Messages = {
     next: 'Nächste Seite',
     page: (p) => `Seite ${count(p)}`,
     pageOf: (p, total) => `Seite ${count(p)} von ${count(total)}`,
+    previousShort: 'Zurück',
+    nextShort: 'Weiter',
+    previousNext: 'Vorherige und nächste Seite',
   },
   quickSearch: {
     trigger: 'Suchen …',

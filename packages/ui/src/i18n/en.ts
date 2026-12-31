@@ -167,6 +167,9 @@ export const en: Messages = {
     next: 'Next page',
     page: (p) => `Page ${count(p)}`,
     pageOf: (p, total) => `Page ${count(p)} of ${count(total)}`,
+    previousShort: 'Previous',
+    nextShort: 'Next',
+    previousNext: 'Previous and next page',
   },
   quickSearch: {
     trigger: 'Search…',
