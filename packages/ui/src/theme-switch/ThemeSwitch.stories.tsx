@@ -45,7 +45,7 @@ const sample = {
 };
 
 const meta = {
-  title: 'Components/Actions/Theme switch',
+  title: 'Components/Actions/Theme Switch',
   component: ThemeSwitch,
   tags: ['autodocs', 'status:beta'],
   args: { variant: 'segmented', size: 'md', content: 'icons' },

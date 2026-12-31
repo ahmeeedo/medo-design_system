@@ -292,6 +292,11 @@
       "types": "./dist/pagination/Pagination.d.ts",
       "default": "./dist/pagination/Pagination.js"
     },
+    "./previous-next": {
+      "@med-o/source": "./src/pagination/PreviousNext.tsx",
+      "types": "./dist/pagination/PreviousNext.d.ts",
+      "default": "./dist/pagination/PreviousNext.js"
+    },
     "./search-field": {
       "@med-o/source": "./src/search/SearchField.tsx",
       "types": "./dist/search/SearchField.d.ts",
@@ -508,6 +513,13 @@
       "import": "{ Button }",
       "gzip": true,
       "limit": "21 kB"
+    },
+    {
+      "name": "Previous and next by its path (@med-o/ui/previous-next)",
+      "path": "dist/pagination/PreviousNext.js",
+      "import": "{ PreviousNext }",
+      "gzip": true,
+      "limit": "20 kB"
     },
     {
       "name": "Form screen: Form, TextField, Select, Checkbox, Button",

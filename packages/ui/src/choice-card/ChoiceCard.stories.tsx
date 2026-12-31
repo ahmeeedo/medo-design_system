@@ -14,7 +14,7 @@ const wide: CSSProperties = { maxInlineSize: 'var(--medo-size-width-6xl)' };
 const onChange = fn();
 
 const meta = {
-  title: 'Components/Forms/Choice card',
+  title: 'Components/Forms/Choice Card',
   component: ChoiceCard,
   tags: ['autodocs', 'status:beta'],
   args: {

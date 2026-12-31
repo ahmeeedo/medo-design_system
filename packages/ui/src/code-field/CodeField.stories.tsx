@@ -15,7 +15,7 @@ const check = (code: string) =>
   new Promise<void>((resolve, reject) => setTimeout(() => (code.startsWith('4829') ? resolve() : reject(new Error('This code is not right. Check it or get a new one.'))), 900));
 
 const meta = {
-  title: 'Components/Forms/Code field',
+  title: 'Components/Forms/Code Field',
   component: CodeField,
   tags: ['autodocs', 'status:beta'],
   args: {

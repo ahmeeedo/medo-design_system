@@ -12,7 +12,7 @@ import { Example, Examples, StateGrid, interactionTest, overlaysSettled, row, st
 
 // lint-tokens-disable: the colors in this file are what the samples show, not colors of the UI.
 const meta = {
-  title: 'Components/Data display/Color swatch',
+  title: 'Components/Data display/Color Swatch',
   component: ColorSwatch,
   subcomponents: { ColorSwatchPicker: ColorSwatchPicker as React.ComponentType<unknown>, ColorSwatchPickerItem: ColorSwatchPickerItem as React.ComponentType<unknown> },
   tags: ['autodocs', 'status:beta'],

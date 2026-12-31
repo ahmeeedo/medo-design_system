@@ -11,7 +11,7 @@ import { Example, Examples, StateGrid, interactionTest, stack, tokenColor } from
 const onCopied = fn();
 
 const meta = {
-  title: 'Components/Actions/Copy button',
+  title: 'Components/Actions/Copy Button',
   component: CopyButton,
   tags: ['autodocs', 'status:beta'],
   args: { value: 'https://med-o.de/invite/7f3k', children: '', variant: undefined, size: 'md', isDisabled: false, onCopied },
