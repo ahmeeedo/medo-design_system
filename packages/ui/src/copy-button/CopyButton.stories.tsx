@@ -259,6 +259,9 @@ export const Test: Story = {
         const middle = (el: Element) => el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2;
         await expect(Math.abs(middle(copied) - middle(label))).toBeLessThan(1);
         await expect(label.querySelector('.lucide-copy')).not.toBeNull();
+        // Icon and label stand in the middle of the button's height, as in a plain Button.
+        const height = (el: Element) => el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2;
+        await expect(Math.abs(height(label.querySelector('svg')!) - height(button))).toBeLessThan(0.5);
         await expect(copied.querySelector('.lucide-check')).not.toBeNull();
         await userEvent.click(button);
         await waitFor(() => expect(button).toHaveAccessibleName('Copied'));

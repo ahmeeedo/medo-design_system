@@ -26,6 +26,8 @@
 .medo-copy-button__faces {
   display: inline-grid;
   justify-items: center;
+  /* On the top of its line, so the line is as high as a plain label and the button's content stays in the middle. */
+  vertical-align: top;
 }
 
 .medo-copy-button__face {
