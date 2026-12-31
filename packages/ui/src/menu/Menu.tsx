@@ -15,7 +15,7 @@ import {
   type MenuProps as AriaMenuProps,
   type MenuTriggerProps as AriaMenuTriggerProps,
 } from 'react-aria-components';
-import { ChevronRight, Ellipsis } from 'lucide-react';
+import { Check, ChevronRight, Ellipsis } from 'lucide-react';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { IconButton } from '../icon-button/IconButton';
 import { formatShortcut } from '../tooltip/Tooltip';
@@ -136,7 +136,7 @@ export function MenuItem({ children, icon, shortcut, variant = 'default', textVa
       textValue={textValue ?? children}
       className={cx('medo-menu-item', variant === 'danger' && 'medo-menu-item--danger')}
     >
-      {({ hasSubmenu }) => (
+      {({ hasSubmenu, isSelected, selectionMode }) => (
         <>
           <span className="medo-menu-item__icon" aria-hidden="true">
             {icon}
@@ -144,6 +144,12 @@ export function MenuItem({ children, icon, shortcut, variant = 'default', textVa
           <Text slot="label" className="medo-menu-item__label">
             {children}
           </Text>
+          {/* A menu to choose from: the chosen item has a check. Every item keeps the room, so the labels line up. */}
+          {selectionMode !== 'none' && (
+            <span className="medo-menu-item__check" aria-hidden="true">
+              {isSelected && <Check />}
+            </span>
+          )}
           {/* Keyboard is linked to the item (aria-describedby), so screen readers hear the shortcut. */}
           {shortcut && size === 'md' && <Keyboard className="medo-menu-item__shortcut">{formatShortcut(shortcut, m.keys)}</Keyboard>}
           {hasSubmenu && (

@@ -51,6 +51,8 @@ export const en: Messages = {
   },
   copyButton: { copy: 'Copy', copied: 'Copied', notCopied: 'Not copied', failed: 'Could not copy', copyThis: 'copy' },
   note: { note: 'Note', tip: 'Tip', warning: 'Warning', caution: 'Caution' },
+  themeSwitch: { label: 'Appearance', system: 'System', light: 'Light', dark: 'Dark' },
+  rating: { value: (value) => `${value} of 5 stars`, stars: (count) => (count === 1 ? '1 star' : `${count} stars`) },
   accordion: { expandAll: 'Expand all', collapseAll: 'Collapse all' },
   alert: { dismiss: 'Dismiss' },
   alertDialog: { actionFailed: 'Could not complete the action. Try again.' },
@@ -153,6 +155,8 @@ export const en: Messages = {
     expand: 'Expand navigation',
     filter: 'Filter this menu',
     noMatch: 'No pages match',
+    footer: 'Footer',
+    legal: 'Legal',
   },
   onThisPage: { label: 'On this page' },
   pagination: {

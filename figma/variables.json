@@ -146,7 +146,8 @@
         "data/danger": ["{red/800}", "{red/500}"],
         "data/neutral": ["{neutral/500}", "{neutral/500}"],
         "data/muted": ["{primary/400}", "{primary/400}"],
-        "data/strong": ["{primary/600}", "{primary/200}"]
+        "data/strong": ["{primary/600}", "{primary/200}"],
+        "data/rating": ["{orange/600}", "{amber/400}"]
       }
     },
     "Foundation Spacing": { "modes": ["Base"], "vars": { "space/0": 0, "space/0-5": 2, "space/1": 4, "space/1-5": 6, "space/2": 8, "space/3": 12, "space/4": 16, "space/5": 20, "space/6": 24, "space/8": 32, "space/10": 40, "space/12": 48, "space/16": 64, "space/20": 80, "space/24": 96 } },
@@ -307,6 +308,7 @@
     "data/neutral": "A mark without a state or without data, and the part that holds the rest (“Other”) when there are more parts than colors for data. 3 : 1 or more against every content surface.",
     "data/muted": "A mark of the brand series that steps back behind the one that stands out, such as the older bars of a Sparkline. 3 : 1 or more against every content surface.",
     "data/strong": "The mark of the brand series that stands out, such as the newest bar of a Sparkline. Use it with data/muted.",
+    "data/rating": "The filled part of a rating, such as its stars. 3 : 1 or more against every content surface. The empty part takes border/strong, and the value stands in words too.",
     "slate/50": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",
     "slate/100": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",
     "slate/200": "Neutral palette step (slate) behind the text, surface and border tokens; in UI use those semantic tokens.",

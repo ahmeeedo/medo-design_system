@@ -612,6 +612,11 @@
         "$type": "color",
         "$value": "{color.primary.600}",
         "$description": "The mark of the brand series that stands out, such as the newest bar of a Sparkline. Use it with data/muted."
+      },
+      "rating": {
+        "$type": "color",
+        "$value": "{color.orange.600}",
+        "$description": "The filled part of a rating, such as its stars. 3 : 1 or more against every content surface. The empty part takes border/strong, and the value stands in words too."
       }
     }
   }

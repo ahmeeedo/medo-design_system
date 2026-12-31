@@ -1,0 +1,170 @@
+/**
+ * Rating and Rating Field
+ *
+ *   <span class="medo-rating medo-rating--md">
+ *     <span class="medo-rating__stars" role="img" aria-label="4.5 of 5 stars">
+ *       <span class="medo-rating__star" data-fill="full|half|empty">…</span> × 5
+ *     </span>
+ *     <span class="medo-rating__value">4.5</span>
+ *     <span class="medo-rating__meta">(128)</span>
+ *   </span>
+ *
+ *   <div class="medo-field medo-field--group medo-rating-field" role="radiogroup">
+ *     <span class="medo-field__label">How was your visit?</span>
+ *     <div class="medo-rating medo-rating--md medo-rating--field">
+ *       <label class="medo-rating__option"><input type="radio" aria-label="1 star" />star</label> × 5
+ *     </div>
+ *   </div>
+ *
+ * Sizes: sm 16, md 24, lg 32 px. Filled stars take color-data-rating (3 : 1 or more on every content surface), the
+ * outline of an empty star takes border-strong.
+ * State contract of an option: [data-selected] [data-hovered] [data-focus-visible] [data-disabled] (React Aria).
+ */
+
+.medo-rating {
+  --_size: var(--medo-size-icon-lg);
+  --_gap: var(--medo-space-1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+  max-inline-size: 100%;
+  vertical-align: middle;
+  font: var(--medo-typography-label-md);
+  color: var(--medo-color-text-primary);
+}
+
+.medo-rating--sm {
+  --_size: var(--medo-size-icon-sm);
+  --_gap: var(--medo-space-0-5);
+
+  gap: var(--medo-space-1-5);
+  font: var(--medo-typography-label-sm);
+}
+
+.medo-rating--lg {
+  --_size: var(--medo-size-control-sm);
+  --_gap: var(--medo-space-2);
+
+  font: var(--medo-typography-label-lg);
+}
+
+.medo-rating__stars {
+  display: inline-flex;
+  flex: none;
+  gap: var(--_gap);
+}
+
+.medo-rating__star {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.medo-rating__star > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.medo-rating__outline {
+  color: var(--medo-color-border-strong);
+}
+
+.medo-rating__fill {
+  position: absolute;
+  inset: 0;
+  color: var(--medo-color-data-rating);
+  fill: currentColor;
+}
+
+/* Half a star: the first half of the filled star lies on the outline. */
+.medo-rating__star[data-fill='half'] > .medo-rating__fill {
+  clip-path: inset(0 50% 0 0);
+}
+
+.medo-rating__star[data-fill='half']:dir(rtl) > .medo-rating__fill {
+  clip-path: inset(0 0 0 50%);
+}
+
+/* The line of a star is 2 px from the medium size on, also where a star grows on a phone. A small star has a finer line. */
+.medo-rating:not(.medo-rating--sm) .medo-rating__star path {
+  vector-effect: non-scaling-stroke;
+}
+
+.medo-rating__value {
+  font-weight: var(--medo-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.medo-rating__meta {
+  min-inline-size: 0;
+  color: var(--medo-color-text-secondary);
+}
+
+/* ---------- Rating Field ---------- */
+
+/* The options touch, each with half the gap at its sides: the pointer is always on a star, so the stars under it
+   do not flicker. The row starts where the label starts. */
+.medo-rating--field {
+  gap: 0;
+  margin-inline: calc(var(--_gap) / -2);
+}
+
+.medo-rating__option {
+  display: inline-flex;
+  padding-inline: calc(var(--_gap) / 2);
+  cursor: pointer;
+}
+
+.medo-rating__option .medo-rating__star {
+  border-radius: var(--medo-radius-sm);
+  transition: scale var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-rating__option[data-pressed] .medo-rating__star {
+  scale: 0.9;
+}
+
+.medo-rating__option[data-focus-visible] .medo-rating__star {
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+.medo-rating__option[data-disabled] {
+  cursor: default;
+}
+
+.medo-rating__option[data-disabled] .medo-rating__star {
+  opacity: var(--medo-opacity-40);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medo-rating__option .medo-rating__star {
+    transition: none;
+  }
+}
+
+/* High contrast mode: system colors, so a chosen star differs from an empty one by its fill. */
+@media (forced-colors: active) {
+  .medo-rating__outline {
+    color: CanvasText;
+  }
+
+  .medo-rating__fill {
+    color: Highlight;
+  }
+
+  .medo-rating__option[data-focus-visible] .medo-rating__star {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+    outline-offset: var(--medo-space-0-5);
+  }
+
+  .medo-rating__option[data-disabled] .medo-rating__star {
+    opacity: 1;
+  }
+
+  .medo-rating__option[data-disabled] :is(.medo-rating__outline, .medo-rating__fill) {
+    color: GrayText;
+  }
+}

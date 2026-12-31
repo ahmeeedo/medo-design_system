@@ -35,6 +35,8 @@
 @import './copy-button/copy-button.css' layer(components);
 @import './person/person.css' layer(components);
 @import './note/note.css' layer(components);
+@import './rating/rating.css' layer(components);
+@import './theme-switch/theme-switch.css' layer(components);
 @import './pagination/pagination.css' layer(components);
 @import './search/search.css' layer(components);
 @import './breadcrumbs/breadcrumbs.css' layer(components);
@@ -57,6 +59,7 @@
 @import './tabs/tabs.css' layer(components);
 @import './popover/popover.css' layer(components);
 @import './navigation/navigation.css' layer(components);
+@import './navigation/site-footer.css' layer(components);
 @import './carousel/carousel.css' layer(components);
 @import './on-this-page/on-this-page.css' layer(components);
 @import './card/card.css' layer(components);
