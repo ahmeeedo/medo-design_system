@@ -55,6 +55,9 @@
 .medo-code-field__places {
   display: flex;
   gap: var(--medo-space-2);
+  /* The places are a drawing: a press goes through them to the field below. They lie above it, because they are
+     positioned and come later in the markup. */
+  pointer-events: none;
 }
 .medo-code-field__place {
   position: relative;

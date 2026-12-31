@@ -408,6 +408,22 @@ export const PanelTest: Story = {
       await expect(hex).toHaveValue('#0B6BCB');
     });
 
+    await step('a color at the edge of the area brings no scrollbars: its thumb has room inside the scrolling box', async () => {
+      // Full saturation puts the thumb on the right edge, where half of it reaches out of the panel.
+      const hex = panel.getByRole('textbox', { name: 'Hex' });
+      await userEvent.clear(hex);
+      await userEvent.type(hex, '#ff0000');
+      await waitFor(() => expect(input).toHaveValue('#FF0000'));
+      const scroller = document.querySelector('.medo-color-popover .medo-popover__body')!;
+      await expect(scroller.scrollWidth).toBe(scroller.clientWidth);
+      await expect(scroller.scrollHeight).toBe(scroller.clientHeight);
+      // A thumb that is dragged is a fifth larger; that fits as well.
+      const thumb = document.querySelector<HTMLElement>('.medo-color-area .medo-color-thumb')!;
+      const box = scroller.getBoundingClientRect();
+      const reach = thumb.getBoundingClientRect().right + thumb.offsetWidth * 0.1;
+      await expect(reach).toBeLessThanOrEqual(box.right);
+    });
+
     await step('an offered color is taken with one press and shows as chosen', async () => {
       const colors = panel.getByRole('listbox', { name: 'Brand colors' });
       await userEvent.click(within(colors).getByRole('option', { name: 'Violet' }));
@@ -443,6 +459,10 @@ export const TransparencyTest: Story = {
       const panel = within(await body().findByRole('dialog'));
       await overlaysSettled();
       await expect(panel.getByRole('slider', { name: 'Alpha' })).toBeInTheDocument();
+      // A color that is not see-through has the thumb of this slider at its right end: no scrollbars come from it.
+      const scroller = document.querySelector('.medo-color-popover .medo-popover__body')!;
+      await expect(scroller.scrollWidth).toBe(scroller.clientWidth);
+      await expect(scroller.scrollHeight).toBe(scroller.clientHeight);
       const alpha = panel.getByRole('textbox', { name: 'A Alpha' });
       await expect(alpha).toHaveValue('100');
       await userEvent.clear(alpha);

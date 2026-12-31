@@ -340,6 +340,18 @@ export const Test: Story = {
       await expect(input).toHaveAccessibleDescription('The code is checked as soon as it is complete.');
     });
 
+    await step('a press on a place reaches the field, also on the dot of a hidden character', async () => {
+      // The field lies over its places. A place that took the press itself would leave the field without the focus:
+      // only the gaps between the places would work.
+      const under = (el: Element) => {
+        const { left, top, width, height } = el.getBoundingClientRect();
+        return document.elementFromPoint(left + width / 2, top + height / 2);
+      };
+      for (const place of places(field)) await expect(under(place)).toBe(input);
+      const pin = canvas.getByLabelText('PIN');
+      for (const place of places(pin.closest('.medo-code-field')!)) await expect(under(place)).toBe(pin);
+    });
+
     await step('digits fill the places from the start; the next place has the ring and the caret', async () => {
       await userEvent.click(input);
       await expect(places(field)[0]).toHaveAttribute('data-active');
@@ -599,6 +611,14 @@ export const LooksTest: Story = {
       await expect(line.borderBottomWidth).not.toBe('0px');
       const [a, b, , d, e] = places(boxes).map((p) => p.getBoundingClientRect());
       await expect(e.left - d.right).toBeGreaterThan(b.left - a.right);
+    });
+
+    await step('a press on a line reaches the field as well', async () => {
+      const input = canvas.getByLabelText('Lines');
+      for (const place of places(lines)) {
+        const { left, top, width, height } = place.getBoundingClientRect();
+        await expect(document.elementFromPoint(left + width / 2, top + height / 2)).toBe(input);
+      }
     });
 
     await step('one field is a plain input without places, as wide as its code needs', async () => {
