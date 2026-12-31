@@ -1,0 +1,92 @@
+/**
+ * Note
+ *
+ *   <div class="medo-note medo-note--tip" role="note" aria-labelledby="…">
+ *     <svg class="medo-note__icon" aria-hidden="true">…</svg>
+ *     <div class="medo-note__content">
+ *       <p class="medo-note__title" id="…">Tip</p>
+ *       <div class="medo-note__text">…</div>
+ *     </div>
+ *   </div>
+ *
+ * Kinds: note, tip, warning, caution. Line, icon and title take the text color of the tone, which has 4.5 : 1
+ * on the surface in both themes.
+ */
+
+.medo-note {
+  --_tone: var(--medo-color-feedback-info-text);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--medo-space-3);
+  padding: var(--medo-space-4);
+  border-inline-start: var(--medo-border-width-thick) solid var(--_tone);
+  border-radius: var(--medo-radius-md);
+  background-color: var(--medo-color-surface-subtle);
+  color: var(--medo-color-text-primary);
+}
+
+.medo-note--tip {
+  --_tone: var(--medo-color-feedback-success-text);
+}
+
+.medo-note--warning {
+  --_tone: var(--medo-color-feedback-warning-text);
+}
+
+.medo-note--caution {
+  --_tone: var(--medo-color-feedback-danger-text);
+}
+
+.medo-note__icon {
+  flex: none;
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+  color: var(--_tone);
+}
+
+.medo-note__content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.medo-note__title {
+  margin: 0 0 var(--medo-space-1);
+  font: var(--medo-typography-label-md-strong);
+  color: var(--_tone);
+}
+
+.medo-note__text {
+  font: var(--medo-typography-body-md);
+  overflow-wrap: anywhere;
+}
+
+/* What the text holds keeps the rhythm of the note, also inside prose. */
+.medo-note__text > :where(p, ul, ol) {
+  margin-block: 0;
+}
+
+.medo-note__text > * + * {
+  margin-block-start: var(--medo-space-2);
+}
+
+.medo-note__text :where(ul, ol) {
+  padding-inline-start: var(--medo-space-5);
+}
+
+/* Lists keep their markers, also where a reset of the page takes them away. */
+.medo-note__text :where(ul) {
+  list-style: disc;
+}
+
+.medo-note__text :where(ol) {
+  list-style: decimal;
+}
+
+/* The color of the line carries no meaning of its own in the high contrast mode; icon and title stay. */
+@media (forced-colors: active) {
+  .medo-note {
+    border: var(--medo-border-width-thin) solid CanvasText;
+    border-inline-start-width: var(--medo-border-width-thick);
+  }
+}

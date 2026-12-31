@@ -2,7 +2,7 @@
  * Tooltip – med.o Design System
  *
  * Short label on hover (after 500 ms) or keyboard focus (instantly). Never interactive.
- *   <div class="medo-tooltip" role="tooltip">Copy link<kbd class="medo-tooltip__shortcut">⌘C</kbd></div>
+ *   <div class="medo-tooltip" role="tooltip">Copy link<kbd class="medo-tooltip__shortcut medo-shortcut medo-shortcut--inverse"><kbd class="medo-key medo-key--inverse medo-key--sm">Ctrl</kbd>…</kbd></div>
  *
  * State contract: [data-entering] [data-exiting] [data-placement] (set by React Aria).
  */
@@ -10,7 +10,7 @@
 .medo-tooltip {
   box-sizing: border-box;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--medo-space-2);
   max-inline-size: var(--medo-size-width-md); /* then wraps */
   padding: var(--medo-space-1) var(--medo-space-2);
@@ -24,10 +24,9 @@
   pointer-events: auto;
 }
 
+/* The keys are a Shortcut in the inverse look (key.css). */
 .medo-tooltip__shortcut {
-  font: inherit;
-  color: var(--medo-color-text-inverse-secondary);
-  white-space: nowrap;
+  flex: none;
 }
 
 /* Motion: fades in and settles from 96 % at the trigger; out: a quick fade without movement. */

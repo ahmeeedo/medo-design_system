@@ -813,6 +813,11 @@ export const QuickSearchTriggerTest: Story = {
     // The trigger is a button named by its text, with the shortcut for screen readers.
     const trigger = canvas.getByRole('button', { name: 'Search…' });
     await expect(trigger).toHaveAttribute('aria-keyshortcuts', expect.stringMatching(/^(Meta|Control)\+K$/));
+    // The shortcut shows as two keys. They are a picture of the attribute above and not part of the name.
+    const keys = [...trigger.querySelectorAll('.medo-key')];
+    await expect(keys).toHaveLength(2);
+    await expect(keys[1]).toHaveTextContent('K');
+    await expect(keys[0].closest('[aria-hidden="true"]')).not.toBeNull();
     await userEvent.click(trigger);
     const dialog = await within(document.body).findByRole('dialog');
     await overlaysSettled();

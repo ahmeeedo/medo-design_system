@@ -31,6 +31,10 @@
 @import './choice-card/choice-card.css' layer(components);
 @import './color-field/color-field.css' layer(components);
 @import './code-field/code-field.css' layer(components);
+@import './key/key.css' layer(components);
+@import './copy-button/copy-button.css' layer(components);
+@import './person/person.css' layer(components);
+@import './note/note.css' layer(components);
 @import './pagination/pagination.css' layer(components);
 @import './search/search.css' layer(components);
 @import './breadcrumbs/breadcrumbs.css' layer(components);

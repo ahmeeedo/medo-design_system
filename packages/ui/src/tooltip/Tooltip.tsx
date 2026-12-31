@@ -10,7 +10,10 @@ import {
   type TooltipProps as AriaTooltipProps,
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
+import { Key } from '../key/Key';
 import { cx } from '../utils/cx';
+
+export { formatShortcut, resolveShortcut } from '../utils/shortcut';
 
 export interface TooltipTriggerProps extends TooltipTriggerComponentProps {
   /** Milliseconds from hover to the tooltip. Keyboard focus shows it at once. */
@@ -31,49 +34,25 @@ export function TooltipTrigger({ delay = 500, closeDelay = 100, ...props }: Tool
 export interface TooltipProps extends Omit<AriaTooltipProps, 'children' | 'className'> {
   /** A few words, at most one sentence. No links or buttons. */
   children: ReactNode;
-  /** Keyboard shortcut as people see it, shown dimmed after the text: “⌘ C”, “Ctrl C”. `formatShortcut('Mod+C')` writes it. */
+  /** Keyboard shortcut as people see it, shown as keys after the text: “⌘ C”, “Ctrl C”. `formatShortcut('Mod+C')` writes it. */
   shortcut?: string;
   className?: string;
 }
-
-const KEY_LABELS: Record<string, string> = {
-  Meta: '⌘',
-  Shift: '⇧',
-  Escape: 'Esc',
-  Backspace: '⌫',
-  ArrowUp: '↑',
-  ArrowDown: '↓',
-  ArrowLeft: '←',
-  ArrowRight: '→',
-};
-
-/** True on macOS and iOS: “Mod” means ⌘ there, Ctrl everywhere else. */
-const isApple = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-
-/** “Mod+D” → “Meta+D” on Apple devices, “Control+D” elsewhere (aria-keyshortcuts syntax). */
-export const resolveShortcut = (keys: string) => keys.replace(/\bMod\b/g, isApple() ? 'Meta' : 'Control');
-
-/**
- * Visible form of an aria-keyshortcuts value: “Ctrl C” for “Control+C”, “⌘ C” for “Meta+C”, “Mod+C” by the platform.
- *
- * @param keys The shortcut in aria-keyshortcuts syntax (“Mod+C”).
- * @param names The key names of the current language (`useMessages().keys`): “Strg” and “Entf” in German. A text is the
- * name of the Control key only.
- */
-export const formatShortcut = (keys: string, names: string | { control: string; delete?: string } = 'Ctrl') => {
-  const { control, delete: del = 'Del' } = typeof names === 'string' ? { control: names } : names;
-  return resolveShortcut(keys)
-    .split('+')
-    .map((k) => (k === 'Control' ? control : k === 'Delete' ? del : (KEY_LABELS[k] ?? k)))
-    .join(' ');
-};
 
 /** Tooltip – short label on hover or focus. Top, 8 px offset, flips if needed. */
 export function Tooltip({ children, shortcut, placement = 'top', offset = 8, className, ...props }: TooltipProps) {
   return (
     <AriaTooltip {...props} placement={placement} offset={offset} className={cx('medo-tooltip', className)}>
       <span>{children}</span>
-      {shortcut && <kbd className="medo-tooltip__shortcut">{shortcut}</kbd>}
+      {shortcut && (
+        <kbd className="medo-tooltip__shortcut medo-shortcut medo-shortcut--inverse">
+          {shortcut.split(' ').map((label, index) => (
+            <Key key={index} variant="inverse" size="sm">
+              {label}
+            </Key>
+          ))}
+        </kbd>
+      )}
     </AriaTooltip>
   );
 }

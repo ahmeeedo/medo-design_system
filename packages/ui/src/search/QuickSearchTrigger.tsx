@@ -3,8 +3,8 @@
 import type { CSSProperties, Ref } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { Search } from 'lucide-react';
-import { Badge } from '../badge/Badge';
-import { formatShortcut, resolveShortcut } from '../tooltip/Tooltip';
+import { Shortcut } from '../key/Key';
+import { resolveShortcut } from '../utils/shortcut';
 import { cx } from '../utils/cx';
 import { useKeyShortcuts } from '../utils/useKeyShortcuts';
 import { useMessages } from '../i18n/I18n';
@@ -37,7 +37,7 @@ export function QuickSearchTrigger({ children, shortcut = 'Mod+K', className, st
       <span className="medo-quick-search-trigger__label">{children ?? m.quickSearch.trigger}</span>
       {shortcut && (
         <span className="medo-quick-search-trigger__shortcut" aria-hidden="true">
-          <Badge size="sm">{formatShortcut(shortcut, m.keys)}</Badge>
+          <Shortcut keys={shortcut} size="sm" />
         </span>
       )}
     </AriaButton>

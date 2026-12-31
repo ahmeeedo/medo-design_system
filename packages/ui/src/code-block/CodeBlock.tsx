@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type Key } from 'react';
-import { Check, Copy } from 'lucide-react';
-import { Button } from '../button/Button';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type Key } from 'react';
+import { CopyButton } from '../copy-button/CopyButton';
 import { Tab, TabList, TabPanel, Tabs } from '../tabs/Tabs';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
@@ -51,7 +50,7 @@ export interface CodeBlockProps extends CodeContentProps {
  * server component and pass the result as `tokens`, so no highlighting code reaches the browser.
  */
 export function CodeBlock({ title, copyable = true, className, 'aria-label': ariaLabel, ...content }: CodeBlockProps) {
-  const copy = copyable && <CopyButton code={content.code} />;
+  const copy = copyable && <CodeCopy code={content.code} />;
   return (
     <figure className={cx('medo-code-block', !title && 'medo-code-block--bare', className)} data-language={content.language}>
       {title && (
@@ -126,7 +125,7 @@ export function CodeBlockTabs({
               </Tab>
             ))}
           </TabList>
-          {copyable && selected && <CopyButton code={selected.code} />}
+          {copyable && selected && <CodeCopy code={selected.code} />}
         </div>
         {items.map(({ id, label, ...item }) => (
           <TabPanel key={id} id={id} keepMounted={false} className="medo-code-block__body">
@@ -179,41 +178,12 @@ function CodeContent({ code, language, tokens, lineNumbers, highlightLines, labe
 }
 
 /** Copy with a visible label. After copying: check and “Copied” for 2 s, announced by a polite live region. */
-function CopyButton({ code }: { code: string }) {
+function CodeCopy({ code }: { code: string }) {
   const m = useMessages();
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const [announcement, setAnnouncement] = useState('');
-  useEffect(() => {
-    if (state !== 'copied') return;
-    const timer = setTimeout(() => setState('idle'), 2000);
-    return () => clearTimeout(timer);
-  }, [state]);
-  const press = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setState('copied');
-      // The same text again must be announced again: alternate a trailing no-break space.
-      setAnnouncement((before) => m.codeBlock.copied + (before.endsWith(' ') ? '' : ' '));
-    } catch {
-      setState('failed');
-      setAnnouncement(m.codeBlock.copyFailed);
-    }
-  };
   return (
-    <>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="medo-code-block__copy medo-keep-size"
-        startIcon={state === 'copied' ? <Check /> : <Copy />}
-        onPress={press}
-      >
-        {state === 'copied' ? m.codeBlock.copied : m.codeBlock.copy}
-      </Button>
-      <span role="status" className="medo-visually-hidden">
-        {announcement}
-      </span>
-    </>
+    <CopyButton value={code} variant="ghost" size="sm" className="medo-code-block__copy medo-keep-size" copiedLabel={m.codeBlock.copied} failedMessage={m.codeBlock.copyFailed}>
+      {m.codeBlock.copy}
+    </CopyButton>
   );
 }
 
