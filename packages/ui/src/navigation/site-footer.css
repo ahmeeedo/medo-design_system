@@ -181,6 +181,13 @@
     flex: none;
   }
 
+  /* The logo is a link to the start page: on a phone it is as high as a row to press. */
+  .medo-site-footer__logo > :where(a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--medo-size-control-lg);
+  }
+
   .medo-site-footer__nav {
     display: block;
     flex: none;

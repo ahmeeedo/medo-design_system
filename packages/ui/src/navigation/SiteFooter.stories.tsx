@@ -154,7 +154,7 @@ const meta = {
           'The links are a navigation named “Footer”, the legal links one named “Legal”, so both can be told apart in the list of landmarks.',
           'Every group has a heading of level 2 and a list. On a phone the heading holds a button that says whether its group is open.',
           'The footer has the color of the page and a line on top, so its text keeps the contrast of the page.',
-          'On a phone every link of a group is a row of 48 px, and the first group is open.',
+          'On a phone every link of a group is a row of 48 px, the link of the logo is as high, and the first group is open.',
         ],
       },
       styling: {
@@ -375,6 +375,8 @@ export const Test: Story = {
         await expect(buttons[0].getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
         const row = within(nav).getAllByRole('link')[0];
         await expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
+        // The logo is a link too: it is as high as a row, whatever the site puts into it.
+        await expect(part('large').getByRole('link', { name: 'med.o home' }).getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
 
         await userEvent.click(buttons[1]);
         await waitFor(() => expect(buttons[1]).toHaveAttribute('aria-expanded', 'true'));
