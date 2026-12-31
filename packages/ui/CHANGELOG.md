@@ -1,5 +1,15 @@
 # @med-o/ui
 
+## 0.40.1
+
+_Released 2026-12-31_
+
+### Patch Changes
+
+- 5077f53: Fixed: `CodeField` takes the focus with a press on one of its places, not only on the gaps between them.
+- 5077f53: Fixed: The panel of `ColorField` shows no scrollbars when a thumb stands at the edge of the color area or at the end of a slider.
+- @med-o/design-tokens@0.40.1
+
 ## 0.40.0
 
 _Released 2026-12-31_
