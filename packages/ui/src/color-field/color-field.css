@@ -36,6 +36,13 @@
 .medo-color-popover {
   max-inline-size: calc(100vw - 2 * var(--medo-space-4));
 }
+/* A thumb at the end of a track reaches half of itself out of the panel (10), a dragged one a little more (12). The body
+   of a Popover scrolls: what reaches out of it brings scrollbars. So the room is inside the body, taken from the padding
+   around it; the panel stays where it is. */
+.medo-color-popover .medo-popover__body {
+  margin: calc(-1 * var(--medo-space-3));
+  padding: var(--medo-space-3);
+}
 
 .medo-color-panel {
   --_thumb: var(--medo-space-5); /* 20 */
