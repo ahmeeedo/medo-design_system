@@ -130,3 +130,164 @@
     outline-offset: calc(-1 * var(--medo-focus-ring-width));
   }
 }
+
+/* ---------- Previous and next ----------
+ *
+ *   <nav class="medo-previous-next medo-previous-next--plain | --cards" aria-label="Previous and next page">
+ *     <a class="medo-previous-next__link medo-previous-next__link--previous" rel="prev">
+ *       <span class="medo-previous-next__label">Previous</span>
+ *       <span class="medo-previous-next__title">Colors</span>
+ *       <span class="medo-previous-next__icon" aria-hidden="true">←</span>
+ *     </a>
+ *     <a class="medo-previous-next__link medo-previous-next__link--next" rel="next">…</a>
+ *   </nav>
+ *
+ * The parts of a link stand in a grid, so one order in the markup serves both looks and both sides.
+ */
+
+.medo-previous-next {
+  --_gap: var(--medo-space-4);
+
+  display: flex;
+  gap: var(--_gap);
+  justify-content: space-between;
+}
+
+.medo-previous-next__link {
+  display: grid;
+  column-gap: var(--medo-space-2);
+  row-gap: var(--medo-space-1);
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  /* Each link has its half at most, so a long name wraps on its own side. */
+  max-inline-size: calc(50% - var(--_gap) / 2);
+  color: var(--medo-color-text-primary);
+  text-decoration: none;
+  border-radius: var(--medo-radius-sm);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medo-previous-next__link--previous {
+  grid-template: 'label label' 'icon title' / auto minmax(0, 1fr);
+  justify-items: start;
+}
+
+/* Alone, a link has the whole width for its name. */
+.medo-previous-next__link:only-child {
+  max-inline-size: 100%;
+}
+
+/* Alone or not, the next page stands at the end. */
+.medo-previous-next__link--next {
+  grid-template: 'label label' 'title icon' / minmax(0, 1fr) auto;
+  justify-items: end;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.medo-previous-next__label {
+  grid-area: label;
+  font: var(--medo-typography-caption);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-previous-next__title {
+  grid-area: title;
+  min-inline-size: 0;
+  font: var(--medo-typography-label-md);
+  overflow-wrap: anywhere;
+}
+
+.medo-previous-next__icon {
+  display: inline-flex;
+  grid-area: icon;
+}
+
+.medo-previous-next__icon > svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+.medo-previous-next__icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.medo-previous-next__link:is([data-focus-visible], :not([data-rac]):focus-visible) {
+  outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
+  outline-offset: var(--medo-space-0-5);
+}
+
+/* Plain: a line above, the name in the color of a link, underlined under the pointer. */
+.medo-previous-next--plain {
+  padding-block-start: var(--medo-space-3);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.medo-previous-next--plain .medo-previous-next__link {
+  padding-block: var(--medo-space-3);
+}
+
+.medo-previous-next--plain :is(.medo-previous-next__title, .medo-previous-next__icon) {
+  color: var(--medo-color-text-brand);
+}
+
+.medo-previous-next--plain .medo-previous-next__link:is([data-hovered], :not([data-rac]):hover) .medo-previous-next__title {
+  text-decoration: underline;
+  text-underline-offset: var(--medo-space-1);
+}
+
+/* Cards: the whole card is the link. Each has its half, also alone. */
+.medo-previous-next--cards .medo-previous-next__link {
+  flex: 0 0 calc(50% - var(--_gap) / 2);
+  column-gap: var(--medo-space-3);
+  row-gap: var(--medo-space-0-5);
+  padding: var(--medo-space-4) var(--medo-space-5);
+  background: var(--medo-color-surface-default);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  transition: border-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.medo-previous-next--cards .medo-previous-next__link--previous {
+  grid-template: 'icon label' 'icon title' / auto minmax(0, 1fr);
+}
+
+.medo-previous-next--cards .medo-previous-next__link--next {
+  grid-template: 'label icon' 'title icon' / minmax(0, 1fr) auto;
+}
+
+.medo-previous-next--cards .medo-previous-next__title {
+  font: var(--medo-typography-label-lg);
+}
+
+.medo-previous-next--cards .medo-previous-next__icon {
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-previous-next--cards .medo-previous-next__icon > svg {
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+}
+
+.medo-previous-next--cards .medo-previous-next__link:is([data-hovered], :not([data-rac]):hover) {
+  border-color: var(--medo-color-border-strong);
+}
+
+.medo-previous-next--cards .medo-previous-next__link:is([data-pressed], :not([data-rac]):active) {
+  background: var(--medo-color-surface-subtle);
+}
+
+/* On a phone the cards stand below each other and take the whole width. Plain stays side by side. */
+@media (max-width: 39.99875em) {
+  .medo-previous-next--cards {
+    flex-direction: column;
+  }
+
+  .medo-previous-next--cards .medo-previous-next__link {
+    flex-basis: auto;
+    max-inline-size: none;
+    margin-inline-start: 0;
+  }
+}

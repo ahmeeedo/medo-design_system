@@ -179,6 +179,75 @@
   }
 }
 
+/* ---------- Sums: amounts that add up to a total ----------
+ *
+ *   <dl class="medo-dl medo-dl--sums">
+ *     <div class="medo-dl__row"><dt class="medo-dl__term">Subtotal</dt><dd class="medo-dl__value">€76.00</dd></div>
+ *     <div class="medo-dl__row medo-dl__row--total">
+ *       <dt class="medo-dl__term">Total <span class="medo-dl__hint">with VAT</span></dt>
+ *       <dd class="medo-dl__value">€76.00<span class="medo-dl__note">Includes €12.13 VAT</span></dd>
+ *     </div>
+ *   </dl>
+ *
+ * The amount stands at the end of the line of its name, at every width. Its column is as wide as the amount, so a long
+ * name wraps and the amount stays whole.
+ */
+.medo-dl--sums .medo-dl__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: var(--medo-space-1);
+}
+
+.medo-dl--sums .medo-dl__row:first-child {
+  padding-block-start: 0;
+}
+
+.medo-dl--sums .medo-dl__row:last-child {
+  padding-block-end: 0;
+}
+
+.medo-dl--sums .medo-dl__row + .medo-dl__row {
+  border-block-start-width: 0;
+}
+
+.medo-dl--sums .medo-dl__term {
+  font: var(--medo-typography-body-sm);
+}
+
+.medo-dl--sums .medo-dl__value {
+  font: var(--medo-typography-body-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* The total: a line above it, and stronger than the amounts it adds up. */
+.medo-dl--sums .medo-dl__row.medo-dl__row--total {
+  margin-block-start: var(--medo-space-2);
+  padding-block-start: var(--medo-space-3);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.medo-dl--sums .medo-dl__row--total .medo-dl__term {
+  font: var(--medo-typography-label-lg);
+  color: var(--medo-color-text-primary);
+}
+
+.medo-dl--sums .medo-dl__row--total .medo-dl__value {
+  font: var(--medo-typography-heading-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.medo-dl__hint {
+  font: var(--medo-typography-caption);
+  color: var(--medo-color-text-secondary);
+}
+
+.medo-dl__note {
+  display: block;
+  margin-block-start: var(--medo-space-1);
+  font: var(--medo-typography-caption);
+  color: var(--medo-color-text-secondary);
+}
+
 @media (forced-colors: active) {
   .medo-list--bullet > .medo-list__item::before,
   .medo-prose ul:not([class]) > li::before {

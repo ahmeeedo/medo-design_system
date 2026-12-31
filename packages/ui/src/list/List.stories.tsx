@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useId } from 'react';
-import { expect } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import { DescriptionItem, DescriptionList, List, ListItem } from './List';
 import { Card } from '../card/Card';
 import { Examples, Example, caption, interactionTest } from '../story-helpers';
@@ -55,6 +55,7 @@ const meta = {
           ['medo-list--{size}', '`sm`, `md`, `lg`; without it the list follows the text.'],
           ['medo-list__item, --excluded', 'One item.'],
           ['medo-dl, __row, __term, __value', 'Description list.'],
+          ['medo-dl--sums, medo-dl__row--total, medo-dl__hint, medo-dl__note', 'Sums: amounts at the end of the line, the row of the total, the small word beside its name and the line below its amount.'],
         ],
       },
     },
@@ -300,4 +301,153 @@ export const Description: Story = {
       </Example>
     </Examples>
   ),
+};
+
+export const Sums: Story = {
+  name: 'Description list: sums',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`variant="sums"` is for amounts that add up to a total: the name at the start, the amount at the end of the same line. `isTotal` sets the total apart with a line and makes it stand out. `hint` is a small word beside the name (“with VAT”), `note` a line below the amount. A long name wraps, the amount never does.',
+      },
+    },
+  },
+  render: () => (
+    <Examples>
+      <Example label="Amounts and a total" style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+          <DescriptionItem term="Delivery">Free</DescriptionItem>
+          <DescriptionItem term="Total" hint="with VAT" isTotal>
+            €76.00
+          </DescriptionItem>
+        </DescriptionList>
+      </Example>
+      <Example label="With a discount and a note" style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+          <DescriptionItem term="Discount SPRING10">−€7.60</DescriptionItem>
+          <DescriptionItem term="Delivery">Free</DescriptionItem>
+          <DescriptionItem term="Total" hint="with VAT" note="Includes €10.92 VAT" isTotal>
+            €68.40
+          </DescriptionItem>
+        </DescriptionList>
+      </Example>
+      <Example label="In a narrow place (width/md)" style={{ maxInlineSize: 'var(--medo-size-width-md)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+          <DescriptionItem term="Delivery to a pickup station near you">€4.90</DescriptionItem>
+          <DescriptionItem term="Total" hint="with VAT" isTotal>
+            €80.90
+          </DescriptionItem>
+        </DescriptionList>
+      </Example>
+      <Example label="Amounts alone" style={{ maxInlineSize: 'var(--medo-size-width-lg)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Paid">€1,240.00</DescriptionItem>
+          <DescriptionItem term="Open">€380.00</DescriptionItem>
+          <DescriptionItem term="Overdue">€0.00</DescriptionItem>
+        </DescriptionList>
+      </Example>
+    </Examples>
+  ),
+};
+
+export const SumsTest: Story = {
+  name: 'Interaction test: sums',
+  tags: ['!autodocs'],
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
+      <div data-testid="sums" style={{ maxInlineSize: 'var(--medo-size-width-xl)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+          <DescriptionItem term="Discount SPRING10">−€7.60</DescriptionItem>
+          <DescriptionItem term="Total" hint="with VAT" note="Includes €10.92 VAT" isTotal>
+            €68.40
+          </DescriptionItem>
+        </DescriptionList>
+      </div>
+      <div data-testid="narrow" style={{ maxInlineSize: 'var(--medo-size-width-md)' }}>
+        <DescriptionList variant="sums">
+          <DescriptionItem term="Delivery to a pickup station near you">€1,440.00</DescriptionItem>
+          <DescriptionItem term="Total" isTotal>
+            €1,440.00
+          </DescriptionItem>
+        </DescriptionList>
+      </div>
+      <div data-testid="details" style={{ maxInlineSize: 'var(--medo-size-width-3xl)' }}>
+        <DescriptionList>
+          <DescriptionItem term="Date">Nov 27, 2026</DescriptionItem>
+          <DescriptionItem term="Payment">Invoice</DescriptionItem>
+        </DescriptionList>
+      </div>
+    </div>
+  ),
+  play: async ({ canvas, step }) => {
+    const part = (id: string) => within(canvas.getByTestId(id));
+    const box = (element: Element) => element.getBoundingClientRect();
+    const list = canvas.getByTestId('sums').querySelector('dl')!;
+    const terms = part('sums').getAllByRole('term');
+    const values = part('sums').getAllByRole('definition');
+
+    await step('still a description list: every amount belongs to its name', async () => {
+      await expect(list).toHaveClass('medo-dl--sums');
+      await expect(terms.map((term) => term.textContent)).toEqual(['Subtotal', 'Discount SPRING10', 'Total with VAT']);
+      await expect(values).toHaveLength(3);
+      for (const term of terms) await expect(term.parentElement).toBe(values[terms.indexOf(term)].parentElement);
+    });
+
+    await step('the amount stands at the end of the line of its name, in tabular figures', async () => {
+      await expect(Math.abs(box(terms[0]).top - box(values[0]).top)).toBeLessThan(2);
+      for (const value of values) await expect(Math.round(box(value).right)).toBe(Math.round(box(list).right));
+      await expect(Math.round(box(terms[0]).left)).toBe(Math.round(box(list).left));
+      await expect(getComputedStyle(values[0]).fontVariantNumeric).toContain('tabular-nums');
+      await expect(getComputedStyle(values[0]).textAlign).toBe('end');
+      // The column of the amounts is as wide as the amount: a name of two words has room in one line.
+      await expect(box(terms[1]).height).toBeLessThan(parseFloat(getComputedStyle(terms[1]).lineHeight) * 1.5);
+    });
+
+    await step('the rows of the amounts stand close, without lines between them', async () => {
+      const rows = [...list.children];
+      await expect(parseFloat(getComputedStyle(rows[1]).borderBlockStartWidth)).toBe(0);
+      await expect(box(rows[1]).top - box(rows[0]).bottom).toBeLessThanOrEqual(8);
+      // The details of today keep their lines.
+      const detailRows = [...canvas.getByTestId('details').querySelector('dl')!.children];
+      await expect(parseFloat(getComputedStyle(detailRows[1]).borderBlockStartWidth)).toBe(1);
+      await expect(getComputedStyle(part('details').getAllByRole('definition')[0]).textAlign).not.toBe('end');
+    });
+
+    await step('the total is set apart by a line and stands out', async () => {
+      const total = list.children[2];
+      await expect(total).toHaveClass('medo-dl__row--total');
+      await expect(parseFloat(getComputedStyle(total).borderBlockStartWidth)).toBe(1);
+      await expect(parseFloat(getComputedStyle(values[2]).fontSize)).toBeGreaterThan(parseFloat(getComputedStyle(values[0]).fontSize));
+      await expect(parseFloat(getComputedStyle(values[2]).fontWeight)).toBeGreaterThanOrEqual(600);
+      await expect(parseFloat(getComputedStyle(terms[2]).fontWeight)).toBeGreaterThan(parseFloat(getComputedStyle(terms[0]).fontWeight));
+      await expect(getComputedStyle(terms[2]).color).toBe(getComputedStyle(values[2]).color);
+    });
+
+    await step('the hint is a small word beside the name, the note a small line below the amount', async () => {
+      const hint = terms[2].querySelector('.medo-dl__hint')!;
+      await expect(hint).toHaveTextContent('with VAT');
+      await expect(parseFloat(getComputedStyle(hint).fontSize)).toBeLessThan(parseFloat(getComputedStyle(terms[2]).fontSize));
+      await expect(box(hint).left).toBeGreaterThan(box(terms[2]).left);
+      const note = values[2].querySelector('.medo-dl__note')!;
+      await expect(note).toHaveTextContent('Includes €10.92 VAT');
+      await expect(box(note).top).toBeGreaterThan(box(terms[2]).bottom - 1);
+      await expect(Math.round(box(note).right)).toBe(Math.round(box(list).right));
+      await expect(parseFloat(getComputedStyle(note).fontWeight)).toBeLessThan(600);
+    });
+
+    await step('in a narrow place a long name wraps and the amount stays whole', async () => {
+      const [term] = part('narrow').getAllByRole('term');
+      const [value] = part('narrow').getAllByRole('definition');
+      await expect(box(term).height).toBeGreaterThan(parseFloat(getComputedStyle(term).lineHeight) * 1.5);
+      await expect(box(value).height).toBeLessThan(parseFloat(getComputedStyle(value).lineHeight) * 1.5);
+      await expect(box(term).right).toBeLessThanOrEqual(box(value).left);
+      // The list is narrower than 360 px: the details would stack here, the sums keep one line.
+      await expect(Math.abs(box(term).top - box(value).top)).toBeLessThan(2);
+    });
+  },
 };

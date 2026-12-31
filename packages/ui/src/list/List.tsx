@@ -79,7 +79,12 @@ export function ListItem({ children, excluded, excludedLabel, className, ...prop
 
 export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
   /**
-   * auto: stacked as soon as the list itself is narrower than 22.5 rem (360 px), as on a phone, in a Drawer or a
+   * details: the facts of a record, each value beside or below its term. sums: amounts that add up to a total, each
+   * at the end of the line of its name.
+   */
+  variant?: 'details' | 'sums';
+  /**
+   * Details only. auto: stacked as soon as the list itself is narrower than 22.5 rem (360 px), as on a phone, in a Drawer or a
    * narrow column. horizontal and stacked set one of the two.
    */
   layout?: 'auto' | 'horizontal' | 'stacked';
@@ -87,10 +92,10 @@ export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
   children: ReactNode;
 }
 
-/** Description list – term–value pairs for details of a record, an order or a profile. */
-export function DescriptionList({ layout = 'auto', className, children, ...props }: DescriptionListProps) {
+/** Description list – term–value pairs for details of a record, an order or a profile, and for the sums of an order. */
+export function DescriptionList({ variant = 'details', layout = 'auto', className, children, ...props }: DescriptionListProps) {
   return (
-    <dl {...props} className={cx('medo-dl', `medo-dl--${layout}`, className)}>
+    <dl {...props} className={cx('medo-dl', variant === 'sums' ? 'medo-dl--sums' : `medo-dl--${layout}`, className)}>
       {children}
     </dl>
   );
@@ -101,14 +106,31 @@ export interface DescriptionItemProps {
   term: ReactNode;
   /** The value (“Active”). */
   children: ReactNode;
+  /** Sums: a small word beside the term, such as “with VAT”. */
+  hint?: ReactNode;
+  /** Sums: a small line below the value, such as “Includes €10.92 VAT”. */
+  note?: ReactNode;
+  /** Sums: the row of the total. A line sets it apart, and it stands out. */
+  isTotal?: boolean;
 }
 
 /** One pair of term and value (a div with dt and dd, valid inside dl). */
-export function DescriptionItem({ term, children }: DescriptionItemProps) {
+export function DescriptionItem({ term, children, hint, note, isTotal }: DescriptionItemProps) {
   return (
-    <div className="medo-dl__row">
-      <dt className="medo-dl__term">{term}</dt>
-      <dd className="medo-dl__value">{children}</dd>
+    <div className={cx('medo-dl__row', isTotal && 'medo-dl__row--total')}>
+      <dt className="medo-dl__term">
+        {term}
+        {hint != null && (
+          <>
+            {' '}
+            <span className="medo-dl__hint">{hint}</span>
+          </>
+        )}
+      </dt>
+      <dd className="medo-dl__value">
+        {children}
+        {note != null && <span className="medo-dl__note">{note}</span>}
+      </dd>
     </div>
   );
 }

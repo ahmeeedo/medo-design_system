@@ -203,6 +203,9 @@ export interface Messages {
     next: string;
     page: (page: number) => string;
     pageOf: (page: number, total: number) => string;
+    previousShort: string;
+    nextShort: string;
+    previousNext: string;
   };
   quickSearch: {
     trigger: string;
