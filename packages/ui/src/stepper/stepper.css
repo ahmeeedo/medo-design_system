@@ -15,7 +15,7 @@
  *   </nav>
  *   Compact (less than 32 rem of room, 24 for up to three steps): .medo-stepper--compact with __counter, __title, __description, __segments > __segment[data-done].
  *
- * Marker 24 (radius/full): complete action/primary + check text/on-action · current 2 px action/primary, number
+ * Marker 24 (radius/full): complete action/control + check text/on-control · current 2 px action/control, number
  * text/brand · upcoming 1 px border/strong, number text/secondary. Label label/md (current label/md-strong), description
  * caption. Step: padding space/1, radius/sm, gap space/2. Connector 1 px, centered on the markers.
  * State contract: [data-state] on the item · [data-hovered] [data-pressed] [data-focus-visible] on the link (React Aria).
@@ -156,7 +156,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--medo-color-action-primary);
+  background: var(--medo-color-action-control);
   transform-origin: left;
   scale: 0 1;
   transition: scale var(--medo-motion-duration-fast) var(--medo-motion-easing-exit);
@@ -169,8 +169,8 @@
 /* Done: check on the brand color, label is a link back. */
 .medo-stepper__item[data-state='complete'] .medo-stepper__marker {
   border-color: transparent;
-  background: var(--medo-color-action-primary);
-  color: var(--medo-color-text-on-action);
+  background: var(--medo-color-action-control);
+  color: var(--medo-color-text-on-control);
 }
 
 .medo-stepper__item[data-state='complete'] .medo-stepper__label {
@@ -194,7 +194,7 @@
 }
 
 .medo-stepper__step[data-hovered] .medo-stepper__marker {
-  background: var(--medo-color-action-primary-hover);
+  background: var(--medo-color-action-control-hover);
 }
 
 .medo-stepper__step[data-pressed] .medo-stepper__label {
@@ -207,7 +207,7 @@
 
 /* Current: ring in the brand color, strong label. */
 .medo-stepper__item[data-state='current'] .medo-stepper__marker {
-  border: var(--medo-border-width-thick) solid var(--medo-color-action-primary);
+  border: var(--medo-border-width-thick) solid var(--medo-color-action-control);
   color: var(--medo-color-text-brand);
   font: var(--medo-typography-label-sm-strong);
 }
@@ -284,7 +284,7 @@
 }
 
 .medo-stepper__segment[data-done] {
-  background: var(--medo-color-action-primary);
+  background: var(--medo-color-action-control);
 }
 
 @media (prefers-reduced-motion: reduce) {

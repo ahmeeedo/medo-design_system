@@ -26,6 +26,12 @@
       "texts": ["text/on-action"]
     },
     {
+      "name": "Filled controls",
+      "use": "Checks, thumbs and chosen days on a control that is on.",
+      "surfaces": ["action/control", "action/control-hover", "action/control-pressed"],
+      "texts": ["text/on-control"]
+    },
+    {
       "name": "Filled danger actions",
       "use": "Danger buttons in every state.",
       "surfaces": ["action/danger", "action/danger-hover", "action/danger-pressed"],

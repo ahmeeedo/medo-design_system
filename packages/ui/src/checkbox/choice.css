@@ -18,7 +18,7 @@
   --_box: var(--medo-size-icon-sm);
   --_gap: var(--medo-space-2);
   --_border: var(--medo-color-border-strong);
-  --_accent: var(--medo-color-action-primary);
+  --_accent: var(--medo-color-action-control);
 
   display: flex;
   flex-direction: column;
@@ -70,7 +70,7 @@
   margin-block-start: var(--medo-space-0-5);
   border: var(--medo-border-width-thin) solid var(--_border);
   background-color: var(--medo-color-surface-default);
-  color: var(--medo-color-text-on-action);
+  color: var(--medo-color-text-on-control);
   transition:
     background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard),
     border-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
@@ -136,7 +136,7 @@
 
 .medo-choice__button[data-hovered] {
   --_border: var(--medo-color-border-strong-hover);
-  --_accent: var(--medo-color-action-primary-hover);
+  --_accent: var(--medo-color-action-control-hover);
 }
 
 /* Also on the button: its hover border must not replace the error border. */

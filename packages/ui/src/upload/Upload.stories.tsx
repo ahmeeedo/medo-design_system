@@ -250,7 +250,7 @@ export const DropzoneStates: Story = {
     docs: {
       description: {
         story:
-          'Dashed border = “drop here”. Dragging files over it turns the border solid action/primary on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring: paste works then. Error: dashed border/danger + message. Disabled: dashed border/default, texts in text/disabled.',
+          'Dashed border = “drop here”. Dragging files over it turns the border solid action/control on surface/brand-subtle and changes the text (“Drop files to upload”). Focus (Tab) shows the focus ring: paste works then. Error: dashed border/danger + message. Disabled: dashed border/default, texts in text/disabled.',
       },
     },
   },

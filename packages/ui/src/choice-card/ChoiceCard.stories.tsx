@@ -453,7 +453,7 @@ export const Test: Story = {
     const express = canvas.getByRole('radio', { name: 'Express Fastest' });
     const pickup = canvas.getByRole('radio', { name: 'Pick-up' });
     const cardOf = (input: Element) => input.closest('.medo-choice-card')!;
-    const primary = tokenColor('--medo-color-action-primary', canvasElement);
+    const primary = tokenColor('--medo-color-action-control', canvasElement);
     const thick = getComputedStyle(canvasElement).getPropertyValue('--medo-border-width-thick').trim();
 
     await step('a card is a radio button; description and value are read after its name', async () => {
@@ -488,7 +488,7 @@ export const Test: Story = {
     await step('the chosen card has a thick edge in the action color and a tinted surface', async () => {
       const chosen = cardOf(standard);
       // Under the pointer the edge of a chosen card is one step darker, not gray as on a card that is not chosen.
-      const darker = tokenColor('--medo-color-action-primary-hover', canvasElement);
+      const darker = tokenColor('--medo-color-action-control-hover', canvasElement);
       await userEvent.hover(chosen.querySelector('.medo-choice-card__button')!);
       await waitFor(() => expect(edgeOf(chosen).borderTopColor).toBe(darker));
       await userEvent.hover(canvas.getByText('Notify me by'));

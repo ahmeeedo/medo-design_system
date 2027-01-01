@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../button/Button';
 import { Checkbox, CheckboxGroup } from './Checkbox';
 import { expect, fn, waitFor } from 'storybook/test';
 import { interactionTest, spokenPhrases, stack, StateGrid, STATE_ATTRIBUTES, tokenColor, transitionsEnded } from '../story-helpers';
@@ -214,6 +215,26 @@ export const InvalidHoverTest: Story = {
     });
     await transitionsEnded(control);
     await expect(getComputedStyle(control).borderColor).toBe(danger);
+  },
+};
+
+/** A theme with a light color: the button keeps it, and the controls take a darker one that stands out from the page. */
+export const OwnControlColorTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: a color of its own',
+  render: () => (
+    <div style={{ '--medo-color-action-control': 'var(--medo-color-text-primary)', '--medo-color-text-on-control': 'var(--medo-color-text-inverse)' } as React.CSSProperties}>
+      <Checkbox defaultSelected>Send the invoice</Checkbox>
+      <Button>Save</Button>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const box = canvas.getByText('Send the invoice').closest('.medo-choice')!.querySelector('.medo-choice__control')!;
+    await transitionsEnded(box);
+    await expect(getComputedStyle(box).backgroundColor).toBe(tokenColor('--medo-color-text-primary', canvasElement));
+    await expect(getComputedStyle(box).color).toBe(tokenColor('--medo-color-text-inverse', canvasElement));
+    await expect(getComputedStyle(canvas.getByRole('button')).backgroundColor).toBe(tokenColor('--medo-color-action-primary', canvasElement));
   },
 };
 

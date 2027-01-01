@@ -131,17 +131,17 @@
   --_edge: var(--medo-color-border-strong);
 }
 .medo-choice-card[data-selected]:has(> .medo-choice-card__button[data-hovered]) {
-  --_edge: var(--medo-color-action-primary-hover);
+  --_edge: var(--medo-color-action-control-hover);
 }
 .medo-choice-card__button[data-hovered] {
   --_border: var(--medo-color-border-strong-hover);
-  --_accent: var(--medo-color-action-primary-hover);
+  --_accent: var(--medo-color-action-control-hover);
 }
 .medo-choice-card[data-invalid] {
   --_edge: var(--medo-color-border-danger);
 }
 .medo-choice-card[data-selected] {
-  --_edge: var(--medo-color-action-primary);
+  --_edge: var(--medo-color-action-control);
   --_edge-width: var(--medo-border-width-thick);
   background-color: var(--medo-color-surface-brand-subtle);
 }

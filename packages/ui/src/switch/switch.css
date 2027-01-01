@@ -81,7 +81,7 @@
   inline-size: var(--_thumb);
   block-size: var(--_thumb);
   border-radius: var(--medo-radius-full);
-  background-color: var(--medo-color-text-on-action);
+  background-color: var(--medo-color-text-on-control);
   color: var(--_track);
   /* The thumb moves with a snappy spring. */
   transition:
@@ -119,11 +119,11 @@
 }
 
 .medo-switch[data-selected] {
-  --_track: var(--medo-color-action-primary);
+  --_track: var(--medo-color-action-control);
 }
 
 .medo-switch[data-selected] .medo-switch__button[data-hovered] {
-  --_track: var(--medo-color-action-primary-hover);
+  --_track: var(--medo-color-action-control-hover);
 }
 
 .medo-switch[data-selected] .medo-switch__thumb {

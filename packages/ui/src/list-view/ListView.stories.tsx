@@ -335,7 +335,7 @@ export const Cards: Story = {
     docs: {
       description: {
         story:
-          '`variant="cards"` with ListCard: title and key number, owner (Avatar xs automatically), date and status. The whole card opens the record. In selection mode a checkbox lg shows; selected cards use action/selected with an action/primary border.',
+          '`variant="cards"` with ListCard: title and key number, owner (Avatar xs automatically), date and status. The whole card opens the record. In selection mode a checkbox lg shows; selected cards use action/selected with an action/control border.',
       },
     },
   },
