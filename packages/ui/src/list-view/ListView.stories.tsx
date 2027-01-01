@@ -475,6 +475,39 @@ function LastRow() {
   );
 }
 
+export const InCardTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: in a card',
+  tags: ['!autodocs'],
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-space-6)', maxInlineSize: 'var(--medo-size-width-xl)' }}>
+      {(['standard', 'compact'] as const).map((density) => (
+        <Card key={density} title={`Team, ${density}`} density={density}>
+          <ListView aria-label={density}>
+            <ListRow id="a" title="Lea Meyer" description="lea@acme.io" leading={<Avatar name="Lea Meyer" decorative />} meta="Admin" onAction={() => {}} />
+            <ListRow id="b" title="Sam Klein" description="sam@acme.io" leading={<Avatar name="Sam Klein" decorative />} meta="Editor" onAction={() => {}} />
+          </ListView>
+        </Card>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, step }) => {
+    for (const density of ['standard', 'compact']) {
+      await step(`${density}: the pictures start and the texts end where the title of the card does`, async () => {
+        const list = canvas.getByRole('grid', { name: density });
+        const card = list.closest('.medo-card')!.getBoundingClientRect();
+        const body = list.closest('.medo-card__body')!.getBoundingClientRect();
+        await expect(list.querySelector('.medo-avatar')!.getBoundingClientRect().left).toBeCloseTo(body.left, 0);
+        await expect(list.querySelector('.medo-list-row__meta')!.getBoundingClientRect().right).toBeCloseTo(body.right, 0);
+        // The feedback of a row reaches into the padding of the card, never out of it.
+        const row = list.querySelector('.medo-list-row')!.getBoundingClientRect();
+        await expect(row.left).toBeGreaterThanOrEqual(card.left);
+        await expect(row.right).toBeLessThanOrEqual(card.right);
+      });
+    }
+  },
+};
+
 export const LastRowTest: Story = {
   ...interactionTest,
   tags: ['!autodocs'],
