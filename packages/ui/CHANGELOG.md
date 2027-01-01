@@ -1,5 +1,14 @@
 # @med-o/ui
 
+## 0.40.2
+
+_Released 2027-01-01_
+
+### Patch Changes
+
+- 0eee69a: Fixed: The rows of a plain `ListView` in a `Card` start and end in line with the title of the card, without an indent of their own.
+- @med-o/design-tokens@0.40.2
+
 ## 0.40.1
 
 _Released 2026-12-31_
