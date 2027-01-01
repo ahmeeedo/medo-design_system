@@ -1,5 +1,13 @@
 # @med-o/design-tokens
 
+## 0.41.0
+
+_Released 2027-01-01_
+
+### Minor Changes
+
+- 4b92560: New: The tokens `action-control` and `text-on-control` color what is on or chosen, such as a checkbox, a switch or a slider, apart from the main button. They follow `action-primary`, so nothing changes until you set them.
+
 ## 0.40.2
 
 _Released 2027-01-01_
