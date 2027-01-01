@@ -38,6 +38,9 @@ afterEach(async (context) => {
   // On top of everything: a sticky header or table head must not take the pointer (Playwright checks that).
   // lint-tokens-ignore: test setup, a 1 px target for the pointer – not part of the UI.
   corner.style.cssText = 'position: fixed; inset: 0 auto auto 0; z-index: 2147483647; inline-size: 1px; block-size: 1px;';
+  // A name of its own: without it the target is looked up by its place in the body, which changes when a menu or a tooltip
+  // of the story closes in that moment, and the test waits until it fails.
+  corner.dataset.testid = 'pointer-corner';
   document.body.append(corner);
   await userEvent.hover(corner);
 
