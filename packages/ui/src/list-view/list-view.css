@@ -27,6 +27,14 @@
   box-shadow: var(--medo-shadow-focus-ring);
 }
 
+/*
+ * In the body of a Card the card has the padding already. The list reaches into it, so its rows start and end in line
+ * with the title, and the feedback of a row (hover, selected) keeps its room. Line items have no padding of their own.
+ */
+.medo-card:not(.medo-card--plain) .medo-card__body .medo-list-view--plain:not(:has(> .medo-list-row--item)) {
+  margin-inline: calc(-1 * var(--medo-space-4)) calc(-1 * var(--medo-space-2));
+}
+
 .medo-list-view__empty {
   padding-inline: var(--medo-space-4);
   outline: none; /* takes the focus after the last row is gone, but is nothing to press */
