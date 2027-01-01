@@ -42,7 +42,7 @@ jobs:
       name: docs
       url: https://design.med-o.de
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
