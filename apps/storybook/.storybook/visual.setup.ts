@@ -5,10 +5,16 @@
  *
  * Skipped: stories hidden from the docs (tagged `!autodocs`, e.g. interaction tests) and stories tagged `!visual`.
  */
-import { afterEach, beforeEach, expect, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 type StoryInContext = { id: string; tags: string[] };
+
+// Every weight of the font before the first story: a tooltip or a menu is placed by its width, and one that was measured
+// in the fallback font stood a pixel beside its place, in one run of four.
+beforeAll(async () => {
+  await Promise.all([...document.fonts].map((face) => face.load().catch(() => undefined)));
+});
 
 // A fixed “today”: calendars mark today and presets count from it – without this the shots change every day.
 // Only Date is faked; timers run normally, so animations and play functions are not affected.
