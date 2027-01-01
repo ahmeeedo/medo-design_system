@@ -44,7 +44,7 @@ jobs:
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
@@ -76,7 +76,7 @@ jobs:
       # JSON array of {name, version}, only set after a publish.
       packages: ${{ steps.changesets.outputs['published-packages'] }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # Exactly the commit that was tested – not a newer one that landed in the meantime.
           ref: ${{ github.event.workflow_run.head_sha }}
