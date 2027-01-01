@@ -221,6 +221,8 @@ export const InvalidHoverTest: Story = {
 /** A theme with a light color: the button keeps it, and the controls take a darker one that stands out from the page. */
 export const OwnControlColorTest: Story = {
   ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: a color of its own',
   render: () => (
     <div style={{ '--medo-color-action-control': 'var(--medo-color-text-primary)', '--medo-color-text-on-control': 'var(--medo-color-text-inverse)' } as React.CSSProperties}>
       <Checkbox defaultSelected>Send the invoice</Checkbox>
