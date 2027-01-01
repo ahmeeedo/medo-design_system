@@ -8,7 +8,8 @@
 #   build    the npm packages build (types and the component manifest included), stay within their size limits and
 #            work in a fresh Vite and Next.js app.
 #   docs     the documentation builds as for the deploy, and every prop on the component pages has a description.
-# “Release” starts only when all of them passed for a push to main.
+#   tested   on main only: were the same files tested in the pull request already? Then the jobs above are skipped.
+# “Release” starts only when all of them passed for a push to main, there or in the pull request with the same files.
 name: Storybook tests
 
 on:
@@ -20,16 +21,40 @@ on:
   schedule:
     - cron: '17 4 * * 1'
 
-# A new push to the same branch cancels the run that is still going.
+# A new push to the same branch cancels the run that is still going. The weekly run has a group of its own: it never stops
+# the run “Release” waits for.
 concurrency:
-  group: storybook-tests-${{ github.ref }}
+  group: storybook-tests-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  # Runs first: on main, the same files as in the pull request that just passed are not tested again. In every doubt the
+  # answer is no, and all checks run, also when this job fails (scripts/already-tested.mjs). Only a push may skip them: a
+  # pull request always runs them all.
+  tested:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      done: ${{ steps.tested.outputs.done }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: tested
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/already-tested.mjs storybook-tests.yml
+
   test:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     # Fixed OS: Playwright only installs system libraries on Ubuntu versions it knows (1.56: up to 24.04).
     # Raise this together with a Playwright update.
     runs-on: ubuntu-24.04
@@ -43,11 +68,13 @@ jobs:
       - run: npm ci
       # Token rules first: fails in seconds, before the browser download.
       - run: npm run lint
-      # Chromium plus the system libraries it needs (download takes seconds, no cache needed).
-      - run: npx playwright install --with-deps chromium
+      # Chromium plus the system libraries it needs: 30 seconds, and a new try when the download hangs.
+      - run: bash scripts/install-browser.sh chromium
       - run: npm test
 
   visual:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     # Same OS and browser as “Update screenshots”, or the references would not match.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -58,7 +85,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browser.sh chromium
       - run: npm run test:visual
       # Actual and diff images to download (Summary → Artifacts), plus what to do next.
       - uses: actions/upload-artifact@v7
@@ -77,6 +104,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   engines:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     # One job per engine, so a failure names the browser. Light only, no screenshots (references come from Chromium).
     name: ${{ matrix.browser }}
     strategy:
@@ -92,10 +121,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: bash scripts/install-browser.sh ${{ matrix.browser }}
       - run: npm run test:${{ matrix.browser }}
 
   build:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     # What people install from npm: the packages build (types and manifest.json included; the manifest build fails on a
     # prop without a description), stay within their size limits and work in a fresh Vite and a fresh Next.js app with
     # the code of “Your first page”.
@@ -114,6 +145,8 @@ jobs:
       - run: npm run test:consumers
 
   docs:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     # The docs site as people get it: builds like the deploy (a broken page shows here, not after the release) and every
     # prop in a Playground table has a description – checked on the built pages, where Storybook's docgen ran.
     runs-on: ubuntu-24.04
@@ -125,5 +158,5 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browser.sh chromium
       - run: npm run check:docs

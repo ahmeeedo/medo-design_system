@@ -37,7 +37,7 @@ jobs:
 
       - run: npm ci
 
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browser.sh chromium
 
       # Start from an empty folder, so references of removed stories go away. PNG output is deterministic:
       # unchanged stories produce identical files, and the commit shows only real changes.
