@@ -6,7 +6,7 @@
  *   </div>
  *
  * Dropzone   padding space/8 · gap space/3 · radius/lg · 1 px dashed border/strong · Icon tile md
- *            [data-drop-target] 2 px solid action/primary on surface/brand-subtle · [data-focus-visible] 2 px focus/ring
+ *            [data-drop-target] 2 px solid action/control on surface/brand-subtle · [data-focus-visible] 2 px focus/ring
  *            --invalid dashed border/danger + message · [data-disabled] dashed border/default, text/disabled
  * File item  padding space/3 · gap space/3 · radius/md · border/default (error: border/danger) · leading 40 radius/sm
  * File tile  136 · radius/md · overlay/media while uploading or on error · Media icon button 28 (hit 44)
@@ -76,8 +76,8 @@
 /* 2 px without a layout shift: the 1 px border plus a 1 px inset ring. */
 .medo-dropzone[data-drop-target] {
   border-style: solid;
-  border-color: var(--medo-color-action-primary);
-  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-primary);
+  border-color: var(--medo-color-action-control);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-control);
   background-color: var(--medo-color-surface-brand-subtle);
 }
 

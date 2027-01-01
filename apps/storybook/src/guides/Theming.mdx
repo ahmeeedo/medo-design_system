@@ -90,7 +90,11 @@ With Tailwind v4 the utilities win too: `<Button className="mt-4 w-full">`. The 
 }
 ```
 
-Keep the contrast: text on <Tok>action/primary</Tok> must reach 4.5 : 1. The token values of the design system come from the design library. For a lasting change of med.o itself, open an issue.
+Keep the contrast: text on <Tok>action/primary</Tok> must reach 4.5 : 1.
+
+Controls that are on, such as a checkbox or a switch, follow <Tok>action/primary</Tok> by themselves. With a light color they would be hard to see on white, so give them a darker one: set <Tok>action/control</Tok> and <Tok>text/on-control</Tok>, and keep 3 : 1 to the surface. When you change <Tok>action/primary</Tok> for one part of a page only, set <Tok>action/control</Tok> there too.
+
+The token values of the design system come from the design library. For a lasting change of med.o itself, open an issue.
 
 </DocSection>
 

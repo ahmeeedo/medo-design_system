@@ -280,7 +280,7 @@
   inline-size: calc(100% * var(--_shown, 0.3));
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
   translate: calc(100% * var(--_moved, 0) * (1 / var(--_shown, 0.3) - 1));
 }
 
@@ -360,7 +360,7 @@
 
 .medo-carousel--aesthetic .medo-carousel__dot[aria-current='true']::before {
   inline-size: var(--medo-space-8);
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
 }
 
 .medo-carousel__dot:focus-visible {

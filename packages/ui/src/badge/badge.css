@@ -124,7 +124,7 @@
 }
 
 .medo-badge-dot--brand {
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
 }
 .medo-badge-dot--success {
   background-color: var(--medo-color-feedback-success-solid);

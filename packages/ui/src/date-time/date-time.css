@@ -3,10 +3,10 @@
  *
  *   Field   <div class="medo-input medo-input--md medo-date-box">                    Input look, fills its container
  *             <div class="medo-date-input"> segments (spinbuttons) </div> [– end] [calendar / clock action]
- *           Segments 24 × 24 targets · focus action/primary + text/on-action, radius/sm · literals and placeholders text/secondary
+ *           Segments 24 × 24 targets · focus action/control + text/on-control, radius/sm · literals and placeholders text/secondary
  *   Calendar padding space/4 · gap space/2 (lg space/3) · header Button ghost + Icon buttons
- *           Day cell md 40 (circle 36) · lg 48 (circle 44, label/lg) · today 1 px ring action/primary + text/brand
- *           selected action/primary · range band surface/brand-subtle · disabled/outside text/disabled · focus 2 px focus/ring
+ *           Day cell md 40 (circle 36) · lg 48 (circle 44, label/lg) · today 1 px ring action/control + text/brand
+ *           selected action/control · range band surface/brand-subtle · disabled/outside text/disabled · focus 2 px focus/ring
  *           Months/Years 3 × 4 pills md 40 · lg 48, same states · week numbers 32 wide
  *   Panel   Popover Size Auto · presets as wide as their labels, with divider · time row with a divider
  */
@@ -84,8 +84,8 @@
 }
 
 .medo-date-segment[data-focused] {
-  background-color: var(--medo-color-action-primary);
-  color: var(--medo-color-text-on-action);
+  background-color: var(--medo-color-action-control);
+  color: var(--medo-color-text-on-control);
 }
 
 /* States come from the date input (data-focus-within, data-invalid, data-disabled), read-only from the field. */
@@ -234,7 +234,7 @@
 }
 
 .medo-calendar__cell[data-today] .medo-calendar__day {
-  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-primary);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-control);
   color: var(--medo-color-text-brand);
   font: var(--_strong);
 }
@@ -242,20 +242,20 @@
 /* Single: the selected day. Range: start and end (the days between get the band). */
 .medo-calendar:not(.medo-calendar--range) .medo-calendar__cell[data-selected] .medo-calendar__day,
 .medo-calendar__cell:is([data-selection-start], [data-selection-end]) .medo-calendar__day {
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
   box-shadow: none;
-  color: var(--medo-color-text-on-action);
+  color: var(--medo-color-text-on-control);
   font: var(--_strong);
 }
 
 .medo-calendar:not(.medo-calendar--range) .medo-calendar__cell[data-selected][data-hovered] .medo-calendar__day,
 .medo-calendar__cell:is([data-selection-start], [data-selection-end])[data-hovered] .medo-calendar__day {
-  background-color: var(--medo-color-action-primary-hover);
+  background-color: var(--medo-color-action-control-hover);
 }
 
 .medo-calendar:not(.medo-calendar--range) .medo-calendar__cell[data-selected][data-pressed] .medo-calendar__day,
 .medo-calendar__cell:is([data-selection-start], [data-selection-end])[data-pressed] .medo-calendar__day {
-  background-color: var(--medo-color-action-primary-pressed);
+  background-color: var(--medo-color-action-control-pressed);
 }
 
 /* Range band (36 high) behind the days; half at the ends, never on days of the other month. */
@@ -368,20 +368,20 @@
 }
 
 .medo-calendar__period[data-current] {
-  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-primary);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-action-control);
   color: var(--medo-color-text-brand);
   font: var(--_strong);
 }
 
 .medo-calendar__period[data-selected] {
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
   box-shadow: none;
-  color: var(--medo-color-text-on-action);
+  color: var(--medo-color-text-on-control);
   font: var(--_strong);
 }
 
 .medo-calendar__period[data-selected][data-hovered] {
-  background-color: var(--medo-color-action-primary-hover);
+  background-color: var(--medo-color-action-control-hover);
 }
 
 .medo-calendar__period[data-focus-visible] {

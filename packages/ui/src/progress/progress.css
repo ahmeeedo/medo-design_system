@@ -72,7 +72,7 @@
 /* ---------- Progress bar ---------- */
 
 .medo-progress {
-  --_fill: var(--medo-color-action-primary);
+  --_fill: var(--medo-color-action-control);
   --_h: var(--medo-space-2);
 
   display: grid;

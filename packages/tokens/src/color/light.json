@@ -112,6 +112,11 @@
         "$value": "{color.white.0}",
         "$description": "Text and icons on primary actions. Light: white. Dark: neutral/950 on the lighter primary."
       },
+      "on-control": {
+        "$type": "color",
+        "$value": "{color.text.on-action}",
+        "$description": "Check, thumb and text on action/control. Light: white. Dark: neutral/950 on the lighter primary."
+      },
       "on-danger": {
         "$type": "color",
         "$value": "{color.white.0}",
@@ -236,7 +241,7 @@
       "primary": {
         "$type": "color",
         "$value": "{color.primary.600}",
-        "$description": "Primary button fill and checked controls. Light: white text 7.6:1. Dark: lighter primary with dark text 6.1:1, 4.4:1 vs raised surfaces."
+        "$description": "Primary button fill. Light: white text 7.6:1. Dark: lighter primary with dark text 6.1:1, 4.4:1 vs raised surfaces. Checked controls: action/control."
       },
       "primary-hover": {
         "$type": "color",
@@ -292,6 +297,21 @@
         "$type": "color",
         "$value": "{color.neutral.600}",
         "$description": "Switch track hover when off."
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{color.action.primary}",
+        "$description": "The fill of a control that is on and the sign of what is chosen: checkbox, radio, switch, slider, progress, chosen day, edge of a chosen card. ≥ 3:1 to all surfaces. Follows action/primary; a theme with a light color sets a darker one."
+      },
+      "control-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary-hover}",
+        "$description": "A control that is on, under the pointer."
+      },
+      "control-pressed": {
+        "$type": "color",
+        "$value": "{color.action.primary-pressed}",
+        "$description": "A control that is on, pressed."
       },
       "selected": {
         "$type": "color",

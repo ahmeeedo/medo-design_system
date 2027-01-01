@@ -292,7 +292,7 @@
   inline-size: var(--medo-space-2);
   block-size: var(--medo-space-2);
   border-radius: var(--medo-radius-full);
-  background-color: var(--medo-color-action-primary);
+  background-color: var(--medo-color-action-control);
 }
 
 .medo-list-row__trailing {
@@ -379,7 +379,7 @@
 }
 
 .medo-list-card[data-selected] {
-  border-color: var(--medo-color-action-primary);
+  border-color: var(--medo-color-action-control);
   background-color: var(--medo-color-action-selected);
 }
 

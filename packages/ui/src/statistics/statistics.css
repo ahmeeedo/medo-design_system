@@ -261,7 +261,7 @@
  */
 
 .medo-meter {
-  --_fill: var(--medo-color-action-primary);
+  --_fill: var(--medo-color-action-control);
 }
 
 .medo-meter--success {
