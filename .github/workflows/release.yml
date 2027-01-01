@@ -83,7 +83,7 @@ jobs:
           # The action pushes through the GitHub API with its own github-token; git needs no stored credentials.
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
