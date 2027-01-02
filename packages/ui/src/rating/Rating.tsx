@@ -5,6 +5,7 @@ import { Radio as AriaRadio, RadioGroup as AriaRadioGroup, RadioGroupStateContex
 import { Star as StarIcon } from 'lucide-react';
 import { FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export type RatingSize = 'sm' | 'md' | 'lg';
@@ -21,7 +22,7 @@ function Star({ fill }: { fill: 'empty' | 'half' | 'full' }) {
   );
 }
 
-export interface RatingProps {
+export interface RatingProps extends RootProps<HTMLSpanElement> {
   /** The value from 0 to 5, such as an average. The stars show it to the nearest half star. */
   value: number;
   /** `sm`: 16 px, to show a value in a list. `md`: 24 px. `lg`: 32 px. */
@@ -42,14 +43,14 @@ export interface RatingProps {
  * Rating – shows a value from 0 to 5 as stars. It is a picture with the value as its name. To ask for a rating, use
  * a `RatingField`.
  */
-export function Rating({ value, size = 'md', showValue, isCompact, children, 'aria-label': ariaLabel, className, style }: RatingProps) {
+export function Rating({ value, size = 'md', showValue, isCompact, children, 'aria-label': ariaLabel, className, style, ...props }: RatingProps) {
   const m = useMessages();
   const { locale } = useLocale();
   const shown = Math.min(5, Math.max(0, Number.isFinite(value) ? value : 0));
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(shown);
   const halves = Math.round(shown * 2) / 2;
   return (
-    <span className={cx('medo-rating', `medo-rating--${size}`, className)} style={style}>
+    <span {...props} className={cx('medo-rating', `medo-rating--${size}`, className)} style={style}>
       <span className="medo-rating__stars" role="img" aria-label={ariaLabel ?? m.rating.value(number)}>
         {isCompact ? <Star fill="full" /> : STARS.map((n) => <Star key={n} fill={halves >= n ? 'full' : halves >= n - 0.5 ? 'half' : 'empty'} />)}
       </span>
@@ -64,16 +65,16 @@ export function Rating({ value, size = 'md', showValue, isCompact, children, 'ar
   );
 }
 
-export interface RatingFieldProps extends Omit<AriaRadioGroupProps, 'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'orientation'> {
+export interface RatingFieldProps extends Omit<AriaRadioGroupProps, 'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'orientation'>, RefProp<HTMLDivElement> {
   /** The question, such as “How was your visit?”. Without it set `aria-label`. */
   label?: ReactNode;
   /** Text under the stars, such as what one star and five stars mean. */
   description?: ReactNode;
   /** Message when no rating is chosen but one is needed. */
   errorMessage?: ReactNode;
-  /** The chosen number of stars, 1 to 5. 0 means that nothing is chosen yet. */
+  /** The chosen number of stars, 1 to 5; anything between is rounded. 0 means that nothing is chosen yet. */
   value?: number;
-  /** The number of stars chosen at the start, 1 to 5. */
+  /** The number of stars chosen at the start, 1 to 5; anything between is rounded. */
   defaultValue?: number;
   /** Called with the number of stars when people choose. */
   onChange?: (value: number) => void;
@@ -106,6 +107,12 @@ function Stars({ size }: { size: 'md' | 'lg' }) {
   );
 }
 
+/** The radio button of a number, or null for none: people rate in whole stars, so an average such as 4.5 is rounded. */
+const option = (value: number) => {
+  const stars = Math.min(5, Math.round(value));
+  return stars >= 1 ? String(stars) : null;
+};
+
 /**
  * Rating Field – asks for a rating of one to five stars. It is a group of five radio buttons named “1 star” to
  * “5 stars”: arrow keys move and choose, and a choice cannot be taken back.
@@ -115,8 +122,8 @@ export function RatingField({ label, description, errorMessage, value, defaultVa
     <AriaRadioGroup
       {...props}
       orientation="horizontal"
-      value={value === undefined ? undefined : value >= 1 ? String(value) : null}
-      defaultValue={defaultValue ? String(defaultValue) : undefined}
+      value={value === undefined ? undefined : option(value)}
+      defaultValue={defaultValue === undefined ? undefined : option(defaultValue)}
       onChange={(next) => onChange?.(Number(next))}
       className={cx('medo-field', 'medo-field--group', 'medo-rating-field', className)}
     >

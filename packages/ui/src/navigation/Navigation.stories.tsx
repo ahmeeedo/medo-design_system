@@ -49,7 +49,7 @@ function Logo({ full = true }: { full?: boolean }) {
   );
 }
 
-const content: React.CSSProperties = { padding: 'var(--medo-space-6)', display: 'grid', gap: 'var(--medo-layout-gap-content)' };
+const content: React.CSSProperties = { padding: 'var(--medo-space-6) var(--medo-layout-margin)', display: 'grid', gap: 'var(--medo-layout-gap-content)' };
 const block: React.CSSProperties = {
   blockSize: 'var(--medo-space-24)',
   border: 'var(--medo-border-width-thin) solid var(--medo-color-border-default)',

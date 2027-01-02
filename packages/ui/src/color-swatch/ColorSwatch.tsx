@@ -5,10 +5,11 @@ import { Button as AriaButton, ListBox as AriaListBox, ListBoxItem as AriaListBo
 import { Check, Copy } from 'lucide-react';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { useCopy } from '../utils/useCopy';
 import { groundOf } from '../utils/onColor';
 
-export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'color'> {
+export interface ColorSwatchProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'color'>, RefProp<HTMLElement> {
   /** The color to show: any CSS color, also a token such as `var(--medo-color-data-1)`. A color without any opacity, such as `transparent`, shows as “no color”. */
   color: string;
   /** The color in words for screen readers, such as “Brand”. Without it the name is made from the color, such as “dark cyan”. A token cannot be read that way, so give its name here or as `label`. */
@@ -149,7 +150,8 @@ export function ColorSwatch({
           {label != null && value != null && ' '}
           {value != null && (
             <span className="medo-color-swatch__value" translate="no">
-              {value}
+              {/* bdi: “#” stays in front of the value on a page that runs from right to left. */}
+              <bdi>{value}</bdi>
             </span>
           )}
         </span>
@@ -203,7 +205,7 @@ export function ColorSwatch({
 type PickerSize = 'sm' | 'md' | 'lg';
 const PickerContext = createContext<{ size: PickerSize; shape: 'square' | 'circle'; isDisabled: boolean }>({ size: 'md', shape: 'square', isDisabled: false });
 
-export interface ColorSwatchPickerProps {
+export interface ColorSwatchPickerProps extends RootProps<HTMLDivElement> {
   /** The label of the group, such as “Color”. Without it set `aria-label`. */
   label?: ReactNode;
   /** Text under the colors. */
@@ -251,6 +253,8 @@ export function ColorSwatchPicker({
   children,
   className,
   style,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
   ...props
 }: ColorSwatchPickerProps) {
   const id = useId();
@@ -258,15 +262,15 @@ export function ColorSwatchPicker({
   const chosen = value !== undefined ? value : own;
   const context = useMemo(() => ({ size, shape, isDisabled }), [size, shape, isDisabled]);
   return (
-    <div className={cx('medo-field', 'medo-field--group', className)} style={style} data-disabled={isDisabled || undefined}>
+    <div {...props} className={cx('medo-field', 'medo-field--group', className)} style={style} data-disabled={isDisabled || undefined}>
       {label != null && (
         <span id={`${id}-label`} className="medo-field__label">
           {label}
         </span>
       )}
       <AriaListBox
-        aria-label={props['aria-label']}
-        aria-labelledby={label != null ? `${id}-label` : props['aria-labelledby']}
+        aria-label={ariaLabel}
+        aria-labelledby={label != null ? `${id}-label` : ariaLabelledby}
         aria-describedby={description != null ? `${id}-description` : undefined}
         layout="grid"
         selectionMode="single"
@@ -294,7 +298,7 @@ export function ColorSwatchPicker({
   );
 }
 
-export interface ColorSwatchPickerItemProps {
+export interface ColorSwatchPickerItemProps extends RefProp<HTMLDivElement> {
   /** The color: any CSS color, also a token such as `var(--medo-color-data-1)`. `transparent` stands for “no color”. */
   color: string;
   /** The color in words for screen readers, such as “Brand”. Without it the name is made from the color, such as “dark cyan”. A token cannot be read that way: give its name here. */
@@ -326,7 +330,7 @@ function PickerSample({ color, parsed }: { color: string; parsed: Color | null }
 }
 
 /** One color of a ColorSwatchPicker. */
-export function ColorSwatchPickerItem({ color, colorName, isDisabled }: ColorSwatchPickerItemProps) {
+export function ColorSwatchPickerItem({ color, colorName, isDisabled, ...props }: ColorSwatchPickerItemProps) {
   const m = useMessages();
   const { locale } = useLocale();
   const group = useContext(PickerContext);
@@ -335,6 +339,7 @@ export function ColorSwatchPickerItem({ color, colorName, isDisabled }: ColorSwa
   const name = colorName ?? (isNone ? m.colorSwatch.none : parsed?.getColorName(locale)) ?? color;
   return (
     <AriaListBoxItem
+      {...props}
       id={color}
       textValue={name}
       aria-label={name}

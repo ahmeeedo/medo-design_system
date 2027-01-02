@@ -7,10 +7,11 @@ import { AvatarSizeContext } from '../avatar/Avatar';
 import { Checkbox } from '../checkbox/Checkbox';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, rootAttributes, useMergedRef } from '../utils/rootProps';
 import { safeHref, safeRel } from '../utils/href';
 import { useMessages } from '../i18n/I18n';
 
-export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'style' | 'layout' | 'keyboardNavigationBehavior'> {
+export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'style' | 'layout' | 'keyboardNavigationBehavior'>, RefProp<HTMLDivElement> {
   /** Required: names the list (“Inbox”). */
   'aria-label'?: string;
   /**
@@ -100,11 +101,12 @@ function EmptyPlace({ lastControl, children }: { lastControl: () => HTMLElement 
  * Rows can have swipe actions on touch (`swipeActions`) – the same actions always sit in the row's “…” menu.
  * When people remove the last row, the focus goes to the `emptyState`.
  */
-export function ListView<T extends object>({ variant = 'plain', isLoading = false, emptyState, className, children, items, ...props }: ListViewProps<T>) {
+export function ListView<T extends object>({ variant = 'plain', isLoading = false, emptyState, className, children, items, ref: refProp, ...props }: ListViewProps<T>) {
   const [ref, last] = useReturnToControl(isLoading);
+  const mergedRef = useMergedRef(ref, refProp);
   if (isLoading) {
     return (
-      <div role="list" aria-busy="true" aria-label={props['aria-label']} className={cx('medo-list-view', `medo-list-view--${variant}`, className)}>
+      <div {...rootAttributes(props)} ref={mergedRef} role="list" aria-busy="true" aria-label={props['aria-label']} className={cx('medo-list-view', `medo-list-view--${variant}`, className)}>
         {Array.from({ length: 3 }, (_, i) =>
           variant === 'cards' ? (
             <div key={i} role="listitem" className="medo-list-card medo-list-card--loading">
@@ -134,7 +136,7 @@ export function ListView<T extends object>({ variant = 'plain', isLoading = fals
   return (
     <GridList<T>
       {...props}
-      ref={ref}
+      ref={mergedRef}
       items={items}
       // Tab reaches the controls inside a row.
       keyboardNavigationBehavior="tab"
@@ -146,7 +148,7 @@ export function ListView<T extends object>({ variant = 'plain', isLoading = fals
   );
 }
 
-export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'className' | 'style' | 'textValue'> {
+export interface ListRowProps extends Omit<GridListItemProps, 'children' | 'className' | 'style' | 'textValue'>, RefProp<HTMLDivElement> {
   /** Required. One line, most important word first. Also the row's accessible name. */
   title: string;
   /** One line (2-line row) or two lines (`lines={3}`). */
@@ -415,7 +417,7 @@ function Swipeable({ actions, children }: { actions: { start?: SwipeAction; end?
 }
 
 /** Leading icon in a 40 px tile (settings rows). Decorative – the title carries the meaning. */
-export interface ListRowIconProps {
+export interface ListRowIconProps extends RootProps<HTMLSpanElement> {
   /** The icon (decorative; the row's or the text's title names it). */
   children: ReactNode;
   /** In a ListRow the tile takes the row's leading size. Outside a list, in a feature grid or an empty state, choose one: md 40 px, lg 48 px. */
@@ -425,15 +427,15 @@ export interface ListRowIconProps {
 }
 
 /** The icon tile: in a ListRow as `leading`, or on its own next to a title (feature lists). */
-export function ListRowIcon({ children, size, tone = 'neutral' }: ListRowIconProps) {
+export function ListRowIcon({ children, size, tone = 'neutral', ...props }: ListRowIconProps) {
   return (
-    <span className={cx('medo-list-row__icon', size && `medo-list-row__icon--${size}`, tone === 'brand' && 'medo-list-row__icon--brand')} aria-hidden="true">
+    <span {...props} className={cx('medo-list-row__icon', size && `medo-list-row__icon--${size}`, tone === 'brand' && 'medo-list-row__icon--brand')} aria-hidden="true">
       {children}
     </span>
   );
 }
 
-export interface ListCardProps extends Omit<GridListItemProps, 'children' | 'className' | 'style' | 'textValue'> {
+export interface ListCardProps extends Omit<GridListItemProps, 'children' | 'className' | 'style' | 'textValue'>, RefProp<HTMLDivElement> {
   /** Required. The record (“INV-2026-0140”). Also the card's accessible name. */
   title: string;
   /** Key number on the right of the title (amount, count). Strong, never truncated. */

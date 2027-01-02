@@ -1,7 +1,8 @@
 import type { HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface CodeProps extends HTMLAttributes<HTMLElement> {
+export interface CodeProps extends HTMLAttributes<HTMLElement>, RefProp<HTMLElement> {
   /** A short piece of code: a prop, a value, a token, a file name. Longer code goes in a CodeBlock. */
   children: string;
 }

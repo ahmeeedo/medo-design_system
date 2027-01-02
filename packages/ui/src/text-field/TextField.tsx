@@ -12,11 +12,12 @@ import {
 import { Eye, EyeOff } from 'lucide-react';
 import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 
-interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'className' | 'style'> {
+interface TextFieldBaseProps extends Omit<AriaTextFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /**
    * Visible label. Always set one: a placeholder is no label. Without it set `aria-label`, only where the context
    * names the field (a table row, a filter bar), like Select and NumberField.
@@ -170,7 +171,7 @@ function CharacterCount({ count, limit }: { count: number; limit: number }) {
   );
 }
 
-export interface InputActionProps extends Omit<AriaButtonProps, 'className' | 'children'> {
+export interface InputActionProps extends Omit<AriaButtonProps, 'className' | 'children'>, RefProp<HTMLButtonElement> {
   /** Required: icon-only buttons need an accessible name. */
   'aria-label': string;
   /** The icon (decorative; the name comes from aria-label). */

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Link as AriaLink } from 'react-aria-components';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export interface PreviousNextPage {
@@ -13,7 +14,7 @@ export interface PreviousNextPage {
   title: ReactNode;
 }
 
-export interface PreviousNextProps {
+export interface PreviousNextProps extends RootProps<HTMLElement> {
   /** The page before this one: where it leads (`href`) and its name (`title`). Leave it out on the first page. */
   previous?: PreviousNextPage;
   /** The page after this one: where it leads (`href`) and its name (`title`). Leave it out on the last page. */
@@ -33,7 +34,7 @@ export interface PreviousNextProps {
  * Previous and next – two links at the end of a page that follows another one: docs, articles, the steps of a guide.
  * Each names the page it leads to. Pages of one list with numbers are the job of Pagination.
  */
-export function PreviousNext({ previous, next, variant = 'plain', 'aria-label': ariaLabel, previousLabel, nextLabel, className }: PreviousNextProps) {
+export function PreviousNext({ previous, next, variant = 'plain', 'aria-label': ariaLabel, previousLabel, nextLabel, className, ...props }: PreviousNextProps) {
   const m = useMessages();
   if (!previous && !next) return null;
   const link = (kind: 'previous' | 'next', page: PreviousNextPage, label: string) => (
@@ -52,7 +53,7 @@ export function PreviousNext({ previous, next, variant = 'plain', 'aria-label': 
     </AriaLink>
   );
   return (
-    <nav aria-label={ariaLabel ?? m.pagination.previousNext} className={cx('medo-previous-next', `medo-previous-next--${variant}`, className)}>
+    <nav {...props} aria-label={ariaLabel ?? m.pagination.previousNext} className={cx('medo-previous-next', `medo-previous-next--${variant}`, className)}>
       {previous && link('previous', previous, previousLabel ?? m.pagination.previousShort)}
       {next && link('next', next, nextLabel ?? m.pagination.nextShort)}
     </nav>

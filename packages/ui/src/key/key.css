@@ -1,10 +1,10 @@
 /**
  * Key and Shortcut
  *
- *   <kbd class="medo-key medo-key--boxed medo-key--md">Esc</kbd>
+ *   <kbd class="medo-key medo-key--boxed medo-key--md"><span class="medo-key__name">Esc</span></kbd>
  *   <kbd class="medo-shortcut medo-shortcut--boxed">
- *     <kbd class="medo-key medo-key--boxed medo-key--md">Ctrl</kbd>
- *     <kbd class="medo-key medo-key--boxed medo-key--md">K</kbd>
+ *     <kbd class="medo-key medo-key--boxed medo-key--md"><span class="medo-key__name">Ctrl</span></kbd>
+ *     <kbd class="medo-key medo-key--boxed medo-key--md"><span class="medo-key__name">K</span></kbd>
  *   </kbd>
  *
  * Looks: boxed (default), plain (text alone), inverse (for surfaces that are dark in both themes).
@@ -18,12 +18,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-inline-size: 100%;
   min-block-size: var(--_size);
   margin: 0;
   font: var(--medo-typography-label-md-strong);
   color: var(--medo-color-text-primary);
   white-space: nowrap;
   vertical-align: middle;
+}
+
+/* A key wider than its place wraps inside its box. */
+.medo-key__name {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+  text-align: center;
+  white-space: normal;
 }
 
 .medo-key--sm {

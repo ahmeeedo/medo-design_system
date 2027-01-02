@@ -5,7 +5,7 @@ import { expect, fn, waitFor, within } from 'storybook/test';
 import { ArrowUpDown, Globe, MapPin, Moon, Sun, SunMoon } from 'lucide-react';
 import { Select } from './Select';
 import { ListBoxSection, Option } from '../listbox/ListBox';
-import { interactionTest, slot, stack } from '../story-helpers';
+import { focusOutlines, interactionTest, slot, stack, withForcedColors } from '../story-helpers';
 
 const countries = [
   { id: 'de', name: 'Germany' },
@@ -360,6 +360,30 @@ export const InteractionTest: Story = {
     await waitFor(() => expect(body.queryByRole('listbox')).toBeNull());
     await expect(trigger).toHaveTextContent('France');
     await expect(args.onChange).toHaveBeenLastCalledWith('fr');
+  },
+};
+
+export const HighContrastTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'One focus ring in high contrast mode',
+  render: () => (
+    <div style={stack}>
+      {(['popover', 'native'] as const).map((overlay) => (
+        <Select key={overlay} label={overlay} overlay={overlay} defaultValue="de" items={countries}>
+          {(item) => <Option id={item.id}>{item.name}</Option>}
+        </Select>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    await withForcedColors(async () => {
+      for (const field of canvasElement.querySelectorAll('.medo-select__field')) {
+        await userEvent.tab();
+        await expect(focusOutlines(canvasElement)).toHaveLength(1);
+        await expect(focusOutlines(field)).toHaveLength(1);
+      }
+    });
   },
 };
 

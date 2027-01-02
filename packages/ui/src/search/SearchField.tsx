@@ -6,9 +6,10 @@ import { Search, X } from 'lucide-react';
 import { FieldFooter, FieldLabel } from '../field/Field';
 import type { InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
-export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' | 'className' | 'style'> {
+export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Visible label. Without it set `aria-label` (e.g. in a table toolbar or the header). */
   label?: ReactNode;
   /** Helper text below the field. Replaced by the error message when invalid. */

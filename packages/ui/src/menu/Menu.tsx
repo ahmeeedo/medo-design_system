@@ -20,6 +20,7 @@ import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { IconButton } from '../icon-button/IconButton';
 import { formatShortcut } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
@@ -42,7 +43,7 @@ export function MenuTrigger(props: MenuTriggerProps) {
   return <AriaMenuTrigger {...props} />;
 }
 
-export interface MenuButtonProps {
+export interface MenuButtonProps extends RootProps<HTMLButtonElement> {
   /** Names the button with its object: “More actions for Q3-Report.pdf”. */
   'aria-label': string;
   /** Size of the Icon Button. On a phone always 48 px. */
@@ -53,11 +54,11 @@ export interface MenuButtonProps {
  * Default trigger: ghost Icon Button with an ellipsis. The name includes the object
  * (“More actions for Q3-Report.pdf”); it looks pressed while the menu is open.
  */
-export function MenuButton({ 'aria-label': label, size = 'md' }: MenuButtonProps) {
-  return <IconButton variant="ghost" size={size} icon={<Ellipsis />} aria-label={label} />;
+export function MenuButton({ 'aria-label': label, size = 'md', ...props }: MenuButtonProps) {
+  return <IconButton {...props} variant="ghost" size={size} icon={<Ellipsis />} aria-label={label} />;
 }
 
-export interface MenuProps<T> extends Omit<AriaMenuProps<T>, 'className' | 'style'> {
+export interface MenuProps<T> extends Omit<AriaMenuProps<T>, 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Mobile sheet title: the object the actions apply to (“Q3-Report.pdf”). */
   title?: ReactNode;
   /** auto: popover on desktop, Bottom Sheet below 640 px. popover and sheet set one of the two. */
@@ -115,7 +116,7 @@ function SheetMenu<T extends object>({ title, className, ...props }: Omit<MenuPr
   );
 }
 
-export interface MenuItemProps extends Omit<AriaMenuItemProps, 'children' | 'className' | 'style'> {
+export interface MenuItemProps extends Omit<AriaMenuItemProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Label, starting with a verb (“Duplicate”). “…” only when a dialog or second step follows. */
   children: string;
   /** Required: shows the action. Decorative for screen readers, the label carries the meaning. */
@@ -163,7 +164,7 @@ export function MenuItem({ children, icon, shortcut, variant = 'default', textVa
   );
 }
 
-export interface SubmenuProps {
+export interface SubmenuProps extends RefProp<HTMLDivElement> {
   /** Label of the parent item. */
   label: string;
   /** Icon before the label, as in MenuItem. */
@@ -174,11 +175,12 @@ export interface SubmenuProps {
 }
 
 /** Submenu (one level). Desktop: opens to the side. Mobile: second view in the sheet with a back button. */
-export function Submenu({ label, icon, children, isDisabled }: SubmenuProps) {
+export function Submenu({ label, icon, children, isDisabled, ...props }: SubmenuProps) {
   const { size, push } = useContext(MenuModeContext);
   if (push) {
     return (
       <AriaMenuItem
+        {...props}
         textValue={label}
         isDisabled={isDisabled}
         shouldCloseOnSelect={false}
@@ -199,7 +201,7 @@ export function Submenu({ label, icon, children, isDisabled }: SubmenuProps) {
   }
   return (
     <SubmenuTrigger>
-      <MenuItem icon={icon} isDisabled={isDisabled}>
+      <MenuItem {...props} icon={icon} isDisabled={isDisabled}>
         {label}
       </MenuItem>
       {/* Side placement, first item level with the parent item (popover padding + border). */}
@@ -212,7 +214,7 @@ export function Submenu({ label, icon, children, isDisabled }: SubmenuProps) {
   );
 }
 
-export interface MenuSectionProps {
+export interface MenuSectionProps extends RefProp<HTMLElement> {
   /** Optional overline heading. Without a title the group is only divided by a line; then set aria-label if it helps. */
   title?: ReactNode;
   'aria-label'?: string;
@@ -223,7 +225,7 @@ export interface MenuSectionProps {
 /** A group of related actions. Groups are divided by a line; the danger group comes last. */
 export function MenuSection({ title, children, ...props }: MenuSectionProps) {
   return (
-    <AriaMenuSection aria-label={props['aria-label']} className="medo-menu__section">
+    <AriaMenuSection {...props} className="medo-menu__section">
       {title && <Header className="medo-listbox__header">{title}</Header>}
       {children}
     </AriaMenuSection>

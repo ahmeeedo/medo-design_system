@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import { I18nProvider } from 'react-aria-components';
-import { isWeekend, parseDate, parseDateTime, parseTime, Time } from '@internationalized/date';
+import { isWeekend, parseDate, parseDateTime, parseTime, parseZonedDateTime, Time } from '@internationalized/date';
 import { Calendar, RangeCalendar } from './Calendar';
 import { DateField, TimeField } from './DateField';
 import { DatePicker, DateRangePicker } from './DatePicker';
 import { TextField } from '../text-field/TextField';
-import { interactionTest, Examples, semantic } from '../story-helpers';
+import { Card } from '../card/Card';
+import { interactionTest, Examples, resizeViewport, semantic } from '../story-helpers';
 
 const stack: React.CSSProperties = { display: 'grid', gap: 'var(--medo-layout-gap-fields)', alignContent: 'start' };
 const columns: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 'var(--medo-layout-gap-group)', alignItems: 'start' };
@@ -404,5 +407,182 @@ export const RangeOnAPhoneTest: Story = {
       await expect(part.getBoundingClientRect().right).toBeLessThanOrEqual(place.right);
     }
     await expect(canvas.getByRole('button').getBoundingClientRect().right).toBeLessThanOrEqual(place.right);
+  },
+};
+
+export const NarrowTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: a calendar fits a narrow card',
+  render: () => (
+    <I18nProvider locale="en-GB">
+      <div style={stack}>
+        {['lg', 'xl', '3xl'].map((width) => (
+          <div key={width} style={{ inlineSize: `var(--medo-size-width-${width})`, maxInlineSize: '100%' }}>
+            <Card title="Book an appointment">
+              <Calendar aria-label={`Medium, ${width}`} defaultValue={parseDate('2026-09-12')} />
+              <Calendar aria-label={`Large, ${width}`} size="lg" defaultValue={parseDate('2026-09-12')} />
+              <Calendar aria-label={`With weeks, ${width}`} showWeekNumbers defaultValue={parseDate('2026-09-12')} />
+            </Card>
+          </div>
+        ))}
+        {/* A popover hugs its calendar. */}
+        <div data-testid="hug" style={{ ...card, inlineSize: 'fit-content' }}>
+          <Calendar aria-label="Hugged" defaultValue={parseDate('2026-09-12')} />
+        </div>
+      </div>
+    </I18nProvider>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const check = async (at: string) => {
+      for (const calendar of canvasElement.querySelectorAll('.medo-calendar')) {
+        const name = `${calendar.getAttribute('aria-label')} ${at}`;
+        const place = calendar.parentElement!.getBoundingClientRect();
+        const box = calendar.getBoundingClientRect();
+        await expect(box.right, name).toBeLessThanOrEqual(place.right + 0.5);
+        // The last day, and the button for the next month, stand inside the padding.
+        const inner = box.right - parseFloat(getComputedStyle(calendar).paddingInlineEnd) + 0.5;
+        for (const part of calendar.querySelectorAll('.medo-calendar__cell, .medo-calendar__nav, .medo-calendar__nav button')) {
+          await expect(part.getBoundingClientRect().right, name).toBeLessThanOrEqual(inner);
+        }
+        // Every day stays a target of 24 px (WCAG 2.5.8).
+        await expect(calendar.querySelector('.medo-calendar__cell')!.getBoundingClientRect().width, name).toBeGreaterThanOrEqual(24);
+      }
+    };
+    await check('on a desktop');
+    // Where there is room a day keeps its size: 7 × 40 and the padding.
+    await expect(canvas.getByTestId('hug').querySelector('.medo-calendar')!.getBoundingClientRect().width).toBe(312);
+    try {
+      for (const width of [390, 320]) if (await resizeViewport(width)) await check(`at ${width} px`);
+    } finally {
+      await resizeViewport(1200);
+    }
+  },
+};
+
+export const TodayTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: a calendar without a date keeps its height',
+  render: () => (
+    <I18nProvider locale="en-GB">
+      <div style={stack}>
+        <Calendar aria-label="Appointment" />
+        <Calendar aria-label="With a date" defaultValue={parseDate('2026-09-12')} />
+      </div>
+    </I18nProvider>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const [calendar, dated] = canvasElement.querySelectorAll('.medo-calendar');
+    await expect(calendar.querySelector('[data-today]')).not.toBeNull();
+    const { height } = calendar.getBoundingClientRect();
+    for (let i = 0; i < 4; i++) {
+      await userEvent.click(canvas.getAllByRole('button', { name: 'Next month' })[0]);
+      await expect(calendar.querySelectorAll('tbody tr')).toHaveLength(6);
+      await expect(calendar.getBoundingClientRect().height).toBe(height);
+    }
+    // The server knows this month, so it has the weeks it needs.
+    await expect(dated.querySelectorAll('tbody tr')).toHaveLength(5);
+  },
+};
+
+export const RangeTitlesTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: the titles of two months name the months below them',
+  render: () => (
+    <I18nProvider locale="en-GB">
+      <div style={stack}>
+        <RangeCalendar aria-label="Period" visibleMonths={2} defaultValue={{ start: parseDate('2026-09-29'), end: parseDate('2026-10-12') }} />
+        <RangeCalendar aria-label="Until today" visibleMonths={2} defaultFocusedValue={parseDate('2026-10-12')} maxValue={parseDate('2026-10-12')} />
+      </div>
+    </I18nProvider>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const titles = (calendar: Element) => [...calendar.querySelectorAll('.medo-calendar__title')].map((title) => title.textContent);
+    const [period, past] = canvasElement.querySelectorAll('.medo-calendar');
+    await expect(titles(period)).toEqual(['September 2026', 'October 2026']);
+    // A press in the second month moves the focus there, and the months stay where they are.
+    await userEvent.click(within(period.querySelectorAll<HTMLElement>('.medo-calendar__month')[1]).getByText('15'));
+    await expect(titles(period)).toEqual(['September 2026', 'October 2026']);
+    // The last possible day is in the second month.
+    await expect(titles(past)).toEqual(['September 2026', 'October 2026']);
+  },
+};
+
+/** The date components as a server draws them: a Date that refuses to tell the time stands for Next.js with `cacheComponents`. */
+function serverHtml(page: React.ReactNode) {
+  const RealDate = globalThis.Date;
+  const refuse = () => {
+    throw new Error('The clock was read while the server draws the page.');
+  };
+  class NoClock extends RealDate {
+    constructor(...args: [] | [number]) {
+      if (!args.length) refuse();
+      super(...(args as [number]));
+    }
+    static now = refuse as () => number;
+  }
+  globalThis.Date = NoClock as DateConstructor;
+  try {
+    return renderToString(page);
+  } finally {
+    globalThis.Date = RealDate;
+  }
+}
+
+const serverPage = (
+  <I18nProvider locale="en-US">
+    <div style={stack}>
+      <DatePicker label="Empty" description="Any day" isRequired />
+      <DatePicker label="Value" name="start" defaultValue={day} />
+      <DatePicker label="Date and time" granularity="minute" defaultValue={parseDateTime('2026-10-12T15:30')} />
+      <DatePicker label="Time zone" defaultValue={parseZonedDateTime('2026-10-12T15:30[America/Los_Angeles]')} />
+      <DatePicker label="Invalid" defaultValue={day} isInvalid errorMessage="Choose another day." />
+      <DateRangePicker label="Range" defaultValue={{ start: day, end: parseDate('2026-10-21') }} presets />
+      <DateField label="Field" />
+      <TimeField label="Time" defaultValue={parseTime('09:30')} slots={slots} />
+      <Calendar aria-label="Today" />
+      <Calendar aria-label="Month" size="lg" defaultValue={day} showWeekNumbers />
+      <RangeCalendar aria-label="Range from today" />
+      <RangeCalendar aria-label="Chosen range" defaultValue={{ start: parseDate('2026-09-29'), end: day }} />
+    </div>
+  </I18nProvider>
+);
+
+export const ServerTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Interaction test: the HTML of the server',
+  render: () => <div data-testid="page" />,
+  play: async ({ canvas, step }) => {
+    const host = canvas.getByTestId('page');
+    /** Where every field and calendar stands, and what it says. */
+    const look = () =>
+      [...host.querySelectorAll('.medo-field, .medo-calendar')].map((el) => {
+        const { top, left, width, height } = el.getBoundingClientRect();
+        const text = [...el.querySelectorAll('.medo-field__label, .medo-date-segment, .medo-field__footer')].map((part) => part.textContent!.replace(/[\u2066\u2069]/g, '')).join('');
+        return `${Math.round(top)} ${Math.round(left)} ${Math.round(width)} ${Math.round(height)} ${text}`;
+      });
+
+    for (const width of [1200, 390]) {
+      if (!(await resizeViewport(width)) && width !== 1200) break;
+      await step(`at ${width} px it is drawn without the clock, and nothing moves when React takes over`, async () => {
+        host.innerHTML = serverHtml(serverPage);
+        const before = look();
+        await expect(before).toHaveLength(12);
+        // A form that is sent before that has the value.
+        await expect(host.querySelector('input[name="start"]')).toHaveValue('2026-10-12');
+        const errors: unknown[] = [];
+        const root = hydrateRoot(host, serverPage, { onRecoverableError: (error) => errors.push(error) });
+        await waitFor(() => expect(host.querySelectorAll('[role="spinbutton"]').length).toBeGreaterThan(0));
+        await expect(look()).toEqual(before);
+        await expect(errors).toEqual([]);
+        // “Today” comes from the browser.
+        await expect(host.querySelector('[data-today]')).not.toBeNull();
+        root.unmount();
+      });
+    }
+    await resizeViewport(1200);
   },
 };

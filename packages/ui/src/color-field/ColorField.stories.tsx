@@ -5,7 +5,8 @@ import { parseColor } from 'react-aria-components';
 import { ColorField } from './ColorField';
 import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
-import { Example, Examples, interactionTest, overlaysSettled, resizeViewport, stack, transitionsEnded } from '../story-helpers';
+import { FieldErrors, Form } from '../form/Form';
+import { Example, Examples, afterPending, interactionTest, overlaysSettled, resizeViewport, stack, transitionsEnded } from '../story-helpers';
 
 // lint-tokens-disable: the colors in this file are the values people enter, not colors of the UI.
 const BRAND = [
@@ -114,7 +115,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A Color Field holds one color as a hex value. People type or paste the value, also as `rgb()` or `hsl()`, and the field turns it into hex when they leave it. The button at the end opens a panel to choose the color by eye: an area for saturation and brightness, a slider for the hue, and the value as Hex, RGB or HSL. On a computer the panel is a Popover and the color applies while it is chosen. On a phone it is a Bottom Sheet that closes with “Done”. Built on React Aria `ColorArea` and `ColorSlider` and on the Text Field, Number Field, Toggle Button Group and Color Swatch Picker of med.o.',
+          'A Color Field holds one color as a hex value. People type or paste the value, also as `rgb()` or `hsl()` or as a line of CSS such as `color: #112233;`, and the field turns it into hex when they leave it. The button at the end opens a panel to choose the color by eye: an area for saturation and brightness, a slider for the hue, and the value as Hex, RGB or HSL. On a computer the panel is a Popover and the color applies while it is chosen. On a phone it is a Bottom Sheet that closes with “Done”. Built on React Aria `ColorArea` and `ColorSlider` and on the Text Field, Number Field, Toggle Button Group and Color Swatch Picker of med.o.',
       },
     },
   },
@@ -284,6 +285,8 @@ export const Test: Story = {
       await expect(args.onChange).toHaveBeenLastCalledWith('');
       await userEvent.type(input, '#0b6b');
       await expect(input).toHaveValue('#0b6b');
+      // Four digits can be a short color or the start of a longer one: nothing applies while people type.
+      await expect(args.onChange).toHaveBeenLastCalledWith('');
       await userEvent.type(input, 'c');
       // Five digits are no color: the last color stays and nothing is reported as wrong.
       await expect(input).not.toHaveAttribute('aria-invalid');
@@ -294,6 +297,20 @@ export const Test: Story = {
       await userEvent.tab();
       await expect(input).toHaveValue('#0B6BCB');
       await expect(parseColor(sample()).toString('hex')).toBe('#0B6BCB');
+    });
+
+    await step('three digits count when the field is left, or with Enter', async () => {
+      for (const [text, done, value] of [
+        ['#123', '{Tab}', '#112233'],
+        ['0b6', '{Enter}', '#00BB66'],
+      ]) {
+        await userEvent.clear(input);
+        await userEvent.type(input, text);
+        await expect(args.onChange).toHaveBeenLastCalledWith('');
+        await userEvent.keyboard(done);
+        await expect(args.onChange).toHaveBeenLastCalledWith(value);
+        await expect(input).toHaveValue(value);
+      }
     });
 
     await step('a value that is no color stays, with a message that says how to enter one', async () => {
@@ -314,7 +331,33 @@ export const Test: Story = {
       await expect(args.onChange).toHaveBeenLastCalledWith('#009966');
     });
 
-    await step('rgb() and hsl() are taken and shown as hex; transparency is dropped unless it is allowed', async () => {
+    await step('rgb() and hsl() are taken as CSS writes them, also as a line that was copied', async () => {
+      for (const [text, value] of [
+        ['rgb(113 57 191)', '#7139BF'],
+        ['rgb(0 153 102 / 50%)', '#009966'],
+        ['rgba(113, 57, 191, .5)', '#7139BF'],
+        ['rgb(0% 60% 40%)', '#009966'],
+        ['hsl(210 100% 50%)', '#0080FF'],
+        ['hsl(120deg 100% 50% / 0.5)', '#00FF00'],
+        ['color: #112233;', '#112233'],
+        ['background-color: rgb(113 57 191);', '#7139BF'],
+        ['--brand: #0b6;', '#00BB66'],
+      ]) {
+        await userEvent.clear(input);
+        await userEvent.paste(text);
+        await userEvent.tab();
+        await expect(input).toHaveValue(value);
+        await expect(input).not.toHaveAttribute('aria-invalid');
+      }
+      for (const text of ['rgb(113 57)', 'hsl()', 'color:', 'rgb(1 2 x)']) {
+        await userEvent.clear(input);
+        await userEvent.paste(text);
+        await userEvent.tab();
+        await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
+      }
+    });
+
+    await step('rgb() with commas is taken too; transparency is dropped unless it is allowed', async () => {
       await userEvent.clear(input);
       await userEvent.type(input, 'rgb(113, 57, 191)');
       await userEvent.tab();
@@ -406,6 +449,12 @@ export const PanelTest: Story = {
       await waitFor(() => expect(input).toHaveValue('#0B6BCB'));
       await userEvent.tab();
       await expect(hex).toHaveValue('#0B6BCB');
+      // Three digits wait here as well.
+      await userEvent.clear(hex);
+      await userEvent.type(hex, '#123');
+      await expect(input).toHaveValue('#0B6BCB');
+      await userEvent.tab();
+      await expect(input).toHaveValue('#112233');
     });
 
     await step('a color at the edge of the area brings no scrollbars: its thumb has room inside the scrolling box', async () => {
@@ -478,6 +527,10 @@ export const TransparencyTest: Story = {
       await userEvent.type(input, '#7139bf40');
       await userEvent.tab();
       await expect(input).toHaveValue('#7139BF40');
+      await userEvent.clear(input);
+      await userEvent.paste('rgb(113 57 191 / 50%)');
+      await userEvent.tab();
+      await expect(input).toHaveValue('#7139BF80');
     });
 
     await step('an empty field opens the panel on a start color and sets nothing until people choose', async () => {
@@ -627,6 +680,50 @@ export const FormTest: Story = {
       await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
       await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
       await expect(sent).not.toHaveBeenCalled();
+    });
+  },
+};
+
+export const ServerErrorTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: a message of the server, and a disabled field',
+  tags: ['!autodocs'],
+  parameters: afterPending,
+  render: () => (
+    <Form
+      style={stack}
+      onSave={async (data) => {
+        sent(Object.fromEntries(data));
+        throw new FieldErrors({ theme: 'This color is taken. Choose another one.' });
+      }}
+    >
+      <ColorField label="Theme color" name="theme" defaultValue="#7139BF" overlay="popover" />
+      <ColorField label="Locked color" name="locked" defaultValue="#112233" isDisabled overlay="popover" />
+      <Button type="submit">Save</Button>
+    </Form>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const input = field(canvas);
+
+    await step('a disabled field is not in the data of the form, as with every other field', async () => {
+      sent.mockClear();
+      await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+      await waitFor(() => expect(sent).toHaveBeenLastCalledWith({ theme: '#7139BF' }));
+    });
+
+    await step('the message of the server stands at the field with its name, which gets the focus', async () => {
+      await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
+      await expect(input).toHaveAccessibleDescription('This color is taken. Choose another one.');
+      await waitFor(() => expect(input).toHaveFocus());
+      await expect(input).toHaveValue('#7139BF');
+      await expect(field(canvas, 'Locked color')).not.toHaveAttribute('aria-invalid');
+    });
+
+    await step('the message goes with a new color', async () => {
+      await userEvent.clear(input);
+      await userEvent.type(input, '#009966');
+      await userEvent.tab();
+      await waitFor(() => expect(input).not.toHaveAttribute('aria-invalid'));
     });
   },
 };

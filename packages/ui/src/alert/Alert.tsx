@@ -4,6 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { leave } from '../utils/leave';
 import { useMessages } from '../i18n/I18n';
 
@@ -16,7 +17,7 @@ const ICONS: Record<AlertTone, typeof Info> = {
   danger: CircleAlert,
 };
 
-export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, RefProp<HTMLDivElement> {
   /** danger: failed or blocks; warning: risk ahead; success: done; info: good to know. */
   tone?: AlertTone;
   /** inline: in the content; banner: full width above the header, for app-wide states. */

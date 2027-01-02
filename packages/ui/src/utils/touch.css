@@ -195,17 +195,11 @@
   .medo-on-this-page__link:where(:not(.medo-keep-size, .medo-keep-size *)) {
     padding-block: var(--medo-space-3);
   }
-  /* 48 px for a day, and less where seven of them do not fit into the place of the calendar. */
+  /* 48 px for a day where there is room. */
   .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) {
+    --_size: var(--medo-size-control-lg);
     --_gap: var(--medo-space-3);
     --_strong: var(--medo-typography-label-lg-strong);
-    container-type: inline-size;
-    inline-size: calc(7 * var(--medo-size-control-lg) + 2 * var(--medo-space-4));
-    max-inline-size: 100%;
-  }
-  .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) .medo-calendar__body {
-    --_cell: min(var(--medo-size-control-lg), 100cqi / 7);
-    --_day: calc(var(--_cell) - var(--medo-space-1));
   }
   .medo-calendar:where(:not(.medo-keep-size, .medo-keep-size *)) :where(.medo-calendar__cell, .medo-calendar__period) {
     font: var(--medo-typography-label-lg);

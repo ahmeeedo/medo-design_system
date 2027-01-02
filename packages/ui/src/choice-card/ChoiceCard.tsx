@@ -5,9 +5,10 @@ import { CheckboxButton, CheckboxField, RadioButton, RadioField, RadioGroupState
 import { Check } from 'lucide-react';
 import { ChoiceSizeContext } from '../checkbox/Checkbox';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useHasShown } from '../utils/useHasShown';
 
-export interface ChoiceCardProps extends Omit<RadioFieldProps, 'children' | 'className' | 'style' | 'render' | 'value'> {
+export interface ChoiceCardProps extends Omit<RadioFieldProps, 'children' | 'className' | 'style' | 'render' | 'value'>, RefProp<HTMLDivElement> {
   /** What the group gets when this card is chosen. */
   value: string;
   /** The title: names the choice in a few words. */

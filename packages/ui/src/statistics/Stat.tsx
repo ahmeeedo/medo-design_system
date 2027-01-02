@@ -1,17 +1,19 @@
 'use client';
 
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { useLocale } from 'react-aria-components';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { Badge, type BadgeTone } from '../badge/Badge';
 import { useMessages } from '../i18n/I18n';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
+import { useFitText } from '../utils/useFitText';
 
 export type StatTrend = 'up' | 'down' | 'flat';
 export type StatTone = 'positive' | 'negative' | 'neutral';
 
-export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, RefProp<HTMLDivElement> {
   /** What the number counts, as a short noun: “Revenue”, “Open orders”. */
   label: ReactNode;
   /** The number. A number is formatted for the language of the page; a text is shown as it is. Without a value the Stat says that there is no data yet; 0 is a value. */
@@ -85,6 +87,8 @@ export function Stat({
   const isEmpty = value === undefined || value === null || value === '' || Number.isNaN(value);
   const text = typeof value === 'number' ? new Intl.NumberFormat(locale, formatOptions).format(value) : value;
   const shown = !isLoading && !hasError && !isEmpty;
+  const valueRef = useRef<HTMLElement>(null);
+  useFitText(valueRef, `${size} ${layout} ${shown ? text : ''}`);
   const hasChange = shown && (change !== undefined || trend !== undefined || comparison !== undefined);
   return (
     <div
@@ -99,7 +103,7 @@ export function Stat({
       )}
       <dl className="medo-stat__body">
         <dt className="medo-stat__label">{label}</dt>
-        <dd className={cx('medo-stat__value', !shown && !isLoading && 'medo-stat__value--message', hasError && 'medo-stat__value--error')}>
+        <dd ref={valueRef} className={cx('medo-stat__value', !shown && !isLoading && 'medo-stat__value--message', hasError && 'medo-stat__value--error')}>
           {isLoading ? (
             <>
               <Skeleton width="60%" height="1em" />
@@ -110,7 +114,8 @@ export function Stat({
           ) : isEmpty ? (
             (emptyText ?? m.stat.noData)
           ) : (
-            text
+            // bdi: on a page that runs from right to left the sign of a number keeps its place in front of it.
+            <bdi>{text}</bdi>
           )}
         </dd>
         {hasError && errorAction && <dd className="medo-stat__change">{errorAction}</dd>}
@@ -119,7 +124,7 @@ export function Stat({
             {(change !== undefined || trend) && (
               <Badge size="sm" tone={TONE[tone ?? (trend ? FOLLOWS[trend] : 'neutral')]} icon={trend ? ARROW[trend] : undefined}>
                 {trend && <span className="medo-visually-hidden">{m.stat[trend]} </span>}
-                {change}
+                {change !== undefined && <bdi>{change}</bdi>}
               </Badge>
             )}
             {comparison !== undefined && <span className="medo-stat__comparison">{comparison}</span>}
@@ -131,7 +136,7 @@ export function Stat({
   );
 }
 
-export interface StatGroupProps extends HTMLAttributes<HTMLDivElement> {
+export interface StatGroupProps extends HTMLAttributes<HTMLDivElement>, RefProp<HTMLDivElement> {
   /** What the numbers have in common, for screen readers: “This week”. */
   'aria-label'?: string;
   /** Plain Stats, five at most. */

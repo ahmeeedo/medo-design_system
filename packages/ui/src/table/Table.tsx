@@ -20,13 +20,14 @@ import {
 } from 'react-aria-components';
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, Minus } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { safeHref, safeRel } from '../utils/href';
 
 type Density = 'standard' | 'compact';
 
 /* ---------- Interactive table: React Aria Table (grid) ---------- */
 
-export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> {
+export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'>, RefProp<HTMLTableElement> {
   /** Row height: standard, compact (dense data, more rows on screen). */
   density?: Density;
   /** Bar above the header: search (Input sm 240), filter, ColumnsMenu, primary action on the right (Buttons sm). */
@@ -83,7 +84,7 @@ function SelectionCheckbox() {
 }
 
 /** The header row with the Columns. Adds the selection column by itself when rows can be selected. */
-export function TableHeader<T extends object>({ columns, children, ...props }: Omit<AriaTableHeaderProps<T>, 'className'>) {
+export function TableHeader<T extends object>({ columns, children, ...props }: Omit<AriaTableHeaderProps<T>, 'className'> & RefProp<HTMLTableSectionElement>) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
     <AriaTableHeader {...props} className="medo-table__header">
@@ -96,7 +97,7 @@ export function TableHeader<T extends object>({ columns, children, ...props }: O
   );
 }
 
-export interface ColumnProps extends Omit<AriaColumnProps, 'className' | 'children'> {
+export interface ColumnProps extends Omit<AriaColumnProps, 'className' | 'children'>, RefProp<HTMLTableCellElement> {
   /** The column title: one or two words. */
   children: ReactNode;
   /** end: numbers, amounts and dates, right-aligned with tabular figures. */
@@ -126,12 +127,12 @@ export function Column({ children, align = 'start', ...props }: ColumnProps) {
 }
 
 /** The Rows, or a function that renders one item of `items`. `renderEmptyState` shows an Empty State when there are none. */
-export function TableBody<T extends object>(props: Omit<AriaTableBodyProps<T>, 'className'>) {
+export function TableBody<T extends object>(props: Omit<AriaTableBodyProps<T>, 'className'> & RefProp<HTMLTableSectionElement>) {
   return <AriaTableBody {...props} className="medo-table__body" />;
 }
 
 /** One row with a Cell per Column. Adds the checkbox by itself when rows can be selected. */
-export function Row<T extends object>({ id, columns, children, ...props }: Omit<AriaRowProps<T>, 'className'>) {
+export function Row<T extends object>({ id, columns, children, ...props }: Omit<AriaRowProps<T>, 'className'> & RefProp<HTMLTableRowElement>) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
     <AriaRow id={id} {...props} href={safeHref(props.href)} rel={safeRel(props.target, props.rel)} className="medo-table__row">
@@ -146,7 +147,7 @@ export function Row<T extends object>({ id, columns, children, ...props }: Omit<
   );
 }
 
-export interface CellProps extends Omit<AriaCellProps, 'className'> {
+export interface CellProps extends Omit<AriaCellProps, 'className'>, RefProp<HTMLTableCellElement> {
   /** The same as the Column: end for numbers, amounts and dates. */
   align?: 'start' | 'end';
   /** false: on one line, for IDs, dates and codes that are hard to read when broken. The table scrolls instead. */

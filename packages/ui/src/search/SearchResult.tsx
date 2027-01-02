@@ -7,12 +7,13 @@ import { AvatarSizeContext } from '../avatar/Avatar';
 import { Badge } from '../badge/Badge';
 import { IconTile } from '../empty-state/EmptyState';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { safeRel } from '../utils/href';
 import { Highlight } from '../utils/highlight';
 
 export type SearchResultType = 'page' | 'document' | 'person' | 'media';
 
-export interface SearchResultProps {
+export interface SearchResultProps extends RootProps<HTMLElement> {
   /** Sets the default leading icon: page (globe), document (file). Person and media take `leading`. */
   type?: SearchResultType;
   /** base: divider between hits, title in brand color. aesthetic: no divider, larger title, rounded hover surface. */
@@ -60,11 +61,12 @@ export function SearchResult({
   headingLevel = 3,
   linkProps,
   className,
+  ...props
 }: SearchResultProps) {
   const Heading = `h${headingLevel}` as const;
   const lead = leading ?? (icons[type] && <IconTile size="sm">{icons[type]}</IconTile>);
   return (
-    <article className={cx('medo-search-result', `medo-search-result--${variant}`, `medo-search-result--${type}`, className)}>
+    <article {...props} className={cx('medo-search-result', `medo-search-result--${variant}`, `medo-search-result--${type}`, className)}>
       {lead && (
         <AvatarSizeContext.Provider value="lg">
           <span className="medo-search-result__leading">{lead}</span>

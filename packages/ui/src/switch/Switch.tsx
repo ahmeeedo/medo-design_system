@@ -5,8 +5,9 @@ import { SwitchButton, SwitchField, Text, type SwitchFieldProps } from 'react-ar
 import { Check, LoaderCircle, X } from 'lucide-react';
 import { FieldErrorText } from '../field/Field';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'className' | 'style'> {
+export interface SwitchProps extends Omit<SwitchFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Label. Describes the setting, never the state (“Notifications”, not “On”). */
   children: ReactNode;
   /** Text under the label: what changes when it is on. */

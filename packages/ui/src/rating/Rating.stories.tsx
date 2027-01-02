@@ -421,3 +421,25 @@ export const Test: Story = {
     });
   },
 };
+
+export const RoundTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: a value between two stars',
+  tags: ['!autodocs'],
+  render: () => (
+    <form>
+      <RatingField name="average" label="Your last rating" defaultValue={4.5} isRequired />
+      <RatingField name="held" label="Held by the app" value={3.2} />
+      <RatingField name="high" label="Too high" defaultValue={9} />
+      <RatingField name="none" label="None yet" value={0.4} />
+    </form>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // The field shows and sends the same whole number.
+    await expect(within(canvas.getByRole('radiogroup', { name: 'Your last rating' })).getByRole('radio', { name: '5 stars' })).toBeChecked();
+    await expect(fills(canvas.getByRole('radiogroup', { name: 'Your last rating' }))).toEqual(['full', 'full', 'full', 'full', 'full']);
+    await expect(fills(canvas.getByRole('radiogroup', { name: 'Held by the app' }))).toEqual(['full', 'full', 'full', 'empty', 'empty']);
+    await expect(fills(canvas.getByRole('radiogroup', { name: 'None yet' }))).toEqual(['empty', 'empty', 'empty', 'empty', 'empty']);
+    await expect(Object.fromEntries(new FormData(canvasElement.querySelector('form')!))).toEqual({ average: '5', held: '3', high: '5' });
+  },
+};

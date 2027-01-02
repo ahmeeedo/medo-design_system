@@ -217,7 +217,7 @@
 }
 
 @media (forced-colors: active) {
-  .medo-select:is([data-open], :has(.medo-select__trigger[data-focus-visible])) .medo-select__field {
+  .medo-select:is([data-open], :has(.medo-select__trigger[data-focus-visible], .medo-select__native:focus-visible)) .medo-select__field {
     outline: var(--medo-focus-ring-width) solid Highlight;
   }
 }

@@ -87,7 +87,9 @@ import { Button, TextField } from '@med-o/ui';
 - React Aria naming: `onPress` instead of `onClick`, `isDisabled` instead of `disabled`, `isInvalid`, `isRequired`, `isReadOnly`.
 - ESM only, one module per component, `"use client"` where a component needs the browser: works in Vite, Next.js (App Router) and other modern bundlers.
 - Each component module has its own import path (`@med-o/ui/button`, `@med-o/ui/date-picker`) for loading one component on demand; `import('@med-o/ui')` would load all of them.
+- Every component takes an `id`, a `ref` and data attributes such as `data-testid`, and hands them to its outermost element. For an item of a collection (a tab, a menu item, a row) `id` is its key.
 - Dates use [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/). Its helpers (`parseDate`, `today` …) are re-exported from `@med-o/ui`.
+- The date components never read the clock on the server, so a page with them can be stored as HTML (Next.js with `cacheComponents`), and “today” is the day where people are. `today()`, `now()` and `parseZonedDateTime()` do read it: call them in the browser, in an effect or an event.
 
 #### Language
 
@@ -312,6 +314,7 @@ Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system
 - **Proven libraries for behavior.** Interactive behavior and accessibility come from React Aria Components, not from own implementations.
 - **Only tokens.** No hard-coded colors or sizes (px, rem) in components, stories and docs pages. Components take the width of their container; only floating layers, text limits and app regions have a width, from `size/width/*`. `npm run lint` checks it (also in CI). An exception needs a reason in a comment: `stylelint-disable` in CSS, `lint-tokens-ignore:` in TSX and MDX.
 - **State contract.** CSS reads states only from data attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-invalid`, `data-disabled` …), so other frameworks can reuse it.
+- **Attributes.** A component hands the rest of its props to its outermost element, so `id`, `ref` and data attributes arrive (`RootProps` in `packages/ui/src/utils/rootProps.ts`). `npm test` goes through everything that is exported.
 - **Accessibility.** WCAG 2.2 AA, visible `:focus-visible`, `forced-colors` fallback, `prefers-reduced-motion`.
 - **Stories.** Every component has stories for its variants, sizes and states, Light and Dark, and an interaction test for interactive behavior. The playground renders from its args, and every control must change what you see.
 - **Docs.** Every component page has Usage, Playground, Accessibility and Styling; every prop has a description: JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the sections and interaction tests, `npm run check:docs` the descriptions.

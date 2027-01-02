@@ -3,13 +3,19 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { safeRel } from '../utils/href';
 
-export interface CardProps {
+export interface CardProps extends RootProps<HTMLElement> {
   /** Required: every card has a heading, so it can be scanned and announced. */
   title: ReactNode;
   /** One line under the title, e.g. a date or a category. */
   subtitle?: ReactNode;
+  /**
+   * One small thing that belongs to the title, such as a Toggletip that explains it or a Badge. It stands right after
+   * the title, on its first line, and is not part of the heading, so lists of headings read the title alone.
+   */
+  titleAction?: ReactNode;
   /** Heading level of the title. Match the page outline (default h3). */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** outlined (default), elevated (needs attention, draggable), filled (inside white areas), brand (one per view), plain (editorial). */
@@ -20,7 +26,7 @@ export interface CardProps {
   layout?: 'vertical' | 'horizontal';
   /** Image or video. Decorative images use alt="". */
   media?: ReactNode;
-  /** Actions for the whole card, next to the title (ButtonGroup context="header"). */
+  /** Actions for the whole card, next to the title (ButtonGroup context="header"). In a narrow card they stand below it. */
   headerActions?: ReactNode;
   /** Actions that finish a task in the card (ButtonGroup context="footer"). */
   footer?: ReactNode;
@@ -38,6 +44,7 @@ export interface CardProps {
 export function Card({
   title,
   subtitle,
+  titleAction,
   headingLevel = 3,
   variant = 'outlined',
   density = 'standard',
@@ -50,11 +57,24 @@ export function Card({
   children,
   className,
   style,
+  ...props
 }: CardProps) {
   const Heading = `h${headingLevel}` as ElementType;
   const interactive = href !== undefined;
+  const heading = (
+    <Heading className="medo-card__title">
+      {interactive ? (
+        <AriaLink {...linkProps} href={href} rel={safeRel(linkProps?.target, linkProps?.rel)} className="medo-card__link">
+          {title}
+        </AriaLink>
+      ) : (
+        title
+      )}
+    </Heading>
+  );
   return (
     <article
+      {...props}
       className={cx(
         'medo-card',
         `medo-card--${variant}`,
@@ -69,15 +89,14 @@ export function Card({
       <div className="medo-card__main">
         <div className="medo-card__header">
           <div className="medo-card__heading">
-            <Heading className="medo-card__title">
-              {interactive ? (
-                <AriaLink {...linkProps} href={href} rel={safeRel(linkProps?.target, linkProps?.rel)} className="medo-card__link">
-                  {title}
-                </AriaLink>
-              ) : (
-                title
-              )}
-            </Heading>
+            {titleAction ? (
+              <div className="medo-card__title-row">
+                {heading}
+                <div className="medo-card__title-action">{titleAction}</div>
+              </div>
+            ) : (
+              heading
+            )}
             {subtitle && <p className="medo-card__subtitle">{subtitle}</p>}
           </div>
           {headerActions && <div className="medo-card__header-actions">{headerActions}</div>}

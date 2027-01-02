@@ -5,8 +5,9 @@ import { RadioButton, RadioField, RadioGroup as AriaRadioGroup, Text, type Radio
 import { FieldFooter, FieldLabel } from '../field/Field';
 import { ChoiceSizeContext, type ChoiceSize } from '../checkbox/Checkbox';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface RadioProps extends Omit<RadioFieldProps, 'children' | 'className' | 'style'> {
+export interface RadioProps extends Omit<RadioFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** The label. */
   children?: ReactNode;
   /** Text under the label, for example what the option means or why it is disabled. */
@@ -34,7 +35,7 @@ export function Radio({ children, description, size, className, ...props }: Radi
   );
 }
 
-export interface RadioGroupProps extends Omit<AriaRadioGroupProps, 'children' | 'className' | 'style'> {
+export interface RadioGroupProps extends Omit<AriaRadioGroupProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Group label (rendered like a legend). Without it set `aria-label`, only where the context names the group (e.g. an Accordion title). */
   label?: ReactNode;
   /** Text under the group label. */

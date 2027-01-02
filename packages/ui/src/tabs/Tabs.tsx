@@ -14,9 +14,10 @@ import {
 } from 'react-aria-components';
 import { BadgeCount } from '../badge/Badge';
 import { cx } from '../utils/cx';
+import { type RefProp, useMergedRef } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 
-export interface TabsProps extends Omit<AriaTabsProps, 'className' | 'style' | 'orientation'> {
+export interface TabsProps extends Omit<AriaTabsProps, 'className' | 'style' | 'orientation'>, RefProp<HTMLDivElement> {
   /** md: tab 32 px, track 40 px. lg: tab 40 px, track 48 px. Below 640 px tabs are always lg. */
   size?: 'md' | 'lg';
   /** The tabs share the full width. Below 640 px automatic: up to 3 tabs fill, more scroll. */
@@ -38,7 +39,7 @@ export function Tabs({ size = 'md', fullWidth = false, className, ...props }: Ta
   return <AriaTabs {...props} selectedKey={selectedKey} className={cx('medo-tabs', `medo-tabs--${size}`, fullWidth && 'medo-tabs--full', className)} />;
 }
 
-export interface TabListProps<T> extends Omit<AriaTabListProps<T>, 'className' | 'style'> {
+export interface TabListProps<T> extends Omit<AriaTabListProps<T>, 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Names the tabs when there is no visible heading (“Project”). */
   'aria-label'?: string;
   className?: string;
@@ -48,13 +49,14 @@ export interface TabListProps<T> extends Omit<AriaTabListProps<T>, 'className' |
  * The track with the tabs. 2 to 6 tabs. Scrolls horizontally when it does not fit
  * (with a fade at the edge that still has tabs) – tabs never wrap.
  */
-export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
+export function TabList<T extends object>({ className, ref: refProp, ...props }: TabListProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   useScrollEdges(ref);
-  return <AriaTabList {...props} ref={ref} className={cx('medo-tabs__list', className)} />;
+  return <AriaTabList {...props} ref={mergedRef} className={cx('medo-tabs__list', className)} />;
 }
 
-export interface TabProps extends Omit<AriaTabProps, 'className' | 'style' | 'children'> {
+export interface TabProps extends Omit<AriaTabProps, 'className' | 'style' | 'children'>, RefProp<HTMLDivElement> {
   /** Required. 1–2 words, a noun (“Activity”). */
   children: string;
   /** Optional, then on all tabs. Decorative, the label carries the meaning. */
@@ -81,7 +83,7 @@ export function Tab({ children, icon, count, countLabel, ...props }: TabProps) {
   );
 }
 
-export interface TabPanelProps extends Omit<AriaTabPanelProps, 'className' | 'style' | 'shouldForceMount'> {
+export interface TabPanelProps extends Omit<AriaTabPanelProps, 'className' | 'style' | 'shouldForceMount'>, RefProp<HTMLDivElement> {
   /**
    * Keeps the panel (hidden) while another tab is selected, so input is never lost.
    * Set false for heavy panels (large tables, charts) to unmount them.

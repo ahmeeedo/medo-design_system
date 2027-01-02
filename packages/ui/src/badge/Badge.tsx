@@ -1,9 +1,10 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 export type BadgeTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement>, RefProp<HTMLSpanElement> {
   /** Meaning: success, warning, danger, info. Brand for “New”, neutral for everything else. */
   tone?: BadgeTone;
   /** sm 20 px, md 24 px. */
@@ -37,7 +38,7 @@ export function Badge({ tone = 'neutral', size = 'md', dot, icon, className, chi
   );
 }
 
-export interface BadgeCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+export interface BadgeCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, RefProp<HTMLSpanElement> {
   /** The number to show. 0 hides the badge. */
   count: number;
   /** Above this number the badge shows “99+”. */
@@ -69,7 +70,7 @@ export function BadgeCount({ count, max = 99, tone = 'danger', size = 'md', labe
   );
 }
 
-export interface BadgeDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+export interface BadgeDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, RefProp<HTMLSpanElement> {
   /** Color by meaning, as in Badge. */
   tone?: BadgeTone;
   /** Text for screen readers (“Unread”, “Online”). Without it the dot is decorative. */

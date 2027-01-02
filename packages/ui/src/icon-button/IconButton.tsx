@@ -5,10 +5,11 @@ import { Button as AriaButton, Link as AriaLink, type ButtonProps as AriaButtonP
 import { Spinner } from '../progress/Progress';
 import { Tooltip, TooltipTrigger, formatShortcut, resolveShortcut } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useKeyShortcuts } from '../utils/useKeyShortcuts';
 import { useMessages } from '../i18n/I18n';
 
-export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
+export interface IconButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'>, RefProp<HTMLButtonElement> {
   /** Required: describes the action (“Delete file”), because there is no visible label. */
   'aria-label': string;
   /** The icon (lucide-react). Decorative: the name comes from `aria-label`. */

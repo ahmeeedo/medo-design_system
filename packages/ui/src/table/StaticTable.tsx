@@ -7,11 +7,12 @@
  */
 import { Children, Fragment, isValidElement, useEffect, useId, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 type Density = 'standard' | 'compact';
 
-export interface StaticTableProps {
+export interface StaticTableProps extends RootProps<HTMLDivElement> {
   /** thead / tbody / tr / th / td as usual. Use <th scope="row"> for row headers. */
   children: ReactNode;
   /** Visible caption or, with captionHidden, a name for screen readers. */
@@ -158,7 +159,7 @@ function columnCount(children: ReactNode): number {
  * association, so a screen reader announces the header once, as in the grid; the visible labels are generated content
  * with an empty alternative text. Labels follow the column position: cells with colSpan in the body would shift them.
  */
-export function StaticTable({ children, caption, captionHidden, density = 'standard', striped, plain, variant = 'data', stack, className, style }: StaticTableProps) {
+export function StaticTable({ children, caption, captionHidden, density = 'standard', striped, plain, variant = 'data', stack, className, style, ref: refProp, ...props }: StaticTableProps) {
   const content = variant === 'content';
   // Two columns fit a phone as they are; from three on a content table stacks, and so does one whose columns cannot be counted.
   const columns = columnCount(children);
@@ -166,6 +167,7 @@ export function StaticTable({ children, caption, captionHidden, density = 'stand
   const labels = stacks ? columnLabels(children) : undefined;
   const labeled = labels !== undefined && Object.keys(labels).some((name) => name.startsWith('--_label-'));
   const [ref, scrolls] = useScrollsSideways<HTMLDivElement>();
+  const mergedRef = useMergedRef(ref, refProp);
   const captionId = useId();
   const m = useMessages();
   const region = scrolls
@@ -175,7 +177,8 @@ export function StaticTable({ children, caption, captionHidden, density = 'stand
     : {};
   return (
     <div
-      ref={ref}
+      {...props}
+      ref={mergedRef}
       {...region}
       className={cx('medo-table-container', (plain || content) && 'medo-table-container--plain', stacks && 'medo-table-container--stack', className)}
       style={style}

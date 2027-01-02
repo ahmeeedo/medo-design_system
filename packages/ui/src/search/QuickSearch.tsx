@@ -8,12 +8,13 @@ import { Button } from '../button/Button';
 import { Link } from '../link/Link';
 import { ListBox, ListBoxMessage, OptionHighlightContext } from '../listbox/ListBox';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { containsText } from '../utils/highlight';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { SearchField } from './SearchField';
 import { useMessages } from '../i18n/I18n';
 
-export interface QuickSearchProps<T extends object> {
+export interface QuickSearchProps<T extends object> extends RootProps<HTMLDivElement> {
   /** Open or closed, controlled. Use with `onOpenChange`. */
   isOpen?: boolean;
   /** Open on first render, uncontrolled. */
@@ -88,6 +89,7 @@ export function QuickSearch<T extends object>({
   noResultsLabel: noResultsLabelProp,
   searchAllLabel: searchAllLabelProp,
   hints: hintsProp,
+  ...props
 }: QuickSearchProps<T>) {
   const m = useMessages();
   const ariaLabel = ariaLabelProp ?? m.common.search;
@@ -139,7 +141,7 @@ export function QuickSearch<T extends object>({
       isDismissable
       className={cx('medo-dialog-overlay', 'medo-quick-search-overlay', mobile && 'medo-quick-search-overlay--mobile')}
     >
-      <Modal className={cx('medo-dialog', 'medo-quick-search', mobile && 'medo-quick-search--mobile')}>
+      <Modal {...props} className={cx('medo-dialog', 'medo-quick-search', mobile && 'medo-quick-search--mobile')}>
         <Dialog aria-label={ariaLabel} className="medo-quick-search__dialog">
           <Autocomplete inputValue={query} onInputChange={setQuery} filter={clientFilter ? containsText : undefined}>
             <div className="medo-quick-search__bar">

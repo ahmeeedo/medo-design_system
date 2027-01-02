@@ -8,6 +8,7 @@
  *   </span>
  *
  * Sizes xs 20 · sm 24 · md 32 · lg 40 · xl 56 · 2xl 80
+ * Status: <span class="medo-avatar__status medo-avatar__status--{online|away|busy|offline}"></span>
  * Colors: blue · violet · pink · amber · green · teal (from the user id) · neutral (icon)
  */
 
@@ -143,7 +144,13 @@
 
 /* ---------- Status (bottom right, 2 px ring in the surface color) ---------- */
 
+/*
+ * Each status has a shape of its own, so it does not depend on the color: online is a full dot, away a crescent, busy a
+ * dot with a bar, offline a ring. What is left out of a shape has the color of the surface.
+ */
 .medo-avatar__status {
+  --_ground: var(--medo-color-surface-default);
+
   position: absolute;
   inset-block-end: 0;
   inset-inline-end: 0;
@@ -151,20 +158,26 @@
   inline-size: var(--_status);
   block-size: var(--_status);
   border-radius: var(--medo-radius-full);
-  box-shadow: 0 0 0 var(--medo-border-width-thick) var(--medo-color-surface-default);
+  background: var(--_ink);
+  box-shadow: 0 0 0 var(--medo-border-width-thick) var(--_ground);
 }
 
 .medo-avatar__status--online {
-  background-color: var(--medo-color-feedback-success-solid);
+  --_ink: var(--medo-color-feedback-success-text);
 }
+/* A circle of two thirds of the size is left out at the top left. The step between the two stops smooths its edge. */
 .medo-avatar__status--away {
-  background-color: var(--medo-color-feedback-warning-solid);
+  --_ink: var(--medo-color-feedback-warning-text);
+  background: radial-gradient(circle at 25% 25%, var(--_ground) calc(var(--_status) * 0.35), var(--_ink) calc(var(--_status) * 0.4));
 }
 .medo-avatar__status--busy {
-  background-color: var(--medo-color-feedback-danger-solid);
+  --_ink: var(--medo-color-feedback-danger-text);
+  background: linear-gradient(var(--_ground), var(--_ground)) center / 60% var(--medo-border-width-thick) no-repeat var(--_ink);
 }
 .medo-avatar__status--offline {
-  background-color: var(--medo-color-border-strong);
+  --_ink: var(--medo-color-border-strong);
+  border: var(--medo-border-width-thick) solid var(--_ink);
+  background: var(--_ground);
 }
 
 /* ---------- Group: max 4 + “+N”, 25 % overlap, 2 px ring ---------- */
@@ -195,12 +208,7 @@
 }
 
 .medo-avatar-group--xs .medo-avatar--more,
-.medo-avatar-group--sm /* The avatar before covers the start: the letters sit in the middle of what is visible. */
-.medo-avatar-group > .medo-avatar + .medo-avatar > .medo-avatar__initials {
-  padding-inline-start: calc(var(--_size) * 0.16);
-}
-
-.medo-avatar--more {
+.medo-avatar-group--sm .medo-avatar--more {
   font: var(--medo-typography-label-xs);
 }
 
@@ -224,8 +232,10 @@ button.medo-avatar--more[data-pressed] {
   .medo-avatar {
     border: var(--medo-border-width-thin) solid CanvasText;
   }
+  /* The shapes stay and take two colors of the system. */
   .medo-avatar__status {
+    --_ink: CanvasText;
+    --_ground: Canvas;
     forced-color-adjust: none;
-    background-color: CanvasText;
   }
 }

@@ -128,26 +128,68 @@
 /* ---------- Calendar ---------- */
 
 .medo-calendar {
-  --_cell: var(--medo-size-control-md); /* 40 */
-  --_day: calc(var(--medo-size-control-md) - var(--medo-space-1)); /* 36 */
+  --_size: var(--medo-size-control-md); /* A day where there is room: 40. */
+  --_months: 1;
+  /* stylelint-disable-next-line unit-disallowed-list -- No column of week numbers; calc() needs a unit for zero too. */
+  --_weeks: 0px;
+  --_between: var(--medo-space-8); /* Between two months. */
   --_gap: var(--medo-space-2);
   --_strong: var(--medo-typography-label-md-strong);
 
+  /*
+   * As wide as its days, and never wider than its place (a narrow card, a phone): the days then share what is there.
+   * A container does not know the width of its content, so what stands around it and hugs it (a popover) gets to know it
+   * from contain-intrinsic-inline-size.
+   */
+  --_row: calc(var(--_months) * (7 * var(--_size) + var(--_weeks)) + (var(--_months) - 1) * var(--_between));
   box-sizing: border-box;
-  inline-size: max-content;
+  container-type: inline-size;
+  contain-intrinsic-inline-size: var(--_row);
+  inline-size: min(100%, var(--_row) + 2 * var(--medo-space-4));
+  min-inline-size: 0;
   padding: var(--medo-space-4);
   color: var(--medo-color-text-primary);
 }
 
 .medo-calendar--lg {
-  /* 48, and less where seven of them and the padding do not fit (a phone with 320 px). */
-  --_cell: min(var(--medo-size-control-lg), (100vw - 2 * var(--medo-space-4)) / 7);
-  --_day: calc(var(--_cell) - var(--medo-space-1)); /* 44 */
+  --_size: var(--medo-size-control-lg); /* 48 */
   --_gap: var(--medo-space-3);
   --_strong: var(--medo-typography-label-lg-strong);
 }
 
+.medo-calendar:has(.medo-calendar__month + .medo-calendar__month) {
+  --_months: 2;
+}
+
+/* Before the hydration nobody knows the width of the window: the HTML of a range calendar has two months, and a phone
+   shows one of them. */
+@media (min-width: 40em) {
+  .medo-calendar .medo-calendar__sole {
+    display: none;
+  }
+}
+@media (max-width: 39.99875em) {
+  .medo-calendar .medo-calendar__late {
+    display: none;
+  }
+  .medo-calendar:has(.medo-calendar__month.medo-calendar__late) {
+    --_months: 1;
+  }
+}
+
+.medo-calendar:has(.medo-calendar__month--weeks) {
+  --_weeks: var(--medo-space-8);
+}
+
 .medo-calendar__body {
+  /* Never below 24 px, the smallest target people can hit (WCAG 2.5.8). */
+  --_cell: clamp(
+    var(--medo-space-6),
+    (100cqi - (var(--_months) - 1) * var(--_between)) / (7 * var(--_months)) - var(--_weeks) / 7,
+    var(--_size)
+  );
+  --_day: calc(var(--_cell) - var(--medo-space-1)); /* 36, lg 44 */
+
   display: grid;
   gap: var(--_gap);
 }
@@ -155,7 +197,13 @@
 .medo-calendar__headers,
 .medo-calendar__months {
   display: grid;
-  column-gap: var(--medo-space-8);
+  column-gap: var(--_between);
+}
+.medo-calendar__headers {
+  grid-template-columns: repeat(var(--_months), minmax(0, 1fr));
+}
+.medo-calendar__months {
+  grid-template-columns: repeat(var(--_months), auto);
 }
 
 .medo-calendar__header {
@@ -163,6 +211,43 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--medo-space-2);
+}
+
+/* “September 2026” and the two arrows need about 230 px, and 265 in lg. With less room the header gets tighter; the name
+   of the month stays whole, and only a longer one is cut. */
+.medo-calendar__title {
+  min-inline-size: 0;
+}
+.medo-calendar__title > .medo-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (inline-size < 14.5rem) {
+  .medo-calendar__header .medo-calendar__title {
+    padding-inline: var(--medo-space-1);
+  }
+  .medo-calendar__title > .medo-button__label + .medo-button__icon {
+    display: none;
+  }
+  .medo-calendar--lg .medo-calendar__header .medo-calendar__title {
+    font: var(--medo-typography-label-md);
+  }
+  /* The week numbers give the days some room. */
+  .medo-calendar__body:has(.medo-calendar__month--weeks) {
+    --_weeks: var(--medo-space-6);
+  }
+}
+@container (inline-size < 17rem) {
+  /* The large buttons of the header get narrower with the days below them; their height stays. */
+  .medo-calendar--lg .medo-calendar__header .medo-button--icon-only {
+    inline-size: var(--_cell);
+  }
+  .medo-calendar--lg .medo-calendar__header {
+    gap: var(--medo-space-1);
+  }
+  .medo-calendar--lg .medo-calendar__header .medo-calendar__title {
+    padding-inline: var(--medo-space-1);
+  }
 }
 
 .medo-calendar__title--static {
@@ -305,9 +390,9 @@
   color: var(--medo-color-feedback-danger-on-solid);
 }
 
-/* Week numbers: a 32 px column before the rows. */
+/* Week numbers: a column before the rows, 32 px wide and 24 where it is narrow. */
 .medo-calendar__month--weeks {
-  padding-inline-start: var(--medo-space-8);
+  padding-inline-start: var(--_weeks);
 }
 
 .medo-calendar__weeks-label,
@@ -315,7 +400,7 @@
   position: absolute;
   display: grid;
   place-items: center;
-  inline-size: var(--medo-space-8);
+  inline-size: var(--_weeks);
   font: var(--medo-typography-caption);
   color: var(--medo-color-text-secondary);
   pointer-events: none;
@@ -329,9 +414,9 @@
 
 .medo-calendar__day[data-week]::before {
   content: attr(data-week);
-  /* From the centered day circle to the 32 px column before the row. */
+  /* From the centered day circle to the column before the row. */
   inset-block: 0;
-  inset-inline-start: calc(-1 * var(--medo-space-8) - (var(--_cell) - var(--_day)) / 2);
+  inset-inline-start: calc(-1 * var(--_weeks) - (var(--_cell) - var(--_day)) / 2);
 }
 
 /* ---------- Months · Years ---------- */

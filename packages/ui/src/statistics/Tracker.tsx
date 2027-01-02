@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { Parts } from './Parts';
 
 export type TrackerTone = 'success' | 'warning' | 'danger' | 'neutral';
@@ -18,7 +19,7 @@ export interface TrackerItem {
   id?: string | number;
 }
 
-export interface TrackerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface TrackerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, RefProp<HTMLDivElement> {
   /** The blocks, the oldest first. About 30 fit a card on a phone; more need a wide place. */
   items: TrackerItem[];
   /** What the row shows, for screen readers: “Uptime, last 30 days”. */

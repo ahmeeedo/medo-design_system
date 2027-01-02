@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, AvatarGroup, type AvatarSize } from './Avatar';
-import { row, semantic, slot } from '../story-helpers';
+import { expect } from 'storybook/test';
+import { Avatar, AvatarGroup, type AvatarSize, type AvatarStatus } from './Avatar';
+import { interactionTest, pixelsInColor, row, semantic, slot, systemColor, withForcedColors } from '../story-helpers';
 
 // Local sample "photo" (no external request): a soft gradient with a silhouette.
 const photo =
@@ -10,6 +11,7 @@ const photo =
   );
 
 const sizes: AvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
+const statuses: AvatarStatus[] = ['online', 'away', 'busy', 'offline'];
 const people = ['Anna Dietrich', 'Lea Meyer', 'Sven Kraus', 'Jonas Bauer', 'Mia Schulz', 'Tom Wagner'];
 
 const meta = {
@@ -46,7 +48,7 @@ const meta = {
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the avatar with the next element.', '“Lea Meyer, image”, once.'],
-            ['Set Status to “online” (`status`), then go back to the avatar.', '“Lea Meyer, online, image”. The dot is part of the name.'],
+            ['Set Status to “online” (`status`), then go back to the avatar.', '“Lea Meyer, online, image”. The status is part of the name.'],
             ['Set Image to “none” (`src`), then go back to the avatar.', 'The same name. The initials are not read.'],
           ],
         },
@@ -54,6 +56,7 @@ const meta = {
           'The avatar is an image named by the person (`role="img"`); `decorative` hides it.',
           'Fallback: image, then initials, then icon; a broken image never shows.',
           'The status is part of the name, for example “Lea Meyer, online”.',
+          'Each status has a shape of its own, so it does not depend on the color: a full dot, a crescent, a dot with a bar, a ring.',
         ],
       },
       styling: {
@@ -126,13 +129,23 @@ export const Colors: Story = {
 };
 
 export const Status: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Online is a full dot, away a crescent, busy a dot with a bar, offline a ring. The shape says it without the color, also at the smallest size.',
+      },
+    },
+  },
   render: () => (
-    <div style={row}>
-      <Avatar name="Lea Meyer" src={photo} status="online" size="lg" />
-      <Avatar name="Sven Kraus" status="away" size="lg" />
-      <Avatar name="Jonas Bauer" status="busy" size="lg" />
-      <Avatar name="Mia Schulz" status="offline" size="lg" />
-      <Avatar name="Tom Wagner" status="online" size="2xl" />
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
+      {(['2xl', 'lg', 'xs'] as const).map((size) => (
+        <div key={size} style={row}>
+          <Avatar name="Lea Meyer" src={photo} status="online" size={size} />
+          <Avatar name="Sven Kraus" status="away" size={size} />
+          <Avatar name="Jonas Bauer" status="busy" size={size} />
+          <Avatar name="Mia Schulz" status="offline" size={size} />
+        </div>
+      ))}
     </div>
   ),
 };
@@ -150,4 +163,26 @@ export const Group: Story = {
       ))}
     </div>
   ),
+};
+
+export const StatusShapeTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Every status has a shape of its own',
+  render: () => (
+    <div style={row}>
+      {statuses.map((status) => (
+        <Avatar key={status} name="Lea Meyer" status={status} size="xs" />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const status of statuses) await expect(canvas.getByRole('img', { name: `Lea Meyer, ${status}` })).toBeVisible();
+    // The high contrast mode leaves no colors, so only the shape is left: each one fills a different part of its box.
+    await withForcedColors(async () => {
+      const filled = [];
+      for (const sign of document.querySelectorAll('.medo-avatar__status')) filled.push(await pixelsInColor(sign, systemColor('CanvasText')));
+      await expect(new Set(filled).size, `filled pixels: ${filled.join(', ')}`).toBe(statuses.length);
+    });
+  },
 };

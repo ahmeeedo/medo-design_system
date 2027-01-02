@@ -6,6 +6,7 @@ import { Check, CircleAlert, Copy } from 'lucide-react';
 import { Button, type ButtonProps } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useCopy, type CopyState } from '../utils/useCopy';
 import { useMessages } from '../i18n/I18n';
 
@@ -23,7 +24,7 @@ function Face({ state, isShown, children }: { state: CopyState; isShown: boolean
   );
 }
 
-export interface CopyButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'onPress'> {
+export interface CopyButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'onPress'>, RefProp<HTMLButtonElement> {
   /** What a press copies. */
   value: string;
   /** With a label the button says what it copies (“Copy link”). Without one it is an icon button. */
@@ -95,7 +96,7 @@ export function CopyButton({ value, children, variant, size = 'md', copiedLabel,
   );
 }
 
-export interface CopyValueProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'onPress'> {
+export interface CopyValueProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'onPress'>, RefProp<HTMLButtonElement> {
   /** What a press copies. It is also what people read, unless `children` says something else. */
   value: string;
   /** What people read when it differs from what is copied: a token name that copies its CSS variable. */

@@ -6,10 +6,11 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Select } from '../select/Select';
 import { Option } from '../listbox/ListBox';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
-export interface PaginationProps {
+export interface PaginationProps extends RootProps<HTMLElement> {
   /** Current page (1-based, controlled). */
   page?: number;
   /** Start page when uncontrolled. */
@@ -83,6 +84,8 @@ export function Pagination({
   pageLabel: pageLabelProp,
   compactLabel: compactLabelProp,
   className,
+  ref,
+  ...props
 }: PaginationProps) {
   const m = useMessages();
   const ariaLabel = ariaLabelProp ?? m.pagination.label;
@@ -100,6 +103,7 @@ export function Pagination({
   const itemSize = compact ? 'lg' : size;
   const statusId = useId();
   const navRef = useRef<HTMLElement>(null);
+  const mergedRef = useMergedRef(navRef, ref);
 
   // One page: nothing to navigate.
   if (totalPages <= 1) return null;
@@ -140,7 +144,7 @@ export function Pagination({
   const to = totalItems !== undefined ? Math.min(page * pageSize, totalItems) : page * pageSize;
 
   return (
-    <nav ref={navRef} aria-label={ariaLabel} className={cx('medo-pagination', compact ? 'medo-pagination--compact' : 'medo-pagination--full', className)}>
+    <nav {...props} ref={mergedRef} aria-label={ariaLabel} className={cx('medo-pagination', compact ? 'medo-pagination--compact' : 'medo-pagination--full', className)}>
       {compact ? (
         <>
           {step(page - 1, previousLabel, <ChevronLeft />)}

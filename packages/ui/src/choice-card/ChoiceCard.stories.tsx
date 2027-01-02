@@ -6,7 +6,7 @@ import { ChoiceCard } from './ChoiceCard';
 import { Badge } from '../badge/Badge';
 import { CheckboxGroup } from '../checkbox/Checkbox';
 import { RadioGroup } from '../radio/Radio';
-import { Example, Examples, StateGrid, interactionTest, resizeViewport, spokenPhrases, tokenColor, transitionsEnded } from '../story-helpers';
+import { Example, Examples, StateGrid, focusOutlines, interactionTest, resizeViewport, spokenPhrases, tokenColor, transitionsEnded, withForcedColors } from '../story-helpers';
 
 const column: CSSProperties = { maxInlineSize: 'var(--medo-size-width-xl)' };
 const wide: CSSProperties = { maxInlineSize: 'var(--medo-size-width-6xl)' };
@@ -603,5 +603,17 @@ export const ScreenReaderTest: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(await spokenPhrases(canvasElement)).toEqual(CARD_PHRASES);
+  },
+};
+
+export const HighContrastTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'One focus ring in high contrast mode',
+  play: async ({ canvasElement, userEvent }) => {
+    await withForcedColors(async () => {
+      await userEvent.tab();
+      await expect(focusOutlines(canvasElement)).toHaveLength(1);
+    });
   },
 };

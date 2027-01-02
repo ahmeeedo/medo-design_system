@@ -4,7 +4,7 @@ import { useArgs } from 'storybook/preview-api';
 import { expect, fn } from 'storybook/test';
 import { AlignCenter, AlignLeft, AlignRight, Bold, Heart, Italic, LayoutGrid, List, Map as MapIcon, Underline } from 'lucide-react';
 import { ToggleButton, ToggleButtonGroup, Toolbar, ToolbarSeparator } from './ToggleButton';
-import { interactionTest, row, slot, Example } from '../story-helpers';
+import { interactionTest, row, slot, showsFocusRing, transitionsEnded, Example } from '../story-helpers';
 
 const col: React.CSSProperties = { display: 'grid', gap: 'var(--medo-layout-gap-group)', justifyItems: 'start' };
 
@@ -239,6 +239,30 @@ export const InteractionTest: Story = {
     await userEvent.keyboard(' ');
     await expect(canvas.getByRole('radio', { name: 'Month' })).toBeChecked();
     await expect(canvas.getByRole('radio', { name: 'Week' })).not.toBeChecked();
+  },
+};
+
+export const FocusRingTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Every segment shows its focus ring',
+  render: () => (
+    <ToggleButtonGroup aria-label="View" defaultSelectedKeys={['week']}>
+      <ToggleButton id="day">Day</ToggleButton>
+      <ToggleButton id="week">Week</ToggleButton>
+      <ToggleButton id="month">Month</ToggleButton>
+    </ToggleButtonGroup>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    // The fill of the selected segment lies on its button and once covered the ring, which the styles did not tell.
+    await userEvent.tab();
+    for (const name of ['Day', 'Week', 'Month']) {
+      const segment = canvas.getByRole('radio', { name });
+      await expect(segment).toHaveFocus();
+      await transitionsEnded(segment);
+      await expect(await showsFocusRing(segment)).toBe(true);
+      await userEvent.keyboard('{ArrowRight}');
+    }
   },
 };
 

@@ -12,12 +12,13 @@ import {
 import { Check, Minus } from 'lucide-react';
 import { FieldErrorText, FieldFooter, FieldLabel } from '../field/Field';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useHasShown } from '../utils/useHasShown';
 
 export type ChoiceSize = 'md' | 'lg';
 export const ChoiceSizeContext = createContext<ChoiceSize>('md');
 
-export interface CheckboxProps extends Omit<CheckboxFieldProps, 'children' | 'className' | 'style'> {
+export interface CheckboxProps extends Omit<CheckboxFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Label. A press on it toggles the checkbox. */
   children?: ReactNode;
   /** Second line below the label. */
@@ -57,7 +58,7 @@ export function Checkbox({ children, description, errorMessage, size, className,
   );
 }
 
-export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'children' | 'className' | 'style'> {
+export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Group label (rendered like a legend). Without it set `aria-label`, only where the context names the group (e.g. an Accordion title). */
   label?: ReactNode;
   /** Text below the label, e.g. “Select all that apply.” */

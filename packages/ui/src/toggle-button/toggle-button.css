@@ -103,6 +103,21 @@
   box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-strong);
 }
 
+/* The focus ring is drawn above the indicator, which would cover it on the selected segment. */
+.medo-toggle-group--segmented .medo-toggle {
+  --_focus: none;
+}
+.medo-toggle-group--segmented .medo-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.medo-toggle-group--segmented .medo-toggle:is([data-focus-visible], :not([data-rac]):focus-visible)::after {
+  box-shadow: var(--medo-shadow-focus-ring-inset);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .medo-toggle__indicator {
     transition: background-color var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
@@ -147,6 +162,10 @@
   /* The sliding fill of the selected segment lies on its background: it takes the system color too. */
   .medo-toggle__indicator {
     background-color: Highlight;
+  }
+  /* The outline of the button shows the focus here. The shadow would stay on the selected segment, as a second ring. */
+  .medo-toggle-group--segmented .medo-toggle::after {
+    display: none;
   }
   .medo-toggle-group--segmented {
     border: var(--medo-border-width-thin) solid CanvasText;

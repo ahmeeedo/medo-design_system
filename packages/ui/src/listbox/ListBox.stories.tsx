@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Building2, Globe, User, Users } from 'lucide-react';
 import { ListBox, ListBoxMessage, ListBoxSection, Option } from './ListBox';
-import { interactionTest, row } from '../story-helpers';
+import { interactionTest, row, showsFocusRing, systemColor, withForcedColors } from '../story-helpers';
 
 /* Stories show the list inline. In Select and Combobox it sits in a popover. */
 const frame: React.CSSProperties = {
@@ -75,7 +75,7 @@ const meta = {
           ['medo-option__icon, __content, __label, __description', 'Parts of an option.'],
           ['medo-option__check, __checkbox', 'Single or multiple selection mark.'],
         ],
-        states: ['data-focused', 'data-hovered', 'data-selected', 'data-disabled', 'data-selection-mode'],
+        states: ['data-focused', 'data-hovered', 'data-focus-visible', 'data-selected', 'data-disabled', 'data-selection-mode'],
       },
     },
     docs: {
@@ -201,5 +201,40 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{ArrowDown}{ArrowDown}');
     await expect(canvas.getByRole('option', { name: /Design team/ })).toHaveFocus();
     await expect(canvas.getByRole('option', { name: 'External agency' })).toHaveAttribute('aria-disabled', 'true');
+  },
+};
+
+export const KeyboardPositionTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'The keyboard position is easy to see',
+  render: () => (
+    <div style={frame}>
+      <ListBox aria-label="Region" selectionMode="single" defaultSelectedKeys={['at']}>
+        <Option id="de">Germany</Option>
+        <Option id="at" icon={<Globe />} description="Prices incl. 20 % VAT">
+          Austria
+        </Option>
+        <Option id="ch">Switzerland</Option>
+      </ListBox>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    // The pointer: the tint alone.
+    const germany = await canvas.findByRole('option', { name: 'Germany' });
+    await userEvent.click(germany);
+    await expect(germany).toHaveAttribute('data-focused');
+    await expect(getComputedStyle(germany).boxShadow).toBe('none');
+    // The keyboard: the ring on top.
+    await userEvent.keyboard('{ArrowDown}');
+    const austria = canvas.getByRole('option', { name: /Austria/ });
+    await expect(austria).toHaveFocus();
+    await expect(await showsFocusRing(austria)).toBe(true);
+    // High contrast mode: every part has the color that belongs to the highlight.
+    await withForcedColors(async () => {
+      const style = (el: Element) => getComputedStyle(el).color;
+      await expect(style(austria)).toBe(systemColor('HighlightText'));
+      for (const part of austria.querySelectorAll('.medo-option__description, .medo-option__icon')) await expect(style(part)).toBe(style(austria));
+    });
   },
 };

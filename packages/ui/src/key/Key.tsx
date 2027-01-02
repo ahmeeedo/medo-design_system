@@ -2,6 +2,7 @@
 
 import { Fragment, useSyncExternalStore, type HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { isApple, keyLabel, resolveShortcut } from '../utils/shortcut';
 import { useMessages } from '../i18n/I18n';
 import type { Messages } from '../i18n/messages';
@@ -23,7 +24,7 @@ const SYMBOL_NAMES: Record<string, keyof Messages['keys']['names']> = {
   '→': 'right',
 };
 
-export interface KeyProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+export interface KeyProps extends Omit<HTMLAttributes<HTMLElement>, 'children'>, RefProp<HTMLElement> {
   /** What is printed on the key: its name (“Esc”, “K”) or its symbol (“⌘”, “↑”). A symbol gets the name of its key for screen readers. */
   children: string;
   /** `boxed`: a small box, the default. `plain`: the text alone, for a menu with a key in every row. `inverse`: for surfaces that are dark in both themes, such as a tooltip. */
@@ -44,13 +45,13 @@ export function Key({ children, variant = 'boxed', size = 'md', className, ...pr
           <span className="medo-visually-hidden">{name}</span>
         </>
       ) : (
-        children
+        <span className="medo-key__name">{children}</span>
       )}
     </kbd>
   );
 }
 
-export interface ShortcutProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+export interface ShortcutProps extends Omit<HTMLAttributes<HTMLElement>, 'children'>, RefProp<HTMLElement> {
   /**
    * The keys in the syntax of `aria-keyshortcuts`: “Mod+K”, “Control+Shift+P”. “Mod” is the Command key on Apple
    * devices and Ctrl everywhere else. A list is a sequence, pressed one after the other: `['G', 'D']`.

@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Button as AriaButton, Link as AriaLink, type ButtonProps as AriaButtonProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Spinner } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { keepPress } from '../utils/keepPress';
 import { useMessages } from '../i18n/I18n';
 import { useFormPending } from '../form/pending';
@@ -11,7 +12,7 @@ import { useFormPending } from '../form/pending';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'text' | 'ghost-danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
-export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
+export interface ButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'>, RefProp<HTMLButtonElement> {
   /** Visual weight. One primary button per area. */
   variant?: ButtonVariant;
   /** sm 32, md 40, lg 48 px. On a phone always 48 px. */
@@ -100,7 +101,7 @@ export function Button({ variant = 'primary', size = 'md', startIcon, endIcon, c
   );
 }
 
-export interface ButtonGroupProps {
+export interface ButtonGroupProps extends RootProps<HTMLDivElement> {
   /** footer: right, main action last. header: right, next to a title. content: left, main action first. */
   context?: 'footer' | 'header' | 'content';
   /** Buttons in reading order. Footer: Cancel, Save. Content: Get started, Learn more. */
@@ -117,8 +118,8 @@ export interface ButtonGroupProps {
 export function ButtonGroup({ context = 'footer', children, destructive, className, ...props }: ButtonGroupProps) {
   return (
     <div
+      {...props}
       role={props['aria-label'] ? 'group' : undefined}
-      aria-label={props['aria-label']}
       className={cx('medo-button-group', `medo-button-group--${context}`, className)}
     >
       {destructive && context === 'footer' && <div className="medo-button-group__destructive">{destructive}</div>}

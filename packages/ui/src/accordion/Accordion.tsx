@@ -5,13 +5,14 @@ import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Hea
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../button/Button';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 type AccordionSize = 'md' | 'lg';
 
 const AccordionContext = createContext<{ size: AccordionSize; headingLevel: 2 | 3 | 4 }>({ size: 'md', headingLevel: 3 });
 
-export interface AccordionProps extends Omit<DisclosureGroupProps, 'className' | 'style' | 'children'> {
+export interface AccordionProps extends Omit<DisclosureGroupProps, 'className' | 'style' | 'children'>, RefProp<HTMLDivElement> {
   /** md: apps and settings; lg: websites and FAQs. */
   size?: AccordionSize;
   /** Heading level of the item titles (h2–h4), matching the page outline. */
@@ -114,7 +115,7 @@ export function Accordion({
   );
 }
 
-export interface AccordionItemProps {
+export interface AccordionItemProps extends RefProp<HTMLDivElement> {
   /** Required: key in expandedKeys and the anchor for links (#billing). */
   id: string;
   /** Short and scannable: nouns for settings, real questions for FAQs. */
@@ -131,11 +132,11 @@ export interface AccordionItemProps {
 }
 
 /** One section of an Accordion: a header button inside a heading and its panel. */
-export function AccordionItem({ id, title, description, icon, badge, isDisabled, children }: AccordionItemProps) {
+export function AccordionItem({ id, title, description, icon, badge, isDisabled, children, ...props }: AccordionItemProps) {
   const { headingLevel } = useContext(AccordionContext);
   const descId = useId();
   return (
-    <Disclosure id={id} isDisabled={isDisabled} className={cx('medo-accordion__item', !!icon && 'medo-accordion__item--icon')}>
+    <Disclosure {...props} id={id} isDisabled={isDisabled} className={cx('medo-accordion__item', !!icon && 'medo-accordion__item--icon')}>
       <Heading level={headingLevel} id={id} className="medo-accordion__heading">
         <AriaButton slot="trigger" className="medo-accordion__trigger" aria-describedby={description ? descId : undefined}>
           {icon && (

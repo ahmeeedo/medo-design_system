@@ -5,6 +5,7 @@ import { Link as AriaLink, useLocale, type LinkProps as AriaLinkProps } from 're
 import { useMessages } from '../i18n/I18n';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 export interface BarListItem {
   /** What the row counts: “/pricing”, “Germany”. One line; a longer name is cut with an ellipsis. */
@@ -17,7 +18,7 @@ export interface BarListItem {
   id?: string | number;
 }
 
-export interface BarListProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface BarListProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, RefProp<HTMLDivElement> {
   /** The rows: a name and a number each. */
   items: BarListItem[];
   /** Heading of the names: “Top pages”. It names the list for screen readers; without it, set aria-label. */
@@ -67,8 +68,12 @@ export function BarList({
   const { locale } = useLocale();
   const labelId = useId();
   const format = useMemo(() => new Intl.NumberFormat(locale, formatOptions), [locale, formatOptions]);
-  const rows = useMemo(() => (sort === 'none' ? items : [...items].sort((a, b) => (sort === 'ascending' ? a.value - b.value : b.value - a.value))), [items, sort]);
-  const full = maxValue ?? Math.max(0, ...items.map((item) => item.value));
+  // What is not a number, such as the result of 0 / 0, stands below the numbers in both orders and has no bar.
+  const rows = useMemo(
+    () => (sort === 'none' ? items : [...items].sort((a, b) => Number(Number.isNaN(a.value)) - Number(Number.isNaN(b.value)) || (sort === 'ascending' ? a.value - b.value : b.value - a.value))),
+    [items, sort],
+  );
+  const full = maxValue ?? Math.max(0, ...items.map((item) => item.value).filter((value) => Number.isFinite(value)));
   const hasError = errorMessage !== undefined && errorMessage !== null && errorMessage !== false;
   const hasLinks = rows.some((item) => item.href !== undefined);
   return (
@@ -102,7 +107,7 @@ export function BarList({
               <>
                 {share > 0 && <span className="medo-bar-list__bar" style={{ inlineSize: `${share}%` }} aria-hidden="true" />}
                 <span className="medo-bar-list__label">{item.label}</span>
-                <span className="medo-bar-list__value">{format.format(item.value)}</span>
+                <span className="medo-bar-list__value">{Number.isNaN(item.value) ? m.stat.noData : format.format(item.value)}</span>
               </>
             );
             return (

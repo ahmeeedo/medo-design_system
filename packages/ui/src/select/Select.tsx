@@ -17,6 +17,7 @@ import { FieldFooter, FieldLabel } from '../field/Field';
 import { ListBox } from '../listbox/ListBox';
 import { InputAction, type InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useFitCount } from '../utils/useFitCount';
 import { ValueTags } from '../utils/ValueTags';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
@@ -31,7 +32,7 @@ type ValueOf<M extends SelectMode> = M extends 'multiple' ? Key[] : Key | null;
 /** Where the options open. auto: popover on desktop; below 640 px native picker (single) or Bottom Sheet (multi). */
 export type SelectOverlay = 'auto' | 'popover' | 'sheet' | 'native';
 
-export interface SelectProps<T extends object, M extends SelectMode = 'single'> extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'style' | 'placeholder'> {
+export interface SelectProps<T extends object, M extends SelectMode = 'single'> extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'style' | 'placeholder'>, RefProp<HTMLDivElement> {
   /** Visible label. Without it set `aria-label`, only where the context names the field (filter bars, toolbars). */
   label?: ReactNode;
   /** top: label above the field (default); start: label in a 64 px column next to it, for compact settings in sizes sm and md (a theme select). */

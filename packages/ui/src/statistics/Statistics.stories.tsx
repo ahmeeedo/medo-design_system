@@ -11,7 +11,7 @@ import { Sparkline } from './Sparkline';
 import { Button } from '../button/Button';
 import { Card } from '../card/Card';
 import { Grid } from '../layout/Layout';
-import { interactionTest, row, slot, tokenColor } from '../story-helpers';
+import { interactionTest, row, slot, tokenColor, withForcedColors } from '../story-helpers';
 
 const EURO = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const;
 
@@ -775,6 +775,7 @@ export const BarListTest: Story = {
           { id: 'twin-2', label: 'Twin', value: 2 },
         ]}
       />
+      <BarList aria-label="One is no number" items={[{ label: 'No number', value: 0 / 0 }, { label: 'Half', value: 5 }, { label: 'All', value: 10 }]} />
       <I18nProvider locale="de-DE">
         <BarList label="Seiten" valueLabel="Aufrufe" items={PAGES} />
         <div data-testid="german-empty">
@@ -841,6 +842,11 @@ export const BarListTest: Story = {
     await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth);
     await expect(px(getComputedStyle(edge('A very long')).height)).toBe(32);
     await expect(rows(edges).filter((row) => row.textContent!.startsWith('Twin'))).toHaveLength(2);
+    // One row without a number leaves the others as they are and stands below them.
+    const [all, half, none] = rows(list('One is no number'));
+    await expect(Math.abs(width(bar(half)) / width(bar(all)) - 0.5)).toBeLessThan(0.01);
+    await expect(none).toHaveTextContent('No numberNo data yet');
+    await expect(bar(none)).toBeNull();
     // German: the numbers and the built-in text.
     await expect(rows(list('Seiten'))[0]).toHaveTextContent('/pricing4.210');
     await expect(within(canvas.getByTestId('german-empty')).getByText('Noch keine Daten')).toBeVisible();
@@ -891,6 +897,7 @@ export const CategoryBarTest: Story = {
         <CategoryBar aria-label="Edges" items={[{ label: 'Large', value: 100000 }, { label: 'Tiny', value: 1 }, { label: 'Zero', value: 0 }, { label: 'Below zero', value: -20 }]} />
       </div>
       <CategoryBar aria-label="Fractions" items={[{ label: 'Half', value: 0.5 }, { label: 'Quarter', value: 0.25 }, { label: 'Another quarter', value: 0.25 }]} />
+      <CategoryBar aria-label="One is no number" items={[{ label: 'No number', value: 0 / 0 }, { label: 'Half', value: 5 }, { label: 'Rest', value: 5 }]} />
       <div data-testid="money">
         <CategoryBar aria-label="Costs" formatOptions={EURO} items={[{ label: 'Design', value: 12400 }, { label: 'Sales', value: 7600 }]} />
       </div>
@@ -945,6 +952,14 @@ export const CategoryBarTest: Story = {
     const fractions = list('Fractions');
     await expect(names(fractions)).toEqual(['Half: 50%', 'Quarter: 25%', 'Another quarter: 25%']);
     await expect(Math.abs(pictures(fractions)[2].getBoundingClientRect().right - fractions.getBoundingClientRect().right)).toBeLessThan(1);
+    // A part without a number leaves the others as they are.
+    await expect(names(list('One is no number'))).toEqual(['Half: 50%', 'Rest: 50%']);
+    // The high contrast mode keeps the colors, which tie each part to its name.
+    await withForcedColors(async () => {
+      const colors = (selector: string) => [...canvas.getByTestId('basic').querySelectorAll(selector)].map((el) => getComputedStyle(el).backgroundColor);
+      await expect(colors('.medo-stat-part')).toEqual([1, 2, 3].map((index) => tokenColor(`--medo-color-data-${index}`)));
+      await expect(colors('.medo-category-bar__dot')).toEqual(colors('.medo-stat-part'));
+    });
     // With formatOptions the numbers themselves.
     await expect(names(list('Costs'))).toEqual(['Design: €12,400', 'Sales: €7,600']);
     await expect(canvas.getByTestId('money').querySelector('.medo-category-bar__value')).toHaveTextContent('€12,400');

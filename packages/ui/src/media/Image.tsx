@@ -4,12 +4,13 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ImgHTMLAttr
 import { ImageOff, Play } from 'lucide-react';
 import { Skeleton } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, useMergedRef } from '../utils/rootProps';
 
 export type ImageRatio = '1:1' | '3:4' | '4:3' | '3:2' | '16:9' | '21:9' | 'original';
 
 /* ---------- Media play button ---------- */
 
-export interface MediaPlayButtonProps {
+export interface MediaPlayButtonProps extends RootProps<HTMLSpanElement> {
   /** md 48 px (cards, lists), lg 64 px (hero, player). */
   size?: 'md' | 'lg';
   className?: string;
@@ -19,9 +20,9 @@ export interface MediaPlayButtonProps {
  * Media play button – marks video on a thumbnail. Visual only: the whole
  * thumbnail is the hit area (a link or button around it); hover, pressed and focus come from there.
  */
-export function MediaPlayButton({ size = 'md', className }: MediaPlayButtonProps) {
+export function MediaPlayButton({ size = 'md', className, ...props }: MediaPlayButtonProps) {
   return (
-    <span className={cx('medo-media-play', `medo-media-play--${size}`, className)} aria-hidden="true">
+    <span {...props} className={cx('medo-media-play', `medo-media-play--${size}`, className)} aria-hidden="true">
       <Play />
     </span>
   );
@@ -29,7 +30,7 @@ export function MediaPlayButton({ size = 'md', className }: MediaPlayButtonProps
 
 /* ---------- Image ---------- */
 
-export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'alt' | 'src' | 'placeholder' | 'children' | 'className' | 'style'> {
+export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'alt' | 'src' | 'placeholder' | 'children' | 'className' | 'style'>, RefProp<HTMLImageElement> {
   /** Without src the image stays in its loading state (e.g. while the URL is resolved). */
   src?: string;
   /** Required. Describe the purpose, not the pixels. Decorative images: alt="" on purpose. */
@@ -80,9 +81,11 @@ export function Image({
   style,
   onLoad,
   onError,
+  ref: refProp,
   ...props
 }: ImageProps) {
   const ref = useRef<HTMLImageElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   // pending: not known yet (server HTML, first render) – the image shows as far as it has arrived.
   const [state, setState] = useState<'pending' | 'loading' | 'loaded' | 'error'>('pending');
 
@@ -115,7 +118,7 @@ export function Image({
       )}
       <img
         {...props}
-        ref={ref}
+        ref={mergedRef}
         src={src}
         alt={alt}
         hidden={state === 'error'}
@@ -146,7 +149,7 @@ export function Image({
 
 /* ---------- Figure ---------- */
 
-export interface FigureProps {
+export interface FigureProps extends RootProps<HTMLElement> {
   /** The Image. */
   children: ReactNode;
   /** Describes what matters. It adds to the image and never repeats the alt text. */
@@ -157,9 +160,9 @@ export interface FigureProps {
 }
 
 /** Figure – image with caption and credit. A real figure + figcaption. */
-export function Figure({ children, caption, credit, className }: FigureProps) {
+export function Figure({ children, caption, credit, className, ...props }: FigureProps) {
   return (
-    <figure className={cx('medo-figure', className)}>
+    <figure {...props} className={cx('medo-figure', className)}>
       {children}
       {(caption || credit) && (
         <figcaption className="medo-figure__caption">

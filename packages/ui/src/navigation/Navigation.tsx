@@ -16,6 +16,7 @@ import { BadgeCount, BadgeDot } from '../badge/Badge';
 import { IconButton } from '../icon-button/IconButton';
 import { Tooltip, TooltipLink, TooltipTrigger } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, useMergedRef } from '../utils/rootProps';
 import { plain } from '../utils/highlight';
 import { SearchField } from '../search/SearchField';
 import { useMessages } from '../i18n/I18n';
@@ -126,7 +127,7 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 
 /* ---------- Nav item ---------- */
 
-export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
+export interface NavItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'>, RefProp<HTMLAnchorElement> {
   /** Required. A noun of 1 or 2 words, the same name in header, sidebar, tab bar and page title. */
   children: string;
   /** Other words people look for, such as “dropdown” for Select: the filter of the menu finds the item by them. Never shown. */
@@ -219,7 +220,7 @@ export function NavItem({ children, keywords, icon, endIcon, badge, newTabLabel,
 
 /* ---------- Group (dropdown in the header, accordion elsewhere) ---------- */
 
-export interface NavGroupProps {
+export interface NavGroupProps extends RootProps<HTMLLIElement> {
   /** Label of the group button. */
   label: string;
   /** Sidebar, rail and sheet: icon before the label. */
@@ -248,7 +249,7 @@ export function containsCurrent(children: ReactNode): boolean {
  * Sidebar and sheet: opens in place, up to two levels; a nested group indents one more step.
  * A group shows “current” only while it is closed. Header and rail: one level.
  */
-export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) {
+export function NavGroup({ label, icon, children, defaultOpen, ref, ...props }: NavGroupProps) {
   const variant = useContext(NavVariantContext);
   const sideNav = useContext(SideNavContext);
   const filter = useContext(NavFilterContext);
@@ -268,6 +269,7 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
   }
   const panelId = useId();
   const itemRef = useRef<HTMLLIElement>(null);
+  const mergedRef = useMergedRef(itemRef, ref);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const floating = variant === 'header';
 
@@ -300,7 +302,7 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
   // Rail: the group cannot open in 64 px – pressing it expands the sidebar with the group open.
   if (variant === 'rail') {
     return (
-      <li className="medo-nav__entry">
+      <li {...props} ref={mergedRef} className="medo-nav__entry">
         <TooltipTrigger>
           <AriaButton
             className="medo-nav-item medo-nav-item--rail"
@@ -322,7 +324,7 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
   }
 
   return (
-    <li ref={itemRef} className={cx('medo-nav__entry', 'medo-nav-group', floating && 'medo-nav-group--floating')}>
+    <li {...props} ref={mergedRef} className={cx('medo-nav__entry', 'medo-nav-group', floating && 'medo-nav-group--floating')}>
       <AriaButton
         ref={buttonRef}
         aria-expanded={isOpen}
@@ -362,7 +364,7 @@ export function NavGroup({ label, icon, children, defaultOpen }: NavGroupProps) 
 
 /* ---------- Nav list ---------- */
 
-export interface NavListProps {
+export interface NavListProps extends RootProps<HTMLElement> {
   /** Form of the items: header (a row), sidebar, rail or sheet. */
   variant?: NavVariant;
   /** Name of the navigation region (“Footer”, “Account”). */
@@ -379,10 +381,10 @@ export interface NavListProps {
 }
 
 /** A named navigation region with items of one form, for navigation outside the ready-made headers and bars. */
-export function NavList({ variant = 'sidebar', 'aria-label': label, children, filter, className }: NavListProps) {
+export function NavList({ variant = 'sidebar', 'aria-label': label, children, filter, className, ...props }: NavListProps) {
   const filtered = useNavFilter((variant === 'sidebar' || variant === 'sheet') && filter, children);
   return (
-    <nav aria-label={label} className={className}>
+    <nav {...props} aria-label={label} className={className}>
       {filtered.field}
       <NavVariantContext.Provider value={variant}>
         <NavFilterContext.Provider value={filtered.context}>
@@ -396,7 +398,7 @@ export function NavList({ variant = 'sidebar', 'aria-label': label, children, fi
 
 /* ---------- Section (sidebar) ---------- */
 
-export interface NavSectionProps {
+export interface NavSectionProps extends RootProps<HTMLLIElement> {
   /** Overline heading (“Workspace”). In the rail the section is divided by a line. */
   title: string;
   /** The NavItems and NavGroups of the section. */
@@ -404,14 +406,14 @@ export interface NavSectionProps {
 }
 
 /** A titled section of the side navigation. */
-export function NavSection({ title, children }: NavSectionProps) {
+export function NavSection({ title, children, ...props }: NavSectionProps) {
   const variant = useContext(NavVariantContext);
   const filter = useContext(NavFilterContext);
   const id = useId();
   const titleMatch = Boolean(filter.query) && normalise(title).includes(filter.query);
   if (filter.query && !filter.showAll && !titleMatch && !containsMatch(children, filter.query)) return null;
   return (
-    <li className="medo-nav__entry medo-nav-section">
+    <li {...props} className="medo-nav__entry medo-nav-section">
       {variant === 'rail' ? (
         <span className="medo-nav-section__divider" role="presentation" />
       ) : (
@@ -428,7 +430,7 @@ export function NavSection({ title, children }: NavSectionProps) {
 
 /* ---------- Skip link ---------- */
 
-export interface SkipLinkProps {
+export interface SkipLinkProps extends RootProps<HTMLAnchorElement> {
   /** Id target of the main content. */
   href?: string;
   /** Text of the link. Default: built-in text (“Skip to content”). */
@@ -436,10 +438,10 @@ export interface SkipLinkProps {
 }
 
 /** “Skip to content”: the first focusable element on every page (WCAG 2.4.1). Visible on focus only. */
-export function SkipLink({ href = '#main', children }: SkipLinkProps) {
+export function SkipLink({ href = '#main', children, ...props }: SkipLinkProps) {
   const m = useMessages();
   return (
-    <a href={href} className="medo-skip-link">
+    <a {...props} href={href} className="medo-skip-link">
       {children ?? m.navigation.skipToContent}
     </a>
   );
@@ -476,7 +478,7 @@ function ActionLink({ action, size, className }: { action: NavAction; size: 'sm'
 
 /* ---------- Website header ---------- */
 
-export interface SiteHeaderProps {
+export interface SiteHeaderProps extends RootProps<HTMLElement> {
   /** Logo link with a name (“med.o home”). */
   logo: ReactNode;
   /** NavItems and NavGroups. Max 5 links; more go into a group. */
@@ -539,6 +541,7 @@ export function SiteHeader({
   contentSize,
   layout = 'auto',
   translucent = false,
+  ...props
 }: SiteHeaderProps) {
   const m = useMessages();
   const label = labelProp ?? m.navigation.main;
@@ -557,6 +560,7 @@ export function SiteHeader({
   const narrowActions = compactActions ?? (primary ? <ActionLink action={primary} size="sm" className="medo-keep-size" /> : null);
   return (
     <header
+      {...props}
       className={cx(
         'medo-site-header',
         `medo-site-header--${align}`,

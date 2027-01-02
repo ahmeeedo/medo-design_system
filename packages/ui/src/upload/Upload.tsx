@@ -16,6 +16,7 @@ import { IconButton } from '../icon-button/IconButton';
 import { IconTile } from '../empty-state/EmptyState';
 import { ProgressBar } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 import { useHasShown } from '../utils/useHasShown';
 import { leave } from '../utils/leave';
@@ -166,7 +167,7 @@ const percentOf = (file: UploadFile) => (file.loaded != null && file.size > 0 ? 
 
 /* ---------- File item (row) ---------- */
 
-export interface FileItemProps extends ItemActions {
+export interface FileItemProps extends ItemActions, RootProps<HTMLDivElement> {
   /** The file with its status and progress. */
   file: UploadFile;
   className?: string;
@@ -176,7 +177,7 @@ export interface FileItemProps extends ItemActions {
  * File item – one file in the upload list. Uploading: progress + cancel · Done: size +
  * remove · Error: the reason + retry + remove. Images show a 40 px thumbnail, other files a type icon.
  */
-export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, className }: FileItemProps) {
+export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, className, ...props }: FileItemProps) {
   const m = useMessages();
   const t = { ...m.upload, ...own };
   const { locale } = useLocale();
@@ -209,7 +210,7 @@ export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, classN
   }
 
   return (
-    <div className={cx('medo-file-item', `medo-file-item--${file.status}`, className)}>
+    <div {...props} className={cx('medo-file-item', `medo-file-item--${file.status}`, className)}>
       {isImage(file) ? (
         <img className="medo-file-item__thumb" src={file.previewUrl} alt="" />
       ) : (
@@ -236,7 +237,7 @@ export function FileItem({ file, onRemove, onCancel, onRetry, texts: own, classN
 
 /* ---------- File tile (grid, images) ---------- */
 
-export interface FileTileProps extends ItemActions {
+export interface FileTileProps extends ItemActions, RootProps<HTMLDivElement> {
   /** The file with its status and progress. */
   file: UploadFile;
   className?: string;
@@ -246,7 +247,7 @@ export interface FileTileProps extends ItemActions {
  * File tile – an image in the grid view. Uploading: dark overlay with % and bar ·
  * Done: remove top right · Error: danger border, the overlay retries, the caption names the problem.
  */
-export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, className }: FileTileProps) {
+export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, className, ...props }: FileTileProps) {
   const m = useMessages();
   const t = { ...m.upload, ...own };
   const { locale } = useLocale();
@@ -254,7 +255,7 @@ export function FileTile({ file, onRemove, onCancel, onRetry, texts: own, classN
   const retry = file.status === 'error' && onRetry && file.canRetry !== false;
 
   return (
-    <div className={cx('medo-file-tile', `medo-file-tile--${file.status}`, className)}>
+    <div {...props} className={cx('medo-file-tile', `medo-file-tile--${file.status}`, className)}>
       <div className="medo-file-tile__media">
         {file.previewUrl ? (
           <img className="medo-file-tile__image" src={file.previewUrl} alt="" />
@@ -333,7 +334,7 @@ interface PickerProps {
   className?: string;
 }
 
-export interface DropzoneProps extends PickerProps {
+export interface DropzoneProps extends PickerProps, RootProps<HTMLDivElement> {
   /** Ids of elements that also name the zone (the field label). */
   'aria-labelledby'?: string;
 }
@@ -361,6 +362,7 @@ export function Dropzone({
   onSelect,
   texts: own,
   className,
+  id,
   ...props
 }: DropzoneProps) {
   const m = useMessages();
@@ -370,7 +372,9 @@ export function Dropzone({
   const errorId = useId();
   return (
     <DropZone
-      aria-labelledby={props['aria-labelledby']}
+      {...props}
+      // React Aria leaves the id out.
+      render={id ? (domProps) => <div {...domProps} id={id} /> : undefined}
       isDisabled={isDisabled}
       onDrop={async (e) => onSelect(await filesFrom(e))}
       className={cx('medo-dropzone', !!errorMessage && 'medo-dropzone--invalid', className)}
@@ -424,7 +428,7 @@ export function Dropzone({
 
 /* ---------- File trigger (compact) ---------- */
 
-export interface FileTriggerProps extends PickerProps {
+export interface FileTriggerProps extends PickerProps, RootProps<HTMLDivElement> {
   /** Label above the button. */
   label?: ReactNode;
 }
@@ -445,6 +449,7 @@ export function FileTrigger({
   onSelect,
   texts: own,
   className,
+  ...props
 }: FileTriggerProps) {
   const m = useMessages();
   const t = { ...m.upload, ...own };
@@ -454,7 +459,7 @@ export function FileTrigger({
   const hintId = useId();
   const errorId = useId();
   return (
-    <div className={cx('medo-field', 'medo-file-trigger', className)}>
+    <div {...props} className={cx('medo-field', 'medo-file-trigger', className)}>
       {label && (
         <span id={labelId} className="medo-field__label">
           {label}
@@ -511,7 +516,7 @@ export function FileTrigger({
 
 /* ---------- Upload field (composition) ---------- */
 
-export interface UploadFieldProps extends ItemActions {
+export interface UploadFieldProps extends ItemActions, RootProps<HTMLDivElement> {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
   'aria-label'?: string;
@@ -569,6 +574,8 @@ export function UploadField({
   isDisabled,
   texts: own,
   className,
+  ref,
+  ...props
 }: UploadFieldProps) {
   const m = useMessages();
   const t = useMemo(() => ({ ...m.upload, ...own }), [m, own]);
@@ -577,6 +584,7 @@ export function UploadField({
   const [narrow, setNarrow] = useState(false);
   const labelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(rootRef, ref);
   const [rejected, setRejected] = useState<UploadFile[]>([]);
   const [pickerError, setPickerError] = useState<string>();
   const [announcement, setAnnouncement] = useState('');
@@ -682,7 +690,8 @@ export function UploadField({
 
   return (
     <div
-      ref={rootRef}
+      {...props}
+      ref={mergedRef}
       // Compact with a label: the label names the button. Otherwise the group carries the name (also aria-label).
       role={compact && label ? undefined : 'group'}
       aria-labelledby={label && !compact ? labelId : undefined}

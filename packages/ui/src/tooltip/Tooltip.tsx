@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { Key } from '../key/Key';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 export { formatShortcut, resolveShortcut } from '../utils/shortcut';
 
@@ -31,7 +32,7 @@ export function TooltipTrigger({ delay = 500, closeDelay = 100, ...props }: Tool
   return <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...props} />;
 }
 
-export interface TooltipProps extends Omit<AriaTooltipProps, 'children' | 'className'> {
+export interface TooltipProps extends Omit<AriaTooltipProps, 'children' | 'className'>, RefProp<HTMLDivElement> {
   /** A few words, at most one sentence. No links or buttons. */
   children: ReactNode;
   /** Keyboard shortcut as people see it, shown as keys after the text: “⌘ C”, “Ctrl C”. `formatShortcut('Mod+C')` writes it. */

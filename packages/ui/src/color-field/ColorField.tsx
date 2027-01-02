@@ -26,6 +26,7 @@ import { NumberField } from '../number-field/NumberField';
 import { InputAction, TextField, type InputSize } from '../text-field/TextField';
 import { ToggleButton, ToggleButtonGroup } from '../toggle-button/ToggleButton';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 
 // lint-tokens-disable: the colors in this file are sample values in the texts of the props, not colors of the UI.
@@ -33,10 +34,12 @@ import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 /** A color to offer in the panel: its value, or the value with a name for screen readers. */
 export type ColorFieldSwatch = string | { color: string; colorName?: string };
 
-export interface ColorFieldProps extends Omit<
-  AriaTextFieldProps,
-  'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode' | 'pattern' | 'minLength' | 'maxLength'
-> {
+export interface ColorFieldProps
+  extends Omit<
+      AriaTextFieldProps,
+      'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode' | 'pattern' | 'minLength' | 'maxLength'
+    >,
+    RefProp<HTMLDivElement> {
   /** Visible label. Says what the color is for, such as “Theme color”. */
   label?: ReactNode;
   /** Helper text below the field. */
@@ -79,12 +82,39 @@ const CHANNELS = {
   ],
 } as const;
 
-/** What people typed as a color, or null. Hex also without “#”; rgb() and hsl() as CSS writes them. */
+/** A color with three or four hex digits. While people type it is the start of a longer one. */
+const SHORT_HEX = /^#?[0-9a-f]{3,4}$/i;
+/** A line of CSS as it is copied, such as “color: #112233;”: only its value counts. */
+const withoutProperty = (text: string) =>
+  text
+    .trim()
+    .replace(/^[a-z-][\w-]*\s*:\s*/i, '')
+    .replace(/\s*;$/, '');
+
+/**
+ * rgb() and hsl() as CSS writes them today, `rgb(113 57 191 / 50%)`, in the form with commas that React Aria reads.
+ * Anything else comes back as it is.
+ */
+function withCommas(text: string) {
+  const [, name, inside] = text.match(/^(rgb|hsl)a?\((.*)\)$/i) ?? [];
+  if (!name) return text;
+  const parts = inside.trim().split(inside.includes(',') ? /\s*,\s*/ : /\s*\/\s*|\s+/);
+  const isHsl = name.toLowerCase() === 'hsl';
+  const values = parts.map((part, i) => {
+    const number = part.endsWith('%') ? Number(part.slice(0, -1) || NaN) : undefined;
+    if (i === 3) return number === undefined ? part.replace(/^\./, '0.') : String(number / 100);
+    if (!isHsl) return number === undefined ? part : String(Math.round(number * 2.55));
+    return i === 0 ? part.replace(/deg$/i, '') : number === undefined ? `${part}%` : part;
+  });
+  return `${name.toLowerCase()}${values.length === 4 ? 'a' : ''}(${values.join(', ')})`;
+}
+
+/** What people typed or pasted as a color, or null. Hex also without “#”; rgb() and hsl() as CSS writes them. */
 function toColor(text: string | undefined | null): Color | null {
-  const trimmed = (text ?? '').trim();
-  if (!trimmed) return null;
+  const value = withoutProperty(text ?? '');
+  if (!value) return null;
   try {
-    return parseColor(/^[0-9a-f]{3,8}$/i.test(trimmed) ? `#${trimmed}` : trimmed);
+    return parseColor(/^[0-9a-f]{3,8}$/i.test(value) ? `#${value}` : withCommas(value));
   } catch {
     return null;
   }
@@ -155,12 +185,16 @@ export function ColorField({
   const type = (text: string) => {
     setDraft(text);
     const typed = toColor(text);
-    // A whole color applies while people type; a part of one waits.
-    if (typed || !text.trim()) commit(typed);
+    // A whole color applies while people type; a part of one waits. Three digits can be either, until the field is left.
+    if ((typed && !SHORT_HEX.test(withoutProperty(text))) || !text.trim()) commit(typed);
   };
-  /** When people are done typing: a color shows as its value. Anything else stays as typed and gets the message. */
+  /** When people are done typing: a color applies and shows as its value. Anything else stays as typed and gets the message. */
   const settle = () => {
-    if (draft !== null && (toColor(draft) || !draft.trim())) setDraft(null);
+    if (draft === null) return;
+    const typed = toColor(draft);
+    if (!typed && draft.trim()) return;
+    commit(typed);
+    setDraft(null);
   };
   const fromPanel = (next: Color) => {
     setDraft(null);
@@ -173,6 +207,9 @@ export function ColorField({
   return (
     <AriaTextField
       {...props}
+      // React Aria finds the messages of the server by this name. The form gets the value from the hidden input below.
+      name={name}
+      form={form}
       value={draft ?? hex}
       onChange={type}
       // false counts as not set, so the field can still report a text that is no color.
@@ -194,6 +231,8 @@ export function ColorField({
           </span>
           <AriaInput
             className="medo-input__control medo-color-field__control"
+            // No name: the text as it is typed is not what the form sends.
+            name=""
             placeholder={placeholder}
             onInput={clearErrorWhenValid}
             spellCheck={false}
@@ -229,7 +268,7 @@ export function ColorField({
         )}
       </DialogTrigger>
       <FieldFooter description={description} errorMessage={errorMessage} />
-      {name && <input type="hidden" name={name} form={form} value={hex} />}
+      {name && <input type="hidden" name={name} form={form} value={hex} disabled={props.isDisabled} />}
     </AriaTextField>
   );
 }
@@ -252,10 +291,15 @@ function ColorPanel({ color, onChange, large, allowsTransparency, swatches, swat
 
   // The hex field of the panel: the text stays as typed until it is a color or the field is left.
   const [draft, setDraft] = useState<string | null>(null);
+  const takeHex = (typed: Color | null) => typed && onChange(typed.toFormat('hsb').withChannelValue('alpha', color.getChannelValue('alpha')));
   const typeHex = (text: string) => {
     setDraft(text);
-    const typed = toColor(text);
-    if (typed) onChange(typed.toFormat('hsb').withChannelValue('alpha', color.getChannelValue('alpha')));
+    if (!SHORT_HEX.test(withoutProperty(text))) takeHex(toColor(text));
+  };
+  /** Three digits count when people are done typing, as in the field itself. */
+  const settleHex = () => {
+    if (draft !== null && SHORT_HEX.test(withoutProperty(draft))) takeHex(toColor(draft));
+    setDraft(null);
   };
 
   /** A field for one part of the color. The letter is its label; screen readers also hear the name of the part. */
@@ -313,7 +357,7 @@ function ColorPanel({ color, onChange, large, allowsTransparency, swatches, swat
       </ToggleButtonGroup>
       <div className="medo-color-panel__value">
         {format === 'hex' ? (
-          <TextField className="medo-color-panel__hex" size={size} label={t.hex} value={draft ?? hex} onChange={typeHex} onBlur={() => setDraft(null)} spellCheck="false" />
+          <TextField className="medo-color-panel__hex" size={size} label={t.hex} value={draft ?? hex} onChange={typeHex} onBlur={settleHex} onKeyDown={(event) => event.key === 'Enter' && settleHex()} spellCheck="false" />
         ) : (
           CHANNELS[format].map(([letter, channel]) => {
             const inFormat = color.toFormat(format);
