@@ -24,7 +24,7 @@
     "@guidepup/virtual-screen-reader": "^0.34.0",
     "@storybook/addon-a11y": "^10.6.2",
     "@storybook/addon-docs": "^10.6.2",
-    "@storybook/addon-vitest": "^10.6.2",
+    "@storybook/addon-vitest": "^11.1.2",
     "@storybook/react-vite": "^10.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
