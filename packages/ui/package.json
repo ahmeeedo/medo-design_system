@@ -462,7 +462,7 @@
     "react-docgen": "^8.0.5",
     "shiki": "^4.8.2",
     "size-limit": "^14.3.0",
-    "storybook": "^10.6.2",
+    "storybook": "^11.1.2",
     "tsup": "^8.5.1",
     "vite": "^8.3.4"
   },
