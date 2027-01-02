@@ -58,7 +58,7 @@ const meta = {
         ],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the radio group.', '“Delivery, radio group”, then “Standard, radio button, checked, 1 of 3” with “Arrives in 3 to 5 working days. Free”.'],

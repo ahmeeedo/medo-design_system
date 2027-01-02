@@ -65,7 +65,7 @@ const meta = {
           'With `href` it is a link in the button look: announced as a link, because it navigates. With `target="_blank"` screen readers also hear “opens in a new tab”.',
           'Heights: sm 32 px, md 40 px, lg 48 px. On a phone every button is 48 px high.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           // Through the Playground only, so the same steps work in Storybook and on the docs site.
           steps: [

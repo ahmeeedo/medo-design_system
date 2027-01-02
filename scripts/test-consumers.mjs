@@ -4,8 +4,7 @@
  * Next.js app (App Router) and builds both. Catches what tests inside the monorepo cannot: package exports, CSS
  * imports, "use client", types and server rendering in a real project.
  *
- * The app code is not kept here: it is taken from “Your first page” in apps/storybook/src/Introduction.mdx, so the
- * documented example is the tested one and the two can never drift apart.
+ * The app code lies in scripts/consumers. The docs site tests its own “Getting started” the same way, in its repository.
  *
  * Run: npm run test:consumers (npm pack builds the packages). Needs network access for npm install.
  */
@@ -29,14 +28,8 @@ const write = (dir, files) => {
   }
 };
 
-/* ---------- the documented example ---------- */
-const intro = readFileSync(join(root, 'apps/storybook/src/Introduction.mdx'), 'utf8');
-const blocks = [...intro.matchAll(/```tsx\n(\/\/ ([^\s:]+)[^\n]*\n[\s\S]*?)```/g)].map(([, code, path]) => ({ path, code }));
-const code = (path) => {
-  const block = blocks.find((b) => b.path === path);
-  if (!block) throw new Error(`Introduction.mdx: no code block that starts with "// ${path}"`);
-  return block.code;
-};
+/** A file of the example app. */
+const code = (app, path) => readFileSync(join(root, 'scripts/consumers', app, path), 'utf8');
 
 /* ---------- pack the packages ---------- */
 rmSync(work, { recursive: true, force: true });
@@ -65,8 +58,8 @@ write(vite, {
     compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noEmit: true, skipLibCheck: false, types: ['vite/client'] },
     include: ['src'],
   },
-  'src/main.tsx': code('src/main.tsx'),
-  'src/App.tsx': code('src/App.tsx'),
+  'src/main.tsx': code('vite', 'src/main.tsx'),
+  'src/App.tsx': code('vite', 'src/App.tsx'),
 });
 run(`npm install --no-audit --no-fund ${tarballs}`, vite);
 run('npx tsc -p .', vite);
@@ -97,9 +90,9 @@ write(next, {
     include: ['next-env.d.ts', '**/*.ts', '**/*.tsx'],
     exclude: ['node_modules'],
   },
-  'app/providers.tsx': code('app/providers.tsx'),
-  'app/layout.tsx': code('app/layout.tsx'),
-  'app/page.tsx': code('app/page.tsx'),
+  'app/providers.tsx': code('next', 'app/providers.tsx'),
+  'app/layout.tsx': code('next', 'app/layout.tsx'),
+  'app/page.tsx': code('next', 'app/page.tsx'),
   // As create-next-app sets it: a page that reads the clock while it is rendered, outside of Suspense, stops the build.
   'next.config.ts': "import type { NextConfig } from 'next';\n\nconst config: NextConfig = { cacheComponents: true };\n\nexport default config;\n",
   // Every date component, with and without a value. Only @internationalized/date's own conversions may not stand here

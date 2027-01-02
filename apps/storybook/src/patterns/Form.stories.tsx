@@ -9,49 +9,13 @@ import { interactionTest } from '../../../../packages/ui/src/story-helpers';
  * Validation runs on submit (Form, built on React Aria): try sending it empty.
  */
 const meta = {
-  title: 'Patterns/Form',
-  // Keeps the URL of the former “Usage” group (…/usage-form--docs).
+  title: 'Tests/Patterns/Form',
+  // The name of its screenshots.
   id: 'usage-form',
   // locale-de: also tested in German (Vitest project “storybook-de”).
-  tags: ['autodocs', 'locale-de'],
+  tags: ['!dev', 'autodocs', 'locale-de'],
   parameters: {
     layout: 'padded',
-    medo: {
-      subtitle: 'A complete form built from the components, with validation.',
-      usage: {
-        when: ['Collect data the user types or chooses: contact, sign-up, settings, checkout.'],
-        whenNot: ['One setting with an immediate effect: a Switch on its own, no form.', 'Filters that apply live: no submit button.'],
-        do: [
-          'One column, in the order people think about the data.',
-          'Space the fields with the rule `fields` (`<Stack gap="fields">` or the class `medo-gap-fields`), fieldsets with `group`.',
-          'A visible label on every field; help text below the label, never in the placeholder.',
-          'Mark the few optional fields, or all required ones, not both.',
-          'Use `autoComplete` and the right `type` (`email`, `tel`), so browsers and password managers can fill in.',
-          'Group related choices: RadioGroup or CheckboxGroup with their own label.',
-          'Name the submit button with the result: “Send message”, “Create account”.',
-        ],
-        dont: [
-          'Disable the submit button until the form is valid. Let people submit and show what is missing.',
-          'Validate while someone is still typing; check on leaving the field or on submit.',
-          'Clear what the user entered after an error.',
-          'Collect the errors in a summary above a long form. Show them at the fields and split long forms into steps (pattern Multi-step form).',
-        ],
-      },
-      a11y: {
-        keyboard: [
-          ['Tab / Shift + Tab', 'Moves through the fields in reading order.'],
-          ['Enter', 'In a single-line field: submits the form.'],
-          ['Space', 'Toggles a checkbox or switch, picks a radio.'],
-        ],
-        notes: [
-          'Use `Form`: on submit the focus moves to the first invalid field and its message is read; screen readers also hear how many fields need attention.',
-          'Errors the server finds go to their field too: reject `onSave` with `FieldErrors` (see Components/Forms/Form).',
-          'Error messages say how to fix the problem (“Enter a valid email address”), not only that something is wrong.',
-          'Help and error texts are linked to their field, so they are read with it.',
-          'Required fields are marked visibly and set `isRequired`, so screen readers announce them.',
-        ],
-      },
-    },
   },
 } satisfies Meta;
 
@@ -114,13 +78,6 @@ function ContactFormExample() {
 
 export const ContactForm: Story = {
   name: 'Contact form',
-  parameters: {
-    docs: {
-      description: {
-        story: 'Send it empty: every missing field says what to do, the focus goes to the first one. Send it complete: a confirmation says what happens next.',
-      },
-    },
-  },
   render: () => <ContactFormExample />,
 };
 

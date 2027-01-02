@@ -70,7 +70,7 @@ const meta = {
           'A ring and a check mark the chosen color, so the choice does not depend on telling colors apart. The check is white or black, whichever reads better on the color.',
           'On touch screens each color of a picker has 44 px for the finger, and on a phone every color is 40 px.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then on with the next element.', 'A picture with the name of the color, such as “dark cyan”.'],

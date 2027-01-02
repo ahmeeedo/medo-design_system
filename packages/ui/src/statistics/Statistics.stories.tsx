@@ -79,7 +79,7 @@ const meta = {
           'On a touch screen a tap on a part shows its tooltip, and a finger that moves along the row shows one part after the other.',
           'A Sparkline is a picture. With `aria-label` screen readers hear what it shows; without one it is hidden from them, which is right when the Stat beside it says the change in words.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then on with the next element.', '“Revenue”, then “€12,480”, then “Up, +8.2%” and “from last week”.'],

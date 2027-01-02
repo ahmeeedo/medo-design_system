@@ -13,13 +13,11 @@ let mode: Mode = startMode();
 
 addons.setConfig({
   theme: themes[mode],
-  // A documentation site: one entry per page. The examples live on the docs pages; the stories stay
-  // reachable by URL and run as tests, but do not fill the sidebar.
+  // One entry per component: its page shows every variant. The stories stay reachable by URL and run as tests, but do
+  // not fill the sidebar.
   sidebar: {
-    filters: { docsOnly: (item) => item.type !== 'story' },
-    // Everything starts closed – Storybook still opens the path to the page you are on, so you see where you are.
-    collapsedRoots: ['foundations', 'guides', 'patterns', 'components'],
-    // Component status after the name – except Stable: no marker means ready to use (Guides / Component status).
+    filters: { componentsOnly: (item) => item.type !== 'story' && !!item.title?.startsWith('Components/') },
+    // Component status after the name – except Stable: no marker means ready to use (design.med-o.de, Component status).
     renderLabel: (item) => {
       const status = item.type === 'component' || item.type === 'docs' ? statusOf(item.tags) : undefined;
       if (!status || status === 'stable') return item.name;
@@ -37,7 +35,7 @@ addons.setConfig({
  * Sidebar and toolbar in our component styles, from the tokens (Light and Dark):
  * - Sidebar items look like NavItem (sidebar): 36 px, label/md, text/secondary; hover state/hover + text/primary;
  *   the current page action/selected + label/md-strong; one icon color; focus ring inset.
- * - Group titles (Foundations, Guides …) open and close like a NavGroup: 36 px, label/md-strong, text/primary.
+ * - Group titles open and close like a NavGroup: 36 px, label/md-strong, text/primary.
  * - The search field has the frame and focus of SearchField.
  * - Toolbar buttons behave like ToggleButton: hover state/hover + text/primary, on or open action/selected + text/brand.
  * The values are CSS variables on :root, so one rule set serves both modes. The selectors are Storybook's own
@@ -113,8 +111,6 @@ uiStyle.textContent = `
 }
 :is(.sidebar-header, .search-field) button:focus-visible,
 #storybook-explorer-menu .sidebar-subheading-action:focus-visible { outline: none; box-shadow: var(--medo-ui-focus); }
-/* Expand all / Collapse all per section only acts on component groups. Foundations, Guides and Patterns are flat pages – no button. */
-#storybook-explorer-menu :is(#foundations, #guides, #patterns) .sidebar-subheading-action { display: none; }
 
 /* Component status after the name (renderLabel): small and quiet – the name stays the main thing. */
 .medo-ui-label {
@@ -239,9 +235,8 @@ function ThemeSwitch() {
 }
 
 /*
- * “Collapse all” (settings menu, Ctrl/⌘ + Shift + ↑): Storybook closes only the groups inside the sections, never
- * the sections themselves (Foundations, Guides, Patterns, Components) – so here, where the groups start closed, nothing
- * seemed to happen. After Storybook's own collapse, the open sections are closed through their own buttons.
+ * “Collapse all” (settings menu, Ctrl/⌘ + Shift + ↑): Storybook closes only the groups inside a section, never
+ * the section itself (Components) – so here, where the groups start closed, nothing seemed to happen. After Storybook's own collapse, the open sections are closed through their own buttons.
  */
 const collapseSections = () =>
   requestAnimationFrame(() =>

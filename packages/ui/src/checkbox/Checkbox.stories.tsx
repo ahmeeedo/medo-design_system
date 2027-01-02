@@ -52,7 +52,7 @@ const meta = {
           'A real checkbox input: forms and validation keep working.',
           'Description and error texts are linked to the checkbox.',
         ],
-        // Steps for the manual test; simple components are also tested automatically (Guides / Screen reader testing).
+        // Steps for the manual test; simple components are also tested automatically (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the checkbox.', 'Its label, “checkbox”, “not checked”, then its description where it has one.'],

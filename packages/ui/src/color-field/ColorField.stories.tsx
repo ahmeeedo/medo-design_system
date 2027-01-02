@@ -71,7 +71,7 @@ const meta = {
         dont: ['Ask for a color without saying where it shows.', 'Offer more colors in the panel than people take in at a glance. Up to twelve work well.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Theme color, edit, #7139BF” and “Used for buttons and links.”'],

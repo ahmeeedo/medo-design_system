@@ -40,7 +40,7 @@ const meta = {
         dont: ['Make it look like something to press.', 'Put several with the same tone side by side.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the badge with the next element.', 'Its text and nothing else: no role and no color.'],

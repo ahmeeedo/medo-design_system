@@ -62,16 +62,6 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
 .doc-muted {
   color: var(--medo-color-text-secondary);
 }
-.doc-strong {
-  font-weight: var(--medo-font-weight-semibold);
-  color: var(--medo-color-text-primary);
-}
-/* Links from Storybook markdown (story descriptions); our components' anchors (.medo-*) keep their own styles. */
-.medo-doc a:not([class*='medo-']) {
-  color: var(--medo-color-text-brand);
-  text-underline-offset: 0.2em;
-}
-.medo-doc a:not([class*='medo-']):focus-visible,
 .doc-anchor:focus-visible {
   outline: var(--medo-focus-ring-width) solid var(--medo-color-focus-ring);
   outline-offset: var(--medo-space-0-5);
@@ -81,57 +71,18 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
 /* ---------- header ---------- */
 .doc-header {
   display: grid;
-  gap: var(--medo-layout-gap-group);
+  gap: var(--medo-layout-gap-content);
   /* Bottom: half the section rule – with the top of the first section it adds up to one rule section. */
   padding: var(--medo-space-8) var(--doc-gutter) calc(var(--medo-layout-gap-section) / 2);
   border-bottom: var(--medo-border-width-thin) solid var(--medo-color-border-default);
 }
-.doc-topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--medo-layout-gap-content);
-  flex-wrap: wrap;
-  padding-bottom: var(--medo-space-6);
-  border-bottom: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-}
-/* Screen reader test in the Accessibility section: steps, then the result per screen reader. */
-.doc-sr-test {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-}
-.doc-sr-test > :is(h3, p) {
-  margin: 0;
-}
-.doc-sr-reader,
-.doc-sr-result {
-  display: grid;
-  gap: var(--medo-space-1);
-  justify-items: start;
-}
-/* Links in a row that wraps (Guides / Component status). */
-.doc-inline-list {
+/* Name and status, then the links to the docs site and the design library. */
+.doc-title,
+.doc-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--medo-space-1) var(--medo-layout-gap-inline);
-}
-/* Component status in the top line: badge and info button (what it means). */
-.doc-status {
-  display: flex;
   align-items: center;
-  gap: var(--medo-space-1);
-}
-/* Title, subtitle and description stacked in one column (no aside on the right). */
-.doc-intro {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-  max-inline-size: var(--medo-container-md);
-}
-.doc-intro-text {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-  line-height: 1.65;
-  color: var(--medo-color-text-secondary);
+  gap: var(--medo-space-2) var(--medo-layout-gap-content);
 }
 
 /* ---------- table of contents (DocToc → OnThisPage from @med-o/ui) ---------- */
@@ -168,9 +119,9 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
 }
 
 /* ---------- section ---------- */
-/* Spacing rules: sections are one rule section apart (half above, half below the divider). Heading, lead and
+/* Spacing rules: sections are one rule section apart (half above, half below the divider). Heading and
    body of a section are one block – rule content between them, so the heading sits with its content and not
-   between two sections. Examples and guide boxes side by side: items. */
+   between two sections. */
 .doc-section {
   display: grid;
   gap: var(--medo-layout-gap-content);
@@ -181,82 +132,13 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
   position: relative;
   top: calc(-1 * var(--medo-space-6));
 }
-.doc-lead,
-.doc-body > p,
-.doc-body > ul,
-.doc-body > ol {
-  max-width: var(--medo-container-md);
-}
-.doc-lead {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-}
 .doc-body {
   display: grid;
   gap: var(--medo-layout-gap-content);
   min-width: 0;
 }
-.doc-body > :where(p, ul, ol) {
-  font-size: var(--medo-font-size-base);
-  line-height: 1.6;
-  color: var(--medo-color-text-secondary);
-}
-/* Plain lists in docs text (also inside notes): Tailwind's reset removes the markers, so they are set again.
-   Examples of medo-prose keep its own lists, headings and code (:not(.medo-prose *)). */
-.doc-body :where(ul, ol):not([class], .medo-prose *) {
-  list-style: disc;
-  padding-left: var(--medo-space-5);
-  display: grid;
-  gap: var(--medo-space-1);
-}
-.doc-body :where(ol):not([class], .medo-prose *) {
-  list-style: decimal;
-}
-.doc-body > :where(p, ul, ol) strong {
-  color: var(--medo-color-text-primary);
-  font-weight: var(--medo-font-weight-semibold);
-}
-.doc-body h3:not([class], .medo-prose *) {
-  font-size: var(--medo-font-size-lg);
-  font-weight: var(--medo-font-weight-semibold);
-  margin-top: var(--medo-space-4);
-}
-/* Inline code: Tok uses Code from @med-o/ui (medo-code). Raw backticks in MDX and story descriptions have no
-   class, so they get the same look here. */
-.medo-doc :not(pre) > code:not(.medo-code, .medo-prose *) {
-  padding: var(--medo-space-0-5) var(--medo-space-1);
-  border-radius: var(--medo-radius-sm);
-  background: var(--medo-color-surface-subtle);
-  color: var(--medo-color-text-primary);
-  font-family: var(--medo-font-family-mono);
-  font-size: 0.875em;
-  overflow-wrap: anywhere;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-/* Storybook sets nowrap on code in descriptions: long class lists would widen the page on phones. */
-.medo-doc :not(pre) > code {
-  white-space: normal;
-}
-
-/* ---------- stage: examples in Light and Dark ---------- */
-.doc-stages {
-  display: grid;
-  gap: var(--medo-layout-gap-items);
-}
-.doc-stage-label {
-  color: var(--medo-color-text-secondary);
-}
-.doc-stage {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-  padding: var(--medo-space-8);
-  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-  border-radius: var(--medo-radius-md);
-  background: var(--medo-color-surface-default);
-  color: var(--medo-color-text-primary);
-}
-/* Storybook blocks (canvas, code, controls): same frame as the stages */
+/* ---------- canvas and code ---------- */
+/* Storybook blocks (canvas, code, controls): one frame */
 .medo-doc .sbdocs-preview,
 .medo-doc .docblock-source {
   margin: 0;
@@ -267,14 +149,6 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
 .medo-doc .docs-story {
   background: var(--medo-color-surface-default);
   color: var(--medo-color-text-primary);
-}
-/* Tab panels in a section: same spacing as the section (code blocks have no margin of their own) */
-.medo-doc .doc-section .medo-tabs__panel:not([data-inert]) {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-}
-.medo-doc .doc-section .medo-tabs__panel > * {
-  min-inline-size: 0;
 }
 /* "Show code" bar sits directly below its canvas */
 .medo-doc .sbdocs-preview-actions {
@@ -402,7 +276,7 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
 /* ---------- mobile: nothing may widen the page ----------
  * Grid items default to min-width: auto, so one wide child (code, table, example) would push the
  * whole page sideways. With 0 they shrink; wide content scrolls inside its own frame instead. */
-.medo-doc :is(.doc-main, .doc-header, .doc-section, .doc-body, .doc-intro, .doc-intro-text, .doc-lead) > * {
+.medo-doc :is(.doc-main, .doc-header, .doc-section, .doc-body) > * {
   min-inline-size: 0;
 }
 .medo-doc pre {
@@ -417,226 +291,9 @@ html[data-theme] :is(.sb-preparing-story, .sb-preparing-docs) > * {
   overflow-x: auto;
 }
 
-/* ---------- usage guide: two columns (when / when not, do / don't) ---------- */
-.doc-guides {
-  display: grid;
-  gap: var(--medo-layout-gap-items);
-  min-inline-size: 0;
-}
-.doc-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--medo-size-width-xl)), 1fr));
-  gap: var(--medo-layout-gap-items);
-  max-inline-size: var(--medo-container-lg);
-  min-inline-size: 0;
-}
-/* Usage boxes: neutral surface, so the examples stay in front. The tone shows only in the icons; the heading names
-   it too, never the color alone (WCAG 1.4.1). */
-.doc-guide {
-  --_icon: var(--medo-color-feedback-success-text);
-  display: grid;
-  gap: var(--medo-space-3);
-  align-content: start;
-  padding: var(--medo-space-5) var(--medo-space-6) var(--medo-space-6);
-  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-  border-radius: var(--medo-radius-lg);
-  background: var(--medo-color-surface-default);
-}
-.doc-guide--negative {
-  --_icon: var(--medo-color-feedback-danger-text);
-}
-.doc-guide-title {
-  display: flex;
-  align-items: center;
-  gap: var(--medo-space-2);
-}
-.doc-guide-icon {
-  display: inline-flex;
-  color: var(--_icon);
-}
-.doc-guide-icon svg {
-  inline-size: var(--medo-size-icon-md);
-  block-size: var(--medo-size-icon-md);
-}
-/* Do / Don't rules: marker column like the List (24), icon in the tone color, text at full contrast. */
-.doc-rules {
-  display: grid;
-  gap: var(--medo-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.doc-rules li {
-  display: grid;
-  grid-template-columns: var(--medo-space-6) minmax(0, 1fr);
-  align-items: start;
-}
-.doc-rules-icon {
-  display: inline-flex;
-  align-items: center;
-  /* centered on the first line */
-  block-size: 1lh;
-  color: var(--_icon);
-}
-.doc-rules-icon svg {
-  inline-size: var(--medo-size-icon-sm);
-  block-size: var(--medo-size-icon-sm);
-  stroke-width: 2.5;
-}
-
-/* ---------- tables (StaticTable, StackTable) and token cells ---------- */
-.doc-stack tbody th {
-  inline-size: var(--medo-size-width-sm);
-}
-.doc-stack tbody th .medo-code {
-  white-space: nowrap;
-}
-/* StackTable on phones: every row a block, each cell with its column name; swatches side by side. */
-.doc-stack {
-  container: stack / inline-size;
-}
-@container stack (max-width: 30rem) {
-  .medo-doc .doc-stack :is(table, tbody) {
-    display: block;
-  }
-  .medo-doc .doc-stack thead {
-    display: none;
-  }
-  .medo-doc .doc-stack tbody tr {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--medo-space-2) var(--medo-space-4);
-    padding: var(--medo-space-3) var(--medo-space-4);
-    border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-  }
-  .medo-doc .doc-stack tbody tr:last-child {
-    border-block-end: 0;
-  }
-  .medo-doc .doc-stack tbody :is(th, td) {
-    display: block;
-    flex: 1 0 100%;
-    inline-size: auto;
-    block-size: auto;
-    padding: 0;
-    border: 0;
-    white-space: normal;
-  }
-  .medo-doc .doc-stack tbody td.doc-cell-swatch {
-    flex: none;
-  }
-  .medo-doc .doc-stack tbody th .medo-code {
-    white-space: normal;
-  }
-  .medo-doc .doc-stack tbody td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    font: var(--medo-typography-label-sm);
-    color: var(--medo-color-text-secondary);
-  }
-}
-.medo-doc .doc-cell-muted {
-  color: var(--medo-color-text-secondary);
-}
-.medo-doc .doc-mono {
-  padding: 0;
-  background: none;
-  font-family: var(--medo-font-family-mono);
-  font-size: var(--medo-font-size-xs);
-  color: var(--medo-color-text-secondary);
-  overflow-wrap: break-word; /* breaks a name only when it alone does not fit */
-}
-
-/* ---------- implementation notes (Alert info) ---------- */
-.doc-notes {
-  max-inline-size: var(--medo-container-lg);
-}
-.doc-notes ul {
-  padding-inline-start: var(--medo-space-5);
-}
-
-/* ---------- footer ---------- */
-.doc-footer {
-  display: grid;
-  gap: var(--medo-space-1-5);
-  padding: var(--medo-space-4) var(--doc-gutter) var(--medo-space-8);
-}
-
 /* ---------- small screens ---------- */
 @media (max-width: 56rem) {
   .medo-doc .medo-text-display-lg {
     font-size: var(--medo-font-size-4xl);
   }
-}
-
-/* ---------- What's new (Changelog.tsx) ---------- */
-.doc-changelog-filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--medo-layout-gap-content);
-}
-.doc-changelog-filter > .medo-field {
-  inline-size: var(--medo-size-width-md);
-}
-.doc-changelog-releases {
-  display: grid;
-  gap: var(--medo-layout-gap-group);
-}
-.doc-release-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--medo-layout-gap-inline);
-}
-.doc-release-head > h4,
-.doc-release-group > :is(h3, h5) {
-  margin: 0;
-}
-.doc-release,
-.doc-release-body {
-  display: grid;
-  gap: var(--medo-layout-gap-group);
-}
-.doc-release-group {
-  display: grid;
-  gap: var(--medo-layout-gap-content);
-}
-/* Changes: one per row, divided by a line – short line, details, then components, packages and commit. */
-.doc-changes {
-  display: grid;
-  max-inline-size: var(--medo-container-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.doc-change {
-  display: grid;
-  gap: var(--medo-space-2);
-  padding-block: var(--medo-layout-gap-content);
-  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-  color: var(--medo-color-text-primary);
-}
-.doc-change p {
-  margin: 0;
-}
-.doc-change__summary {
-  font: var(--medo-typography-label-lg-strong);
-}
-.doc-change__summary > .medo-badge {
-  vertical-align: 0.1em;
-}
-.doc-change__details {
-  display: grid;
-  gap: var(--medo-space-2);
-  font: var(--medo-typography-body-md);
-}
-/* “Before you update”: what changed, then what to do – each on its own line. */
-.doc-breaking {
-  display: grid;
-}
-.doc-change__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--medo-space-1) var(--medo-layout-gap-inline);
 }

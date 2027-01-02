@@ -33,7 +33,7 @@ const meta = {
         dont: ['Use more than two levels.', 'Use a List to arrange a page.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the list with the next element.', '“List, 3 items”, then the first item. TalkBack may say “in list”.'],

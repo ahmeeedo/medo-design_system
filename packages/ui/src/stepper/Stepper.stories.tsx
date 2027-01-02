@@ -59,7 +59,7 @@ const meta = {
         dont: ['Let people jump ahead.', 'Leave out the buttons “Back” and “Continue”.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then into the steps with the next element.', 'The name of the task with “navigation”, a list with 4 items, then the first step with “completed, link”.'],

@@ -67,7 +67,7 @@ const meta = {
         dont: ['Empty the field after a wrong code. People want to see what they typed.', 'Ask for more than eight characters this way.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Code, edit” with “We sent it to anna@example.com. The code is checked as soon as it is complete.”'],

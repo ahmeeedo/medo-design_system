@@ -74,7 +74,7 @@ const meta = {
         dont: ['Put more than two buttons into a row.', 'Open the row when it has buttons of its own.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then into the list with the next element.', 'The name of the list with “table”, “grid” or “list”, then “Unread, Lea M., Approved the budget for Q4”.'],

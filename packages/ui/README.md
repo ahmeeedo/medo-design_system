@@ -94,7 +94,7 @@ Supported: the last two major versions; the table shows the minimum versions. Te
 
 While the package is 0.x, a patch only fixes bugs and a minor may contain breaking changes, each marked **Breaking:** in the changelog, with how to update. `@med-o/ui` and `@med-o/design-tokens` are always released together with the same version.
 
-[What's new](https://design.med-o.de/?path=/docs/what-s-new--docs), [Versioning & support](https://design.med-o.de/?path=/docs/guides-versioning-support--docs)
+[Changelog](https://design.med-o.de/docs/overview/changelog), [Versioning and support](https://design.med-o.de/docs/guides/versioning-and-support)
 
 ## License
 

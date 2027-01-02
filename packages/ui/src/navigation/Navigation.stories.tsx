@@ -170,7 +170,7 @@ const meta = {
         dont: ['Use a Menu for pages. A group in the navigation does this.', 'Show more than five links in a header or a tab bar.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then into the navigation with the next element.', '“Navigation” with its name, a list with the number of items, then the first entry.'],

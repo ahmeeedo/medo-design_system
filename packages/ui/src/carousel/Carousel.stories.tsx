@@ -74,7 +74,7 @@ const meta = {
         dont: ['Put buttons on the pictures.', 'Start again at the end.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the carousel with the next element.', 'Its title with “carousel”, then “Previous slide, button, unavailable” and “Next slide, button”.'],

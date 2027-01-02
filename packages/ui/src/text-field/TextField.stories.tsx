@@ -82,7 +82,7 @@ const meta = {
           '`characterLimit` shows a counter and announces the remaining characters after a pause.',
           'On a phone the text is 16 px in every size, so the browser does not zoom into the field.',
         ],
-        // Steps for the manual test; simple components are also tested automatically (Guides / Screen reader testing).
+        // Steps for the manual test; simple components are also tested automatically (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Email, edit text” (or text field), then “We only use it for the login.”'],

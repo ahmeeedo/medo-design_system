@@ -93,7 +93,7 @@ const meta = {
         dont: ['Close sections people opened.', 'Put an accordion inside an accordion.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the first header with the next element.', '“Profile, button, collapsed”, as a heading of level 3. The order of the words differs between screen readers.'],

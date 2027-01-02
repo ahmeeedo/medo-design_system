@@ -87,7 +87,7 @@ const meta = {
           'Counts are read with the tab name.',
           'Panels stay mounted, so input is never lost.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the first tab.', '“Overview, tab, selected, 1 of 4” (position where the screen reader says it).'],

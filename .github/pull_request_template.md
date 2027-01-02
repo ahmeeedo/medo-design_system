@@ -11,7 +11,7 @@
 <details>
 <summary><strong>Checklist for Stable</strong>, only when this pull request makes a component Stable</summary>
 
-Every point must hold (Guides / Component status).
+Every point must hold ([Component status](https://design.med-o.de/docs/overview/component-status)).
 
 **Design**
 - [ ] Component in the design library, built on the tokens, with variants and states as in code
@@ -20,7 +20,7 @@ Every point must hold (Guides / Component status).
 **Behavior**
 - [ ] Behavior and semantics from React Aria Components
 - [ ] A story for every state: default, hover, pressed, focus, disabled, and also invalid, read-only, pending, empty where they apply
-- [ ] Everything works with the keyboard; the keys are in the Accessibility section
+- [ ] Everything works with the keyboard; the keys are in the texts for the docs site (`a11y.keyboard`)
 
 **Tests**
 - [ ] axe finds nothing in Light and Dark
@@ -32,7 +32,7 @@ Every point must hold (Guides / Component status).
 - [ ] Works at 320 px and with long content
 
 **Docs**
-- [ ] Usage, Playground, examples, Accessibility and Styling on the page
+- [ ] Playground and examples in Storybook; Usage, Accessibility and Styling for the docs site
 - [ ] Every prop has a description (CI job `docs`)
 
 **API**
@@ -40,7 +40,7 @@ Every point must hold (Guides / Component status).
 
 **Screen readers**
 - [ ] Tested with NVDA (Windows), VoiceOver (iPhone) and TalkBack (Android) following the test script
-- [ ] Result in the Accessibility section: “Tested with … on …”
+- [ ] Result on the Accessibility tab: “Tested with … on …”
 - [ ] Tag changed to `status:stable`, README table updated
 
 </details>

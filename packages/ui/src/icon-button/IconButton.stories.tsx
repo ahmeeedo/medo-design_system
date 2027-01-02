@@ -42,7 +42,7 @@ const meta = {
         ],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button with the next element.', 'The name of the action, such as “Add file”, and “button”. The icon is not read. Some screen readers read the tooltip too, which has the same words.'],

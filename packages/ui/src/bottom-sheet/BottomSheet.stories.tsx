@@ -51,7 +51,7 @@ const meta = {
         dont: ['Open a sheet from a sheet.', 'Offer only the swipe to close it.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button and activate it.', 'The title of the sheet with “dialog”. The focus is in the sheet.'],

@@ -104,7 +104,7 @@ const meta = {
           'Help and error texts are linked to the field and read with it.',
           'Multiple: the values show as tags in one line (“+N” when they do not fit). Tags are display only; uncheck an option to remove it.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Country”, that it is a pop-up button or combo box, its value (“Germany”, or “Select…” while empty) and “Used for shipping and taxes.”'],

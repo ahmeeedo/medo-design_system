@@ -39,7 +39,7 @@ const meta = {
         dont: ['Copy something people cannot see without saying so.', 'Show a toast as well. The check on the button is the answer.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button.', '“Copy, button”.'],

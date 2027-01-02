@@ -139,7 +139,7 @@ const meta = {
         dont: ['Open two at once.', 'Put more than three short steps into a Drawer. A longer task is a page.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button and activate it.', '“Account, dialog”. The focus is on the drawer, not on a link.'],

@@ -35,7 +35,7 @@ const meta = {
           'The line is a separator, and most screen readers say so.',
           'Set `isDecorative` when the areas have headings of their own. Screen readers then skip the line.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then through the text with the next element.', 'The text above the line, “separator”, then the text below it. VoiceOver on an iPhone may skip the line.'],

@@ -94,7 +94,7 @@ const meta = {
         dont: ['Show real keys or personal data.', 'Use tabs for examples that have nothing in common.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the code block with the next element.', 'The title, then “Copy, button”.'],

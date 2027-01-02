@@ -40,7 +40,7 @@ const meta = {
         dont: ['Put a container into a container. The page margin would be there twice.', 'Add your own space at the sides. The page margin is built in.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the next element.', 'The content only. The Container has no role and no name.'],

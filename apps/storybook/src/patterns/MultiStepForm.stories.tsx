@@ -9,52 +9,13 @@ import { interactionTest } from '../../../../packages/ui/src/story-helpers';
  * Every step checks its fields on Continue; the last step shows the answers with Change; the server can still refuse.
  */
 const meta = {
-  title: 'Patterns/Multi-step form',
+  title: 'Tests/Patterns/Multi-step form',
+  // The name of its screenshots.
+  id: 'patterns-multi-step-form',
   // locale-de: also tested in German (Vitest project “storybook-de”).
-  tags: ['autodocs', 'locale-de'],
+  tags: ['!dev', 'autodocs', 'locale-de'],
   parameters: {
     layout: 'padded',
-    medo: {
-      subtitle: 'A long form split into steps: check each step, show the answers before the binding submit, then confirm.',
-      usage: {
-        when: [
-          'A form with more than about 8 fields, or with parts that build on each other: sign-up, an application, a checkout.',
-          'People need to see how much is left.',
-        ],
-        whenNot: ['A short form: one page (pattern Form).', 'Independent settings: one page with sections, saved on their own.'],
-        do: [
-          'One topic per step, 2–5 steps; name each step like its heading.',
-          'Check the step on Continue and keep people there with the errors at the fields. Never collect errors for the end.',
-          'Keep every answer when people go back, forward or change something.',
-          'End with “Check your answers”: the answers per step, each with Change. After a change, Continue leads back to the check.',
-          'Name the final button with the result (“Create account”) and confirm what happens next.',
-          'If the server refuses an answer, go to its step and show the message at the field.',
-        ],
-        dont: [
-          'Disable Continue until the step is valid.',
-          'Put all fields on one page with an error summary on top. Split the form into steps instead.',
-          'Lose the answers of a step when people use the Stepper or Back.',
-        ],
-      },
-      a11y: {
-        keyboard: [
-          ['Enter', 'In a field: Continue (submits the step).'],
-          ['Tab', 'Reaches the done steps in the Stepper, because they lead back.'],
-        ],
-        notes: [
-          'After Continue, Back or Change the focus moves to the heading of the new step, so screen readers start there; the heading names the step and its number.',
-          'Errors: at the field, the focus on the first one, the count announced (Form).',
-          'Each Change button names its step (“Change your details”), so a list of buttons is clear.',
-          'The confirmation takes the focus with its heading.',
-        ],
-      },
-    },
-    docs: {
-      description: {
-        component:
-          'Try it: Continue with empty fields; go back through the Stepper; change an answer on the check page. “taken@example.com” is already registered, so the server sends you back to the first step.',
-      },
-    },
   },
 } satisfies Meta;
 

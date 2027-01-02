@@ -44,7 +44,7 @@ const meta = {
         dont: ['Tell people apart only by color.', 'Show an important status only as a dot.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the avatar with the next element.', '“Lea Meyer, image”, once.'],

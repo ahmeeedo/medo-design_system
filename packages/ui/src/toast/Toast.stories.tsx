@@ -63,7 +63,7 @@ const meta = {
           'Max 3 at a time. An error gives way only to another error.',
           'The same message is not shown twice, unless it has an action: each “Undo” belongs to its own result.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to “Show toast” and activate it.', '“Q3-Report.pdf deleted”, without moving the focus. The focus stays on the button.'],

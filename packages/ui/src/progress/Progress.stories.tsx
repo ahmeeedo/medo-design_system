@@ -35,7 +35,7 @@ const meta = {
         dont: ['Show several Spinners at once.', 'Show a bar that never moves.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the progress bar with the next element.', '“Uploading 3 files, progress bar, 64%”, then “2 of 3 files, about 12 s left”.'],

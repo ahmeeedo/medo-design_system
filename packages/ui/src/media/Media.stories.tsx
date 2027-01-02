@@ -68,7 +68,7 @@ const meta = {
         dont: ['Put words into the file of a picture.', 'Load a video or a map before people agree.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the image with the next element.', 'What the picture shows, then “image”. No file name.'],

@@ -74,7 +74,7 @@ const meta = {
           'Minus and plus name the field, such as “Increase Guests”. The Tab key skips them, because the arrow keys do the same.',
           'The value is read and written in the number format of the language.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Quantity”, that it is a number field, the value 2, then “1 to 99”.'],

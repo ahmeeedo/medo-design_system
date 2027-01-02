@@ -75,7 +75,7 @@ const meta = {
         dont: ['Offer Light and Dark alone as a Switch: people who follow their device lose that choice.', 'Name it differently on each page. It is “Appearance” everywhere.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the next element.', '“Appearance, group”, then “System, toggle button, pressed” (some screen readers say “radio button, checked”).'],

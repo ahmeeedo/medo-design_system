@@ -119,7 +119,7 @@ const meta = {
           'Only the body scrolls; header and footer stay visible.',
           'Below 640 px forms open fullscreen, short content as a Bottom Sheet (`mobile="sheet"`).',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button “Invite member” and activate it.', '“Invite member, dialog”, then “New members get access to all projects in this workspace.”'],

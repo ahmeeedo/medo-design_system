@@ -47,7 +47,7 @@ const meta = {
         dont: ['Link the current page.', 'Use them as the only navigation.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then into the path with the next element.', '“Breadcrumb, navigation”, then a list with 4 items and “Home, link”.'],
