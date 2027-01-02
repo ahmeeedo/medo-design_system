@@ -1,5 +1,51 @@
 # @med-o/ui
 
+## 0.42.0
+
+_Released 2027-01-02_
+
+### Minor Changes
+
+- e4289f2: Improved: `Card` has `titleAction` for an info button or a `Badge` right after the title, outside of the heading.
+- e4289f2: Improved: In a `CodeField` with boxes or lines the arrow keys and a press on a place move to that character, so people can correct a digit in the middle.
+- e4289f2: Improved: `ColorField` takes `rgb(113 57 191)`, `rgb(113 57 191 / 50%)`, `hsl(265 54% 49%)` and a copied line of CSS such as `color: #112233;`.
+- e4289f2: Improved: Every component hands `id`, `ref` and data attributes such as `data-testid` to its outermost element, and TypeScript knows the `ref`.
+
+  - So far `Card`, `Avatar`, `Pagination`, `Dialog` and more than 50 others dropped them without a word.
+  - For an item of a collection, such as a tab, a menu item or a row, `id` stays its key.
+
+- e4289f2: Improved: Each status of `Avatar` and `Person` has a shape of its own: a full dot, a crescent, a dot with a bar and a ring, so it does not depend on the color.
+- e4289f2: Improved: `ThemeSwitch` as the group of three weighs 38 kB instead of 80 (gzip). The menu and the select are loaded when a page shows them.
+
+### Patch Changes
+
+- e4289f2: Fixed: The title of `AppHeader` stands in line with the content of a `Container` at every width; from 1024 px it was 8 px off.
+- e4289f2: Fixed: The “+3” of an `AvatarGroup` has the text size of its group again. It was too small from size md on.
+- e4289f2: Fixed: `Calendar` and `RangeCalendar` fit a narrow place at every window width, such as a card of 280 px.
+- e4289f2: Improved: A `Calendar` without a date keeps the height of six weeks, so nothing below it moves when the month changes.
+- e4289f2: Fixed: The `headerActions` of a narrow `Card` stand below the title instead of breaking its words.
+- e4289f2: Fixed: A reset of the form that brings back a complete code in a `CodeField` no longer checks the code or sends the form.
+- e4289f2: Fixed: `CodeField` says the message of a wrong code aloud, whether the check or the server found it.
+- e4289f2: Fixed: `ColorField` shows the messages of the server by its `name`, and a disabled one is left out of the data of the form.
+- e4289f2: Fixed: `ColorField` takes a color of three digits only when the field is left or with Enter, so a half typed `#12345` no longer becomes `#112233`.
+- e4289f2: Fixed: A page with `DatePicker`, `DateRangePicker`, `DateField`, `TimeField`, `Calendar` or `RangeCalendar` builds in Next.js with `cacheComponents` and without Suspense, and today is the day where people are.
+- e4289f2: Fixed: A `Form` with an `action` keeps what people typed, and every message, when the action comes back with `validationErrors` or a `formError`.
+- e4289f2: Fixed: `Form` counts a group of radio buttons as one field when it says how many fields need attention.
+- e4289f2: Improved: `CategoryBar` keeps its colors in the high contrast mode of the system, so the legend still belongs to the parts.
+- e4289f2: Fixed: In the high contrast mode of the system, the description of a highlighted `Option` and the shortcut of a `MenuItem` are readable.
+- e4289f2: Fixed: In the high contrast mode of the system, one focus has one ring. `Tabs`, `Select`, `DatePicker`, `ChoiceCard`, `Card` and `BarList` drew a second one around or inside it.
+- e4289f2: Fixed: Long words in `Stat`, `Note`, `Meter`, `Key`, `Tracker` and `SiteFooter` wrap inside their place.
+- e4289f2: Fixed: One value that is not a number no longer removes every bar of a `BarList` or a `CategoryBar`; its row says that there is no data yet.
+- e4289f2: Fixed: The number of a `Stat` gets smaller in a narrow place instead of breaking in two.
+- e4289f2: Fixed: The `Option` under the keyboard has a focus ring in `Select`, `Combobox`, `ListBox` and `QuickSearch`, as in a `Menu`.
+- e4289f2: Fixed: The titles of a `RangeCalendar` with two months name the months below them, also after a press in the second month.
+- e4289f2: Fixed: `RatingField` rounds a value such as 4.5 to a whole star, so the field sends what it shows.
+- e4289f2: Fixed: From right to left, the sign in a `Stat` and the “#” in a `ColorSwatch` stay in front, and the line of a `Sparkline` runs the same way as its bars.
+- e4289f2: Fixed: The selected segment of a `ToggleButtonGroup` and of a `ThemeSwitch` shows its focus ring, which the fill covered before.
+- e4289f2: Improved: A `Skeleton` shows on every surface, also in a filled `Card`, where it was invisible before.
+- e4289f2: Improved: The track of `ProgressBar`, `Meter` and the compact `Stepper` shows on every surface, also in a filled `Card`, where it was invisible before.
+- @med-o/design-tokens@0.42.0
+
 ## 0.41.0
 
 _Released 2027-01-01_
