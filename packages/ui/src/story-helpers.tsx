@@ -260,7 +260,7 @@ export function contrastOn(color: string, surface: string) {
 /**
  * What a screen reader says when it reads `root` from top to bottom: one phrase per element with role, name, state
  * and description – computed by the Virtual Screen Reader from the W3C mappings (accname, html-aam, core-aam).
- * The automated screen reader test of simple components (Guides / Screen reader testing) compares it with the
+ * The automated screen reader test of simple components (design.med-o.de, Screen reader testing) compares it with the
  * expected phrases. Real screen readers word it their own way; the meaning is the same.
  */
 export async function spokenPhrases(root: HTMLElement) {

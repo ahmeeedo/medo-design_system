@@ -50,7 +50,7 @@ const meta = {
         dont: ['Load rows without end when there is something below the list.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then into the pagination with the next element.', '“Pagination, navigation”, “81–100 of 380”, then a list with “Previous page, button”.'],

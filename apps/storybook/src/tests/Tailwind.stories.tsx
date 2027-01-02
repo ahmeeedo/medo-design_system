@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@med-o/ui';
 
-/** The examples of Guides / Tailwind (Tailwind.mdx). Also in the visual check. */
+/** The Tailwind theme in use: utilities from the tokens beside the components. */
 const meta = {
-  title: 'Guides/Tailwind',
-  // Keeps the URL of the former “Usage” group (…/usage-tailwind--docs).
-  id: 'usage-tailwind',
+  title: 'Tests/Tailwind',
+  tags: ['!dev'],
   parameters: { layout: 'centered' },
 } satisfies Meta;
 

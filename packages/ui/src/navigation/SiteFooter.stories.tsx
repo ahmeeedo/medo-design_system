@@ -137,7 +137,7 @@ const meta = {
         dont: ['Put a link into the footer alone when people need it to use the site.', 'Repeat the whole sitemap. A footer shows the way to the main places.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Large”, then jump to the next landmark.', '“Footer, navigation”.'],

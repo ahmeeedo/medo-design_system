@@ -96,7 +96,7 @@ const meta = {
         dont: ['Show with a check what is selected.', 'Use more than one submenu level.', 'Hide an important action that is nowhere else.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button with the next element.', '“More actions for Q3-Report.pdf, button” with “menu”, “submenu” or “collapsed”.'],

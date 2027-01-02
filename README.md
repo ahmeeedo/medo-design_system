@@ -5,7 +5,7 @@
 An open-source design system for digital products: tokens, styles and React components.
 Light and Dark, responsive, WCAG 2.2 AA.
 
-**Documentation and live examples: [design.med-o.de](https://design.med-o.de)**. Every component has a playground, its variants and the rules for using it.
+**Documentation: [design.med-o.de](https://design.med-o.de)**, with guidelines, live examples and patterns. **Every variant with its code: [storybook.med-o.de](https://storybook.med-o.de)**.
 
 | Package | Contents |
 | --- | --- |
@@ -67,7 +67,7 @@ Tailwind CSS v3 is not supported: it processes `@layer` itself, so the styles of
 </div>
 ```
 
-Only system values exist: Tailwind's own colors, text sizes, shadows, radii and widths are removed, and a removed class creates no CSS. All classes, what replaces the defaults and the rules: [Guides / Tailwind](https://design.med-o.de/?path=/docs/usage-tailwind--docs).
+Only system values exist: Tailwind's own colors, text sizes, shadows, radii and widths are removed, and a removed class creates no CSS. All classes, what replaces the defaults and the rules: [Styling](https://design.med-o.de/docs/guides/styling).
 
 ### React components
 
@@ -132,7 +132,7 @@ The tokens follow the operating system. Force a theme with `data-theme` on `<htm
 <html data-theme="dark">  <!-- "light" | "dark" | no attribute = system -->
 ```
 
-With “Increase contrast” in the system settings (`prefers-contrast: more`) secondary text and borders get stronger on content surfaces; the token build checks the allowed text / background pairs in this mode too. Nothing to set up. Values: [Guides / Theming](https://design.med-o.de/?path=/docs/guides-theming--docs).
+With “Increase contrast” in the system settings (`prefers-contrast: more`) secondary text and borders get stronger on content surfaces; the token build checks the allowed text / background pairs in this mode too. Nothing to set up. Values: [Theming](https://design.med-o.de/docs/guides/theming).
 
 ### Responsive layout tokens
 
@@ -169,9 +169,9 @@ Buttons also work as plain HTML (`:hover`, `:active`, `:focus-visible`, `:disabl
 
 ## Components
 
-Live examples and all props: [design.med-o.de](https://design.med-o.de).
+Guidelines and live examples: [design.med-o.de](https://design.med-o.de/docs/components). All props and variants: [storybook.med-o.de](https://storybook.med-o.de).
 
-Status: **Experimental** means that the API may still change. **Beta** is complete and tested automatically, the manual checks are open. **Stable** passes the whole checklist, including real screen readers. **Deprecated** will be removed. Levels and checklist: [Guides / Component status](https://design.med-o.de/?path=/docs/guides-component-status--docs).
+Status: **Experimental** means that the API may still change. **Beta** is complete and tested automatically, the manual checks are open. **Stable** passes the whole checklist, including real screen readers. **Deprecated** will be removed. Levels and checklist: [Component status](https://design.med-o.de/docs/overview/component-status).
 
 | Component | Status | Notes |
 | --- | --- | --- |
@@ -248,11 +248,11 @@ A video player and ready-made marketing sections (hero, pricing) are not part of
 - Focus is always visible (`:focus-visible`), with a fallback for the high contrast mode of the operating system (`forced-colors`).
 - Motion uses interruptible spring transitions (`--medo-motion-spring-*`). With `prefers-reduced-motion` only cross-fades remain.
 - Every story is checked with axe (Chromium, Light and Dark), and every interactive component has an interaction test (keyboard, focus, pointer) that runs in Chromium, WebKit and Firefox. All run in CI.
-- Not yet tested systematically: screen readers and real mobile devices. Test status: [Foundations / Accessibility](https://design.med-o.de/?path=/docs/foundations-accessibility--docs).
+- Not yet tested systematically: screen readers and real mobile devices. Test status: [Accessibility](https://design.med-o.de/docs/foundations/accessibility).
 
 ## Support and versioning
 
-Details and examples: [Guides / Versioning & support](https://design.med-o.de/?path=/docs/guides-versioning-support--docs).
+Details and examples: [Versioning and support](https://design.med-o.de/docs/guides/versioning-and-support).
 
 **Browsers.** Three separate promises:
 
@@ -293,7 +293,7 @@ npm run storybook   # http://localhost:6006
 | `npm run test:webkit` | The same tests in WebKit (Safari's engine), Light, without screenshots. Once before: `npx playwright install webkit` |
 | `npm run test:firefox` | The same tests in Firefox, Light, without screenshots. Once before: `npx playwright install firefox` |
 | `npm run test:visual` | Screenshot of every documented story, Light and Dark, against the references. Meaningful in CI only (fonts render differently on every OS) |
-| `npm run test:consumers` | Packs both packages like npm and builds a fresh Vite app and a fresh Next.js app with the code of “Your first page”. Needs network access. |
+| `npm run test:consumers` | Packs both packages like npm and builds a fresh Vite app and a fresh Next.js app with the code in `scripts/consumers`. Needs network access. |
 | `npm run build:packages` | Builds `@med-o/design-tokens` and `@med-o/ui` for npm |
 | `npm run build-storybook` | Builds Storybook as a static site (`apps/storybook/storybook-static`) |
 | `npm run changeset` | Describes a change for the next release (see [Contributing](#contributing)) |
@@ -303,7 +303,7 @@ Project structure:
 ```
 packages/tokens     @med-o/design-tokens: DTCG source tokens (src/) and the Style Dictionary build (build.mjs)
 packages/ui         @med-o/ui: one folder per component: React component, CSS and stories
-apps/storybook      Documentation site: foundations, guides, patterns, Storybook and test configuration
+apps/storybook      Storybook: the components with their variants, and the test configuration
 ```
 
 ## Contributing
@@ -317,7 +317,7 @@ Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system
 - **Attributes.** A component hands the rest of its props to its outermost element, so `id`, `ref` and data attributes arrive (`RootProps` in `packages/ui/src/utils/rootProps.ts`). `npm test` goes through everything that is exported.
 - **Accessibility.** WCAG 2.2 AA, visible `:focus-visible`, `forced-colors` fallback, `prefers-reduced-motion`.
 - **Stories.** Every component has stories for its variants, sizes and states, Light and Dark, and an interaction test for interactive behavior. The playground renders from its args, and every control must change what you see.
-- **Docs.** Every component page has Usage, Playground, Accessibility and Styling; every prop has a description: JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the sections and interaction tests, `npm run check:docs` the descriptions.
+- **Docs.** Every component has a Playground in Storybook and brings its texts for the docs site in its story file (`parameters.medo`: usage, a11y, styling); every prop has a description: JSDoc in the component, React Aria props shared in `apps/storybook/.storybook/prop-docs.ts`. `npm test` checks the texts and interaction tests, `npm run check:docs` the descriptions.
 - **Tests pass.** Run `npm test` before you open a pull request. CI runs one job per question: `test` (token rules, then the same tests; red means a bug), `visual` (screenshots; red means the look changed), `webkit` and `firefox` (the other engines; one retry, flaky stories are listed in the summary) `build` (packages, size limits, a fresh Vite and Next.js app) and `docs` (the docs build; every prop described). `main` changes only through pull requests with all checks green.
 - **Visual check.** CI compares a screenshot of every documented story, Light and Dark, with its reference in `apps/storybook/__screenshots__/`. On a mismatch the workflow run has the actual and diff images as artifact `screenshot-diffs`. If the change is intended, run the workflow **Update screenshots** on your branch (Actions, Update screenshots, Run workflow); it commits the new references. References are made in CI only, because fonts render differently on every OS. Stories that cannot be stable (live timers) set `tags: ['!visual']`.
 - **Changesets.** If your change affects a published package, run `npm run changeset` and commit the generated file. It sets the version bump (patch, minor, major) and the changelog entry. One changeset per change, written like this:
@@ -336,10 +336,10 @@ Everything starts with an [issue](https://github.com/ahmeeedo/medo-design_system
   Update: if you pass your own language to `MessagesProvider`, add them.
   ```
 
-  - The first line starts with `New:`, `Improved:` or `Fixed:` and names the component in backticks (`` `Stepper` ``). What's new groups the entry and links the component's page from it. Keep it to one short sentence.
+  - The first line starts with `New:`, `Improved:` or `Fixed:` and names the component in backticks (`` `Stepper` ``). The [changelog](https://design.med-o.de/docs/overview/changelog) groups the entry and links the component's page from it. Keep it to one short sentence.
   - Then the details: short paragraphs or a list.
-  - A breaking change ends with `**Breaking:**` (what changed) and `Update:` (what to do). A note in brackets is fine: `**Breaking (types only):**`. What's new lists it first, under “Before you update”; `npm test` fails on any other spelling.
-- **Status.** A new component starts as `status:experimental` (tag in the meta of its stories). It becomes Stable only when it passes the checklist in Guides / Component status. The pull request template lists the same points. Change the status in the tag and in the table above; the test “Status” compares them.
+  - A breaking change ends with `**Breaking:**` (what changed) and `Update:` (what to do). A note in brackets is fine: `**Breaking (types only):**`. The changelog lists it first, under “Before you update”; `npm test` fails on any other spelling.
+- **Status.** A new component starts as `status:experimental` (tag in the meta of its stories). It becomes Stable only when it passes the checklist on [Component status](https://design.med-o.de/docs/overview/component-status). The pull request template lists the same points. Change the status in the tag and in the table above; the test “Status” compares them.
 - **Deprecate before you remove.** Mark the old API `@deprecated` with its replacement, keep it working for the time given in [Support and versioning](#support-and-versioning), and remove it in a later release.
 
 Token values come from the design library and are generated (see [Maintaining](#maintaining)). To propose a token change, open an issue.
@@ -369,11 +369,11 @@ Versions and changelogs are managed with [Changesets](https://github.com/changes
 
 1. Pull requests add changesets (`npm run changeset`).
 2. When all checks are green on `main`, the Release workflow opens a “Version Packages” pull request with the new versions and changelogs, each version with its release date (`npm run version-packages`). It collects every changeset until you merge it, so there is one release for several changes.
-3. Merging it publishes both packages to npm with provenance (npm trusted publishing, no token stored in GitHub), then deploys the documentation.
+3. Merging it publishes both packages to npm with provenance (npm trusted publishing, no token stored in GitHub), then deploys Storybook and tells the docs site, which updates itself.
 
-### Deploy the documentation
+### Deploy Storybook
 
-design.med-o.de shows the released version. The workflow **Deploy docs** builds the `Dockerfile` into the image `ghcr.io/ahmeeedo/medo-design-system-docs` (tags: version, `sha-<commit>`, `latest`) and starts the deploy on the server through a webhook, after every release, and after pushes without pending changesets (docs and CI changes). While changesets wait for a release, the documentation stays on the released version. Rollback: run an earlier version tag on the server.
+storybook.med-o.de shows the released version. The docs site, design.med-o.de, has its own repository: [ahmeeedo/design.med-o.de](https://github.com/ahmeeedo/design.med-o.de). The workflow **Deploy docs** builds the `Dockerfile` into the image `ghcr.io/ahmeeedo/medo-design-system-docs` (tags: version, `sha-<commit>`, `latest`) and starts the deploy on the server through a webhook, after every release, and after pushes without pending changesets (docs and CI changes). While changesets wait for a release, Storybook stays on the released version. Rollback: run an earlier version tag on the server.
 
 Locally, the `Dockerfile` builds Storybook and serves it with nginx on port 80:
 

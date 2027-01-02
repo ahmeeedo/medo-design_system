@@ -51,7 +51,7 @@ const meta = {
         dont: ['Show both forms at the same time.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the list of sections with the next element.', 'Its title with “navigation”, a list with 5 items, then the first section as a link.'],

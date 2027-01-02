@@ -73,7 +73,7 @@ const meta = {
         dont: ['Change the label or icon to show the state.', 'Mix single and multiple selection in one group.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button with the next element.', '“Favorite, toggle button, not pressed”. VoiceOver and TalkBack may say “button” and “off” or “not selected”.'],

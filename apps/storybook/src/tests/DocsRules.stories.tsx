@@ -1,12 +1,14 @@
+/// <reference types="vite/client" />
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { unparsedBreaking } from '../docs-blocks/Changelog';
+import tokensLog from '../../../../packages/tokens/CHANGELOG.md?raw';
+import uiLog from '../../../../packages/ui/CHANGELOG.md?raw';
 
 /**
- * Docs rules (Guides / Component status, “Docs”): every component page has Usage, a Playground, Accessibility and
- * Styling, and every interactive component has an interaction test. That every prop in the Playground has a
- * description is checked on the built pages (scripts/check-docs.mjs) – Vitest runs without Storybook's docgen.
- * Every breaking change in the CHANGELOGs follows the format, so What's new lists it under “Before you update”.
+ * Docs rules: every component brings its data for the docs site (Usage, Accessibility and Styling in parameters.medo)
+ * and a Playground, and every interactive component has an interaction test. That every prop has a description is
+ * checked on the built pages (scripts/check-docs.mjs) – Vitest runs without Storybook's docgen.
+ * Every breaking change in the CHANGELOGs follows the format, so the changelog on the docs site lists it first.
  * Tests only – hidden from the sidebar (`!dev`).
  */
 const meta = {
@@ -67,7 +69,15 @@ export const Sections: Story = {
   },
 };
 
-/** Every breaking change in the CHANGELOGs is recognized – else “Before you update” and “Only breaking” miss it. */
+/** Paragraphs that look like a breaking change but do not match the format: the docs site would miss them. */
+const unparsedBreaking = [uiLog, tokensLog].flatMap((log) =>
+  log
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter((block) => /^\*\*[^*]*\b(?:breaking|behaviou?r change)/i.test(block) && !/^\*\*(?:Breaking|Behaviour change)(?: \([^)]+\))?:\*\*/.test(block))
+    .map((block) => block.split('\n')[0]),
+);
+
 export const BreakingChanges: Story = {
   name: 'Breaking changes in the changelog',
   render: () => <div />,

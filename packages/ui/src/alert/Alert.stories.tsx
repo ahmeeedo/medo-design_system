@@ -78,7 +78,7 @@ const meta = {
         ],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then through the alert with the next element.', '“New export format”, then “You can now export reports as CSV.” The icon is not read.'],

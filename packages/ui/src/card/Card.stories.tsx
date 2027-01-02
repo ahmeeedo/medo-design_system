@@ -90,7 +90,7 @@ const meta = {
         dont: ['Put a link Card into a link Card.', 'Mix many variants on one page.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then through the card with the next element.', 'The title as a heading of level 3, then the subtitle and the text.'],

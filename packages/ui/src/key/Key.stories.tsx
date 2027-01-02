@@ -32,7 +32,7 @@ const meta = {
         dont: ['Put a plus sign between keys that are held together.', 'Show a shortcut on a phone, where there are no keys to press.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the next element.', '“Esc”.'],

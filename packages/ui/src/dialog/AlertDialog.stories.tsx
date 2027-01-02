@@ -76,7 +76,7 @@ const meta = {
         dont: ['Ask before everyday actions. People stop reading it.', 'Add a close button. The two answers are the way out.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button “Delete file” and activate it.', '“Delete Q3-Report.pdf?”, “alert dialog” or “dialog”, then the text of the consequences.'],

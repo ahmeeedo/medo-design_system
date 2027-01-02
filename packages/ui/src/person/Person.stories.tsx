@@ -42,7 +42,7 @@ const meta = {
         dont: ['Put more than one fact into the second line.', 'Give a name less room than it needs when the layout is yours to decide.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the next element.', '“Anna Schmidt”, then “Product designer”. The picture is skipped.'],

@@ -1,10 +1,10 @@
-// Checks on the built docs site:
+// Checks on the built Storybook:
 //  1. Every prop in a Playground table has a description – what readers actually see.
 //  2. The Storybook UI still has the elements our styles in .storybook/manager.ts hang on. Storybook's class names
 //     are not a public API; after a Storybook update a missing one fails here instead of the sidebar losing its look.
 // Vitest runs without Storybook's docgen, so this check needs the static build (npm run check:docs builds it first).
 // A missing description: JSDoc on the prop in the component, or – for a React Aria prop used in many components –
-// apps/storybook/.storybook/prop-docs.ts. The other docs rules run with npm test (Tests/Docs rules).
+// apps/storybook/.storybook/prop-docs.ts. The other rules run with npm test (Tests/Docs rules).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -58,7 +58,6 @@ const uiAnchors = [
   "#storybook-explorer-menu .sidebar-item[data-selected='true']",
   '#storybook-explorer-menu .sidebar-subheading',
   '#storybook-explorer-menu .sidebar-subheading-action',
-  '#storybook-explorer-menu :is(#foundations, #guides, #patterns)',
   '.search-field input',
   '.sidebar-header button',
   "[role='toolbar'] button",

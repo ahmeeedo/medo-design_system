@@ -44,7 +44,7 @@ const meta = {
         dont: ['Use the small size for a Rating Field. Stars of 16 px are for showing a value.', 'Ask for a rating and show the average with the same stars side by side.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the next element.', '“4.5 of 5 stars, image”.'],

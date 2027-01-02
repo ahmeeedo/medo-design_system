@@ -56,7 +56,7 @@ const meta = {
         dont: ['Force several columns on a phone. Cards get too narrow to read.', 'Use a grid for a single row of buttons or tags.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the grid with the next element.', 'A list with the number of cards, then the title of the first card as a heading.'],

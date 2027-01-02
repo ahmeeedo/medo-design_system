@@ -52,22 +52,14 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
-          'Introduction',
-          "What's new",
-          'Foundations',
-          ['Colors', 'Typography', 'Spacing & sizes', 'Elevation & motion', 'Icons', 'Accessibility', 'Content', 'Long content'],
-          'Guides',
-          ['Theming', 'Languages', 'Tailwind', 'Versioning & support', 'Component status', 'Screen reader testing'],
-          'Patterns',
-          ['Account', 'Form', 'Multi-step form', 'Search', 'Delete'],
           'Components',
-          ['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display'],
+          ['Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display', 'Layout'],
         ],
       },
     },
   },
   // The providers an app sets once at the root:
-  // – I18nProvider: every example in English, whatever the browser language. Guides / Languages shows English and German.
+  // – I18nProvider: every example in English, whatever the browser language. The tests also run in German.
   // – RouterProvider: links in examples have real paths (“/terms”) but do not leave the story – a click is logged in the
   //   Actions panel. External links with target="_blank" open as usual.
   decorators: [(Story) => createElement(I18nProvider, { locale }, createElement(RouterProvider, { navigate: action('navigate') }, createElement(Story)))],

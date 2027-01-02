@@ -79,7 +79,7 @@ const meta = {
         dont: ['Open it on hover.', 'Open a Popover from a Popover.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the button “Filter” with the next element.', '“Filter, button, collapsed”. Some screen readers add “dialog”.'],

@@ -84,7 +84,7 @@ const meta = {
         dont: ['Write a verb. A Tag then looks like a Button.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the first tag with the next element.', 'The name of the group, then the first tag.'],

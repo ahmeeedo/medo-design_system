@@ -10,7 +10,6 @@ const fontFiles = (pkg: string) => join(dirname(require.resolve(`${pkg}/package.
 
 const config: StorybookConfig = {
   stories: [
-    '../src/**/*.mdx',
     '../src/**/*.stories.@(ts|tsx)',
     // Components live in their packages, next to the code.
     '../../../packages/ui/src/**/*.stories.@(ts|tsx)',

@@ -5,7 +5,7 @@ import uiIndex from '../../../../packages/ui/src/index.ts?raw';
 import { STATUS, STATUSES, type Status } from '../../.storybook/status';
 
 /**
- * Component status (Guides / Component status): every component has exactly one tag `status:<level>` in the meta of
+ * Component status (design.med-o.de, Component status): every component has exactly one tag `status:<level>` in the meta of
  * its stories, and the README's component table says the same. Tests only – hidden from the sidebar (`!dev`).
  */
 const meta = {

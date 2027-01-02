@@ -51,7 +51,7 @@ const meta = {
         dont: ['Add margins to the children to change a distance.', 'Use a wide gap inside a card, or a narrow one between sections.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then through the items with the next element.', 'The items in the order you see them. The Stack itself is not read.'],

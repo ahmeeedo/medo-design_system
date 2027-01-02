@@ -100,7 +100,7 @@ const meta = {
           'While `isLoading`, the list is marked busy (`aria-busy`) and the loading row is announced as a status.',
           'Below 640 px the list opens in a Bottom Sheet with its own search field.',
         ],
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the field.', '“Assignee”, combo box (or edit text), the value “Anna Müller”, then the description “Type a name …”.'],

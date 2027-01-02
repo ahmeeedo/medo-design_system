@@ -104,7 +104,7 @@ const meta = {
         dont: ['Write only “No data”.', 'Show it while content is still loading.', 'Offer two main actions.'],
       },
       a11y: {
-        // Manual test with NVDA, VoiceOver and TalkBack (Guides / Screen reader testing).
+        // Manual test with NVDA, VoiceOver and TalkBack (design.med-o.de, Screen reader testing).
         screenReader: {
           steps: [
             ['Go to the heading “Playground”, then to the empty state with the next element.', '“No projects yet” as a heading, then the text. The icon is not read.'],
