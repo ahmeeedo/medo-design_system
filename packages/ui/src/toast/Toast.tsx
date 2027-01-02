@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { X } from 'lucide-react';
 import { useMessages } from '../i18n/I18n';
+import type { RootProps } from '../utils/rootProps';
 
 /*
  * React Aria's Toast is still marked UNSTABLE. Only this file imports it, so an API change
@@ -152,7 +153,7 @@ function closeOnEscape(el: HTMLElement | null, key: string) {
   return () => el.removeEventListener('keydown', onKeyDown);
 }
 
-export interface ToastRegionProps {
+export interface ToastRegionProps extends RootProps<HTMLDivElement> {
   /** Accessible name of the landmark. Default: “Notifications” (localized by React Aria). */
   'aria-label'?: string;
   /** Accessible name of the close buttons. Default: “Close” (localized by React Aria). */

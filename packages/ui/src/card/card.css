@@ -7,6 +7,8 @@
  *     <div class="medo-card__main">
  *       <div class="medo-card__header">
  *         <div class="medo-card__heading"><h3 class="medo-card__title">…</h3><p class="medo-card__subtitle">…</p></div>
+ *           or, with something that belongs to the title, in place of the h3:
+ *           <div class="medo-card__title-row"><h3 class="medo-card__title">…</h3><div class="medo-card__title-action">…</div></div>
  *         <div class="medo-card__header-actions">…</div>
  *       </div>
  *       <div class="medo-card__body">…</div>
@@ -95,17 +97,35 @@
   padding: var(--_pad);
 }
 
+/* The actions stand beside the title while it keeps enough room for its words, and below it in a narrower card. */
 .medo-card__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--medo-space-4);
+  gap: var(--medo-space-2) var(--medo-space-4);
 }
 
 .medo-card__heading {
   display: grid;
+  flex: 1 1 var(--medo-size-width-xs);
   gap: var(--medo-space-1);
   min-inline-size: 0;
+}
+
+.medo-card__title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--medo-space-1);
+  min-inline-size: 0;
+}
+
+/* As high as the first line of the title and centered on it. A button is a little higher and reaches beyond it. */
+.medo-card__title-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: 1lh;
+  font: var(--medo-typography-heading-sm);
 }
 
 .medo-card__title {
@@ -165,7 +185,7 @@
 }
 
 /* Buttons and other controls stay clickable above the link. */
-.medo-card :is(.medo-card__header-actions, .medo-card__footer, .medo-card__body) :is(a, button, input, select:not(.medo-select__native), textarea, [tabindex]) {
+.medo-card :is(.medo-card__title-action, .medo-card__header-actions, .medo-card__footer, .medo-card__body) :is(a, button, input, select:not(.medo-select__native), textarea, [tabindex]) {
   position: relative;
   z-index: 1;
 }

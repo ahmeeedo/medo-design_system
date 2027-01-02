@@ -193,6 +193,10 @@
     background-color: Highlight;
     color: HighlightText;
   }
+  /* The colors of the parts are not replaced here either, so they take the color of the highlight. */
+  .medo-menu-item:is([data-focused], [data-hovered]) :is(.medo-menu-item__icon, .medo-menu-item__chevron, .medo-menu-item__check, .medo-menu-item__shortcut) {
+    color: inherit;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

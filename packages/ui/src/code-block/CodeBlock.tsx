@@ -5,6 +5,7 @@ import { CopyButton } from '../copy-button/CopyButton';
 import { Tab, TabList, TabPanel, Tabs } from '../tabs/Tabs';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 
 /** Role of a piece of code. Each role has its color token: code/keyword, code/string … Plain code has no role. */
@@ -32,7 +33,7 @@ interface CodeContentProps {
   highlightLines?: number[];
 }
 
-export interface CodeBlockProps extends CodeContentProps {
+export interface CodeBlockProps extends CodeContentProps, RootProps<HTMLElement> {
   /** File name or language above the code (“app/layout.tsx”). Also names the scroll area for screen readers. */
   title?: string;
   /** Shows the copy button. */
@@ -49,10 +50,22 @@ export interface CodeBlockProps extends CodeContentProps {
  * Syntax colors come from `highlight()` in `@med-o/ui/highlight` (Shiki) – call it at build time or in a
  * server component and pass the result as `tokens`, so no highlighting code reaches the browser.
  */
-export function CodeBlock({ title, copyable = true, className, 'aria-label': ariaLabel, ...content }: CodeBlockProps) {
-  const copy = copyable && <CodeCopy code={content.code} />;
+export function CodeBlock({
+  title,
+  copyable = true,
+  className,
+  'aria-label': ariaLabel,
+  code,
+  language,
+  tokens,
+  lineNumbers,
+  highlightLines,
+  ...props
+}: CodeBlockProps) {
+  const content = { code, language, tokens, lineNumbers, highlightLines };
+  const copy = copyable && <CodeCopy code={code} />;
   return (
-    <figure className={cx('medo-code-block', !title && 'medo-code-block--bare', className)} data-language={content.language}>
+    <figure {...props} className={cx('medo-code-block', !title && 'medo-code-block--bare', className)} data-language={language}>
       {title && (
         <div className="medo-code-block__header">
           <figcaption className="medo-code-block__title">{title}</figcaption>
@@ -74,7 +87,7 @@ export interface CodeBlockTab extends CodeContentProps {
   label: string;
 }
 
-export interface CodeBlockTabsProps {
+export interface CodeBlockTabsProps extends RootProps<HTMLDivElement> {
   /** Variants of the same code, one tab each (npm / pnpm / yarn, Vite / Next.js). 2–4 tabs. */
   items: CodeBlockTab[];
   /** Names the tabs (“Package manager”). Required, because the tabs have no visible heading. */
@@ -106,6 +119,7 @@ export function CodeBlockTabs({
   onSelectionChange,
   className,
   'aria-label': ariaLabel,
+  ...props
 }: CodeBlockTabsProps) {
   const [own, setOwn] = useState(defaultSelectedKey ?? items[0]?.id);
   const current = selectedKey ?? own;
@@ -115,7 +129,7 @@ export function CodeBlockTabs({
     onSelectionChange?.(String(key));
   };
   return (
-    <div className={cx('medo-code-block', 'medo-code-block--tabs', className)} data-language={selected?.language}>
+    <div {...props} className={cx('medo-code-block', 'medo-code-block--tabs', className)} data-language={selected?.language}>
       <Tabs selectedKey={current} onSelectionChange={change}>
         <div className="medo-code-block__header">
           <TabList aria-label={ariaLabel}>

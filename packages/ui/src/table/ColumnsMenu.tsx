@@ -5,6 +5,7 @@ import { Button } from '../button/Button';
 import { Checkbox, CheckboxGroup } from '../checkbox/Checkbox';
 import { Popover, PopoverTrigger } from '../popover/Popover';
 import { useMessages } from '../i18n/I18n';
+import type { RootProps } from '../utils/rootProps';
 
 export interface ColumnOption {
   /** The `id` of the Column. */
@@ -15,7 +16,7 @@ export interface ColumnOption {
   isLocked?: boolean;
 }
 
-export interface ColumnsMenuProps {
+export interface ColumnsMenuProps extends RootProps<HTMLButtonElement> {
   /** All columns that can be shown, in table order. */
   columns: ColumnOption[];
   /** Ids of the visible columns. */
@@ -32,14 +33,14 @@ export interface ColumnsMenuProps {
  * Columns menu – shows or hides table columns. A ghost button sm in the
  * table toolbar opens a Popover sm with checkboxes; locked columns stay visible. Render only the visible columns.
  */
-export function ColumnsMenu({ columns, visibleColumns, onVisibleColumnsChange, label: labelProp, title: titleProp }: ColumnsMenuProps) {
+export function ColumnsMenu({ columns, visibleColumns, onVisibleColumnsChange, label: labelProp, title: titleProp, ...props }: ColumnsMenuProps) {
   const m = useMessages();
   const label = labelProp ?? m.table.columns;
   const title = titleProp ?? m.table.showColumns;
   const locked = columns.filter((c) => c.isLocked).map((c) => c.id);
   return (
     <PopoverTrigger>
-      <Button variant="ghost" size="sm" startIcon={<Columns3 />}>
+      <Button {...props} variant="ghost" size="sm" startIcon={<Columns3 />}>
         {label}
       </Button>
       <Popover size="sm" aria-label={title}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useRef, type ReactNode } from 'react';
+import { useContext, useRef, type ReactNode, type Ref } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger,
@@ -16,13 +16,14 @@ import { ActionButton, useInitialFocus, type DialogAction } from '../dialog/shar
 import { IconButton } from '../icon-button/IconButton';
 import { Link } from '../link/Link';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
 /** Opens a Popover from a trigger on a press (React Aria DialogTrigger). The trigger is pressed and aria-expanded while open. */
 export const PopoverTrigger = DialogTrigger;
 
-export interface PopoverProps {
+export interface PopoverProps extends RootProps<HTMLElement> {
   /** Header with title and close button. Use it when the content needs a title or holds a form. */
   title?: ReactNode;
   /** Required without a title: names the popover. */
@@ -60,6 +61,7 @@ export function Popover({
   overlay = 'auto',
   placement = 'bottom start',
   className,
+  ...props
 }: PopoverProps) {
   const m = useMessages();
   const cancelLabel = cancelLabelProp ?? m.common.cancel;
@@ -71,6 +73,8 @@ export function Popover({
   if (overlay === 'sheet' || (overlay === 'auto' && mobile)) {
     return (
       <BottomSheet
+        {...props}
+        ref={props.ref as Ref<HTMLDivElement>}
         title={title ?? ariaLabel}
         closeLabel={closeLabel}
         className={className}
@@ -92,7 +96,7 @@ export function Popover({
   }
 
   return (
-    <AriaPopover placement={placement} offset={8} containerPadding={16} className={cx('medo-popover', `medo-popover--${size}`, className)}>
+    <AriaPopover {...props} placement={placement} offset={8} containerPadding={16} className={cx('medo-popover', `medo-popover--${size}`, className)}>
       <PopoverDialog aria-label={title ? undefined : ariaLabel}>
         {({ close }) => (
           <>
@@ -139,7 +143,7 @@ function SheetBody({ children }: { children: (close: () => void) => ReactNode })
   return <div className="medo-popover__sheet-body">{children(() => state?.close())}</div>;
 }
 
-export interface ToggletipProps {
+export interface ToggletipProps extends RootProps<HTMLButtonElement> {
   /** Required. Names the info button and the toggletip after the topic (“About billing email”). */
   'aria-label': string;
   /** One or two short sentences. Text only. */
@@ -154,10 +158,10 @@ export interface ToggletipProps {
  * Opens on click, so it works with touch, keyboard and screen readers – unlike a tooltip.
  * Esc or a click outside closes it. Stays a popover on mobile (full width minus 16 px).
  */
-export function Toggletip({ 'aria-label': label, children, link, className }: ToggletipProps) {
+export function Toggletip({ 'aria-label': label, children, link, className, ...props }: ToggletipProps) {
   return (
     <DialogTrigger>
-      <IconButton className="medo-keep-size" variant="ghost" size="sm" icon={<Info />} aria-label={label} tooltip={false} />
+      <IconButton {...props} className="medo-keep-size" variant="ghost" size="sm" icon={<Info />} aria-label={label} tooltip={false} />
       <AriaPopover placement="bottom start" offset={8} containerPadding={16} className={cx('medo-popover', 'medo-toggletip', className)}>
         <AriaDialog aria-label={label} className="medo-popover__dialog medo-toggletip__dialog">
           <div className="medo-toggletip__text">{children}</div>

@@ -59,7 +59,7 @@ const meta = {
           'For a number people work out themselves, such as an amount: use a Number Field.',
         ],
         do: [
-          'Say above the field where the code was sent, and that it is checked as soon as it is complete.',
+          'Say in the description below the field where the code was sent, and that it is checked as soon as it is complete.',
           'Offer a way to get a new code right below the field.',
           'Keep the button that sends the form, so people can try again when the check fails.',
           'Use two groups for six or eight characters when people read the code off another screen.',
@@ -73,20 +73,22 @@ const meta = {
             ['Go to the heading “Playground”, then to the field.', '“Code, edit” with “We sent it to anna@example.com. The code is checked as soon as it is complete.”'],
             ['Type 4, 8, 2, 9.', 'Each digit as it is typed. The field is one text field, not four.'],
             ['Go to the heading “When the code is complete” and type 4829 into its field.', '“Checking the code”, then “The code is right”.'],
-            ['Type 1111 into the same field.', '“Checking the code”, then the field is invalid with “This code is not right. Check it or get a new one.”'],
+            ['Type 1111 into the same field.', '“Checking the code”, then “This code is not right. Check it or get a new one.” The field is invalid.'],
           ],
         },
         keyboard: [
           ['Tab', 'Moves to the field. It is one stop, whatever the number of places.'],
-          ['Characters', 'Fill the places from the start. Characters the field does not take are left out.'],
-          ['Backspace', 'Removes the last character.'],
+          ['Characters', 'Fill the places from the start. Characters the field does not take are left out. On a place that is filled the new character replaces the old one.'],
+          ['Left arrow, Right arrow', 'Move from place to place, to correct a character in the middle. A press on a place does the same.'],
+          ['Home, End', 'Move to the first place, or behind the last character.'],
+          ['Backspace', 'Removes the last character, or the one on the place people moved to.'],
           ['Paste', 'Fills all places at once. Spaces and dashes of the pasted code are left out.'],
         ],
         notes: [
           'The field is one text input. The places only draw its characters and are hidden from screen readers.',
           'A phone offers the code from a text message above the keys, and password managers can fill it (`autocomplete="one-time-code"`).',
           'Digits bring up the number keys of a phone.',
-          'A field that sends its form by itself says so: screen readers hear “The code is checked as soon as it is complete.” with the field. Say it in the text above the field too.',
+          'A field that sends its form by itself says so: screen readers hear “The code is checked as soon as it is complete.” with the field. Say it in the description too.',
           'While the code is checked, the field is read-only and a status says “Checking the code”. The result is announced the same way.',
           'A wrong code stays in the field. The message says what to do.',
           'On a phone the places are 48 px. A long code shares the width of the screen.',
@@ -99,7 +101,7 @@ const meta = {
           ['medo-code-field--md, medo-code-field--lg', 'Places of 40 or 48 px.'],
           ['medo-code-field__box', 'Holds the input and the places.'],
           ['medo-code-field__place', 'One place. `data-filled`, `data-active` and `data-caret` say what it shows.'],
-          ['medo-code-field__status', 'What the check says: “Checking the code” or “The code is right”.'],
+          ['medo-code-field__status', 'What the check says: “Checking the code” or “The code is right”. The message of a wrong code stands here only for screen readers.'],
         ],
         states: ['data-invalid', 'data-disabled', 'data-readonly', 'data-checking'],
       },
@@ -366,13 +368,6 @@ export const Test: Story = {
       await expect(onComplete).not.toHaveBeenCalled();
     });
 
-    await step('the caret stays after the last character, so a place always shows where the next one goes', async () => {
-      await userEvent.keyboard('{Home}');
-      await waitFor(() => expect(input.selectionStart).toBe(2));
-      await userEvent.keyboard('{ArrowLeft}');
-      await waitFor(() => expect(input.selectionStart).toBe(2));
-    });
-
     await step('the last character reports the code once; no more is taken', async () => {
       await userEvent.keyboard('29');
       await expect(onComplete).toHaveBeenCalledTimes(1);
@@ -413,6 +408,101 @@ export const Test: Story = {
   },
 };
 
+/** The press of a finger or a mouse on a place. The field lies over all of them, so it gets the press with its position. */
+const pressOn = (user: { pointer: (input: { keys: string; target: Element; coords: { clientX: number; clientY: number } }[]) => Promise<unknown> }, input: Element, place: Element) => {
+  const { left, top, width, height } = place.getBoundingClientRect();
+  return user.pointer([{ keys: '[MouseLeft]', target: input, coords: { clientX: left + width / 2, clientY: top + height / 2 } }]);
+};
+const active = (root: Element) => places(root).findIndex((p) => p.hasAttribute('data-active'));
+
+export const CorrectTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: correcting a character',
+  tags: ['!autodocs'],
+  render: () => (
+    <div style={stack}>
+      <CodeField label="Boxes" length={6} onComplete={onComplete} />
+      <CodeField label="Lines" variant="lines" length={6} characters="alphanumeric" onComplete={onComplete} />
+      <CodeField label="One field" variant="field" length={6} onComplete={onComplete} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    for (const name of ['Boxes', 'Lines']) {
+      const input = canvas.getByRole('textbox', { name }) as HTMLInputElement;
+      const field = input.closest('.medo-code-field')!;
+      onComplete.mockClear();
+
+      await step(`${name}: the arrow keys, Home and End move the ring over the places`, async () => {
+        await userEvent.click(input);
+        await userEvent.keyboard('1289');
+        await expect(active(field)).toBe(4);
+        await userEvent.keyboard('{ArrowLeft}');
+        await waitFor(() => expect(active(field)).toBe(3));
+        await userEvent.keyboard('{ArrowLeft}');
+        await waitFor(() => expect(active(field)).toBe(2));
+        await userEvent.keyboard('{Home}');
+        await waitFor(() => expect(active(field)).toBe(0));
+        await userEvent.keyboard('{ArrowLeft}');
+        await expect(active(field)).toBe(0);
+        await userEvent.keyboard('{ArrowRight}');
+        await waitFor(() => expect(active(field)).toBe(1));
+        await userEvent.keyboard('{End}');
+        await waitFor(() => expect(active(field)).toBe(4));
+      });
+
+      await step(`${name}: a character typed on a filled place replaces it, and the ring goes on`, async () => {
+        await userEvent.keyboard('{ArrowLeft}{ArrowLeft}3');
+        await expect(input).toHaveValue('1239');
+        await waitFor(() => expect(active(field)).toBe(3));
+        await userEvent.keyboard('4');
+        await expect(input).toHaveValue('1234');
+        await waitFor(() => expect(active(field)).toBe(4));
+        await userEvent.keyboard('57');
+        await expect(input).toHaveValue('123457');
+        await expect(onComplete).toHaveBeenLastCalledWith('123457');
+      });
+
+      await step(`${name}: a press on a place moves there, in a complete code too`, async () => {
+        await pressOn(userEvent, input, places(field)[1]);
+        await waitFor(() => expect(active(field)).toBe(1));
+        await userEvent.keyboard('8');
+        await expect(input).toHaveValue('183457');
+        await expect(onComplete).toHaveBeenLastCalledWith('183457');
+        await waitFor(() => expect(active(field)).toBe(2));
+      });
+
+      await step(`${name}: a character the field does not take changes nothing`, async () => {
+        await userEvent.keyboard('-');
+        await expect(input).toHaveValue('183457');
+        await expect(active(field)).toBe(2);
+      });
+
+      await step(`${name}: a place that was deleted in the middle is filled again there`, async () => {
+        await userEvent.keyboard('{Backspace}');
+        await expect(input).toHaveValue('18457');
+        // The caret stands before the character that moved up.
+        await waitFor(() => expect(places(field)[2]).toHaveAttribute('data-caret'));
+        await userEvent.keyboard('3');
+        await expect(input).toHaveValue('183457');
+      });
+
+      await step(`${name}: a whole code that is pasted on one place replaces all`, async () => {
+        await pressOn(userEvent, input, places(field)[3]);
+        await userEvent.paste('90 80 70');
+        await expect(input).toHaveValue('908070');
+        await expect(onComplete).toHaveBeenLastCalledWith('908070');
+      });
+    }
+
+    await step('one field moves its caret as any text field', async () => {
+      const input = canvas.getByRole('textbox', { name: 'One field' }) as HTMLInputElement;
+      await userEvent.click(input);
+      await userEvent.keyboard('1239{ArrowLeft}{Backspace}5');
+      await expect(input).toHaveValue('1259');
+    });
+  },
+};
+
 const checked = fn(check);
 
 export const CheckTest: Story = {
@@ -447,10 +537,15 @@ export const CheckTest: Story = {
       await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'), { timeout: 3000 });
       await expect(input).toHaveAccessibleDescription(expect.stringContaining('This code is not right. Check it or get a new one.'));
       await expect(input).toHaveValue('1111');
-      await expect(status).toBeEmptyDOMElement();
+      // The focus stays in the field, so the same status that said “Checking the code” says the message. It is shown
+      // once, below the field.
+      await expect(status).toHaveTextContent('This code is not right. Check it or get a new one.');
+      await expect(status.getBoundingClientRect().height).toBeLessThanOrEqual(1);
+      await waitFor(() => expect(field.querySelector('.medo-field__error')).toBeVisible());
       // The message goes with the next change.
       await userEvent.type(input, '{Backspace}');
       await waitFor(() => expect(input).not.toHaveAttribute('aria-invalid'));
+      await expect(status).toBeEmptyDOMElement();
     });
   },
 };
@@ -562,6 +657,8 @@ export const FormTest: Story = {
       await waitFor(() => expect(input.closest('.medo-code-field')).toHaveAttribute('data-checking'));
       await waitFor(() => expect(input).toHaveAccessibleDescription(expect.stringContaining('This code is not right.')), { timeout: 3000 });
       await expect(input).toHaveValue('482000');
+      // The focus was in the field all the time, so the status says the message of the server too.
+      await expect(input.closest('.medo-code-field')!.querySelector('[role="status"]')).toHaveTextContent('This code is not right.');
       await expect(saved).not.toHaveBeenCalled();
     });
 
@@ -645,5 +742,39 @@ export const LooksTest: Story = {
         await resizeViewport(1200);
       }
     });
+  },
+};
+
+export const ResetTest: Story = {
+  ...interactionTest,
+  name: 'Interaction test: reset',
+  tags: ['!autodocs'],
+  parameters: afterPending,
+  render: () => (
+    <form
+      style={stack}
+      onSubmit={(event) => {
+        event.preventDefault();
+        sentLate();
+      }}
+    >
+      <CodeField label="Code" name="code" defaultValue="4829" onComplete={onComplete} />
+      <Button type="reset" variant="secondary">
+        Reset
+      </Button>
+    </form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole('textbox', { name: 'Code' });
+    await userEvent.clear(input);
+    await userEvent.type(input, '12');
+    sentLate.mockClear();
+    onComplete.mockClear();
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(input).toHaveValue('4829');
+    // Nobody entered this code: it is not checked and its form is not sent.
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    await expect(onComplete).not.toHaveBeenCalled();
+    await expect(sentLate).not.toHaveBeenCalled();
   },
 };

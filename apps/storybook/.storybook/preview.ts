@@ -37,8 +37,8 @@ const preview: Preview = {
   argTypesEnhancers: [describeSharedProps],
   parameters: {
     layout: 'padded',
-    // className and style are plain React props: not part of the Playground.
-    controls: { expanded: true, exclude: ['className', 'style'] },
+    // What every component takes is not part of the Playground.
+    controls: { expanded: true, exclude: ['className', 'style', 'id', 'ref'] },
     // Docs pages use the doc blocks in src/docs-blocks and follow the Light / Dark switch.
     docs: { container: MedoDocsContainer, page: ComponentDocsPage },
     // Accessibility checks (axe) for every story. A violation fails the story's test (Vitest, CI).

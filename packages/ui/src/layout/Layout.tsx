@@ -1,5 +1,6 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 /**
  * Spacing rules: every gap between elements comes from one of six rules. The values grow with the layout mode
@@ -25,7 +26,7 @@ export type LayoutElement =
   | 'form'
   | 'fieldset';
 
-interface LayoutProps extends HTMLAttributes<HTMLElement> {
+interface LayoutProps extends HTMLAttributes<HTMLElement>, RefProp {
   /** HTML element, e.g. `ul` for a list of cards or `section` for a page section. Default: `div`. */
   as?: LayoutElement;
   /** The content; the component sets the space between its children. */

@@ -11,6 +11,7 @@ import { Avatar } from '../avatar/Avatar';
 import { Drawer } from '../drawer/Drawer';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 import { NavFilterContext, NavVariantContext, SideNavContext, useNavFilter, type NavFilterOptions } from './Navigation';
@@ -26,7 +27,7 @@ export interface SideNavUser {
   src?: string;
 }
 
-export interface SideNavProps {
+export interface SideNavProps extends RootProps<HTMLElement> {
   /** Full logo (expanded). */
   logo: ReactNode;
   /** Logo mark (collapsed, 32 px). */
@@ -71,6 +72,7 @@ export function SideNav({
   expandLabel: expandLabelProp,
   closeLabel: closeLabelProp,
   filter,
+  ...props
 }: SideNavProps) {
   const m = useMessages();
   const label = labelProp ?? m.navigation.app;
@@ -111,7 +113,7 @@ export function SideNav({
   );
 
   return (
-    <aside className={cx('medo-sidenav', collapsed && 'medo-sidenav--collapsed')}>
+    <aside {...props} className={cx('medo-sidenav', collapsed && 'medo-sidenav--collapsed')}>
       <div className="medo-sidenav__panel">
         <div className="medo-sidenav__top">
           <div className="medo-sidenav__logo">{collapsed ? logoMark : logo}</div>

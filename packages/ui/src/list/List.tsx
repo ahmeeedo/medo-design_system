@@ -1,15 +1,16 @@
 'use client';
 
-import { createContext, useContext, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, useContext, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { Check, X } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export type ListType = 'bullet' | 'number' | 'check' | 'cross';
 
 const ListTypeContext = createContext<ListType>('bullet');
 
-export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children'> {
+export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children'>, RefProp<HTMLUListElement | HTMLOListElement> {
   /**
    * bullet: unordered points (ul). number: the order matters (ol). check: features, included first, or what to do
    * (ul). cross: what to avoid, under a heading that says so (ul).
@@ -30,13 +31,15 @@ export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement | HTMLOL
  * wrap flush with their first line. Level 2 (a List inside a ListItem) switches the marker: ring, “a.”.
  */
 export function List({ type = 'bullet', size, start, className, style, children, ...props }: ListProps) {
-  const Tag = type === 'number' ? 'ol' : 'ul';
+  // One of the two; `start` is for the first one.
+  const Tag = (type === 'number' ? 'ol' : 'ul') as 'ol';
   // The markers are CSS counters: start them where the native `start` attribute says.
   const counter = type === 'number' && start !== undefined ? { counterReset: `medo-list ${start - 1}` } : undefined;
   return (
     <ListTypeContext.Provider value={type}>
       <Tag
         {...props}
+        ref={props.ref as Ref<HTMLOListElement>}
         start={type === 'number' ? start : undefined}
         style={{ ...counter, ...style }}
         // The markers are drawn in CSS (list-style: none) – some browser and screen reader combinations then drop the list semantics, so set the role.
@@ -49,7 +52,7 @@ export function List({ type = 'bullet', size, start, className, style, children,
   );
 }
 
-export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children'> {
+export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children'>, RefProp<HTMLLIElement> {
   /** The text of the item, optionally followed by a nested List. */
   children: ReactNode;
   /** Feature list (`check`) only: not included. Shows a cross, muted text and a hidden “Not included:” for screen readers. No effect in other types. */
@@ -77,7 +80,7 @@ export function ListItem({ children, excluded, excludedLabel, className, ...prop
   );
 }
 
-export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
+export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement>, RefProp<HTMLDListElement> {
   /**
    * details: the facts of a record, each value beside or below its term. sums: amounts that add up to a total, each
    * at the end of the line of its name.
@@ -101,7 +104,7 @@ export function DescriptionList({ variant = 'details', layout = 'auto', classNam
   );
 }
 
-export interface DescriptionItemProps {
+export interface DescriptionItemProps extends RootProps<HTMLDivElement> {
   /** The term (“Status”). */
   term: ReactNode;
   /** The value (“Active”). */
@@ -115,9 +118,9 @@ export interface DescriptionItemProps {
 }
 
 /** One pair of term and value (a div with dt and dd, valid inside dl). */
-export function DescriptionItem({ term, children, hint, note, isTotal }: DescriptionItemProps) {
+export function DescriptionItem({ term, children, hint, note, isTotal, ...props }: DescriptionItemProps) {
   return (
-    <div className={cx('medo-dl__row', isTotal && 'medo-dl__row--total')}>
+    <div {...props} className={cx('medo-dl__row', isTotal && 'medo-dl__row--total')}>
       <dt className="medo-dl__term">
         {term}
         {hint != null && (

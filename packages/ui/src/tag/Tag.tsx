@@ -18,6 +18,7 @@ import { Check, X } from 'lucide-react';
 import { FieldLabel } from '../field/Field';
 import { Tooltip } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, useMergedRef } from '../utils/rootProps';
 import { safeHref, safeRel } from '../utils/href';
 import { leave } from '../utils/leave';
 import { useHasShown } from '../utils/useHasShown';
@@ -28,7 +29,7 @@ const TagSizeContext = createContext<TagSize>('md');
 /** Whether the group is on screen already: a tag added to it comes in with motion. */
 const TagAppearsContext = createContext(false);
 
-export interface TagGroupProps<T> extends Omit<AriaTagGroupProps, 'children' | 'className' | 'style'> {
+export interface TagGroupProps<T> extends Omit<AriaTagGroupProps, 'children' | 'className' | 'style'>, RootProps<HTMLDivElement> {
   /** Visible label. Without it, set aria-label. */
   label?: ReactNode;
   /** Helper text below the tags. */
@@ -63,11 +64,13 @@ export function TagGroup<T extends object>({
   onRemove,
   removedMessage: removedMessageProp,
   className,
+  ref: refProp,
   ...props
 }: TagGroupProps<T>) {
   const m = useMessages();
   const removedMessage = removedMessageProp ?? m.common.removed;
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   const [announcement, setAnnouncement] = useState('');
   const shown = useHasShown();
   // The handler runs after the tag has left. By then another tag may be gone, so it is the one of the latest render.
@@ -92,7 +95,7 @@ export function TagGroup<T extends object>({
     });
 
   return (
-    <AriaTagGroup {...props} ref={ref} onRemove={handleRemove} className={cx('medo-field', 'medo-field--group', className)}>
+    <AriaTagGroup {...props} ref={mergedRef} onRemove={handleRemove} className={cx('medo-field', 'medo-field--group', className)}>
       {label && <FieldLabel>{label}</FieldLabel>}
       <TagAppearsContext.Provider value={shown.current}>
       <TagSizeContext.Provider value={size}>
@@ -115,7 +118,7 @@ export function TagGroup<T extends object>({
   );
 }
 
-export interface TagProps extends Omit<AriaTagProps, 'children' | 'className'> {
+export interface TagProps extends Omit<AriaTagProps, 'children' | 'className'>, RefProp<HTMLDivElement> {
   /** Short label. Over 200 px it is cut; the full label shows in a tooltip on hover and focus. */
   children: ReactNode;
   /** Leading icon (decorative). A selected filter shows a check instead. */
@@ -124,9 +127,10 @@ export interface TagProps extends Omit<AriaTagProps, 'children' | 'className'> {
 }
 
 /** A single tag inside a TagGroup. */
-export function Tag({ children, icon, textValue, className, ...props }: TagProps) {
+export function Tag({ children, icon, textValue, className, ref: refProp, ...props }: TagProps) {
   const size = useContext(TagSizeContext);
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   // As it was when this tag came in.
   const [appears] = useState(useContext(TagAppearsContext));
   return (
@@ -134,7 +138,7 @@ export function Tag({ children, icon, textValue, className, ...props }: TagProps
       {...props}
       href={safeHref(props.href)}
       rel={safeRel(props.target, props.rel)}
-      ref={ref}
+      ref={mergedRef}
       data-appears={appears || undefined}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={({ selectionMode }) => cx('medo-tag', `medo-tag--${size}`, selectionMode !== 'none' && 'medo-tag--selectable', className)}

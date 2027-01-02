@@ -71,6 +71,21 @@ export const Account: Story = {
   },
 };
 
+export const TitleAndContentInLine: Story = {
+  render: () => <AccountApp start="orders" />,
+  play: async ({ canvas }) => {
+    const start = (el: Element) => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingInlineStart);
+    for (const width of [390, 800, 1000, 1024, 1440]) {
+      if (!(await resizeViewport(width))) return;
+      const title = canvas.getByRole('heading', { level: 1 });
+      const content = document.querySelector('.medo-container') as Element;
+      // On a phone the logo stands in front of the title, in the same line with the content.
+      const first = document.querySelector('.medo-app-header__logo') ?? title;
+      await waitFor(() => expect(start(first), `first part of the header at ${width} px`).toBe(start(content)));
+    }
+  },
+};
+
 export const Combobox: Story = {
   render: () => (
     <div style={{ padding: 'var(--medo-layout-margin)' }}>

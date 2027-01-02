@@ -100,9 +100,46 @@ write(next, {
   'app/providers.tsx': code('app/providers.tsx'),
   'app/layout.tsx': code('app/layout.tsx'),
   'app/page.tsx': code('app/page.tsx'),
+  // As create-next-app sets it: a page that reads the clock while it is rendered, outside of Suspense, stops the build.
+  'next.config.ts': "import type { NextConfig } from 'next';\n\nconst config: NextConfig = { cacheComponents: true };\n\nexport default config;\n",
+  // Every date component, with and without a value. Only @internationalized/date's own conversions may not stand here
+  // (parseZonedDateTime reads the clock itself), so the date with a time zone is put together by hand.
+  'app/dates/page.tsx': `'use client';
+import { Calendar, DateField, DatePicker, DateRangePicker, RangeCalendar, TimeField, ZonedDateTime, parseDate, parseDateTime, parseTime } from '@med-o/ui';
+
+const range = { start: parseDate('2026-09-29'), end: parseDate('2026-10-12') };
+
+export default function Dates() {
+  return (
+    <main>
+      <DatePicker label="Empty" />
+      <DatePicker label="Value" defaultValue={parseDate('2026-10-12')} minValue={parseDate('2026-10-01')} />
+      <DatePicker label="Date and time" name="when" granularity="minute" defaultValue={parseDateTime('2026-10-12T15:30')} />
+      <DatePicker label="Time zone" defaultValue={new ZonedDateTime(2026, 10, 12, 'America/Los_Angeles', -25200000, 15, 30)} />
+      <DateRangePicker label="Empty range" presets />
+      <DateRangePicker label="Range" defaultValue={range} />
+      <DateField label="Empty field" />
+      <DateField label="Field" defaultValue={parseDate('1990-05-17')} />
+      <TimeField label="Empty time" />
+      <TimeField label="Time" defaultValue={parseTime('09:30')} slots={[{ value: parseTime('09:00') }]} />
+      <Calendar aria-label="Today" />
+      <Calendar aria-label="Month" defaultValue={parseDate('2026-10-12')} showWeekNumbers />
+      <RangeCalendar aria-label="Range from today" />
+      <RangeCalendar aria-label="Chosen range" defaultValue={range} />
+    </main>
+  );
+}
+`,
 });
 run(`npm install --no-audit --no-fund ${tarballs}`, next);
-// next build type-checks and renders the page on the server – a server-side error fails here.
+// next build type-checks and renders the pages on the server – a server-side error fails here.
 run('npx next build', next);
+// The date components stand in the stored HTML, with their values and not as a hole that is filled later.
+const dates = readFileSync(join(next, '.next/server/app/dates.html'), 'utf8');
+const fields = dates.split('medo-date-box').length - 1;
+const calendars = dates.split('role="group" aria-label="').length - 1;
+if (fields < 10 || calendars < 4 || !dates.includes('value="2026-10-12T15:30:00"')) {
+  throw new Error(`Next.js: the HTML of /dates has ${fields} of 10 date fields and ${calendars} of 4 calendars.`);
+}
 
 console.log('\n✓ Consumer test: Vite and Next.js build with the packed packages.');

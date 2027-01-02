@@ -22,7 +22,10 @@ import { ListBox, Option } from '../listbox/ListBox';
 import { Popover, PopoverTrigger } from '../popover/Popover';
 import { InputAction } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
+import { useHydrated } from '../utils/useHydrated';
 import { useMessages, type Messages } from '../i18n/I18n';
+import { StillField } from './BeforeHydration';
 
 /**
  * U+202F (narrow no-break space, before AM/PM in en-US) becomes a plain space. ICU versions differ here – Node and
@@ -132,7 +135,7 @@ interface FieldBase {
 
 /* ---------- Date field ---------- */
 
-export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldProps<T>, 'children' | 'className' | 'style'>, FieldBase {}
+export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldProps<T>, 'children' | 'className' | 'style'>, FieldBase, RefProp<HTMLDivElement> {}
 
 /**
  * Date field – type a date without a calendar. React Aria DateField: every segment is a
@@ -141,8 +144,24 @@ export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldP
  */
 export function DateField<T extends DateValue>({ label, description, errorMessage, size = 'md', className, ...props }: DateFieldProps<T>) {
   const messages = useLimitMessages(useMessages().datePicker, props.minValue, props.maxValue);
+  const classes = cx('medo-field', 'medo-date-field', className);
+  const value = props.value !== undefined ? props.value : (props.defaultValue ?? null);
+  if (!useHydrated()) {
+    return (
+      <StillField
+        {...props}
+        rootRef={props.ref}
+        parts={[{ value, name: props.name }]}
+        label={label}
+        description={description}
+        errorMessage={errorMessage ?? messages}
+        size={size}
+        className={classes}
+      />
+    );
+  }
   return (
-    <AriaDateField<T> shouldForceLeadingZeros {...props} className={cx('medo-field', 'medo-date-field', className)}>
+    <AriaDateField<T> shouldForceLeadingZeros {...props} className={classes}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <DateSegments size={size} />
       <FieldFooter description={description} errorMessage={errorMessage ?? messages} />
@@ -161,7 +180,7 @@ export interface TimeSlot {
   reason?: string;
 }
 
-export interface TimeFieldProps extends Omit<AriaTimeFieldProps<TimeValue>, 'children' | 'className' | 'style'>, FieldBase {
+export interface TimeFieldProps extends Omit<AriaTimeFieldProps<TimeValue>, 'children' | 'className' | 'style'>, FieldBase, RefProp<HTMLDivElement> {
   /** Optional fixed times (e.g. every 15 min). Adds a clock button that opens them. No clock faces. */
   slots?: TimeSlot[];
   /** Name of the clock button and the list. */
@@ -205,13 +224,32 @@ export function TimeField({
     if (v.rangeOverflow && props.maxValue) return m.datePicker.timeAfterMax(text(props.maxValue));
     return undefined;
   };
+  const classes = cx('medo-field', 'medo-date-field', 'medo-time-field', className);
+  const slotsButton = <InputAction icon={<Clock />} aria-label={slotsLabel} isDisabled={props.isDisabled || props.isReadOnly} />;
+  if (!useHydrated()) {
+    return (
+      <StillField
+        {...props}
+        rootRef={props.ref}
+        kind="time"
+        parts={[{ value, name: props.name }]}
+        label={label}
+        description={description}
+        errorMessage={errorMessage ?? messages}
+        size={size}
+        className={classes}
+        action={slots && slotsButton}
+      />
+    );
+  }
+
   return (
-    <AriaTimeField shouldForceLeadingZeros {...props} value={value} onChange={change} className={cx('medo-field', 'medo-date-field', 'medo-time-field', className)}>
+    <AriaTimeField shouldForceLeadingZeros {...props} value={value} onChange={change} className={classes}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <DateSegments size={size}>
         {slots && (
           <PopoverTrigger>
-            <InputAction icon={<Clock />} aria-label={slotsLabel} isDisabled={props.isDisabled || props.isReadOnly} />
+            {slotsButton}
             <Popover size="auto" aria-label={slotsLabel} placement="bottom end" className="medo-time-slots">
               {(close) => (
                 <ListBox

@@ -16,8 +16,9 @@ import { Button } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 
-export interface CarouselProps {
+export interface CarouselProps extends RootProps<HTMLElement> {
   /** The slides or cards, one child per item. Each item becomes a group announced as “3 of 5”. */
   children: ReactNode;
   /** Heading above the carousel; it also names it. Without a title, set aria-label. */
@@ -105,6 +106,7 @@ export function Carousel({
   autoplay = false,
   className,
   style,
+  ...props
 }: CarouselProps) {
   const m = useMessages();
   const titleId = useId();
@@ -445,6 +447,7 @@ export function Carousel({
 
   return (
     <section
+      {...props}
       aria-roledescription={m.carousel.carousel}
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : ariaLabel}

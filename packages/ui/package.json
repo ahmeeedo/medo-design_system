@@ -560,7 +560,7 @@
       "path": "dist/index.js",
       "import": "*",
       "gzip": true,
-      "limit": "288 kB"
+      "limit": "294 kB"
     },
     {
       "name": "Styles",

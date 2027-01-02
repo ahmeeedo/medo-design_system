@@ -11,6 +11,7 @@ import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { Button, ButtonGroup } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
@@ -26,7 +27,7 @@ export type { DialogAction, DialogDiscardText };
 
 /* ---------- Dialog ---------- */
 
-export interface DialogProps extends OpenProps {
+export interface DialogProps extends OpenProps, RootProps<HTMLDivElement> {
   /** Required. Names the task (“Invite member”). Screen readers announce it when the dialog opens. */
   title: ReactNode;
   /** One or two sentences under the title. Screen readers read it after the title when the dialog opens (`aria-describedby`). */
@@ -77,11 +78,14 @@ export function Dialog({
   overlay = 'auto',
   mobile = 'fullscreen',
   className,
-  ...openProps
+  isOpen,
+  onOpenChange: onOpenChangeProp,
+  ...props
 }: DialogProps) {
   const m = useMessages();
   const cancelLabel = cancelLabelProp ?? m.common.cancel;
   const closeLabel = closeLabelProp ?? m.common.close;
+  const openProps = { isOpen, onOpenChange: onOpenChangeProp };
   const [openState, setOpenState] = useOpenState(openProps);
   // The server's messages for this opening (FieldErrors from the main action); gone when the dialog closes.
   const [serverErrors, setServerErrors] = useState<FieldErrors | null>(null);
@@ -113,6 +117,7 @@ export function Dialog({
     return (
       <ActionRunContext.Provider value={run}>
         <BottomSheet
+          {...props}
           title={title}
           aria-describedby={description ? sheetDescriptionId : undefined}
           closeLabel={closeLabel}
@@ -152,7 +157,7 @@ export function Dialog({
         isKeyboardDismissDisabled={blocked}
         className={cx('medo-dialog-overlay', fullscreen && 'medo-dialog-overlay--fullscreen')}
       >
-        <Modal className={cx('medo-dialog', fullscreen ? 'medo-dialog--fullscreen' : `medo-dialog--${size}`, className)}>
+        <Modal {...props} className={cx('medo-dialog', fullscreen ? 'medo-dialog--fullscreen' : `medo-dialog--${size}`, className)}>
           <DialogFrame
             title={title}
             description={description}

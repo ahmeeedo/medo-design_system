@@ -4,6 +4,7 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from 'rea
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Check } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export interface StepProps {
@@ -22,7 +23,7 @@ export function Step(_props: StepProps): ReactElement | null {
   return null;
 }
 
-export interface StepperProps {
+export interface StepperProps extends RootProps<HTMLElement> {
   /** The steps in their order. */
   children: ReactNode;
   /** Index of the current step, from 0. Steps before it are done, steps after it upcoming. */
@@ -41,7 +42,7 @@ export interface StepperProps {
  * segment per step, because four labels side by side are not readable on a phone.
  * Not for independent pages (use Tabs) and not for more than about 5 steps (split the task).
  */
-export function Stepper({ children, current, layout = 'auto', 'aria-label': ariaLabel, className }: StepperProps) {
+export function Stepper({ children, current, layout = 'auto', 'aria-label': ariaLabel, className, ...props }: StepperProps) {
   const m = useMessages();
   // By its props, not by its type: from a server component a Step arrives as a reference, and an app can wrap it.
   const steps = Children.toArray(children).filter((child): child is ReactElement<StepProps> => isValidElement(child)).map((child) => child.props);
@@ -69,14 +70,14 @@ export function Stepper({ children, current, layout = 'auto', 'aria-label': aria
 
   if (layout === 'compact') {
     return (
-      <nav aria-label={label} className={cx('medo-stepper', 'medo-stepper--compact', className)}>
+      <nav {...props} aria-label={label} className={cx('medo-stepper', 'medo-stepper--compact', className)}>
         {compact}
       </nav>
     );
   }
 
   return (
-    <nav aria-label={label} className={cx('medo-stepper', layout === 'auto' && 'medo-stepper--auto', className)}>
+    <nav {...props} aria-label={label} className={cx('medo-stepper', layout === 'auto' && 'medo-stepper--auto', className)}>
       {layout === 'auto' && <div className="medo-stepper--compact">{compact}</div>}
       <ol className="medo-stepper__list">
         {steps.map((step, i) => {

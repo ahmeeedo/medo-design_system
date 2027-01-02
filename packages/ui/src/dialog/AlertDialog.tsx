@@ -10,6 +10,7 @@ import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from 'react-aria-c
 import { CircleAlert, Info, TriangleAlert } from 'lucide-react';
 import { Button, ButtonGroup, type ButtonSize } from '../button/Button';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 import { ActionButton, Nested, useOpenState, type OpenProps } from './shared';
@@ -23,7 +24,7 @@ const TONE_ICONS: Record<AlertDialogTone, typeof Info> = {
   info: Info,
 };
 
-export interface AlertDialogProps extends OpenProps {
+export interface AlertDialogProps extends OpenProps, RootProps<HTMLDivElement> {
   /** danger: irreversible or destructive; warning: risk of data loss; info: must be acknowledged. */
   tone?: AlertDialogTone;
   /** Required. A question (“Delete Q3-Report.pdf?”). */
@@ -58,11 +59,13 @@ export function AlertDialog({
   errorMessage,
   cancelLabel: cancelLabelProp,
   className,
-  ...openProps
+  isOpen,
+  onOpenChange,
+  ...props
 }: AlertDialogProps) {
   const m = useMessages();
   const cancelLabel = cancelLabelProp ?? m.common.cancel;
-  const [open, setOpen] = useOpenState(openProps);
+  const [open, setOpen] = useOpenState({ isOpen, onOpenChange });
   // The rejection of the last try; gone when the action runs again or the dialog closes. A rejection that arrives
   // after the dialog was closed (or closed and opened again) is not shown.
   const [failure, setFailure] = useState<{ error: unknown } | null>(null);
@@ -95,7 +98,7 @@ export function AlertDialog({
   const size: ButtonSize = isMobile ? 'lg' : 'md';
   return (
     <ModalOverlay isOpen={open} onOpenChange={setOpen} isDismissable={false} className="medo-dialog-overlay">
-      <Modal className={cx('medo-dialog', 'medo-alert-dialog', `medo-alert-dialog--${tone}`, className)}>
+      <Modal {...props} className={cx('medo-dialog', 'medo-alert-dialog', `medo-alert-dialog--${tone}`, className)}>
         <AriaDialog role="alertdialog" aria-describedby={children ? descriptionId : undefined} className="medo-dialog__dialog">
           {({ close }) => (
             <>

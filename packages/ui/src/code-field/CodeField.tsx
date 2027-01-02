@@ -1,18 +1,21 @@
 'use client';
 
-import { useContext, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
-import { Input as AriaInput, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent, type CSSProperties, type FormEvent, type InputEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { FieldErrorContext, Input as AriaInput, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
 import { CircleCheck } from 'lucide-react';
 import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { FormPendingContext } from '../form/pending';
 import { useMessages } from '../i18n/I18n';
 import { Spinner } from '../progress/Progress';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface CodeFieldProps extends Omit<
-  AriaTextFieldProps,
-  'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode' | 'pattern' | 'minLength' | 'maxLength'
-> {
+export interface CodeFieldProps
+  extends Omit<
+      AriaTextFieldProps,
+      'children' | 'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode' | 'pattern' | 'minLength' | 'maxLength'
+    >,
+    RefProp<HTMLDivElement> {
   /** Visible label, such as “Code” or “PIN”. */
   label?: ReactNode;
   /** Helper text below the field, such as where the code was sent. */
@@ -50,6 +53,18 @@ export interface CodeFieldProps extends Omit<
 }
 
 /**
+ * What is wrong with a complete code, for screen readers. The focus stays in the field while the code is checked, so
+ * nobody would hear the message below the field. It stands in the status that said “Checking the code”. The message of
+ * the server (Form, FieldErrors) comes through React Aria.
+ */
+function SpokenError({ failure, errorMessage }: { failure: ReactNode; errorMessage: ReactNode }) {
+  const validation = useContext(FieldErrorContext);
+  const fromServer = validation?.validationDetails.customError ? validation.validationErrors.join(' ') : '';
+  const text = failure ?? (validation?.isInvalid ? fromServer || errorMessage : null);
+  return text ? <span className="medo-visually-hidden">{text}</span> : null;
+}
+
+/**
  * A short code that people get by email, by text message or from an app. It is one text field: people type or paste the
  * code, a phone offers it from a text message, and screen readers hear one field. When the code is complete it can be
  * checked in the background, and the form is sent when it is right.
@@ -81,6 +96,27 @@ export function CodeField({
   const code = clean(value ?? own);
   const input = useRef<HTMLInputElement>(null);
   const [isFocused, setFocused] = useState(false);
+  /** Where the next character goes: on the place with this number. As many as the code has: behind the last one. */
+  const [caret, setCaret] = useState(code.length);
+  /** Where the caret goes after a change, once the field has its new value. */
+  const nextCaret = useRef<number | null>(null);
+  /** A character in the middle was deleted: the next one goes back into that gap instead of replacing its neighbor. */
+  const fillsGap = useRef(false);
+  /** The character that was just typed is none the field takes, so the code stays as it is. */
+  const isRefused = useRef(false);
+  /** The form is being reset. React Aria reports the value from the start as any change, but nobody entered that code. */
+  const isReset = useRef(false);
+  useEffect(() => {
+    const form = input.current?.form;
+    if (!form) return;
+    const onReset = () => {
+      isReset.current = true;
+      setTimeout(() => (isReset.current = false), 0);
+    };
+    // In the capture phase, so it is known before React Aria brings the value back.
+    form.addEventListener('reset', onReset, true);
+    return () => form.removeEventListener('reset', onReset, true);
+  }, [props.form]);
   // The check of a complete code. `run` counts the checks, so a late answer for an older code is dropped.
   const run = useRef(0);
   const [checked, setChecked] = useState<'none' | 'checking' | 'right'>('none');
@@ -134,20 +170,107 @@ export function CodeField({
   };
   const change = (text: string) => {
     const next = clean(text);
-    if (next === code) return;
+    if (next === code || isRefused.current) return;
     run.current++;
     setChecked('none');
     setFailure(null);
     setOwn(next);
     onChange?.(next);
-    if (next.length === places) complete(next);
+    if (!isReset.current && next.length === places) complete(next);
   };
-  /** With places the caret always stands after the last character, so the places can show where the next one goes. */
-  const keepCaretAtTheEnd = (event: SyntheticEvent<HTMLInputElement>) => {
+
+  /*
+   * With places, one place is always the current one: the caret is not seen, the ring on the place is. On a filled
+   * place its character is selected, so the browser replaces it with the next one that is typed. All of this is
+   * selection in one real text field, so paste, autofill and the keys of a phone work as in any other.
+   */
+  const hasPlaces = variant !== 'field';
+  const moveTo = (place: number) => {
+    const el = input.current;
+    const end = code.length;
+    nextCaret.current = null;
+    const at = Math.min(Math.max(0, place), end);
+    // Setting a selection would take the focus in Safari.
+    if (el && document.activeElement === el) el.setSelectionRange(at, fillsGap.current ? at : Math.min(at + 1, end));
+    setCaret(at);
+  };
+  useLayoutEffect(() => {
+    if (nextCaret.current === null) return;
+    const place = nextCaret.current;
+    // The code is complete again, so there is no gap left to fill.
+    if (code.length === places) fillsGap.current = false;
+    moveTo(place);
+  });
+  /** The browser moved the caret (a key of a phone, a screen reader): the place it stands on is the current one. */
+  const followCaret = (event: SyntheticEvent<HTMLInputElement>) => {
     const el = event.currentTarget;
-    const end = el.value.length;
-    const all = el.selectionStart === 0 && el.selectionEnd === end;
-    if (!all && (el.selectionStart !== end || el.selectionEnd !== end)) el.setSelectionRange(end, end);
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const last = el.value.length;
+    // A change is on its way, and it says itself where the caret goes.
+    if (nextCaret.current !== null || el.value !== code) return;
+    // All of it is selected, to copy or replace it. Nothing is selected behind the last character.
+    if ((last > 1 && start === 0 && end === last) || start === last) setCaret(last);
+    else if (end - start === 1 || fillsGap.current) setCaret(start);
+    else moveTo(start);
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    // In a complete code the ring stands on the last place, also when the caret is behind it.
+    const current = Math.min(caret, places - 1);
+    const target = { ArrowLeft: current - 1, ArrowRight: Math.min(current + 1, places - 1), Home: 0, End: code.length }[event.key];
+    if (target === undefined || (event.shiftKey && (event.key === 'Home' || event.key === 'End'))) return;
+    event.preventDefault();
+    fillsGap.current = false;
+    moveTo(target);
+  };
+  /** The text of the field is not seen, and it is narrower than the places: a press counts for the place below it. */
+  const onPress = (event: MouseEvent<HTMLInputElement>) => {
+    // The second press selects all, as in every text field. A click from a script or a screen reader can come without a
+    // position; the caret then stays where it is.
+    const box = event.currentTarget.getBoundingClientRect();
+    if (event.detail !== 1 || event.clientY < box.top || event.clientY > box.bottom) return;
+    const drawn = [...(event.currentTarget.parentElement?.querySelectorAll('.medo-code-field__place') ?? [])];
+    const distance = (el: Element) => {
+      const { left, right } = el.getBoundingClientRect();
+      return Math.max(left - event.clientX, event.clientX - right, 0);
+    };
+    const nearest = drawn.reduce((best, el, i) => (distance(el) < distance(drawn[best]) ? i : best), 0);
+    fillsGap.current = false;
+    moveTo(nearest);
+  };
+  const onInput = (event: FormEvent<HTMLInputElement>) => {
+    clearErrorWhenValid(event);
+    if (!hasPlaces) return;
+    const el = event.currentTarget;
+    const { inputType = '', data } = event.nativeEvent as globalThis.InputEvent;
+    const typed = clean(el.value);
+    const start = clean(el.value.slice(0, el.selectionStart ?? el.value.length)).length;
+    // Where onBeforeInput could not stop a character (the keys of some phones), it has replaced another one by now.
+    isRefused.current = !!data && !clean(data);
+    if (isRefused.current || typed === code) {
+      // The code stays, so nothing is rendered. React puts the value back first, which moves the caret to the end.
+      queueMicrotask(() => {
+        isRefused.current = false;
+        moveTo(start);
+      });
+      return;
+    }
+    if (inputType.startsWith('delete')) fillsGap.current = start < typed.length;
+    nextCaret.current = start;
+  };
+  /** A character the field does not take would delete the one it replaces. */
+  const onBeforeInput = (event: InputEvent<HTMLInputElement>) => {
+    if (event.data && !clean(event.data)) event.preventDefault();
+  };
+  /** A whole code replaces what is there, wherever the caret stands. */
+  const onPaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const pasted = clean(event.clipboardData.getData('text'));
+    if (pasted.length < places || props.isReadOnly || isChecking) return;
+    event.preventDefault();
+    fillsGap.current = false;
+    nextCaret.current = places;
+    change(pasted);
   };
 
   // People are told before that the code is sent by itself (WCAG 3.2.2); screen readers hear it with the field.
@@ -159,7 +282,7 @@ export function CodeField({
   ) : (
     description
   );
-  const active = Math.min(code.length, places - 1);
+  const active = Math.min(caret, code.length, places - 1);
   const field = (
     <AriaInput
       ref={input}
@@ -167,8 +290,9 @@ export function CodeField({
       spellCheck={false}
       autoCapitalize={characters === 'digits' ? 'off' : 'characters'}
       autoCorrect="off"
-      onInput={clearErrorWhenValid}
-      onSelect={variant === 'field' ? undefined : keepCaretAtTheEnd}
+      onInput={onInput}
+      onPaste={onPaste}
+      {...(hasPlaces && { onBeforeInput, onClick: onPress, onKeyDown, onSelect: followCaret })}
     />
   );
 
@@ -205,7 +329,7 @@ export function CodeField({
                 className="medo-code-field__place"
                 data-filled={i < code.length || undefined}
                 data-active={(isFocused && !isChecking && i === active) || undefined}
-                data-caret={(isFocused && !isChecking && i === code.length) || undefined}
+                data-caret={(isFocused && !isChecking && i === active && (i === code.length || fillsGap.current)) || undefined}
                 data-group-start={(grouped && places % 2 === 0 && places >= 6 && i === places / 2) || undefined}
               >
                 {i < code.length ? isMasked ? <span className="medo-code-field__dot" /> : code[i] : null}
@@ -227,6 +351,8 @@ export function CodeField({
             <CircleCheck aria-hidden="true" />
             <span>{t.right}</span>
           </span>
+        ) : code.length === places ? (
+          <SpokenError failure={failure} errorMessage={errorMessage} />
         ) : null}
       </div>
     </AriaTextField>

@@ -4,11 +4,12 @@ import { useMemo, type ReactNode } from 'react';
 import { Label, Slider as AriaSlider, SliderOutput, SliderThumb, SliderTrack, useLocale, type SliderProps as AriaSliderProps } from 'react-aria-components';
 import { NumberField } from '../number-field/NumberField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 type Value = number | number[];
 
-export interface SliderProps<T extends Value = number> extends Omit<AriaSliderProps<T>, 'children' | 'className' | 'style'> {
+export interface SliderProps<T extends Value = number> extends Omit<AriaSliderProps<T>, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Visible label. Without it set `aria-label`. */
   label?: ReactNode;
   /** Range: a name per thumb (“Minimum price”, “Maximum price”). Default: “Minimum” / “Maximum” + label. */

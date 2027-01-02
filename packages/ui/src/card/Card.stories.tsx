@@ -1,15 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { Ellipsis } from 'lucide-react';
 import { Card } from './Card';
 import { Button, ButtonGroup } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { Badge } from '../badge/Badge';
 import { Image } from '../media/Image';
-import { interactionTest, samplePhoto, semantic, slot } from '../story-helpers';
+import { Toggletip } from '../popover/Popover';
+import { interactionTest, isOnTop, samplePhoto, semantic, slot } from '../story-helpers';
 
 /** Sample media: the Image component (decorative – the card title names the content). In cards the image takes the card's radius. */
 const media = <Image src={samplePhoto(0)} alt="" ratio="16:9" radius="none" />;
+
+/** Explains the title. A button of its own, so the heading stays the title alone. */
+const explanation = <Toggletip aria-label="About revenue">Everything that was paid in this period, before refunds.</Toggletip>;
 
 const grid: React.CSSProperties = {
   display: 'grid',
@@ -30,6 +34,7 @@ const meta = {
     density: 'standard',
     layout: 'vertical',
     media: 'none',
+    titleAction: 'none',
     headerActions: 'none',
     footer: 'none',
     href: 'none',
@@ -43,6 +48,15 @@ const meta = {
     media: slot({ none: undefined, image: media }),
     /* Layout only matters with media. */
     layout: { control: 'inline-radio', options: ['vertical', 'horizontal'], if: { arg: 'media', truthy: true } },
+    titleAction: slot({
+      none: undefined,
+      explanation,
+      badge: (
+        <Badge size="sm" tone="info">
+          New
+        </Badge>
+      ),
+    }),
     headerActions: slot({ none: undefined, 'more menu': <IconButton variant="ghost" size="sm" icon={<Ellipsis />} aria-label="More actions" /> }),
     footer: slot({
       none: undefined,
@@ -88,7 +102,7 @@ const meta = {
           ['Tab', 'Moves to the card link and then to the buttons.'],
           ['Enter', 'Follows the card link.'],
         ],
-        notes: ['An `<article>` with a real heading.', 'An interactive card has one link: the title, stretched over the card.', 'Buttons stay clickable above the link.'],
+        notes: ['An `<article>` with a real heading.', 'An info button goes into `titleAction`, not into `title`: in the title its name would become part of the heading.', 'An interactive card has one link: the title, stretched over the card.', 'Buttons stay clickable above the link.'],
       },
       styling: {
         classes: [
@@ -96,6 +110,8 @@ const meta = {
           ['medo-card--{variant}', '`elevated`, `filled`, `brand`, `plain`.'],
           ['medo-card--compact, --horizontal', 'Density and layout.'],
           ['medo-card__media, __header, __title, __subtitle', 'Media and header. An image in the media has no radius of its own: the card rounds the outer corners, the edge towards the content stays square.'],
+          ['medo-card__title-row, __title-action', 'The title with something that belongs to it, such as an info button, on its first line.'],
+          ['medo-card__header-actions', 'Actions beside the title. In a narrow card they stand below it.'],
           ['medo-card__body, __footer', 'Content and actions.'],
           ['medo-card__link', 'Stretched title link.'],
         ],
@@ -158,6 +174,27 @@ export const WithActions: Story = {
   ),
 };
 
+export const TitleAction: Story = {
+  name: 'With an explanation',
+  parameters: {
+    docs: {
+      description: {
+        story: '`titleAction` is for one small thing that belongs to the title: a Toggletip that explains it, or a Badge. It stands on the first line of the title and is not part of the heading.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-items)' }}>
+      <Card title="Revenue" subtitle="This month" titleAction={explanation} headerActions={<IconButton variant="ghost" size="sm" icon={<Ellipsis />} aria-label="More actions" />}>
+        Up 8% from last month.
+      </Card>
+      <Card title="Revenue from customers who came back within a year" titleAction={explanation}>
+        Up 3% from last month.
+      </Card>
+    </div>
+  ),
+};
+
 export const Interactive: Story = {
   parameters: { docs: { description: { story: 'The whole card opens the item. One link, one tab stop, read once by screen readers.' } } },
   render: () => (
@@ -208,5 +245,47 @@ export const InteractionTest: Story = {
     await expect(links).toHaveLength(1);
     await userEvent.tab();
     await expect(canvas.getByRole('link', { name: 'Design tokens 2.0' })).toHaveFocus();
+  },
+};
+
+export const HeaderTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'Title, explanation and actions in a narrow card',
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-items)', inlineSize: 'var(--medo-size-width-lg)' }}>
+      <Card title="Revenue from customers who came back" titleAction={explanation}>
+        Up 3% from last month.
+      </Card>
+      <Card title="Contrast ratio" headerActions={<Button size="sm">Swap the colors</Button>}>
+        4.6 : 1
+      </Card>
+      <Card title="Contrast ratio" headerActions={<IconButton variant="ghost" size="sm" icon={<Ellipsis />} aria-label="More actions" />}>
+        4.6 : 1
+      </Card>
+      <Card title="Linked" href="#linked" titleAction={explanation} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const [explained, wide, narrow, linked] = canvas.getAllByRole('article');
+    const box = (el: Element) => el.getBoundingClientRect();
+    // The heading is the title alone; the button comes right after it, centered on its first line.
+    const title = within(explained).getByRole('heading', { name: 'Revenue from customers who came back' });
+    const info = within(explained).getByRole('button', { name: 'About revenue' });
+    await expect(title.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const line = parseFloat(getComputedStyle(title).lineHeight);
+    await expect(box(title).height).toBeGreaterThan(line * 1.5);
+    await expect(Math.abs(box(info).top + box(info).height / 2 - (box(title).top + line / 2))).toBeLessThan(1);
+    await expect(box(info).right).toBeLessThanOrEqual(box(explained).right);
+    // A wide button moves below the title instead of breaking its words; a small one stays beside it.
+    const heading = (card: HTMLElement) => box(within(card).getByRole('heading'));
+    await expect(box(within(wide).getByRole('button')).top).toBeGreaterThanOrEqual(heading(wide).bottom);
+    await expect(heading(wide).height).toBeLessThan(line * 1.5);
+    await expect(box(within(narrow).getByRole('button')).top).toBeLessThan(heading(narrow).bottom);
+    // In a card that is a link as a whole the button still takes its own press.
+    const inLink = within(linked).getByRole('button', { name: 'About revenue' });
+    await expect(isOnTop(inLink)).toBe(true);
+    await userEvent.click(inLink);
+    await waitFor(() => expect(within(document.body).getByText(/before refunds/)).toBeVisible());
   },
 };

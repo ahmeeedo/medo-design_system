@@ -7,6 +7,7 @@ import { Button } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { Menu, MenuButton, MenuItem, MenuTrigger } from '../menu/Menu';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
@@ -21,7 +22,7 @@ export interface BulkAction {
   icon?: ReactNode;
 }
 
-export interface BulkActionBarProps {
+export interface BulkActionBarProps extends RootProps<HTMLDivElement> {
   /** Number of selected items. 0 hides the bar. */
   count: number;
   /** Desktop shows 3, mobile 2 (with more: 1 and “…”); the rest go into the “…” menu. Most important first, destructive last. */
@@ -55,6 +56,8 @@ export function BulkActionBar({
   moreLabel: moreLabelProp,
   'aria-label': ariaLabelProp,
   className,
+  ref,
+  ...props
 }: BulkActionBarProps) {
   const m = useMessages();
   const countLabel = countLabelProp ?? m.bulkActionBar.count;
@@ -80,6 +83,7 @@ export function BulkActionBar({
   // Mobile has room for two buttons next to × and the count: with more actions, or when the two are too wide (long
   // words, large text), the first stays and “…” takes the rest.
   const barRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(barRef, ref);
   const [tight, setTight] = useState(0);
   useLayoutEffect(() => {
     const bar = barRef.current;
@@ -139,8 +143,11 @@ export function BulkActionBar({
           }}
         >
           <Toolbar
-            ref={barRef}
-            aria-label={ariaLabel} className={cx('medo-bulk-bar', isMobile ? 'medo-bulk-bar--mobile' : 'medo-bulk-bar--desktop', className)}>
+            {...props}
+            ref={mergedRef}
+            aria-label={ariaLabel}
+            className={cx('medo-bulk-bar', isMobile ? 'medo-bulk-bar--mobile' : 'medo-bulk-bar--desktop', className)}
+          >
             {isMobile ? (
               <>
                 <span className="medo-bulk-bar__start">

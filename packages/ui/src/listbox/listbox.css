@@ -16,8 +16,8 @@
  *     </div>
  *   </div>
  *
- * Highlighted (keyboard or pointer) = state/hover. Selected has no fill: check (single, right) or checkbox (multi, left).
- * State contract: [data-focused] [data-hovered] [data-selected] [data-disabled] [data-selection-mode]
+ * Highlighted (keyboard or pointer) = state/hover, with the focus ring on top for the keyboard. Selected has no fill: check (single, right) or checkbox (multi, left).
+ * State contract: [data-focused] [data-hovered] [data-focus-visible] [data-selected] [data-disabled] [data-selection-mode]
  */
 
 /* ---------- Popover (shared by Select and Combobox) ---------- */
@@ -134,7 +134,10 @@
   background-color: var(--medo-color-state-hover);
 }
 
-/* Keyboard focus is the same neutral highlight (no extra ring on options). */
+/* With the keyboard a ring comes on top, as in a Menu: the tint alone has 1.2 : 1. */
+.medo-option[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring-inset);
+}
 
 .medo-option[data-disabled] {
   color: var(--medo-color-text-disabled);
@@ -194,15 +197,14 @@
 }
 
 @media (forced-colors: active) {
-  /* Keyboard: the tint alone has 1.2 : 1. */
-.medo-option[data-focus-visible] {
-  box-shadow: var(--medo-shadow-focus-ring-inset);
-}
-
-.medo-option:is([data-focused], [data-hovered]) {
+  .medo-option:is([data-focused], [data-hovered]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
+  }
+  /* The colors of the parts are not replaced here either, so they take the color of the highlight. */
+  .medo-option:is([data-focused], [data-hovered]) :is(.medo-option__description, .medo-option__icon, .medo-option__check) {
+    color: inherit;
   }
 }
 

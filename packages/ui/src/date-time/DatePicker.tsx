@@ -23,7 +23,10 @@ import { FieldFooter, FieldLabel } from '../field/Field';
 import { ListBox, Option } from '../listbox/ListBox';
 import { InputAction } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
+import { useHydrated } from '../utils/useHydrated';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
+import { StillField } from './BeforeHydration';
 import { Calendar, RangeCalendar, type CalendarTexts } from './Calendar';
 import { en, useMessages, type Messages } from '../i18n/I18n';
 import { Segment, TimeField, useLimitMessages } from './DateField';
@@ -124,7 +127,7 @@ const textOf = (label: ReactNode, ariaLabel?: string) => (typeof label === 'stri
 
 /* ---------- Date picker ---------- */
 
-export interface DatePickerProps<T extends DateValue> extends Omit<AriaDatePickerProps<T>, 'children' | 'className' | 'style'>, PickerBase {}
+export interface DatePickerProps<T extends DateValue> extends Omit<AriaDatePickerProps<T>, 'children' | 'className' | 'style'>, PickerBase, RefProp<HTMLDivElement> {}
 
 /**
  * Date picker – type a date or pick it. The field is the main input, the calendar is a
@@ -148,13 +151,25 @@ export function DatePicker<T extends DateValue>({
   const sheet = overlay === 'sheet' || (overlay === 'auto' && mobile);
   const messages = useLimitMessages(t, props.minValue, props.maxValue);
   const hasTime = !!props.granularity && props.granularity !== 'day';
+  const classes = cx('medo-field', 'medo-date-field', 'medo-date-picker', hasTime && 'medo-date-picker--time', className);
+  if (!useHydrated()) {
+    return (
+      <StillField
+        {...props}
+        rootRef={props.ref}
+        parts={[{ value: props.value !== undefined ? props.value : (props.defaultValue ?? null), name: props.name }]}
+        label={label}
+        description={description}
+        errorMessage={errorMessage ?? messages}
+        size={size}
+        className={classes}
+        action={<InputAction icon={<CalendarIcon />} aria-label={t.openCalendar} isDisabled={props.isDisabled || props.isReadOnly} />}
+      />
+    );
+  }
 
   return (
-    <AriaDatePicker<T>
-      shouldForceLeadingZeros
-      {...props}
-      className={cx('medo-field', 'medo-date-field', 'medo-date-picker', hasTime && 'medo-date-picker--time', className)}
-    >
+    <AriaDatePicker<T> shouldForceLeadingZeros {...props} className={classes}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={cx('medo-input', `medo-input--${size}`, 'medo-date-box')}>
         <DateInput className="medo-date-input">{(segment) => <Segment segment={segment} />}</DateInput>
@@ -228,7 +243,7 @@ function Presets({ presets, label, size }: { presets: DateRangePreset[]; label: 
   );
 }
 
-export interface DateRangePickerProps<T extends DateValue> extends Omit<AriaDateRangePickerProps<T>, 'children' | 'className' | 'style'>, PickerBase {
+export interface DateRangePickerProps<T extends DateValue> extends Omit<AriaDateRangePickerProps<T>, 'children' | 'className' | 'style'>, PickerBase, RefProp<HTMLDivElement> {
   /** true: the default presets (Today to Last month). An array: your own list. Fits dashboards and filters. */
   presets?: boolean | DateRangePreset[];
 }
@@ -260,10 +275,30 @@ export function DateRangePicker<T extends DateValue>({
     ) : (
       limits(validation)
     );
+  const classes = cx('medo-field', 'medo-date-field', 'medo-date-picker', 'medo-date-picker--range', className);
+  if (!useHydrated()) {
+    const range = props.value !== undefined ? props.value : props.defaultValue;
+    return (
+      <StillField
+        {...props}
+        rootRef={props.ref}
+        parts={[
+          { value: range?.start ?? null, name: props.startName },
+          { value: range?.end ?? null, name: props.endName },
+        ]}
+        label={label}
+        description={description}
+        errorMessage={errorMessage ?? messages}
+        size={size}
+        className={classes}
+        action={<InputAction icon={<CalendarIcon />} aria-label={t.openCalendar} isDisabled={props.isDisabled || props.isReadOnly} />}
+      />
+    );
+  }
   const list = presets === true ? defaultDatePresets({}, m) : presets || undefined;
 
   return (
-    <AriaDateRangePicker<T> shouldForceLeadingZeros {...props} className={cx('medo-field', 'medo-date-field', 'medo-date-picker', 'medo-date-picker--range', className)}>
+    <AriaDateRangePicker<T> shouldForceLeadingZeros {...props} className={classes}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={cx('medo-input', `medo-input--${size}`, 'medo-date-box')}>
         <DateInput slot="start" className="medo-date-input">

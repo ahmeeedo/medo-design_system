@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useActionState, useState } from 'react';
 import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -7,10 +7,14 @@ import { FieldErrors, Form, type FormProps } from './Form';
 import { Alert } from '../alert/Alert';
 import { Button } from '../button/Button';
 import { Checkbox } from '../checkbox/Checkbox';
+import { CodeField } from '../code-field/CodeField';
+import { ColorField } from '../color-field/ColorField';
 import { Combobox } from '../combobox/Combobox';
 import { DateField, TimeField } from '../date-time/DateField';
 import { DatePicker } from '../date-time/DatePicker';
 import { NumberField } from '../number-field/NumberField';
+import { Radio, RadioGroup } from '../radio/Radio';
+import { RatingField } from '../rating/Rating';
 import { Option, Select } from '../select/Select';
 import { Switch } from '../switch/Switch';
 import { TextField } from '../text-field/TextField';
@@ -97,6 +101,7 @@ const meta = {
           'An error of the whole form takes the focus, so it is read first.',
           'When saving fails, the Toast is read and the focus stays on the button. F6 leads to Retry.',
           'A server message disappears once its field was changed and left.',
+          'With an `action` instead of `onSave` the input stays too when it comes back with `validationErrors` or `formError`. A form that is sent before the page has its JavaScript is a new page: return the values from the action as well and give them to the fields as `defaultValue`.',
         ],
       },
       styling: {
@@ -662,5 +667,106 @@ export const DatesTest: Story = {
     await userEvent.click(save);
     await waitFor(() => expect(canvas.getByText('Bitte alle Teile ausfüllen oder das Feld leeren.')).toBeVisible());
     await expect(server.sent).toEqual([]);
+  },
+};
+
+interface ActionState {
+  errors?: Record<string, string>;
+  formError?: string;
+  saved?: boolean;
+}
+
+/** A form with an action, as a server action of Next.js is used: the result comes back as state. */
+function ActionForm() {
+  const [state, action] = useActionState(async (before: ActionState, data: FormData): Promise<ActionState> => {
+    server.sent.push(Object.fromEntries(data));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    if (server.sent.length === 1) return { errors: { name: 'This name is taken.', plan: 'This plan is sold out.', stars: 'Choose fewer stars.' } };
+    if (server.sent.length === 2) return { formError: 'The offer has expired.' };
+    return { saved: true };
+  }, {});
+  return (
+    <Form action={action} validationErrors={state.errors} formError={state.formError} className="medo-stack medo-gap-fields">
+      <TextField label="Name" name="name" />
+      <RadioGroup label="Plan" name="plan" defaultValue="free">
+        <Radio value="free">Free</Radio>
+        <Radio value="pro">Pro</Radio>
+      </RadioGroup>
+      <RatingField label="Rating" name="stars" />
+      <Combobox label="City" name="city">
+        {countries}
+      </Combobox>
+      <ColorField label="Color" name="color" />
+      <CodeField label="Code" name="code" autoSubmit={false} />
+      <Checkbox name="news" value="yes">
+        News
+      </Checkbox>
+      <Button type="submit">Send</Button>
+      <Button type="reset" variant="secondary">
+        Reset
+      </Button>
+      {state.saved && <p>Saved</p>}
+    </Form>
+  );
+}
+
+/** React resets a form when its action ends, also when it ends with errors. Then what people typed has to stay. */
+export const ActionTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs', '!locale-de'],
+  name: 'Interaction test: an action that comes back with errors',
+  parameters: afterPending,
+  render: () => <ActionForm />,
+  play: async ({ canvas, userEvent, step }) => {
+    server.sent = [];
+    const send = canvas.getByRole('button', { name: 'Send' });
+    const name = canvas.getByRole('textbox', { name: 'Name' });
+    // lint-tokens-ignore: the value people enter, not a color of the UI.
+    const filled = { name: 'Ada', plan: 'pro', stars: '4', city: 'de', color: '#7139BF', code: '4829', news: 'yes' };
+    const values = () => Object.fromEntries(new FormData(name.closest('form')!));
+
+    await userEvent.type(name, 'Ada');
+    await userEvent.click(canvas.getByRole('radio', { name: 'Pro' }));
+    await userEvent.click(canvas.getByRole('radio', { name: '4 stars' }));
+    await userEvent.type(canvas.getByRole('combobox', { name: 'City' }), 'Ger');
+    await userEvent.click(await within(document.body).findByRole('option', { name: 'Germany' }));
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Color' }), filled.color);
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Code' }), '4829');
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'News' }));
+    await expect(values()).toEqual(filled);
+
+    await step('errors at the fields: every message shows, and everything that was entered stays', async () => {
+      await userEvent.click(send);
+      await waitFor(() => expect(server.sent).toEqual([filled]));
+      for (const text of ['This name is taken.', 'This plan is sold out.', 'Choose fewer stars.']) await waitFor(() => expect(canvas.getByText(text)).toBeVisible());
+      // Three fields, although the stars alone are five radio buttons.
+      await waitFor(() => expect(canvas.getByText(/3 fields need attention/)).toBeInTheDocument());
+      await expect(values()).toEqual(filled);
+      await expect(name).toHaveValue('Ada');
+      await expect(canvas.getByRole('radio', { name: '4 stars' })).toBeChecked();
+    });
+
+    await step('an error of the whole form: everything stays as well', async () => {
+      // A message of the server goes with a new value, and then the form can be sent again.
+      await userEvent.type(name, ' L');
+      await userEvent.click(canvas.getByRole('radio', { name: 'Free' }));
+      await userEvent.click(canvas.getByRole('radio', { name: '3 stars' }));
+      await userEvent.click(send);
+      await waitFor(() => expect(canvas.getByText('The offer has expired.')).toBeVisible());
+      await expect(values()).toEqual({ ...filled, name: 'Ada L', plan: 'free', stars: '3' });
+    });
+
+    await step('without errors the form is empty again, as React does it', async () => {
+      await userEvent.click(send);
+      await waitFor(() => expect(canvas.getByText('Saved')).toBeVisible());
+      await waitFor(() => expect(name).toHaveValue(''));
+      await expect(values()).toEqual({ name: '', plan: 'free', city: '', color: '', code: '' });
+    });
+
+    await step('the button that resets the form still does', async () => {
+      await userEvent.type(name, 'Grace');
+      await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+      await waitFor(() => expect(name).toHaveValue(''));
+    });
   },
 };

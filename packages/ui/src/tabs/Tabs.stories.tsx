@@ -5,7 +5,7 @@ import { expect, fn } from 'storybook/test';
 import { Activity, LayoutGrid, Settings, Users } from 'lucide-react';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 import { TextField } from '../text-field/TextField';
-import { interactionTest, Examples, semantic, Example, caption } from '../story-helpers';
+import { interactionTest, Examples, focusOutlines, semantic, Example, caption, withForcedColors } from '../story-helpers';
 
 const panel: React.CSSProperties = { margin: 0, font: 'var(--medo-typography-body-sm)', color: 'var(--medo-color-text-secondary)' };
 
@@ -212,5 +212,21 @@ export const InteractionTest: Story = {
     await userEvent.keyboard('{End}');
     await expect(canvas.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'true');
     await expect(args.onSelectionChange).toHaveBeenLastCalledWith('settings');
+  },
+};
+
+export const HighContrastTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'One focus ring in high contrast mode',
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await canvas.findByRole('tab', { name: 'Overview' });
+    await withForcedColors(async () => {
+      // React Aria marks the whole component while the focus is somewhere inside it.
+      await userEvent.tab();
+      await expect(focusOutlines(canvasElement)).toEqual(['medo-tab::after']);
+      await userEvent.tab();
+      await expect(focusOutlines(canvasElement)).toEqual(['medo-tabs__panel']);
+    });
   },
 };

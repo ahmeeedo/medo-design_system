@@ -1,13 +1,14 @@
 'use client';
 
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { Label, ProgressBar as AriaProgressBar, type ProgressBarProps as AriaProgressBarProps } from 'react-aria-components';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 /* ---------- Spinner ---------- */
 
-export interface SpinnerProps {
+export interface SpinnerProps extends RootProps<HTMLElement> {
   /** sm 16 px, md 20 px, lg 24 px, xl 40 px. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /** current: the text color of the parent (default, fits every button). Or brand, neutral, on-brand. */
@@ -33,13 +34,13 @@ export function Spinner({ size = 'md', tone = 'current', decorative, className, 
   const classes = cx('medo-spinner', `medo-spinner--${size}`, tone !== 'current' && `medo-spinner--${tone}`, className);
   if (decorative) {
     return (
-      <span className={classes} style={style} aria-hidden="true">
+      <span {...props} aria-label={undefined} className={classes} style={style} aria-hidden="true">
         <SpinnerGraphic />
       </span>
     );
   }
   return (
-    <AriaProgressBar isIndeterminate aria-label={props['aria-label'] ?? m.common.loading} className={classes} style={style}>
+    <AriaProgressBar {...props} ref={props.ref as Ref<HTMLDivElement>} isIndeterminate aria-label={props['aria-label'] ?? m.common.loading} className={classes} style={style}>
       <SpinnerGraphic />
     </AriaProgressBar>
   );
@@ -47,7 +48,7 @@ export function Spinner({ size = 'md', tone = 'current', decorative, className, 
 
 /* ---------- Progress bar ---------- */
 
-export interface ProgressBarProps extends Omit<AriaProgressBarProps, 'children' | 'className' | 'style'> {
+export interface ProgressBarProps extends Omit<AriaProgressBarProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Visible label (“Uploading 3 files”). Without it, set aria-label. */
   label?: ReactNode;
   /** Helper below the bar: files, time left, or what to do after an error. */
@@ -115,7 +116,7 @@ export function ProgressBar({
 
 /* ---------- Skeleton ---------- */
 
-export interface SkeletonProps {
+export interface SkeletonProps extends RootProps<HTMLSpanElement> {
   /** text: 12 px line. circle: avatar. rect: image or card. */
   shape?: 'text' | 'circle' | 'rect';
   /** Number of text lines; the last one is shorter. */
@@ -131,14 +132,14 @@ export interface SkeletonProps {
  * Skeleton – placeholder in the shape of the content.
  * Hidden from screen readers; mark the loading region with aria-busy="true".
  */
-export function Skeleton({ shape = 'text', lines = 1, width, height, className }: SkeletonProps) {
+export function Skeleton({ shape = 'text', lines = 1, width, height, className, ...props }: SkeletonProps) {
   const style: CSSProperties = { inlineSize: width, blockSize: height };
-  const one = (key?: number) => (
-    <span key={key} className={cx('medo-skeleton', `medo-skeleton--${shape}`, className)} style={style} aria-hidden="true" />
+  const one = (key?: number, root?: RootProps<HTMLSpanElement>) => (
+    <span {...root} key={key} className={cx('medo-skeleton', `medo-skeleton--${shape}`, className)} style={style} aria-hidden="true" />
   );
-  if (shape !== 'text' || lines <= 1) return one();
+  if (shape !== 'text' || lines <= 1) return one(undefined, props);
   return (
-    <span className="medo-skeleton-lines" aria-hidden="true">
+    <span {...props} className="medo-skeleton-lines" aria-hidden="true">
       {Array.from({ length: lines }, (_, i) => one(i))}
     </span>
   );

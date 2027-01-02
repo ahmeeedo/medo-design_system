@@ -6,11 +6,12 @@ import { X } from 'lucide-react';
 import { useDirtyGuard, type DirtyGuardProps } from '../dialog/AlertDialog';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { letGo } from '../utils/letGo';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
-export interface DrawerProps extends DirtyGuardProps {
+export interface DrawerProps extends DirtyGuardProps, RootProps<HTMLDivElement> {
   /** Says what it is (“Account”, “Filter”, “Invoice #1042”). Can be a logo for a navigation drawer. Then set aria-label. */
   title: ReactNode;
   /** Name of the drawer when the title is not text (e.g. a logo). */
@@ -54,13 +55,15 @@ export function Drawer({
   isDirty = false,
   discardText,
   className,
-  ...openProps
+  isOpen,
+  onOpenChange: onOpenChangeProp,
+  ...props
 }: DrawerProps) {
   const m = useMessages();
-  const { open, onOpenChange, confirmDiscard, forceClose } = useDirtyGuard({ isDirty, discardText, ...openProps });
+  const { open, onOpenChange, confirmDiscard, forceClose } = useDirtyGuard({ isDirty, discardText, isOpen, onOpenChange: onOpenChangeProp });
   return (
     <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable={!isDirty} className={cx('medo-drawer-overlay', `medo-drawer-overlay--${side}`)}>
-      <Modal className={cx('medo-drawer', `medo-drawer--${side}`, `medo-drawer--${size}`, className)}>
+      <Modal {...props} className={cx('medo-drawer', `medo-drawer--${side}`, `medo-drawer--${size}`, className)}>
         <DrawerDialog aria-label={ariaLabel} side={side}>
           {(close) => (
             <>

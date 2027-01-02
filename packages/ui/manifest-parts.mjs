@@ -116,7 +116,11 @@ export function createPartsReader(sharedPropDocs) {
   const program = ts.createProgram(config.fileNames.filter((file) => !/\.stories\.tsx$/.test(file)), config.options);
   const checker = program.getTypeChecker();
 
-  const own = (declaration) => slashes(declaration.getSourceFile().fileName).startsWith(`${root}src/`);
+  // The id and the ref every component takes (RootProps) say nothing about one of them, so they count as inherited.
+  const own = (declaration) => {
+    const file = slashes(declaration.getSourceFile().fileName);
+    return file.startsWith(`${root}src/`) && !file.endsWith('/utils/rootProps.ts');
+  };
   const docOf = (symbol) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, ' ').trim();
   const resolved = (symbol) => (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol);
 

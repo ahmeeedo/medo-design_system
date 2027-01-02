@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { FileText } from 'lucide-react';
 import { ProgressBar, Skeleton, Spinner } from './Progress';
 import { Button } from '../button/Button';
-import { row } from '../story-helpers';
+import { Card } from '../card/Card';
+import { Meter } from '../statistics/Meter';
+import { Step, Stepper } from '../stepper/Stepper';
+import { contrastOn, interactionTest, row } from '../story-helpers';
 
 const meta = {
   title: 'Components/Feedback/Progress',
@@ -124,4 +128,37 @@ export const Skeletons: Story = {
       </div>
     </div>
   ),
+};
+
+export const TrackTest: Story = {
+  ...interactionTest,
+  tags: ['!autodocs'],
+  name: 'The track shows on every surface',
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--medo-layout-gap-group)' }}>
+      {(['outlined', 'elevated', 'filled', 'brand'] as const).map((variant) => (
+        <Card key={variant} title={variant} variant={variant}>
+          <ProgressBar label="Uploading 3 files" value={38} />
+          <Meter shape="ring" aria-label="Storage used" value={64} />
+          <Stepper current={1} layout="compact" aria-label={`Checkout, ${variant}`}>
+            <Step>Cart</Step>
+            <Step>Payment</Step>
+            <Step>Done</Step>
+          </Stepper>
+        </Card>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // The track says how much is left. It once had the color of a filled card, where a bar at 38% had no end.
+    for (const card of canvas.getAllByRole('article')) {
+      const part = (selector: string) => getComputedStyle(card.querySelector(selector) as Element);
+      const surface = getComputedStyle(card).backgroundColor;
+      for (const track of [part('.medo-progress__track').backgroundColor, part('.medo-meter__ring-track').stroke, part('.medo-stepper__segment:not([data-done])').backgroundColor]) {
+        await expect(contrastOn(track, surface)).toBeGreaterThan(1.2);
+      }
+      // The value stays the louder of the two.
+      await expect(contrastOn(part('.medo-progress__fill').backgroundColor, surface)).toBeGreaterThan(3);
+    }
+  },
 };

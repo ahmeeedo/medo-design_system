@@ -114,7 +114,8 @@
   position: relative;
   block-size: var(--_h);
   border-radius: var(--medo-radius-full);
-  background-color: var(--medo-color-surface-subtle);
+  /* A tint and not a surface: it shows on every surface the bar stands on, also in a filled Card. */
+  background-color: var(--medo-color-state-pressed);
   overflow: hidden;
 }
 
@@ -165,7 +166,8 @@
   inline-size: 100%;
   block-size: var(--medo-space-3);
   border-radius: var(--medo-radius-sm);
-  background-color: var(--medo-color-surface-subtle);
+  /* A tint and no surface: a filled card has the color of surface/subtle itself. */
+  background-color: var(--medo-color-state-pressed);
   animation: medo-skeleton-pulse 1.5s ease-in-out infinite alternate;
 }
 

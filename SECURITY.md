@@ -4,7 +4,7 @@
 
 Please do not open a public issue for a security problem. Report it privately:
 
-1. Open [Security, Report a vulnerability](https://github.com/ahmeeedo/medo-design-system/security/advisories/new).
+1. Open [Security, Report a vulnerability](https://github.com/ahmeeedo/medo-design_system/security/advisories/new).
 2. Say which package and version it is, how to reproduce it and what someone could do with it.
 
 You get an answer within a week. A fix comes as a new version of the package, with an entry in the changelog.

@@ -80,6 +80,11 @@
   .medo-list-card,
   .medo-embed__content,
   .medo-progress__header,
+  .medo-progress__description,
+  .medo-stat__label,
+  .medo-stat__comparison,
+  .medo-note__title,
+  .medo-site-footer__copyright,
   .medo-on-this-page__title,
   .medo-dropzone__hint,
   .medo-field__description,
@@ -116,10 +121,29 @@
 /*
  * High contrast mode of the system removes shadows, and with them the focus rings. Everything that shows its focus gets
  * a real outline instead, inside its box, so no frame cuts it. On a selected element Highlight is the background
- * already. Fields and choices show their focus on their own frame.
+ * already. Left out is what shows its focus on another part: fields and choices on their frame, a card and a row with a
+ * link around the whole of it, a day on its circle. Tabs, Select and the date pickers are marked too while the focus is
+ * somewhere inside them, so they would draw a second ring around everything.
  */
 @media (forced-colors: active) {
-  :is([class^='medo-'], [class*=' medo-'])[data-focus-visible]:not(input, textarea, .medo-input, .medo-date-input, .medo-date-segment, .medo-choice__button, .medo-button, .medo-tab) {
+  :is([class^='medo-'], [class*=' medo-'])[data-focus-visible]:not(
+    input,
+    textarea,
+    .medo-field,
+    .medo-input,
+    .medo-date-input,
+    .medo-date-segment,
+    .medo-select__trigger,
+    .medo-choice__button,
+    .medo-choice-card__button,
+    .medo-rating__option,
+    .medo-calendar__cell,
+    .medo-button,
+    .medo-tab,
+    .medo-tabs,
+    .medo-card__link,
+    .medo-bar-list__link
+  ) {
     outline: var(--medo-focus-ring-width) solid Highlight;
     outline-offset: calc(-1 * var(--medo-focus-ring-width));
   }

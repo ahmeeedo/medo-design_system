@@ -88,6 +88,7 @@
   font: var(--medo-typography-heading-xl);
   font-variant-numeric: tabular-nums;
   color: var(--medo-color-text-primary);
+  /* A number too long for its place gets smaller first (utils/useFitText.ts). Only what still does not fit breaks. */
   overflow-wrap: anywhere;
 }
 
@@ -144,9 +145,12 @@
   gap: var(--medo-space-1) var(--medo-space-2);
 }
 
+/* Words stay whole: the number moves below the label before it would break one. */
 .medo-stat--inline .medo-stat__label {
   flex: 1;
-  min-inline-size: 0;
+  min-inline-size: auto;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
 }
 
 .medo-stat--inline .medo-stat__value {
@@ -325,7 +329,8 @@
 }
 
 .medo-meter__ring-track {
-  stroke: var(--medo-color-surface-subtle);
+  /* The same tint as the track of the bar. */
+  stroke: var(--medo-color-state-pressed);
 }
 
 .medo-meter__ring-value {
@@ -660,6 +665,19 @@
   color: var(--medo-color-text-primary);
 }
 
+/* The colors tie each part to its name in the legend, so the high contrast mode of the system keeps them, as it does
+   for a Color Swatch. The border in the color of text shows the shape on every background. */
+@media (forced-colors: active) {
+  .medo-category-bar__part > .medo-stat-part,
+  .medo-category-bar__dot {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+  .medo-category-bar__part > .medo-stat-part:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 /**
  * Tracker – the state of something over time, as a row of blocks.
  *
@@ -733,12 +751,23 @@
   border: var(--medo-border-width-thin) solid transparent;
 }
 
+/* Two texts that do not fit side by side stand below each other, each still at its end of the row. */
 .medo-tracker__scale {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--medo-space-2);
   font: var(--medo-typography-caption);
   color: var(--medo-color-text-secondary);
+}
+
+.medo-tracker__scale > * {
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+
+.medo-tracker__scale > :last-child:not(:first-child) {
+  margin-inline-start: auto;
 }
 
 /**
@@ -780,6 +809,11 @@
   stroke-width: var(--medo-border-width-thick);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* From right to left the oldest number stands at the right, as the first bar does. */
+.medo-sparkline--line > svg:dir(rtl) {
+  scale: -1 1;
 }
 
 .medo-sparkline--bars {

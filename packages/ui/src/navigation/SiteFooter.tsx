@@ -5,6 +5,7 @@ import { Button as AriaButton } from 'react-aria-components';
 import { ChevronDown } from 'lucide-react';
 import { Link, type LinkProps } from '../link/Link';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 /** The children as a flat list: what stands in a fragment counts as if it stood there itself. A fragment keeps its type on the way from a Server Component. */
@@ -29,7 +30,7 @@ export function FooterLink(props: FooterLinkProps) {
   );
 }
 
-export interface FooterGroupProps {
+export interface FooterGroupProps extends RootProps<HTMLDivElement> {
   /** The name of the group, such as “Product”. */
   title: string;
   /** The FooterLinks of the group. */
@@ -42,12 +43,12 @@ export interface FooterGroupProps {
  * A group of links in a large Site Footer, with its name above it. On a phone the name is a button that opens and
  * closes the group, so the page does not end in a long list.
  */
-export function FooterGroup({ title, children, defaultOpen }: FooterGroupProps) {
+export function FooterGroup({ title, children, defaultOpen, ...props }: FooterGroupProps) {
   const isFirst = useContext(FirstGroupContext);
   const [isOpen, setIsOpen] = useState(defaultOpen ?? isFirst);
   const id = useId();
   return (
-    <div className="medo-site-footer__group" data-open={isOpen || undefined}>
+    <div {...props} className="medo-site-footer__group" data-open={isOpen || undefined}>
       {/* Two headings, one per layout: CSS shows one of them, so each layout has the right one for assistive technology. */}
       <h2 className="medo-site-footer__title">{title}</h2>
       <h2 className="medo-site-footer__toggle">
@@ -63,7 +64,7 @@ export function FooterGroup({ title, children, defaultOpen }: FooterGroupProps) 
   );
 }
 
-export interface SiteFooterProps {
+export interface SiteFooterProps extends RootProps<HTMLElement> {
   /** The logo as a link to the start page, with a name (“med.o home”). A footer of one line has none. */
   logo?: ReactNode;
   /** One sentence about the product or the company, below the logo of a large footer. */
@@ -94,13 +95,13 @@ export interface SiteFooterProps {
  * adds the logo and the main links (`links`), large repeats the navigation in groups (the children). What you pass
  * decides which one it is.
  */
-export function SiteFooter({ logo, description, children, links, copyright, legal, actions, contentSize, 'aria-label': ariaLabel, className, style }: SiteFooterProps) {
+export function SiteFooter({ logo, description, children, links, copyright, legal, actions, contentSize, 'aria-label': ariaLabel, className, style, ...props }: SiteFooterProps) {
   const m = useMessages();
   // The slots decide the size, not the kind of the children: a child that comes from a Server Component cannot be told apart by its type.
   const groups = flatten(children);
   const size = groups.length > 0 ? 'lg' : links || logo ? 'md' : 'sm';
   return (
-    <footer className={cx('medo-site-footer', `medo-site-footer--${size}`, contentSize && `medo-site-footer--content medo-site-footer--content-${contentSize}`, className)} style={style}>
+    <footer {...props} className={cx('medo-site-footer', `medo-site-footer--${size}`, contentSize && `medo-site-footer--content medo-site-footer--content-${contentSize}`, className)} style={style}>
       {size !== 'sm' && (
         <div className="medo-site-footer__main">
           {(logo || description) && (

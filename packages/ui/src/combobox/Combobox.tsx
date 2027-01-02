@@ -25,6 +25,7 @@ import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { Tag, TagGroup } from '../tag/Tag';
 import { InputAction, type InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { containsText } from '../utils/highlight';
 import { useFitCount } from '../utils/useFitCount';
 import { ValueTags } from '../utils/ValueTags';
@@ -40,7 +41,7 @@ type Value = Key | null | Key[];
 const CREATE_KEY = '__medo_create__';
 
 export interface ComboboxProps<T extends object, M extends ComboMode = 'single'>
-  extends Omit<AriaComboBoxProps<T, M>, 'children' | 'className' | 'style' | 'placeholder' | 'menuTrigger'> {
+  extends Omit<AriaComboBoxProps<T, M>, 'children' | 'className' | 'style' | 'placeholder' | 'menuTrigger'>, RefProp<HTMLDivElement> {
   /** Visible label. Always set one. */
   label: ReactNode;
   /** Helper text below the field. Replaced by the error message when invalid. */

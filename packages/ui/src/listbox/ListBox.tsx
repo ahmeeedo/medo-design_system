@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { Check } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RefProp, RootProps } from '../utils/rootProps';
 import { Spinner } from '../progress/Progress';
 import { Highlight as SharedHighlight } from '../utils/highlight';
 
@@ -21,7 +22,7 @@ export type ListBoxSize = 'md' | 'lg';
 
 const ListBoxSizeContext = createContext<ListBoxSize>('md');
 
-export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' | 'style'> {
+export interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** md on desktop, lg in the Bottom Sheet. On a phone always lg. */
   size?: ListBoxSize;
   /** While options load (server search): the list is marked busy (`aria-busy`). Show the loading row with `ListBoxMessage`. */
@@ -50,7 +51,7 @@ export function ListBox<T extends object>({ size = 'md', isLoading, render, clas
   );
 }
 
-export interface OptionProps extends Omit<ListBoxItemProps, 'children' | 'className' | 'style'> {
+export interface OptionProps extends Omit<ListBoxItemProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Label. Long labels wrap; keep them short and put details into the description. */
   children: ReactNode;
   /** Second line in text/secondary. */
@@ -108,7 +109,7 @@ export function Option({ children, description, icon, textValue, ...props }: Opt
   );
 }
 
-export interface ListBoxSectionProps<T> {
+export interface ListBoxSectionProps<T> extends RefProp<HTMLElement> {
   /** Group heading (overline). Use headings only with two or more groups. Without a title, set aria-label. */
   title?: ReactNode;
   'aria-label'?: string;
@@ -125,14 +126,14 @@ export interface ListBoxSectionProps<T> {
  */
 export function ListBoxSection<T extends object>({ title, children, items, id, ...props }: ListBoxSectionProps<T>) {
   return (
-    <AriaListBoxSection id={id} aria-label={props['aria-label']} className="medo-listbox__section">
+    <AriaListBoxSection {...props} id={id} className="medo-listbox__section">
       {title && <Header className="medo-listbox__header">{title}</Header>}
       {typeof children === 'function' ? <Collection items={items}>{children}</Collection> : children}
     </AriaListBoxSection>
   );
 }
 
-export interface ListBoxMessageProps {
+export interface ListBoxMessageProps extends RootProps<HTMLDivElement> {
   /** The text: “No results …” or “Loading…”. */
   children: ReactNode;
   /** Loading row: a Spinner before the text. */
@@ -142,11 +143,11 @@ export interface ListBoxMessageProps {
 }
 
 /** Message row for empty and loading states, so a popup is never empty. Announced as status. */
-export function ListBoxMessage({ children, loading, size: sizeProp }: ListBoxMessageProps) {
+export function ListBoxMessage({ children, loading, size: sizeProp, ...props }: ListBoxMessageProps) {
   const listSize = useContext(ListBoxSizeContext);
   const size = sizeProp ?? listSize;
   return (
-    <div className={cx('medo-listbox__message', loading && 'medo-listbox__message--loading')} role="status">
+    <div {...props} className={cx('medo-listbox__message', loading && 'medo-listbox__message--loading')} role="status">
       {/* Decorative: the status text already says that it loads. */}
       {loading && <Spinner size={size === 'lg' ? 'md' : 'sm'} tone="neutral" decorative />}
       {children}

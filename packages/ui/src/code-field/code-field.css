@@ -10,7 +10,7 @@
  *       </span>
  *     </div>
  *     <div class="medo-field__footer">…</div>
- *     <div class="medo-code-field__status" role="status">  Spinner or check, and its text  </div>
+ *     <div class="medo-code-field__status" role="status">  Spinner or check, and its text; for a wrong code its message, hidden  </div>
  *   </div>
  *
  * Looks: medo-code-field--boxes, --lines (a line below each character), --field (a `medo-input` with the input in it).
@@ -134,6 +134,11 @@
   border-radius: var(--medo-radius-full);
   background-color: var(--medo-color-text-primary);
 }
+/* A place in the middle was emptied and the rest moved up: the caret stands before the character that is there now. */
+.medo-code-field__place[data-filled][data-caret]::after {
+  position: absolute;
+  inset-inline-start: var(--medo-space-1);
+}
 /* It blinks only in the field that has the focus; a drawn state shows it at rest. */
 .medo-code-field__box:focus-within .medo-code-field__place[data-caret]::after {
   animation: medo-code-field-caret 1.2s steps(1) infinite;
@@ -167,11 +172,12 @@
   font: var(--medo-typography-body-sm);
   color: var(--medo-color-text-secondary);
 }
-/* Empty: out of the flow, but still in the page, so screen readers hear the text when it comes. */
-.medo-code-field__status:empty {
+/* Nothing to see: out of the flow, but still in the page, so screen readers hear the text when it comes. The message
+   of a wrong code is such a text; people see it in the footer. */
+.medo-code-field__status:not(:has(> :not(.medo-visually-hidden))) {
   position: absolute;
 }
-.medo-code-field:has(> .medo-code-field__status:not(:empty)) > .medo-field__footer {
+.medo-code-field:has(> .medo-code-field__status > :not(.medo-visually-hidden)) > .medo-field__footer {
   display: none;
 }
 .medo-code-field__right {

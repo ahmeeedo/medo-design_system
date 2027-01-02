@@ -10,10 +10,11 @@ import { Ellipsis } from 'lucide-react';
 import { BadgeDot } from '../badge/Badge';
 import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, useMergedRef } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 import { containsCurrent, NavVariantContext } from './Navigation';
 
-export interface BottomTabBarProps {
+export interface BottomTabBarProps extends RootProps<HTMLElement> {
   /** 3–5 entries: TabBarItems for destinations, TabBarButtons for what opens in a sheet; the last can be TabBarMore. */
   children: ReactNode;
   /** Name of the navigation region. Default: built-in text (“App”). */
@@ -39,10 +40,11 @@ const SCROLL_SLACK = 8;
  * `variant="floating"` lifts it off the edge as a rounded bar; `hideOnScroll` gives the screen to the content while
  * people read on.
  */
-export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mobile', variant = 'fixed', hideOnScroll, className }: BottomTabBarProps) {
+export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mobile', variant = 'fixed', hideOnScroll, className, ref: refProp, ...props }: BottomTabBarProps) {
   const m = useMessages();
   const label = labelProp ?? m.navigation.app;
   const ref = useRef<HTMLElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
 
   useEffect(() => {
     const bar = ref.current;
@@ -68,7 +70,8 @@ export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mob
 
   return (
     <nav
-      ref={ref}
+      {...props}
+      ref={mergedRef}
       aria-label={label}
       className={cx('medo-tab-bar', display === 'always' && 'medo-tab-bar--always', variant === 'floating' && 'medo-tab-bar--floating', className)}
     >
@@ -77,7 +80,7 @@ export function BottomTabBar({ children, 'aria-label': labelProp, display = 'mob
   );
 }
 
-export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
+export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'>, RefProp<HTMLAnchorElement> {
   /** Always visible, because icons alone are ambiguous. */
   children: string;
   /** Lucide icon above the label. */
@@ -102,7 +105,7 @@ export function TabBarItem({ children, icon, isCurrent, dot, dotLabel = 'new', .
   );
 }
 
-export interface TabBarButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'> {
+export interface TabBarButtonProps extends Omit<AriaButtonProps, 'children' | 'className' | 'style'>, RefProp<HTMLButtonElement> {
   /** Always visible, because icons alone are ambiguous. */
   children: string;
   /** Lucide icon above the label. */
@@ -137,7 +140,7 @@ function TabBarIcon({ icon, dot, dotLabel }: { icon: ReactNode; dot?: boolean; d
   );
 }
 
-export interface TabBarMoreProps {
+export interface TabBarMoreProps extends RootProps<HTMLButtonElement> {
   /** Label of the button and title of the sheet. */
   label?: string;
   /** NavItems for the remaining destinations (rendered large in the Nav sheet). */
@@ -147,14 +150,14 @@ export interface TabBarMoreProps {
 }
 
 /** “More”: opens the remaining destinations in the Nav sheet (Bottom Sheet). Shows “current” when one of them is. */
-export function TabBarMore({ label: labelProp, children, closeLabel }: TabBarMoreProps) {
+export function TabBarMore({ label: labelProp, children, closeLabel, ...props }: TabBarMoreProps) {
   const m = useMessages();
   const label = labelProp ?? m.common.more;
   const hasCurrent = containsCurrent(children);
   return (
     <li className="medo-tab-bar__entry">
       <DialogTrigger>
-        <AriaButton className="medo-tab-bar-item" aria-haspopup="dialog" data-current={hasCurrent || undefined}>
+        <AriaButton {...props} className="medo-tab-bar-item" aria-haspopup="dialog" data-current={hasCurrent || undefined}>
           <TabBarIcon icon={<Ellipsis />} />
           <span className="medo-tab-bar-item__label">{label}</span>
         </AriaButton>

@@ -104,16 +104,86 @@ export const interactionTest: { name: string; tags: string[] } = { name: 'Intera
 /** React Aria's announcer of a pending state stays in the page for a few seconds after its button is gone, without a name. */
 export const afterPending = { a11y: { config: { rules: [{ id: 'role-img-alt', enabled: false }] } } };
 
+/** What the test setup of the Storybook app gives to play functions (.storybook/test.setup.ts). In Storybook itself it is missing. */
+export interface TestTools {
+  resize: (width: number, height: number) => Promise<void>;
+  /** Missing in the engines that cannot imitate the high contrast mode. */
+  forcedColors?: (on: boolean) => Promise<void>;
+  /** A picture of the element as a data URI. */
+  picture: (el: Element) => Promise<string>;
+}
+
+const testTools = () => (globalThis as { __medoTest?: TestTools }).__medoTest;
+
 /**
  * Changes the size of the browser window during a test (Vitest only; in Storybook nothing happens – resize the
  * window by hand there). Resolves after the browser has laid out the new size.
  */
 export async function resizeViewport(width: number, height = 900) {
-  const test = (globalThis as { __medoTest?: { resize: (width: number, height: number) => Promise<void> } }).__medoTest;
+  const test = testTools();
   if (!test) return false;
   await test.resize(width, height);
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   return true;
+}
+
+/** Runs the checks in the high contrast mode of the system (forced colors). Does nothing where the mode cannot be imitated. */
+export async function withForcedColors(check: () => Promise<void>) {
+  const forcedColors = testTools()?.forcedColors;
+  if (!forcedColors) return;
+  await forcedColors(true);
+  try {
+    await check();
+  } finally {
+    await forcedColors(false);
+  }
+}
+
+/** Every part of an element that has an outline as wide as a focus ring, by its class. One place with the focus has one ring. */
+export function focusOutlines(root: Element) {
+  return [root, ...root.querySelectorAll('*')].flatMap((el) =>
+    [undefined, '::after'].flatMap((part) => {
+      const style = getComputedStyle(el, part);
+      const shown = (!part || style.content !== 'none') && style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2;
+      return shown ? [`${el.getAttribute('class')}${part ?? ''}`] : [];
+    }),
+  );
+}
+
+/**
+ * How many pixels of an element have this color, counted in a picture of it. For what the styles do not tell: a focus
+ * ring can be set and still lie under something else. Returns undefined in Storybook itself, where no picture can be taken.
+ */
+export async function pixelsInColor(el: Element, color: string) {
+  const test = testTools();
+  if (!test) return undefined;
+  const image = new Image();
+  image.src = await test.picture(el);
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
+  // One pixel in the color itself first, so every way to write a color works.
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const wanted = context.getImageData(0, 0, 1, 1).data;
+  context.clearRect(0, 0, 1, 1);
+  context.drawImage(image, 0, 0);
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  let count = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if ([0, 1, 2].every((channel) => Math.abs(data[i + channel] - wanted[channel]) < 8)) count += 1;
+  }
+  return count;
+}
+
+/** True when the focus ring of an element can be seen all around it, not only in its styles. True in Storybook itself. */
+export async function showsFocusRing(el: Element) {
+  const count = await pixelsInColor(el, tokenColor('--medo-color-focus-ring'));
+  const { width, height } = el.getBoundingClientRect();
+  // The ring is 2 px wide. Its corners are round, so it may have a little less than twice the way around.
+  return count === undefined || count > 1.5 * 2 * (width + height);
 }
 
 /**
@@ -153,13 +223,36 @@ export const overlaysSettled = () => waitFor(() => expect(document.querySelector
 export const transitionsEnded = (el: Element) => Promise.allSettled(el.getAnimations().map((a) => a.finished));
 
 /** A color token as getComputedStyle reports colors, to compare with a border or background (`--medo-color-…`). */
-export function tokenColor(token: string, root: Element = document.body) {
+export const tokenColor = (token: string, root: Element = document.body) => computedColor(`var(${token})`, root);
+
+/** The same for a color of the high contrast mode, such as Highlight or CanvasText. */
+export const systemColor = (name: string, root: Element = document.body) => computedColor(name, root);
+
+function computedColor(value: string, root: Element) {
   const probe = document.createElement('span');
-  probe.style.color = `var(${token})`;
+  probe.style.color = value;
+  // The high contrast mode would replace every color with the one of text.
+  probe.style.forcedColorAdjust = 'none';
   root.append(probe);
   const color = getComputedStyle(probe).color;
   probe.remove();
   return color;
+}
+
+/** The contrast of a color on a surface. A color with transparency counts as it looks on the surface. */
+export function contrastOn(color: string, surface: string) {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
+  const luminance = (...layers: string[]) => {
+    for (const layer of layers) {
+      context.fillStyle = layer;
+      context.fillRect(0, 0, 1, 1);
+    }
+    const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => (value <= 10 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [dark, light] = [luminance(surface), luminance(surface, color)].sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
 }
 
 /* ---------- Screen reader (automated) ---------- */

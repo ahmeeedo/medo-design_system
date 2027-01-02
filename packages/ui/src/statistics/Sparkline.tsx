@@ -2,8 +2,9 @@
 
 import type { CSSProperties, HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface SparklineProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+export interface SparklineProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, RefProp<HTMLSpanElement> {
   /** The numbers, the oldest first. A line needs two or more; bars are for numbers of zero or more. */
   values: number[];
   /** `line`: how a number moved. `bars`: amounts that stand for themselves, such as orders per day. */

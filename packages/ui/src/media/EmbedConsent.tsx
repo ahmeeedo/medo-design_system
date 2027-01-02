@@ -7,6 +7,7 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { IconTile } from '../empty-state/EmptyState';
 import { Link } from '../link/Link';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 import type { ImageRatio } from './Image';
 import { en, useMessages, type Messages } from '../i18n/I18n';
@@ -43,7 +44,7 @@ export function defaultEmbedTexts(type: EmbedType, provider?: string, company?: 
 
 const icons = { video: <Play />, map: <MapPin />, generic: <Globe /> };
 
-export interface EmbedConsentProps {
+export interface EmbedConsentProps extends RootProps<HTMLDivElement> {
   /** Kind of content: sets the icon and the texts. */
   type?: EmbedType;
   /** Name of the service that provides the content (“Example Video”). */
@@ -93,11 +94,14 @@ export function EmbedConsent({
   sandbox,
   texts,
   className,
+  ref: refProp,
+  ...props
 }: EmbedConsentProps) {
   const m = useMessages();
   const type = typeProp ?? 'generic';
   const t = { ...defaultEmbedTexts(type, provider, company, m), ...texts };
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   const frame = useRef<HTMLIFrameElement>(null);
   const [clicked, setClicked] = useState(false);
   const [remember, setRemember] = useState(false);
@@ -128,7 +132,7 @@ export function EmbedConsent({
 
   if (loaded) {
     return (
-      <div className={cx('medo-embed', 'medo-embed--loaded', className)} style={style}>
+      <div {...props} ref={mergedRef} className={cx('medo-embed', 'medo-embed--loaded', className)} style={style}>
         <iframe
           ref={frame}
           src={src}
@@ -146,7 +150,7 @@ export function EmbedConsent({
   }
 
   return (
-    <div ref={ref} role="region" aria-label={title} className={cx('medo-embed', compact && 'medo-embed--compact', className)} style={style}>
+    <div {...props} ref={mergedRef} role="region" aria-label={title} className={cx('medo-embed', compact && 'medo-embed--compact', className)} style={style}>
       {!compact && (
         <IconTile size="sm" tone="raised">
           {icons[type]}

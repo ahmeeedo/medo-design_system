@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { Button as AriaButton, Disclosure, DisclosurePanel } from 'react-aria-components';
 import { ChevronDown } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { observeSize } from '../utils/observeSize';
 import { useMessages } from '../i18n/I18n';
 
@@ -21,7 +22,7 @@ export interface OnThisPageItem {
   label: string;
 }
 
-export interface OnThisPageProps {
+export interface OnThisPageProps extends RootProps<HTMLElement> {
   /** Sections in page order, 3 or more. With fewer, leave the component out. */
   items: OnThisPageItem[];
   /** rail: desktop, next to the content. disclosure: mobile, below the page header. */
@@ -104,7 +105,7 @@ function scrollToSection(id: string) {
  * disclosure below the page header on small ones; render both and show one with CSS, or pick one by viewport.
  * Links are plain anchors (#id), so they work without JavaScript; with it, the jump is smooth and moves focus.
  */
-export function OnThisPage({ items, variant = 'rail', label, className }: OnThisPageProps) {
+export function OnThisPage({ items, variant = 'rail', label, className, ...props }: OnThisPageProps) {
   const m = useMessages();
   const title = label ?? m.onThisPage.label;
   const titleId = useId();
@@ -168,7 +169,7 @@ export function OnThisPage({ items, variant = 'rail', label, className }: OnThis
 
   if (variant === 'disclosure') {
     return (
-      <nav aria-label={title} className={cx('medo-on-this-page', 'medo-on-this-page--disclosure', className)}>
+      <nav {...props} aria-label={title} className={cx('medo-on-this-page', 'medo-on-this-page--disclosure', className)}>
         <Disclosure isExpanded={open} onExpandedChange={setOpen} className="medo-on-this-page__disclosure">
           <AriaButton slot="trigger" className="medo-on-this-page__trigger">
             <span>{title}</span>
@@ -181,7 +182,7 @@ export function OnThisPage({ items, variant = 'rail', label, className }: OnThis
   }
 
   return (
-    <nav aria-labelledby={titleId} className={cx('medo-on-this-page', 'medo-on-this-page--rail', className)}>
+    <nav {...props} aria-labelledby={titleId} className={cx('medo-on-this-page', 'medo-on-this-page--rail', className)}>
       <p id={titleId} className="medo-on-this-page__title">
         {title}
       </p>

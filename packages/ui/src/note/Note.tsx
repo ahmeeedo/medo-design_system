@@ -3,6 +3,7 @@
 import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { CircleAlert, Info, Lightbulb, TriangleAlert } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export type NoteKind = 'note' | 'tip' | 'warning' | 'caution';
@@ -14,7 +15,7 @@ const ICONS: Record<NoteKind, typeof Info> = {
   caution: CircleAlert,
 };
 
-export interface NoteProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface NoteProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, RefProp<HTMLDivElement> {
   /** `note`: a fact worth knowing. `tip`: a better way. `warning`: something that can go wrong. `caution`: a step that cannot be undone. */
   kind?: NoteKind;
   /** A title of your own. Without one the kind is the title (“Note”, “Tip”, “Warning”, “Caution”). */

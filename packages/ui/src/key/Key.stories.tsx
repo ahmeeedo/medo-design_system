@@ -50,6 +50,7 @@ const meta = {
           ['medo-key', 'One key.'],
           ['medo-key--boxed, --plain, --inverse', 'The look: a box, the text alone, or a light wash for dark surfaces.'],
           ['medo-key--sm, medo-key--md', '20 or 24 px high.'],
+          ['medo-key__name', 'The name of a key. It wraps inside the box when the place is too narrow.'],
           ['medo-shortcut', 'Several keys in a row.'],
           ['medo-shortcut__then', 'The word between keys that are pressed one after the other.'],
         ],

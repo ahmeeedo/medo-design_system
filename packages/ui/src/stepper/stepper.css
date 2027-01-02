@@ -279,7 +279,8 @@
   flex: 1;
   block-size: var(--medo-space-1);
   border-radius: var(--medo-radius-full);
-  background: var(--medo-color-surface-subtle);
+  /* A tint and not a surface: it shows on every surface the Stepper stands on, also in a filled Card. */
+  background: var(--medo-color-state-pressed);
   transition: background-color var(--medo-motion-duration-normal) var(--medo-motion-easing-standard);
 }
 

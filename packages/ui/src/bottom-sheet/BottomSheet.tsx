@@ -5,11 +5,12 @@ import { Dialog, Heading, Modal, ModalOverlay, OverlayTriggerStateContext, Popov
 import { ChevronLeft, X } from 'lucide-react';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { letGo } from '../utils/letGo';
 import { KeepFocusVisible } from '../utils/KeepFocusVisible';
 import { useMessages } from '../i18n/I18n';
 
-export interface BottomSheetProps extends Omit<ModalOverlayProps, 'children' | 'className' | 'style'> {
+export interface BottomSheetProps extends Omit<ModalOverlayProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Required: names the dialog (for a Select sheet: the field label). */
   title: ReactNode;
   /** Content; scrolls when taller than the sheet. */

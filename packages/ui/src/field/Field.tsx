@@ -6,14 +6,15 @@ import { CircleAlert } from 'lucide-react';
 import { useMessages } from '../i18n/I18n';
 import type { Messages } from '../i18n/messages';
 import { useHasShown } from '../utils/useHasShown';
+import type { RootProps } from '../utils/rootProps';
 
 // Bundlers replace process.env.NODE_ENV at build time; without one, process may not exist.
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
 /** Label with the visual required marker. The field itself is announced as required. */
-export function FieldLabel({ children, isRequired }: { children: ReactNode; isRequired?: boolean }) {
+export function FieldLabel({ children, isRequired, ...props }: { children: ReactNode; isRequired?: boolean } & RootProps<HTMLLabelElement>) {
   return (
-    <Label className="medo-field__label">
+    <Label {...props} className="medo-field__label">
       {children}
       {isRequired && (
         <span className="medo-field__required" aria-hidden="true">
@@ -53,7 +54,8 @@ export function FieldFooter({
   errorMessage,
   rules,
   children,
-}: {
+  ...props
+}: RootProps<HTMLDivElement> & {
   description?: ReactNode;
   /** A function gets the validation details (rangeUnderflow, badInput …) to name the rule. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
@@ -62,7 +64,7 @@ export function FieldFooter({
   children?: ReactNode;
 }) {
   return (
-    <div className="medo-field__footer">
+    <div {...props} className="medo-field__footer">
       {description && (
         <Text slot="description" className="medo-field__description">
           {description}

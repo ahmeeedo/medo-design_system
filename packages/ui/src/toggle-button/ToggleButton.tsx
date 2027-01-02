@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { Tooltip, TooltipTrigger, formatShortcut, resolveShortcut } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import { type RefProp, type RootProps, useMergedRef } from '../utils/rootProps';
 import { useKeyShortcuts } from '../utils/useKeyShortcuts';
 import { useMessages } from '../i18n/I18n';
 
@@ -24,7 +25,7 @@ const ToggleSizeContext = createContext<ToggleSize | null>(null);
 /** Segmented groups show a sliding indicator: it moves to the new item, so the eye follows the selection. */
 const SegmentedContext = createContext(false);
 
-export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'children' | 'className' | 'style'> {
+export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'children' | 'className' | 'style'>, RefProp<HTMLButtonElement> {
   /** Visible label. It never changes with the state (“Bold” stays “Bold”). Leave out for icon only. */
   children?: ReactNode;
   /** Leading icon; alone it makes an icon-only toggle (then aria-label is required). */
@@ -78,7 +79,7 @@ export function ToggleButton({ children, icon, size, tooltip, shortcut, classNam
   );
 }
 
-export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps, 'children' | 'className' | 'style'> {
+export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps, 'children' | 'className' | 'style'>, RootProps<HTMLDivElement> {
   /**
    * segmented: switch between 2–5 views, exactly one on, shared container.
    * toolbar: formatting options, any combination (or selectionMode="single", e.g. text alignment), no container.
@@ -111,6 +112,7 @@ export function ToggleButtonGroup({
   name,
   children,
   className,
+  ref: refProp,
   ...props
 }: ToggleButtonGroupProps) {
   const segmented = variant === 'segmented';
@@ -120,6 +122,7 @@ export function ToggleButtonGroup({
    * React re-sets the attribute only when its value changes, so removing it once per change is enough.
    */
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -135,7 +138,7 @@ export function ToggleButtonGroup({
   return (
     <AriaToggleButtonGroup
       {...props}
-      ref={ref}
+      ref={mergedRef}
       selectionMode={segmented ? 'single' : (selectionMode ?? 'multiple')}
       disallowEmptySelection={segmented || disallowEmptySelection}
       className={cx('medo-toggle-group', `medo-toggle-group--${variant}`, `medo-toggle-group--${size}`, segmented && fullWidth && 'medo-toggle-group--full', className)}
@@ -154,7 +157,7 @@ function SelectedKeys({ name }: { name: string }) {
   return [...(state?.selectedKeys ?? [])].map((key) => <input key={key} type="hidden" name={name} value={String(key)} />);
 }
 
-export interface ToolbarProps extends Omit<AriaToolbarProps, 'className' | 'style'> {
+export interface ToolbarProps extends Omit<AriaToolbarProps, 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Required: names the toolbar (“Text formatting”). */
   'aria-label': string;
   className?: string;
@@ -170,6 +173,6 @@ export function Toolbar({ className, ...props }: ToolbarProps) {
 }
 
 /** Divider between groups in a Toolbar (1 px border/default, 24 px high). */
-export function ToolbarSeparator() {
-  return <Separator orientation="vertical" className="medo-toolbar__separator" />;
+export function ToolbarSeparator(props: RootProps) {
+  return <Separator {...props} orientation="vertical" className="medo-toolbar__separator" />;
 }

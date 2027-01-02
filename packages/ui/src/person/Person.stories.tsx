@@ -52,7 +52,7 @@ const meta = {
         },
         notes: [
           'The picture is decoration beside the name and hidden from screen readers.',
-          'A status is a colored dot on the picture. Screen readers hear it in words after the name.',
+          'A status has a color and a shape of its own on the picture. Screen readers hear it in words after the name.',
           'A name that is cut off is still read in full, and shows in full when the pointer rests on it.',
           'As a link the whole person is one link with one focus ring. On a touch screen it has an area of 44 px.',
         ],
@@ -109,11 +109,13 @@ export const SecondLine: Story = {
 
 export const Status: Story = {
   name: 'With a status',
-  parameters: { docs: { description: { story: 'The dot of the Avatar. Screen readers hear its meaning after the name.' } } },
+  parameters: { docs: { description: { story: 'The sign of the Avatar: each status has a shape of its own. Screen readers hear its meaning after the name.' } } },
   render: () => (
     <div style={row}>
       <Person name="Ben Okafor" description="Engineer" status="online" />
       <Person name="Carla Mendes" description="Back at 2 pm" status="away" />
+      <Person name="Jonas Bauer" description="In a meeting" status="busy" />
+      <Person name="Mia Schulz" description="On vacation" status="offline" />
     </div>
   ),
 };
@@ -205,7 +207,7 @@ export const Test: Story = {
       await expect(within(medium).getByText('Product designer')).toBeVisible();
     });
 
-    await step('the meaning of the status dot is read after the name', async () => {
+    await step('the meaning of the status is read after the name', async () => {
       await expect(part('status').querySelector('.medo-person__name')).toHaveTextContent('Ben Okafor, online');
     });
 

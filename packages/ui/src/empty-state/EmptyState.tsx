@@ -5,6 +5,7 @@ import { CircleAlert, CircleCheck, Folder, Lock, Search } from 'lucide-react';
 import { Button } from '../button/Button';
 import { Link } from '../link/Link';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 export type EmptyStateType = 'first-use' | 'no-results' | 'error' | 'no-access' | 'all-done';
 export type EmptyStateSize = 'page' | 'section' | 'inline';
@@ -19,7 +20,7 @@ export interface EmptyStateAction {
   isDisabled?: boolean;
 }
 
-export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, 'title'>, RefProp<HTMLElement> {
   /** Sets the default icon, its tone and the look of the main action. */
   type?: EmptyStateType;
   /** page: a whole view. section: a card or panel. inline: inside a list or table (the header stays). */
@@ -71,7 +72,7 @@ export function EmptyState({
   const titleId = useId();
   const { icon: defaultIcon, tone } = defaults[type] ?? defaults['first-use'];
   const isInline = size === 'inline';
-  const Tag: ElementType = isInline ? 'div' : 'section';
+  const Tag = (isInline ? 'div' : 'section') as 'section';
   const Title: ElementType = isInline ? 'p' : `h${headingLevel ?? (size === 'page' ? 2 : 3)}`;
   const buttonSize = size === 'page' ? 'md' : 'sm';
 

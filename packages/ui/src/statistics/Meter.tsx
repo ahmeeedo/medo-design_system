@@ -4,10 +4,11 @@ import { useId, type CSSProperties, type ReactNode } from 'react';
 import { Label, Meter as AriaMeter, useLocale, type MeterProps as AriaMeterProps } from 'react-aria-components';
 import { useMessages } from '../i18n/I18n';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
 export type MeterTone = 'brand' | 'success' | 'warning' | 'danger';
 
-export interface MeterProps extends Omit<AriaMeterProps, 'children' | 'className' | 'style'> {
+export interface MeterProps extends Omit<AriaMeterProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** What is measured: “Storage used”. A bar shows it above the track; a ring keeps it for screen readers. Without it, set aria-label. */
   label?: ReactNode;
   /** Helper below a bar: the numbers behind the value (“6.4 of 10 GB”) or what the target is. */

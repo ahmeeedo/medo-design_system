@@ -7,8 +7,9 @@ import { clearErrorWhenValid, FieldFooter, FieldLabel } from '../field/Field';
 import { IconButton, type IconButtonProps } from '../icon-button/IconButton';
 import type { InputSize } from '../text-field/TextField';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 
-export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className' | 'style'> {
+export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className' | 'style'>, RefProp<HTMLDivElement> {
   /** Visible label. Without it set `aria-label`, only where the context names the field (e.g. next to a Slider). */
   label?: ReactNode;
   /** Text under the field, linked to it for screen readers. */

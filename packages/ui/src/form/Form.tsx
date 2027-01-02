@@ -4,6 +4,7 @@ import { useContext, useEffect, useMemo, useRef, useState, type FormEvent, type 
 import { Form as AriaForm, FormValidationContext, type FormProps as AriaFormProps } from 'react-aria-components';
 import { Alert } from '../alert/Alert';
 import { cx } from '../utils/cx';
+import { type RootProps, useMergedRef } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 import { ActionRunContext, FormPendingContext, isNavigation, useReportPending } from './pending';
 
@@ -42,7 +43,7 @@ export function focusField(root: HTMLElement, names: string[]) {
   return !!target;
 }
 
-export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'> {
+export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>, RootProps<HTMLFormElement> {
   /**
    * The fields. While `onSave` runs, a Button with `type="submit"` shows the pending state by itself. A function gets
    * `{ isPending }` for the rest, for example the label “Saving…”.
@@ -71,18 +72,19 @@ export interface FormProps extends Omit<AriaFormProps, 'children' | 'className'>
  * - An error of the whole form (no field) is an Alert above the fields and takes the focus.
  * - Saving failed: an error Toast that stays and offers Retry.
  * - While it saves, its submit button is pending: the Button in it, or one outside that names it with `form`.
- * - What was typed always stays. A server message disappears once its field was changed and left (React Aria).
+ * - What was typed always stays, also when an `action` comes back with errors. A server message disappears once its field was changed and left (React Aria).
  * - The form can be gone when the save ends (a closed Dialog, another page): the result is a Toast then.
  */
-export function Form({ children, onSave, onSubmit, formError: formErrorProp, saveErrorMessage, validationErrors, className, ...props }: FormProps) {
+export function Form({ children, onSave, onSubmit, formError: formErrorProp, saveErrorMessage, validationErrors, className, ref: refProp, ...props }: FormProps) {
   const m = useMessages();
   const ref = useRef<HTMLFormElement>(null);
+  const mergedRef = useMergedRef(ref, refProp);
   const alertRef = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useState(false);
   const [serverErrors, setServerErrors] = useState<Record<string, string | string[]>>({});
   const [ownFormError, setOwnFormError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  const invalid = useRef(0);
+  const invalid = useRef(new Set<Element>());
   const failedToast = useRef<() => void>(undefined);
   const dialog = useContext(ActionRunContext);
   const mounted = useRef(false);
@@ -103,22 +105,54 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
   // The same count again must be announced again: alternate a trailing no-break space.
   const announce = (count: number) => setAnnouncement((before) => m.form.errorCount(count) + (before.endsWith(' ') ? '' : ' '));
 
-  // The browser fires “invalid” once per invalid field on submit, then nothing else: count them, announce once.
+  // The browser fires “invalid” once per invalid input on submit, then nothing else: count the fields, announce once. A
+  // group of radio buttons is one field with many inputs.
   const announceRef = useRef(announce);
   announceRef.current = announce;
   useEffect(() => {
     const form = ref.current;
     if (!form) return;
-    const onInvalid = () => {
-      if (invalid.current++ === 0) {
+    const onInvalid = (e: Event) => {
+      const input = e.target as Element;
+      if (invalid.current.size === 0) {
         setTimeout(() => {
-          announceRef.current(invalid.current);
-          invalid.current = 0;
+          announceRef.current(invalid.current.size);
+          invalid.current.clear();
         });
       }
+      invalid.current.add(input.closest('.medo-field') ?? input);
     };
     form.addEventListener('invalid', onInvalid, true);
     return () => form.removeEventListener('invalid', onInvalid, true);
+  }, []);
+
+  // React resets a form when its `action` has ended, also when it came back with errors: everything people typed would
+  // be gone, and the messages of some fields with it. That one reset does not happen; a button that resets still does.
+  const failed = !!formErrorProp || Object.values(validationErrors ?? {}).some((messages) => [messages].flat().some(Boolean));
+  const hasFailed = useRef(failed);
+  hasFailed.current = failed;
+  const isSent = useRef(false);
+  useEffect(() => {
+    const form = ref.current;
+    if (!form) return;
+    let isPressed = false;
+    const onClick = (e: Event) => {
+      if (!(e.target as Element).closest('[type="reset"]')) return;
+      isPressed = true;
+      setTimeout(() => (isPressed = false), 0);
+    };
+    const onReset = (e: Event) => {
+      if (isPressed || !isSent.current) return;
+      isSent.current = false;
+      if (hasFailed.current) e.preventDefault();
+    };
+    // In the capture phase, before the fields hear of it.
+    form.addEventListener('click', onClick, true);
+    form.addEventListener('reset', onReset, true);
+    return () => {
+      form.removeEventListener('click', onClick, true);
+      form.removeEventListener('reset', onReset, true);
+    };
   }, []);
 
   // Messages from outside (validationErrors, e.g. a server action's result, or a Dialog) are treated like the own:
@@ -182,7 +216,11 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
     onSubmit?.(e);
     // Every field is valid now: the count of the last try must not be found and read again.
     setAnnouncement('');
-    if (!onSave || e.defaultPrevented) return;
+    if (!onSave || e.defaultPrevented) {
+      // The `action` of the form or of the button takes over.
+      isSent.current = !e.defaultPrevented;
+      return;
+    }
     e.preventDefault();
     if (pending) return;
     setOwnFormError(null);
@@ -221,7 +259,7 @@ export function Form({ children, onSave, onSubmit, formError: formErrorProp, sav
   };
 
   return (
-    <AriaForm {...props} ref={ref} validationErrors={errors} onSubmit={submit} className={cx('medo-form', className)} data-pending={pending || undefined}>
+    <AriaForm {...props} ref={mergedRef} validationErrors={errors} onSubmit={submit} className={cx('medo-form', className)} data-pending={pending || undefined}>
       {formError && (
         <div ref={alertRef} tabIndex={-1} className="medo-form__error">
           <Alert tone="danger" title={formError} />

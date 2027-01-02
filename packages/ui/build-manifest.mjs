@@ -34,8 +34,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 /** The Figma library; parameters.medo.figma holds the node id of the component (set) in it. */
 const FIGMA_FILE = 'https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System';
-/** Plain React props, left out of the Playground in Storybook too (preview.ts: controls.exclude). */
-const EXCLUDED = new Set(['className', 'style']);
+/** What every component takes, left out of the Playground in Storybook too (preview.ts: controls.exclude). */
+const EXCLUDED = new Set(['className', 'style', 'id', 'ref']);
 /** argTypes in this category are Playground helpers, not props (e.g. "icon" for startIcon / endIcon). */
 const PLAYGROUND = 'Playground';
 /** What the docs do not write in running text: a middle dot, a dash as a pause, arrows. Code and quoted texts are left alone. */

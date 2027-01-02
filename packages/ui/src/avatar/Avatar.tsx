@@ -15,6 +15,7 @@ import {
 import { Button as AriaButton } from 'react-aria-components';
 import { Building2, User } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
@@ -44,7 +45,7 @@ export function initialsOf(name: string) {
 }
 
 
-export interface AvatarProps {
+export interface AvatarProps extends RootProps<HTMLSpanElement> {
   /** Person or organization name. Used for alt text, initials and (without `colorKey`) the tone. */
   name?: string;
   /** Photo URL. Falls back to initials if it is missing or fails to load. */
@@ -55,7 +56,7 @@ export interface AvatarProps {
   shape?: 'circle' | 'square';
   /** Stable id (user id) for the initials color, so it survives name changes. */
   colorKey?: string;
-  /** Presence dot. Also added to the accessible name (“Lea M., online”). */
+  /** Presence: a dot for online, a crescent for away, a dot with a bar for busy, a ring for offline. Also added to the accessible name (“Lea M., online”). */
   status?: AvatarStatus;
   /** Words for the status in the accessible name. */
   statusLabels?: Partial<Record<AvatarStatus, string>>;
@@ -80,6 +81,7 @@ export function Avatar({
   unknownLabel,
   className,
   style,
+  ...props
 }: AvatarProps) {
   const m = useMessages();
   const groupSize = useContext(AvatarSizeContext);
@@ -97,6 +99,7 @@ export function Avatar({
 
   return (
     <span
+      {...props}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : label}
       aria-hidden={decorative || undefined}
@@ -125,7 +128,7 @@ export function Avatar({
   );
 }
 
-export interface AvatarGroupProps {
+export interface AvatarGroupProps extends RootProps<HTMLDivElement> {
   /** Avatars, most relevant first (owner, you). */
   children: ReactNode;
   /** Visible avatars before “+N”. */
@@ -159,7 +162,7 @@ export function AvatarGroup({
   const moreClass = cx('medo-avatar', `medo-avatar--${size}`, 'medo-avatar--circle', 'medo-avatar--neutral', 'medo-avatar--more');
 
   return (
-    <div role="group" aria-label={props['aria-label']} className={cx('medo-avatar-group', `medo-avatar-group--${size}`, className)}>
+    <div {...props} role="group" className={cx('medo-avatar-group', `medo-avatar-group--${size}`, className)}>
       <AvatarSizeContext.Provider value={size}>
         {visible.map((child, i) =>
           // The first avatar sits on top.

@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Ellipsis, Folder, House } from 'lucide-react
 import { Menu, MenuItem, MenuTrigger } from '../menu/Menu';
 import { Tooltip, TooltipLink, TooltipTrigger } from '../tooltip/Tooltip';
 import { cx } from '../utils/cx';
+import type { RootProps } from '../utils/rootProps';
 import { MOBILE_QUERY, useMediaQuery } from '../utils/useMediaQuery';
 import { useMessages } from '../i18n/I18n';
 
@@ -16,7 +17,7 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export interface BreadcrumbsProps {
+export interface BreadcrumbsProps extends RootProps<HTMLElement> {
   /** The path from the top: first the start page, last the current page (not a link). */
   items: BreadcrumbItem[];
   /** sm for dense apps (caption, 24 px), md for websites (body/sm, 28 px). */
@@ -48,6 +49,7 @@ export function Breadcrumbs({
   'aria-label': ariaLabelProp,
   moreLabel: moreLabelProp,
   className,
+  ...props
 }: BreadcrumbsProps) {
   const m = useMessages();
   const ariaLabel = ariaLabelProp ?? m.breadcrumbs.label;
@@ -61,7 +63,7 @@ export function Breadcrumbs({
   if (back) {
     const parent = items[items.length - 2];
     return (
-      <nav aria-label={ariaLabel} className={cx('medo-breadcrumbs', `medo-breadcrumbs--${size}`, 'medo-breadcrumbs--back', className)}>
+      <nav {...props} aria-label={ariaLabel} className={cx('medo-breadcrumbs', `medo-breadcrumbs--${size}`, 'medo-breadcrumbs--back', className)}>
         <AriaLink href={parent.href} className="medo-breadcrumbs__link medo-breadcrumbs__back">
           <ChevronLeft className="medo-breadcrumbs__back-icon" aria-hidden="true" />
           <Label text={parent.label} />
@@ -77,7 +79,7 @@ export function Breadcrumbs({
   const last = shown.length - 1;
 
   return (
-    <nav aria-label={ariaLabel} className={cx('medo-breadcrumbs', `medo-breadcrumbs--${size}`, className)}>
+    <nav {...props} aria-label={ariaLabel} className={cx('medo-breadcrumbs', `medo-breadcrumbs--${size}`, className)}>
       <AriaBreadcrumbs className="medo-breadcrumbs__list">
         {shown.map((item, i) => {
           const separator = i < last && <ChevronRight className="medo-breadcrumbs__separator" aria-hidden="true" />;

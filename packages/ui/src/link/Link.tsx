@@ -4,9 +4,10 @@ import type { ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { cx } from '../utils/cx';
+import type { RefProp } from '../utils/rootProps';
 import { useMessages } from '../i18n/I18n';
 
-export interface LinkProps extends Omit<AriaLinkProps, 'children' | 'className'> {
+export interface LinkProps extends Omit<AriaLinkProps, 'children' | 'className'>, RefProp<HTMLAnchorElement> {
   /** The text says where it goes (“Privacy policy”, not “click here”). */
   children: ReactNode;
   /** inline: inside running text, always underlined; standalone: own line, underline on hover. */

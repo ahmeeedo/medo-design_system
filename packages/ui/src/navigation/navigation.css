@@ -315,8 +315,9 @@
   background-color: var(--medo-color-surface-default);
 }
 
+/* The page margin of a Container, so the title stands in one line with the content below it at every width. */
 .medo-app-header {
-  padding-inline: var(--medo-space-6);
+  padding-inline: var(--medo-layout-margin);
 }
 
 /* Divider once the page scrolls. */
