@@ -313,6 +313,8 @@ export const InteractionTest: Story = {
     const body = within(document.body);
     const drawer = await body.findByRole('dialog', { name: 'Account' });
     await waitFor(() => expect(drawer).toContainElement(document.activeElement as HTMLElement));
+    // The drawer slides in: places are compared once it stands still.
+    await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
     // One line at the start: the title, the first content and the icons of the links.
     const start = (selector: string) => Math.round(drawer.querySelector(selector)!.getBoundingClientRect().left);
     await expect(start('.medo-avatar')).toBe(start('.medo-drawer__title'));
